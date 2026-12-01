@@ -34,7 +34,7 @@
 \title{A Sharp Berry--Esseen Theorem and First Edgeworth Expansion\\
        for the Erd\H{o}s--Tur\'an Law of Comparable-Rate Luce Permutations}
 \author{Christopher D. Long}
-\date{Research supplement}
+\date{1 December 2026}
 
 \begin{document}
 \maketitle
@@ -82,9 +82,10 @@ and, uniformly in $x$,
  \frac{\log O_n-m_n}{\sqrt{L^3/3}}\le x
  \right\}
  =\Phi(x)-\frac{\sqrt3}{8}(x^2-1)\varphi(x)L^{-1/2}
- +o_\kappa(L^{-1/2}).
+ +O_\kappa\!\left(L^{-3/5}(\log L)^{1/5}\right).
 \]
-Consequently the order $L^{-1/2}$ is optimal.  The exact mean is essential
+The resulting Kolmogorov distance is asymptotic to
+$\sqrt{3}/(8\sqrt{2\pi L})$.  The exact mean is essential
 at this precision; an explicit deterministic center accurate to $o(L)$ is
 not supplied here.
 \end{abstract}
@@ -100,9 +101,14 @@ For a permutation $\pi\in S_n$,
 The classical theorem of Erd\H{o}s and Tur\'an states that the logarithm of
 the order of a uniform random permutation is asymptotically Gaussian on
 the $(\log n)^{3/2}$ scale~\cite{ErdosTuran1967}.  Barbour and Tavar\'e
-proved a sharp rate theorem in the uniform setting~\cite{BarbourTavare1994};
-related quantitative ideas belong to the theory of logarithmic
-combinatorial structures~\cite{ABT2003}.
+proved an $O((\log n)^{-1/2})$ bound under the Ewens law, using the
+deterministic center $\frac{\theta}{2}(\log n)^2-\theta\log n\log\log n$
+\cite[Theorem~1.2]{BarbourTavare1994}. At $\theta=1$ this includes the
+equal-rate Luce model. Here the first correction and its error are uniform
+in the label rates for each fixed comparability ratio, with exact-mean
+centering. Related estimates for permutation laws weighted by cycle counts
+are given in \cite{StormZeindler2015}, and logarithmic combinatorial
+structures are treated in \cite{ABT2003}.
 
 The companion paper~\cite{LongOrder2026} establishes the qualitative
 Erd\H{o}s--Tur\'an law for every comparable-rate Luce triangular array:
@@ -271,18 +277,19 @@ triangular arrays,
  \frac{\log O_n-m_n}{\sqrt{L^3/3}}\le x
  \right\}
  =\Phi(x)-\frac{\sqrt3}{8}(x^2-1)\varphi(x)L^{-1/2}
- +o_\kappa(L^{-1/2}).
+ +O_\kappa\!\left(L^{-3/5}(\log L)^{1/5}\right).
 \end{equation}
 \end{theorem}
 
-\begin{corollary}[Optimality of the Berry--Esseen order]
+\begin{corollary}[The asymptotic Kolmogorov constant]
 \label{cor:sharp-lower}
 One has
 \[
  \Kol\!\left(
  \frac{\log O_n-m_n}{\sqrt{L^3/3}},N(0,1)\right)
- \ge
- \left(\frac{\sqrt3}{8\sqrt{2\pi}}+o_\kappa(1)\right)L^{-1/2}.
+ =
+ \frac{\sqrt3}{8\sqrt{2\pi L}}
+ +O_\kappa\!\left(L^{-3/5}(\log L)^{1/5}\right).
 \]
 \end{corollary}
 
@@ -2036,9 +2043,11 @@ under summation.
 \section{Audit gate III: the independent linearized Poisson Edgeworth theorem}
 \label{sec:poisson-edgeworth}
 
-Fix once and for all a constant $B_*>4$, and put
+For all sufficiently large $n$, put
 \[
- y=y_n=\left\lfloor\frac{L}{(\log L)^{B_*}}\right\rfloor.
+ y=y_n=\left\lfloor L^{9/10}(\log L)^{1/5}\right\rfloor,\qquad
+ V_L=L^{6/5}(\log L)^{3/5},\qquad
+ e_L=L^{-3/5}(\log L)^{1/5}.
 \]
 For an integer $r\ge1$, define
 \[
@@ -2387,7 +2396,7 @@ Uniformly in $x$,
  \Pp\left\{
  \frac{T_n^\sharp-\Ee T_n^\sharp}{\sigma_{q,n}}\le x
  \right\}
- =G_n(x)+o_\kappa(L^{-1/2}).
+ =G_n(x)+O_\kappa((\log L)^2/L).
 \end{equation}
 \end{proposition}
 
@@ -2414,7 +2423,7 @@ Then $\Ee Z_n=0$ and, by Lemma~\ref{lem:upper-mark},
 The functions $G_n$ have uniformly bounded second derivatives, so Taylor's
 theorem gives
 \[
- \sup_x|\Ee G_n(x-Z_n)-G_n(x)|\le C\Ee Z_n^2=o(L^{-1/2}).
+ \sup_x|\Ee G_n(x-Z_n)-G_n(x)|\le C\Ee Z_n^2=O_\kappa((\log L)^2/L).
 \]
 Convolving Theorem~\ref{thm:poisson-edgeworth} with the independent mark,
 and then using polynomial total variation and the negligible mean mismatch,
@@ -2569,7 +2578,7 @@ One has
  \le C\left[
  L^3\frac{\log y}{y^2}+L^2\frac{\log y}{y}
  \right]
- \le C L(\log L)^{2B_*+1}.
+ \le C V_L.
 \end{equation}
 \end{lemma}
 
@@ -2606,7 +2615,7 @@ Apply Lemma~\ref{lem:lcm-sums}.
 \label{lem:core-H-transfer}
 One has
 \[
- \Var(H_{n,y}^\circ)\le C_{\kappa,B_*}L(\log L)^{2B_*+1}.
+ \Var(H_{n,y}^\circ)\le C_\kappa V_L.
 \]
 \end{lemma}
 
@@ -2616,15 +2625,19 @@ Lemma~\ref{lem:G-large-all-moments}, with the present cutoff $y$, gives for
 every fixed $k$
 \[
  \Ee(H_{n,y}^\circ)^k+\Ee(H_{n,y}^P)^k
- \le C_{\kappa,k,B_*}L^k(\log L)^{C_{k,B_*}}.
+ \le C_{\kappa,k} L^{11k/10}(\log L)^k.
 \]
 Indeed, a graph with $v\le2k$ vertices contributes $L^vy^{-S}$ with
-$S\ge v/2$, and hence at most $L^k$ times a fixed power of $\log L$.
+$S\ge v/2$, times at most $(\log L)^k$. Since $y\ge L^{9/10}$
+eventually, $L^vy^{-S}\le L^{11v/20}\le L^{11k/10}$.
 
-Use Theorem~\ref{thm:poly-pp} with an arbitrarily large exponent and truncate
-both corrections at $L^2$.  Total variation compares their truncated first
-and second moments, while the fixed eighth moments make the tails $o(1)$.
-Thus the first two moments, and hence the variances, differ by $o(1)$.
+Choose the core cutoff for exponent $Q=12$ in Theorem~\ref{thm:poly-pp}
+and cap both corrections at $L^2$. The errors in comparing the capped
+first and second moments are $O(L^{2-Q})$ and $O(L^{4-Q})$ respectively.
+The eighth moment bounds their omitted tails of orders $j=1,2$ by
+$O_\kappa(L^{44/5-2(8-j)}(\log L)^8)$. Thus the first moments differ by
+$o(L^{-2})$ and the second moments by $o(1)$. Each mean is $O(L^2)$,
+so the variances differ by $o(1)$.
 Apply Lemma~\ref{lem:poisson-poincare-H}.
 \end{proof}
 
@@ -2647,7 +2660,7 @@ cycles of length at most $W$.
 One has
 \[
  \Var(H_{n,y}^{\mathrm{sub}})
- \le C_{\kappa,B_*}L(\log L)^{2B_*+1}.
+ \le C_\kappa V_L.
 \]
 \end{lemma}
 
@@ -2691,9 +2704,15 @@ Similarly,
  +\beta_\ell\beta_m\beta_{m'}+\beta_\ell^2\right].
 \]
 Using $\sum_{m>y}\Lambda(m)/m^2=O(1/y)$ and
-Lemma~\ref{lem:lcm-sums}, both expressions are bounded by a fixed power of
-$\log L$.  This is absorbed by the right side of the asserted variance
-bound.  Combine with Lemma~\ref{lem:core-H-transfer}.
+Lemma~\ref{lem:lcm-sums}, the sum of both expressions is bounded by
+a constant times
+\[
+ \frac{L^2(\log L)^2}{y^2}
+ +\frac{L^2\log L\log y}{y^2}
+ +\frac{L\log L\log y}{y}.
+\]
+These terms represent four distinct vertices, a shared vertex, and two
+shared vertices, respectively. Each is $O(V_L)$.  Combine with Lemma~\ref{lem:core-H-transfer}.
 \end{proof}
 
 \subsection{The macroscopic increment}
@@ -2734,7 +2753,7 @@ are ordinary harmonic summation.
 One has
 \[
  \Var(H_{n,y}^{\mathrm{mac}})
- \le C_{\kappa,B_*}L(\log L)^{2B_*+1}.
+ \le C_\kappa V_L.
 \]
 \end{lemma}
 
@@ -2847,11 +2866,11 @@ The three graph contributions are respectively bounded by
  &C\left(
  \frac{L^3}{y^2}+\frac{L^3}{Ty}\right).
 \end{align*}
-Since $T=b_n\asymp L^3$ and $y=L/(\log L)^{B_*}$, their sum is at most
-$C_{\kappa,B_*}L(\log L)^{2B_*+1}$.  Hence
+Since $T=b_n\asymp L^3$ and $y\asymp L^{9/10}(\log L)^{1/5}$,
+their sum is $O_\kappa(V_L)$.  Hence
 \[
  \Ee[J_{n,y}^2\one_{\mathcal G_n}]
- \le C_{\kappa,B_*}L(\log L)^{2B_*+1}.
+ \le C_\kappa V_L.
 \]
 On $\mathcal G_n^c$, equations~\eqref{eq:Hmac-bounded} and
 Corollary~\ref{cor:core-lower-tail} give a contribution $O(L^{-1})$.
@@ -2863,7 +2882,7 @@ This proves the result.
 One has
 \begin{equation}
 \label{eq:full-H-variance}
- \Var(H_{n,y})\le C_{\kappa,B_*}L(\log L)^{2B_*+1}.
+ \Var(H_{n,y})\le C_\kappa V_L.
 \end{equation}
 \end{theorem}
 
@@ -2889,34 +2908,20 @@ where
  -(V_{n,y}-\Ee V_{n,y})
  -(H_{n,y}-\Ee H_{n,y}).
 \]
-Put
-\[
- u_n=L^{3/4}(\log L)^{B_*+2},
- \qquad
- \tau_n=Cy+2u_n.
-\]
-Lemma~\ref{lem:omitted-linearized} and Chebyshev give
-\[
- \Pp\{|D_{n,y}^{\mathrm{sm}}-\Ee D_{n,y}^{\mathrm{sm}}|>u_n\}
- =o(L^{-1/2}).
-\]
-Theorem~\ref{thm:full-H-variance} gives
-\[
- \Pp\{|H_{n,y}-\Ee H_{n,y}|>u_n\}
- \le C L^{-1/2}(\log L)^{-3}=o(L^{-1/2}).
-\]
-The bounded parts of Lemma~\ref{lem:omitted-linearized} and
-\eqref{eq:vacancy-bound} are absorbed by $Cy$.  Therefore
+The deterministic terms $D_{n,y}^{\mathrm{bd}}$ and $V_{n,y}$, including
+their centering, cost at most $Cy$. For the two random terms use a
+threshold $y$ for each. Lemma~\ref{lem:omitted-linearized},
+Theorem~\ref{thm:full-H-variance}, and Chebyshev's inequality give
 \begin{equation}
 \label{eq:remainder-strong}
- \Pp\{|\mathcal R_n|>\tau_n\}=o(L^{-1/2}).
+ \Pp\{|\mathcal R_n|>C' y\}
+ \le C_\kappa\frac{(\log L)^4+V_L}{y^2}
+ =O_\kappa(e_L).
 \end{equation}
-Moreover,
-\[
- \delta_n:=\tau_n/\sigma_{q,n}=o(L^{-1/2}),
-\]
-because $y/\sigma_{q,n}=L^{-1/2}(\log L)^{-B_*}$ and
-$u_n/\sigma_{q,n}=L^{-3/4}(\log L)^{B_*+2}$.
+The shift on the normalized scale satisfies
+$\delta_n=C'y/\sigma_{q,n}=O(e_L)$. This choice of $y$ balances the shift
+against the leading variance term $L^3\log y/y^4$ in the tail probability.
+Put $\tau_n=C'y$.
 
 Let $F_n$ be the distribution function of
 $(T_n^\sharp-\Ee T_n^\sharp)/\sigma_{q,n}$.  For every $x$,
@@ -2933,29 +2938,29 @@ Proposition~\ref{prop:marked-edgeworth} and
 \[
  \sup_x\left|
  \Pp\left\{\frac{\log O_n-m_n}{\sigma_{q,n}}\le x\right\}-G_n(x)
- \right|=o_\kappa(L^{-1/2}).
+ \right|=O_\kappa(e_L).
 \]
 Use~\eqref{eq:q-skewness}.  Finally,
 \[
  \frac{\sigma_{q,n}}{\sqrt{L^3/3}}
  =1+O\!\left(\frac{\log L}{L}\right)
- =1+o(L^{-1/2}),
+ =1+O(e_L),
 \]
 and the normal and Edgeworth terms have bounded scale derivatives.  This
 proves~\eqref{eq:edgeworth-main}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp-order}]
-The Edgeworth correction is uniformly $O(L^{-1/2})$ and the remainder is
-$o(L^{-1/2})$.  Apply Theorem~\ref{thm:edgeworth-order}.
+The Edgeworth correction is uniformly $O(L^{-1/2})$ and
+$e_L=o(L^{-1/2})$.  Apply Theorem~\ref{thm:edgeworth-order}.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:sharp-lower}]
-Evaluate~\eqref{eq:edgeworth-main} at $x=0$.  Since
-$\varphi(0)=1/\sqrt{2\pi}$, the absolute difference from $\Phi(0)$ is
-\[
- \left(\frac{\sqrt3}{8\sqrt{2\pi}}+o_\kappa(1)\right)L^{-1/2}.
-\]
+The supremum of $|(1-x^2)\varphi(x)|$ is $\varphi(0)$. Its other
+nonzero extrema occur at $x=\pm\sqrt3$, where the magnitude is
+$2e^{-3/2}\varphi(0)$. Taking supremum norms in
+\eqref{eq:edgeworth-main} changes the leading norm by at most the uniform
+error.
 \end{proof}
 
 \section{Scope, centering, and further questions}
@@ -2992,6 +2997,12 @@ linearization, graph, and perturbation arguments are contained in this
 supplement.  No growing-order multi-clock estimate, residual-uniform
 factorial theorem, or macroscopic local law is assumed.
 \end{remark}
+
+\paragraph{Authorship and review.}
+The text combines human and AI-assisted writing. The author reports partial
+human understanding of the contribution. GPT and Claude assisted during
+development, and Codex assisted with the December proof audit, revisions,
+and extensions.
 
 \begin{thebibliography}{99}
 
@@ -3030,19 +3041,24 @@ G. H. Hardy and E. M. Wright,
 \bibitem{LongOrder2026}
 C. D. Long,
 \newblock An Erd\H{o}s--Tur\'an law for comparable-rate Luce permutations,
-\newblock manuscript, 2026.
+\newblock \href{https://hexagonmath.org/abs/2612.00066v1}{Hexagon 2612.00066v1}, 2026.
 
 \bibitem{LongSwitch2026}
 C. D. Long,
-\newblock Mesoscopic cycles of comparable-rate Luce permutations: a
-switching proof with free-depth finite-endpoint mixing,
-\newblock manuscript, 2026.
+\newblock Mesoscopic cycles of comparable-rate Luce permutations,
+\newblock \href{https://hexagonmath.org/abs/2612.00049v1}{Hexagon 2612.00049v1}, 2026.
 
 \bibitem{Petrov1975}
 V. V. Petrov,
 \newblock \emph{Sums of Independent Random Variables},
 \newblock Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~82,
 Springer-Verlag, Berlin--New York, 1975.
+
+\bibitem{StormZeindler2015}
+J. Storm and D. Zeindler,
+\newblock The order of large random permutations with cycle weights,
+\newblock \emph{Electronic Journal of Probability} 20 (2015), no.~126, 1--34.
+\newblock \href{https://doi.org/10.1214/EJP.v20-4331}{doi:10.1214/EJP.v20-4331}.
 
 \end{thebibliography}
 

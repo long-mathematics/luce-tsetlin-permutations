@@ -50,7 +50,7 @@
 
 \title{Stratified Hammersley Laws for Luce Permutations}
 \author{Christopher D. Long\thanks{\texttt{galizur@gmail.com}}}
-\date{Draft --- October 2026}
+\date{October 2026, revised 1 December 2026}
 
 
 \begin{document}
@@ -86,12 +86,14 @@ Luce LIS results of Borga and Dubach and addressing the question posed by
 Chatterjee, Diaconis, and Kim and by Borga, Chatterjee, and Diaconis.
 
 Finally, we develop a dyadic corner estimate for endpoint-degenerate rate
-profiles.  It proves that the normalization remains $\sqrt n$ under dyadic
-endpoint comparability, in particular for all regularly varying sampled
-profiles.  As a canonical consequence, Luce permutations with Sukhatme
+profiles. Under dyadic endpoint comparability it gives the full increasing
+and reflected decreasing shape fields on the closed square, including for
+regularly varying sampled profiles.  As a canonical consequence, Luce permutations with Sukhatme
 weights $\theta_{n,i}=n-i+1$ satisfy singular increasing- and
 decreasing-subsequence laws.  Reversing the labels gives the corresponding
 laws for $\theta_{n,i}=i$, with the two variational constants exchanged.
+For geometric weights $\alpha^{n-i+1}$, $\alpha>1$, we prove convergence of
+the LIS divided by $n$ to a deterministic speed and give explicit bounds.
 \end{abstract}
 
 \tableofcontents
@@ -155,8 +157,11 @@ for general independent scores, a complete regular-profile shape field,
 localization, and bounded-rate sparse-error stability. Its positive
 continuous Luce profiles need not be monotone, differentiable, or
 log-concave. The endpoint result supplies LIS and LDS laws under the
-stated dyadic comparability hypothesis, and the explicit Sukhatme trial
-curve gives a certified lower bound. These distinctions do not subsume
+stated dyadic comparability hypothesis, including the full fields up to the
+singular boundary. The explicit Sukhatme trial curve gives a certified lower
+bound. For fixed-ratio geometric weights the logarithmic-block formula gives
+linear order. Theorem~\ref{thm:geometric-speed} identifies a limiting speed
+by subadditivity and bounds it explicitly. These distinctions do not subsume
 the arbitrary monotone-array growth theorem of~\cite{BorgaDubach2026}.
 See also the recent survey~\cite{BorgaFerayWinkler2026}, which discusses
 both Luce permutons and the Borga--Dubach results. Fluctuation laws remain
@@ -1931,6 +1936,85 @@ almost sure convergence under every coupling.  Finally,
 \eqref{eq:singular-L-def}.
 \end{proof}
 
+\begin{corollary}[Full fields at a singular endpoint]\label{cor:singular-fields}
+Under the assumptions of Theorem~\ref{thm:endpoint-luce}, set
+$\Lambda_n^+=\Lambda_n$ and define $\Lambda_n^-$ by replacing
+$\sigma_n(i)$ by $n+1-\sigma_n(i)$ in the definition of $\Lambda_n$.
+For either sign, the value function
+$\calU_{\rho_f^\pm}(x,y)$ for $x<1$ extends continuously to $[0,1]^2$.
+Denote the extension by $U^\pm$. Then
+\[
+ \max_{\pm}\sup_{x,y\in[0,1]}
+ \left|\Lambda_n^\pm(x,y)/\sqrt n-U^\pm(x,y)\right|
+ \longrightarrow0
+\]
+in every finite $L^p$, and its probability of exceeding any fixed
+$\eps>0$ is $O_\eps(e^{-c_\eps\sqrt n})$. The convergence holds almost
+surely under every coupling. Uniformly in $x,y$,
+\[
+ 0\le U^\pm(x,y)-U^\pm(x\wedge(1-\delta),y)
+ \le (a_K/b_K)\sqrt\delta .
+\]
+\end{corollary}
+
+\begin{proof}
+Use the common vertical coordinate $W_i=A_f(a_nT_{n,i})$ and its
+reflection $1-W_i$. Write $H_n^\pm(x,y)$ for the chain counts in these
+coordinates and $H_{n,\delta}^\pm$ for the counts restricted to
+$i\le N=\lfloor(1-\delta)n\rfloor$. For each fixed $\delta$, the
+density of $Z_i=1-\exp(-c a_nT_{n,i})$ on this prefix converges uniformly
+to the regular compactified density for $f_\delta(i/N)$ if
+$0<c<\frac12\min f_\delta$. Apply Theorem~\ref{thm:stratified-shape} on
+the prefix, with horizontal argument $(nx/N)\wedge1$. The change
+$z\mapsto A_f(-\log(1-z)/c)$ extends to an increasing homeomorphism of
+$[0,1]$; use its reflected homeomorphism for $1-W_i$. Thus the prefix
+fields divided by $\sqrt n$ converge uniformly in every finite $L^p$
+and with the stated fixed-deviation bound for each fixed $\delta$.
+Their continuous limits are
+\[
+ U_\delta^\pm(x,y)=
+ \calU_{\rho_f^\pm}(x\wedge(1-\delta),y).
+\]
+Indeed the finite-clock change of variables and horizontal rescaling
+in \eqref{eq:restriction-identity} apply with any upper vertical height.
+Truncating at clock time $T$ costs at most $O_\delta(e^{-cT/2})$ in
+compactified coordinates, uniformly in that height. At a reflected lower
+boundary an axis-parallel segment has zero action.
+
+Deleting the final $\lceil\delta n\rceil$ labels costs at most
+$R_{n,\lceil\delta n\rceil}^\pm$ simultaneously in every rectangle.
+This also bounds the difference of nested prefix fields. Taking
+expectations as in \eqref{eq:endpoint-truncation-comparison} shows that
+for $0<\delta'<\delta$,
+\[
+ 0\le U_{\delta'}^\pm(x,y)-U_\delta^\pm(x,y)
+ \le(a_K/b_K)\sqrt\delta .
+\]
+The uniform limit $U^\pm$ is continuous, agrees with the value function
+for $x<1$, and satisfies the claimed truncation estimate. The dyadic
+tail and moment bounds, applied after fixing $\delta$ as in the proof of
+Theorem~\ref{thm:endpoint-luce}, transfer the prefix estimates to $H_n^\pm$
+in supremum norm.
+
+It remains to use the ranks of all $n$ labels. For the empirical cdf
+$G_n(w)=n^{-1}\sum_i\one_{\{W_i\le w\}}$, one has
+$\sup_w|\Ee G_n(w)-w|\to0$. Indeed, at $w=A_f(t)<1$, omit the last
+$\eta n+O(1)$ labels, apply \eqref{eq:interior-profile-conv} and Riemann
+summation to the mean of $1-e^{-(\theta_{n,i}/a_n)t}$ on the prefix,
+then let $\eta\downarrow0$. The limiting integral is $A_f(t)$.
+Monotonicity and continuity of the identity make the convergence uniform,
+including at $w=1$. Hoeffding's inequality on any fixed fine grid and
+monotonicity now give
+$\Pp(\sup_w|G_n(w)-w|>h)=O_h(e^{-c_h n})$ for fixed $h>0$.
+The scaled rank is $G_n(W_i)$ and the scaled reflected rank is
+$1+1/n-G_n(W_i)$. On the grid event, the corresponding rank field lies
+between the two ideal fields evaluated at heights $y\pm(h+1/n)$, clipped
+to $[0,1]$. Uniform continuity of $U^\pm$ gives the deviation assertion.
+The endpoint bound \eqref{eq:corner-Lp} with $m=n$ gives uniform
+integrability of every fixed power of the normalized fields. This proves
+the moment assertion, and Borel--Cantelli gives almost sure convergence.
+\end{proof}
+
 \subsection{Regularly varying endpoints}
 
 \begin{corollary}[Sampled regularly varying profiles]
@@ -2155,6 +2239,55 @@ For the Sukhatme profile $\gamma=1$, this reads
         v\,\rho_{\mathrm{Suk}}(1-sv,1-v)\longrightarrow se^{-s}.
 \]
 
+\subsection{Linear speed for geometric rates}
+
+For $\theta_{n,i}=\alpha^{n-i+1}$ with fixed $\alpha>1$,
+Theorem~1.6 of \cite{BorgaDubach2026} gives linear order by counting
+labels in logarithmic rate blocks. Geometric size-biased permutations of
+the positive integers also have a regenerative structure
+\cite[Proposition~1.7]{PitmanTang2019}. Restriction of their label order
+to $[n]$ gives the finite clock model used here. The following direct
+argument gives bounds and a concentration estimate for the limiting speed.
+
+\begin{theorem}[Geometric Sukhatme speed]\label{thm:geometric-speed}
+Let $L_n=\LIS(\sigma_n)$ for the geometric rates above. Then
+$v(\alpha)=\inf_{k\ge1}\Ee L_k/k$ satisfies
+\[
+ (1-\alpha^{-1})\alpha^{-1/(\alpha-1)}
+ \le v(\alpha)\le1-\frac1{2(1+\alpha)}.
+\]
+For fixed $\eps>0$ and all sufficiently large $n$,
+$\Pp(|L_n/n-v(\alpha)|>\eps)\le2e^{-n\eps^2/8}$.
+The convergence holds in all finite moments and almost surely under
+arbitrary couplings. The speed is nondecreasing, tends to zero as
+$\alpha\downarrow1$, and tends to one as $\alpha\to\infty$.
+\end{theorem}
+
+\begin{proof}
+With independent standard exponential variables $E_i$, the clock order
+is the order of $i\log\alpha+\log E_i$. Splitting a chain after label $m$
+bounds its length by the sum of the two interval LIS lengths. Translation
+of an interval adds a common deterministic constant to its scores, so
+$\Ee L_{m+k}\le\Ee L_m+\Ee L_k$. Subadditivity gives
+$\Ee L_n/n\to v(\alpha)$. Replacing one score changes the LIS by at most
+one. The Doob martingale that reveals the independent scores has increments
+bounded by one, so the bounded-differences inequality gives the displayed
+tail as soon as $|\Ee L_n/n-v(\alpha)|\le\eps/2$. Boundedness and
+summability give the two modes of convergence.
+
+All labels with $a\le E_i<\alpha a$ form an increasing subsequence.
+Maximizing $e^{-a}-e^{-\alpha a}$ at $a=\log\alpha/(\alpha-1)$
+proves the lower bound. Each inversion in a disjoint adjacent pair forces
+one deletion. Its probability is $\Pp(E_i>\alpha E_{i+1})=1/(1+\alpha)$,
+giving the upper bound. In the same exponential sample every increasing
+pair stays increasing when $\alpha$ grows. For fixed $k$, as
+$\alpha\downarrow1$ the ordering converges almost surely to a uniform
+permutation since the $E_i$ are distinct. Hence the upper limit of the
+speed is at most the expected uniform LIS of size $k$ divided by $k$.
+This tends to zero by the uniform LIS law. The limit at infinity follows
+from the lower bound.
+\end{proof}
+
 \section{Further questions}
 \label{sec:further}
 
@@ -2206,27 +2339,11 @@ This would extend the locally uniform permutation theory of Sj\"ostrand
 \cite{Sjostrand2023} and the permuton-based work of Dubach
 \cite{Dubach2023,Dubach2024} to deterministic one-point-per-fibre arrays.
 
-\begin{conjecture}[Rapidly varying endpoint transition]
-\label{conj:rapid-endpoint}
-For geometric Sukhatme weights
-\[
-        \theta_{n,i}=\alpha^{n-i+1},\qquad \alpha>1,
-\]
-there is a constant $v(\alpha)\in(0,1)$ such that
-\[
-        \frac{\LIS(\sigma_n)}n\longrightarrow v(\alpha).
-\]
-More generally, the LIS exponent for endpoint arrays outside the dyadically
-comparable class is determined by the number of labels occupying each
-multiplicative rate scale.
-\end{conjecture}
-
-The geometric model is the simplest regime in which each successive block
-contains only $O(1)$ labels per rate decade.  It should therefore lie in a
-linear rather than a Hammersley $\sqrt n$ class.  Intermediate arrays, such as
-rates varying like $\exp\{\beta_n i/n\}$ with $\beta_n\to\infty$, may exhibit
-a crossover governed by the effective number of labels per logarithmic rate
-scale.
+For arbitrary nonincreasing arrays the logarithmic-block theorem
+of \cite{BorgaDubach2026} already determines the order of the LIS.
+The limiting coefficient and fluctuations for intermediate arrays with
+growing logarithmic rate spans remain questions beyond
+Theorem~\ref{thm:geometric-speed}.
 
 \begin{conjecture}[Rough row profiles]
 \label{conj:rough-q}
@@ -2255,6 +2372,12 @@ scale.  They do not by themselves imply Tracy--Widom fluctuations, moderate
 deviations, or KPZ transversal exponents.
 \end{remark}
 
+
+\paragraph{Authorship and review.}
+The text combines human and AI-assisted writing. The author reports partial
+human understanding of the contribution. GPT and Claude assisted during
+development, and Codex assisted with the December proof audit, revisions,
+and extensions.
 
 \begin{thebibliography}{99}
 
@@ -2386,6 +2509,12 @@ Mallows permutation.
 \newblock \emph{J. Theoret. Probab.} 26 (2013), no.~2, 514--540.
 \newblock \href{https://doi.org/10.1007/s10959-011-0364-5}
 {doi:10.1007/s10959-011-0364-5}.
+
+\bibitem{PitmanTang2019}
+J. Pitman and W. Tang.
+\newblock Regenerative random permutations of integers.
+\newblock \emph{Ann. Probab.} 47 (2019), 1378--1416.
+\newblock \href{https://doi.org/10.1214/18-AOP1286}{doi:10.1214/18-AOP1286}.
 
 \bibitem{Sjostrand2023}
 J. Sj\"ostrand.
