@@ -67,7 +67,12 @@ class RepositoryTests(unittest.TestCase):
         for audit in audits:
             self.assertTrue((ROOT/'audits'/audit).is_file())
         self.assertIn('No principal theorem-and-proof package now exists only', plan)
-        self.assertEqual(status.count('audit passed, repairs pending'), 4)
+        for ident in ('endpoint-regular-universality', 'global-endpoint-poisson', 'endpoint-short-cycles'):
+            row = next(line for line in status.splitlines() if line.startswith('| `'+ident+'` |'))
+            self.assertIn('`current-research`', row)
+            self.assertIn('Internally audited and strengthened', row)
+        sukhatme = next(line for line in status.splitlines() if line.startswith('| `sukhatme-fixed-points` |'))
+        self.assertIn('standalone deposit held', sukhatme)
 
     def test_normalized_theorem_and_dependency_maps_match_catalog(self):
         docs = build.catalog()
@@ -91,7 +96,9 @@ class RepositoryTests(unittest.TestCase):
             self.assertIn(catalog_fragment, status)
             self.assertIn('| `'+d['status']+'` |', status)
 
-        self.assertEqual(status.count('audit passed, repairs pending'), 4)
+        for doc in docs:
+            row = next(line for line in status_rows if line.startswith('| `'+doc['id']+'` |'))
+            self.assertIn('| `'+doc['status']+'` |', row)
 
     def test_historical_candidate_is_not_dependency(self):
         for d in build.catalog():

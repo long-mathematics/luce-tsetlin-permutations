@@ -10,7 +10,7 @@ Manuscript author: **Christopher D. Long**.
 
 - **Poisson limit for fixed points (CDK; BCD §5.2)** — [Microscopic Cycles and Sparse Entries](output/pdf/regular-profile-cycles.pdf). Poisson limit with explicit diagonal-kernel mean for positive continuous profiles.
 - **Joint cycle structure (BCD §5.2)** — [Microscopic Cycles and Sparse Entries](output/pdf/regular-profile-cycles.pdf); [Independence and Poisson Peeling](output/pdf/luce-independence-peeling.pdf). For regular positive profiles, independent Poisson limits for fixed short-cycle vectors, jointly independent of the entire ranked PD(1) partition. No simultaneous growing-window joint limit is claimed.
-- **Divergent fixed-point counts for Sukhatme weights (BCD §5.2)** — [Sukhatme Fixed Points](output/pdf/sukhatme-fixed-points.pdf); [Global Endpoint Poisson Approximation](output/pdf/global-endpoint-poisson.pdf). Logarithmically growing mean, terminal Poisson process, and exact-mean Poisson approximation; not a fixed-parameter Poisson limit after rescaling.
+- **Divergent fixed-point counts for Sukhatme weights (BCD §5.2)** — the mean grows as $e^{-1}\log n$ and the whole count admits a quantitative exact-mean Poisson approximation. Sellke and Wang also obtain a joint Gaussian limit with explicit centering on this profile. [Global endpoint theorem](output/pdf/global-endpoint-poisson.pdf) · [Literature comparison](audits/endpoint-family-2026-12-01.md).
 - **Longest and macroscopic cycles (CDK)** — [Poisson–Dirichlet Universality](output/pdf/spectral-poisson-dirichlet-luce.pdf). When every limiting maximum-normalized rate law gives zero mass to zero, ranked normalized cycles converge to PD(1) and size-biased cycles to GEM(1). This covers uniformly comparable arrays and every deterministic rearrangement of Sukhatme and positive-index regularly varying rate spectra; the longest-cycle law and all positive moments follow.
 - **Total number of cycles (CDK; BCD §5.2)** — [Analytic Mod-Poisson Convergence](output/pdf/luce-mod-poisson.pdf); [Total-Cycle Poisson and Edgeworth Approximations](output/pdf/total-cycle-edgeworth.pdf). Analytic mod-Poisson limit near z = 1 for regular positive profiles; quantitative exact-mean Poisson and lattice normal approximations for comparable rates.
 - **Permutation order (CDK)** — [Erdős–Turán Law](output/pdf/luce-erdos-turan.pdf); [Sharp Order Edgeworth Expansion](output/pdf/luce-edgeworth.pdf). Erdős–Turán central limit law and quantitative refinements for comparable rates.
@@ -45,10 +45,10 @@ The [30 November review](audits/submission-review-2026-11-30.md) records complet
 - **Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations** — [PDF](output/pdf/luce-independence-peeling.pdf) · [Source](papers/independence-peeling/luce_independence_peeling.tex) · *current-research; internally audited*
 - **Boundary Laws for Luce Rankings** — [PDF](output/pdf/boundary-laws.pdf) · [Source](papers/boundary-laws/boundary-laws.tex) · *repaired working manuscript; prior-work comparison in progress*
 - **Bottom-Window Universality for Permuton-Sampled Luce Permutations** — [PDF](output/pdf/bottom_window_luce.pdf) · [Source](papers/bottom-window-universality/bottom_window_luce.tex) · *current-research; internally audited*
-- **Sukhatme Fixed Points and the Terminal Poisson Process** — [PDF](output/pdf/sukhatme-fixed-points.pdf) · [Source](papers/sukhatme-fixed-points/sukhatme-fixed-points.tex) · *mechanical extraction; audit passed; repairs pending*
-- **Endpoint-Regular Fixed-Point Universality** — [PDF](output/pdf/endpoint-regular-universality.pdf) · [Source](papers/endpoint-regular-universality/endpoint-regular-universality.tex) · *mechanical extraction; audit passed; repairs pending*
-- **Global Endpoint Poisson Approximation** — [PDF](output/pdf/global-endpoint-poisson.pdf) · [Source](papers/global-endpoint-poisson/global-endpoint-poisson.tex) · *mechanical extraction; audit passed; repairs pending*
-- **Endpoint Short Cycles** — [PDF](output/pdf/endpoint-short-cycles.pdf) · [Source](papers/endpoint-short-cycles/endpoint-short-cycles.tex) · *mechanical extraction; audit passed; repairs pending*
+- **Sukhatme Fixed Points and the Terminal Poisson Process** — [PDF](output/pdf/sukhatme-fixed-points.pdf) · [Source](papers/sukhatme-fixed-points/sukhatme-fixed-points.tex) · *audited specialization; standalone deposit held*
+- **Endpoint-Regular Fixed-Point Universality** — [PDF](output/pdf/endpoint-regular-universality.pdf) · [Source](papers/endpoint-regular-universality/endpoint-regular-universality.tex) · *internally audited and strengthened*
+- **Global Endpoint Poisson Approximation** — [PDF](output/pdf/global-endpoint-poisson.pdf) · [Source](papers/global-endpoint-poisson/global-endpoint-poisson.tex) · *internally audited and strengthened*
+- **Endpoint Short Cycles** — [PDF](output/pdf/endpoint-short-cycles.pdf) · [Source](papers/endpoint-short-cycles/endpoint-short-cycles.tex) · *internally audited and strengthened*
 - **Microscopic Cycles and Sparse Entries for Regular Luce Profiles** — [PDF](output/pdf/regular-profile-cycles.pdf) · [Source](papers/regular-profile-cycles/regular-profile-cycles.tex) · *audited current manuscript*
 - **Poisson–Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero** — [PDF](output/pdf/spectral-poisson-dirichlet-luce.pdf) · [Source](papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex) · *audited current manuscript*
 
@@ -222,7 +222,7 @@ The paper gives the last-label distribution and its stretched-exponential tail, 
 
 For the singular decreasing-rate profile, this paper proves logarithmic fixed-point growth, a local terminal Poisson point process on logarithmic coordinates, and all fixed factorial-moment asymptotics. Its proof combines a death-process envelope with anisotropic saddle and local-limit analysis.
 
-**Status:** working mechanical extraction, with internal review completed and clarifications pending. See the [proof audit](audits/sukhatme-fixed-points-proof-audit.md).
+Direct proof for linear rates. All main conclusions specialize from the endpoint-regular manuscript. Hold as a repository companion. [Audit and version comparison](audits/endpoint-family-2026-12-01.md).
 
 ### Endpoint-regular fixed-point universality
 
@@ -230,7 +230,7 @@ For the singular decreasing-rate profile, this paper proves logarithmic fixed-po
 
 For uniformly endpoint-regularly varying terminal arrays, the paper proves a logarithmic fixed-point Poisson process, displacement and tangent-measure laws, a multiplicative endpoint kernel, and a microscopic endpoint permutation limit. Its proof uses endpoint-specific anisotropic saddle and local-limit analysis.
 
-**Status:** working mechanical extraction, with internal review completed and clarifications pending. See the [proof audit](audits/endpoint-regular-universality-proof-audit.md).
+Local Poisson fixed points, displacement, tangent measure and almost-sure stabilization of direct and inverse microscopic ranks under common exponential clocks. [Audit and version comparison](audits/endpoint-family-2026-12-01.md).
 
 ### Global endpoint Poisson approximation
 
@@ -238,7 +238,7 @@ For uniformly endpoint-regularly varying terminal arrays, the paper proves a log
 
 This paper strengthens the endpoint fixed-point theory to a global total-variation Poisson approximation with exact mean. Its Stein--Chen proof constructs an approximate Palm coupling by terminal-rank transposition and controls the likelihood ratio, quantitative saddle error, and two-cycle correction.
 
-**Status:** working mechanical extraction, with internal review completed and clarifications pending. See the [proof audit](audits/global-endpoint-poisson-proof-audit.md).
+Quantitative approximation of the divergent fixed-point count by a Poisson law with exact mean, with total-variation error of order $1/\sqrt{\log n}$. The standardized count is asymptotically normal. Includes the Sukhatme case of BCD §5.2. [Audit and version comparison](audits/endpoint-family-2026-12-01.md).
 
 ### Endpoint short cycles
 
@@ -246,7 +246,7 @@ This paper strengthens the endpoint fixed-point theory to a global total-variati
 
 This paper proves the joint law of every fixed collection of short cycle lengths in the endpoint-singular regime. Their expectations grow logarithmically with constants given by convolution traces of the endpoint kernel, and the normalized cycle counts converge jointly to one.
 
-**Status:** working mechanical extraction, with internal review completed and clarifications pending. See the [proof audit](audits/endpoint-short-cycles-proof-audit.md).
+Fixed-length convolution coefficients and joint factorial-moment asymptotics on arbitrary intervals of diverging logarithmic width, with a uniform bound on cycles crossing a given cutoff. Partial result for the joint-cycle question of BCD §5.2. [Audit and version comparison](audits/endpoint-family-2026-12-01.md).
 
 ### Microscopic cycles and sparse entries for regular Luce profiles
 

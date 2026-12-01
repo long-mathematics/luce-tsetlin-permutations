@@ -76,34 +76,34 @@
     {
       "id": "sukhatme-fixed-points",
       "source": "papers/sukhatme-fixed-points/sukhatme-fixed-points.tex",
-      "source_sha256": "dea55e560925e3ee3b6dd688de8d99558bf1f05226baab6e5ee17d8a23ad3ea4",
+      "source_sha256": "e9f3b510cc50eefc33ca79a3d180feb4c38a1ae779cc8032951357b29dc2129c",
       "pdf": "output/pdf/sukhatme-fixed-points.pdf",
-      "pdf_sha256": "340fa919eedfa51279db5b3961062a66cb6bfbbf0bd2d0da10c1736571361c5c",
+      "pdf_sha256": "8004390ed30a4fab6a976464b7c63d4a79d1aee2e6009358a35f3f0f878e883e",
       "pages": 37
     },
     {
       "id": "endpoint-regular-universality",
       "source": "papers/endpoint-regular-universality/endpoint-regular-universality.tex",
-      "source_sha256": "77d04bedc7570ccd8b01c787ea137846654ed8d77e665caf330d498659a102f6",
+      "source_sha256": "4f3cbc6d13127013c9ae527b224e5f4ed291890271cdf9d00b38512dd6b76507",
       "pdf": "output/pdf/endpoint-regular-universality.pdf",
-      "pdf_sha256": "2020d14348aa0ca6d1489431150d6368d63cfc30cea3bfa6623f4b519e1c497a",
-      "pages": 39
+      "pdf_sha256": "98bb0da4e5f85aab693b5ed4e22c2e497c3ec30759a80145ec472e6d8cbfbf01",
+      "pages": 40
     },
     {
       "id": "global-endpoint-poisson",
       "source": "papers/global-endpoint-poisson/global-endpoint-poisson.tex",
-      "source_sha256": "92a3137a369428cb86b4c7634688998c1f1fad329819d5250b8f8240931acb69",
+      "source_sha256": "ef79f5f8a3ee58ea8ea8e746e4222e49036f96c67499a8d99ea71f304e5bacf6",
       "pdf": "output/pdf/global-endpoint-poisson.pdf",
-      "pdf_sha256": "dd93b5fa3d26acde835c48510c0fe8d3d19ac424e561c09001043d45a28c4641",
-      "pages": 53
+      "pdf_sha256": "d5b86d499a09cb18113c93d24ace10aa3989ba7d703f774122f1e2d7a02229da",
+      "pages": 21
     },
     {
       "id": "endpoint-short-cycles",
       "source": "papers/endpoint-short-cycles/endpoint-short-cycles.tex",
-      "source_sha256": "605e24714c101229d8a9dbeb1cbc12f2f30ca59ada47c58f312314b078de9100",
+      "source_sha256": "57ed55af8f67fbb04ff80778dfecc5721e004e97a171a2f644f146364d766c2d",
       "pdf": "output/pdf/endpoint-short-cycles.pdf",
-      "pdf_sha256": "5c0f7c27f24717d507e5eda585344bd27d32c3fc3951d752b981e19a65309e63",
-      "pages": 54
+      "pdf_sha256": "cbd4395cd6dfc4f25ff5df2c86c6e58b03e9550f75baa6adab5efb790ed9d4cd",
+      "pages": 20
     },
     {
       "id": "regular-profile-cycles",

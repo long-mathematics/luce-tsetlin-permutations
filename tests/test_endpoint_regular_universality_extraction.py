@@ -14,5 +14,5 @@ class ExtractionTests(unittest.TestCase):
   cites=set();[cites.update(k.strip() for k in m.group(1).split(',')) for m in re.finditer(r'\\cite(?:\[[^\]]*\])*\{([^}]+)\}',self.active)];bib=set(re.findall(r'\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}',self.active));self.assertFalse(cites-bib)
  def test_scope_and_status(self):
   [self.assertIn(t,self.active) for t in ['\\begin{theorem}[Endpoint fixed-point universality]', '\\begin{theorem}[Endpoint displacement law]', '\\begin{theorem}[Mesoscopic endpoint tangent measure]', '\\begin{theorem}[Microscopic endpoint permutation]']]
-  d=next(x for x in json.loads((ROOT/'papers.json').read_text())['documents'] if x['id']=='endpoint-regular-universality');self.assertEqual(d['status'],'working');self.assertEqual(d.get('dependencies',[]),[])
+  d=next(x for x in json.loads((ROOT/'papers.json').read_text())['documents'] if x['id']=='endpoint-regular-universality');self.assertEqual(d['status'],'current-research');self.assertEqual(d.get('dependencies',[]),[])
 if __name__=='__main__':unittest.main()
