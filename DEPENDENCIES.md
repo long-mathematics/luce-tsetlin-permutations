@@ -113,7 +113,7 @@ The PD(1) cutoff appendix uses only the standard size-biased representation and 
 
 No active-paper dependency. The standalone extraction includes the exponential-race identity, vanishing-block implantation, exact top-window likelihood comparison, finite-volume bottom-window convergence, infinite-product criterion, Borel--Cantelli leakage argument, and phase diagram.
 
-Its six localized boundary clarifications were applied on 30 November 2026. The paper now attributes the known CDK identities and adds two counterexamples to hypotheses in the explicitly cited arXiv version, with sufficient corrected conditions. It remains `working` pending completion of the publication-version and novelty comparison.
+The joint escape theorem uses independence and Borel–Cantelli. The necessary and sufficient small-atom condition imports the first-repeat limit in Camarri and Pitman, Theorem 4(i). The counterexamples apply to the journal version of CDK, p. 147, and to arXiv v1. Remark 3.6(a) of CDK already directs readers to Camarri and Pitman. See the [December audit](audits/boundary-review-2026-12-01.md).
 
 ### `bottom-window-universality`
 
