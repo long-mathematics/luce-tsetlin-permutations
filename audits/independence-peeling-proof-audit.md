@@ -57,3 +57,8 @@ A separate focused internal review checked the scale normalization and the full 
 The conditional finite-deletion argument is explicitly under the existing positive continuous-profile hypothesis. The unconditional PD/GEM input still covers all comparable arrays by Corollary 8.1. No uniformity over varying profile functions or endpoint-singular microscopic–macroscopic independence is introduced. Initial prescribed-cycle errors remain of order `v/n` with a fixed-partition constant, and the joint-event and weighted bad-data arguments are retained.
 
 Of the manuscript's 19 labelled theorem, corollary, lemma, proposition, and input-theorem statements, only `input:PD` changes. Every principal theorem, the labelled comparable-rate and positive-profile hypotheses, and all other labelled statements are byte-identical to the pre-migration version. This is a dependency compatibility review, not a new external referee report. Repository build and visual evidence is recorded with the [spectral integration audit](spectral-pd-proof-audit.md).
+
+
+## Fresh complete review, 1 December 2026
+
+The entire active manuscript was rechecked after complete reviews of its regular-profile and spectral macroscopic inputs and the exact switching/fixed-order domination modules. No unresolved proof gap was found. The reference and mathematical changes are recorded in the collection's submission review: a larger complex domain for the limiting PD cutoff transform, correction of omega notation, the classical scale-invariant Poisson reference, and updated reviewed companion revisions. This is an internal AI-assisted audit, not independent human refereeing or formal verification.
