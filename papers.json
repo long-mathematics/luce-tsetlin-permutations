@@ -7,7 +7,14 @@
       "source": "papers/mesoscopic-switching/mesoscopic-luce-cycles.tex",
       "pdf": "output/pdf/mesoscopic-luce-cycles.pdf",
       "status": "current-research",
-      "dependencies": []
+      "dependencies": [],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00049v1",
+        "status": "processing",
+        "submitted_at_utc": "2026-12-01 04:17:38",
+        "record": "submissions/mesoscopic-2612.00049v1.json"
+      }
     },
     {
       "id": "erdos-turan-order",

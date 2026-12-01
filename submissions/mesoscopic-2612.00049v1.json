@@ -1,0 +1,24 @@
+{
+  "title": "Mesoscopic cycles of comparable-rate Luce permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00049v1",
+  "status": "processing",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 04:17:38",
+  "submitted_repository_commit": "d7ebdd8faba20b07778e60a120379b6788a8e78f",
+  "source_files": [
+    "papers/mesoscopic-switching/mesoscopic-luce-cycles.tex"
+  ],
+  "source_zip_sha256": "521cda39a43458bb4506ec5ef0ec2de19e5dab0ae37f1f2803c78f5be81d0760",
+  "review_bundle_sha256": "b3cdd1bba0e8e64fdde1cf7ad9288ce741f76f7b5f6e3c1d1b450e3c4a283763",
+  "server_source_tree_sha256": "ddde32682efe28da423aaa6fe16099a27be30eb0d561ad1dbe6b43dd3287cfb9",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00049v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 29
+  },
+  "note": "The submission receipt confirms processing, not publication. Update this record after checking the public record."
+}

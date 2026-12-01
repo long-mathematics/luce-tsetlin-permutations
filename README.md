@@ -21,7 +21,7 @@ These are asymptotic results for specified classes of Luce arrays. The LIS manus
 
 ## Submission review in progress
 
-The [30 November review](audits/submission-review-2026-11-30.md) records completed checks, remaining audits, and submission decisions separately. No paper has been submitted during this review. The report compares Borga–Dubach’s LIS results and Sellke–Wang’s fixed-point/short-cycle results, records the documented development chronology, and distinguishes common conclusions from different hypotheses and methods. Overlap does not automatically exclude an independently developed paper from release.
+The [30 November review](audits/submission-review-2026-11-30.md) records completed checks, remaining audits, and submission decisions separately. The mesoscopic-cycle paper was submitted on 1 December 2026 as **hexagon:2612.00049v1** and is processing; public release is not yet confirmed. See the [submission record](submissions/mesoscopic-2612.00049v1.json). The report compares Borga–Dubach’s LIS results and Sellke–Wang’s fixed-point/short-cycle results, records the documented development chronology, and distinguishes common conclusions from different hypotheses and methods. Overlap does not automatically exclude an independently developed paper from release.
 
 ## Current manuscripts
 
@@ -62,7 +62,7 @@ uniformly whenever the cycle length tends to infinity but remains $o(n)$. More g
 
 The proof develops the switching calculus used throughout the later series: a marked involutive clock-swap identity, selected-factor moment bounds, and a finite-endpoint mixing theorem in mean conditional total variation. It proves the short-root estimate internally and therefore does not depend on the macroscopic Poisson–Dirichlet theorem.
 
-**Status:** full internal proof review completed on 30 November 2026. A new corollary proves joint independence at any fixed number of separated mesoscopic scales. Submission preparation remains in progress.
+**Status:** full internal proof review completed on 30 November 2026. A new corollary proves joint independence at any fixed number of separated mesoscopic scales. Submitted to Hexagon on 1 December 2026 as **2612.00049v1**; currently processing, with public release not yet confirmed.
 
 ### An Erdős–Turán law for comparable-rate Luce permutations
 
@@ -181,7 +181,7 @@ The profile correction is the Fredholm determinant constant; after centering by 
 
 Under a positive continuous rate profile, every fixed vector of short-cycle counts is asymptotically independent of the entire ranked macroscopic PD(1) partition. The result includes mixed factorial-moment factorization and uniform mixed moments for macroscopic threshold counts. Its finite-deletion proof uses conditional regular-history estimates, not just the marginal PD limit.
 
-For arbitrary comparable-rate arrays, a quantitative two-annulus Poisson comparison retains the remaining count as a passive mark. The iterated conclusion is a scalar convolution approximation, not simultaneous independence of all original annular counts. An appendix gives an analytic cutoff law for the limiting PD(1) partition with an explicit threshold error; this is not a finite-size Luce convergence rate.
+For arbitrary comparable-rate arrays, a quantitative two-annulus Poisson comparison retains the remaining count as a passive mark. The iterated conclusion is a scalar convolution approximation, not simultaneous independence of all original annular counts. An appendix gives an analytic cutoff law for the limiting PD(1) partition on the complex domain `|w| - Re(w) < 1`, with a uniform `O(epsilon)` error on bounded nonnegative real intervals. This is a threshold error for the limiting partition, not a finite-size Luce convergence rate.
 
 **Status:** internally audited current-research manuscript. The scalar total-cycle mean shift and mod-Poisson theorem are cited for context, not rederived or imported as premises. See the [targeted proof audit](audits/independence-peeling-proof-audit.md) and [dependency map](DEPENDENCIES.md).
 

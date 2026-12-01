@@ -29,17 +29,25 @@ The title and main theorem no longer call the result “Conjecture 13.1” witho
 
 **Strengthening:** the new `cor:separated-scales` gives mutually independent scale-invariant Poisson processes at any fixed number of asymptotically separated mesoscopic scales. Its joint Laplace proof uses the same uniform intensity estimate on the enclosing mesoscopic window, bounded total harmonic mass of the tested supports, and an exceptional root event of size at most a constant times the largest scale divided by n. It does not claim independence for a growing number of scales.
 
-**Readiness:** mathematical candidate, subject to final bibliography, PDF, repository checks and submission declarations. This is a partial answer for comparable arrays, not a solution of all cycle questions for arbitrary weights.
+**Readiness:** proof, bibliography, PDF and repository checks completed; submitted as hexagon:2612.00049v1, currently processing. This is a partial answer for comparable arrays, not a solution of all cycle questions for arbitrary weights.
 
 ### Total-cycle approximations and mod-Poisson
 
 The complete total-cycle source and the complete mod-Poisson source were read. The selected modules supplying polynomial switching accuracy and fixed-order multi-clock domination were checked directly in the sharp-order source; the full arithmetic part of that paper remains pending. The total-cycle proof correctly keeps the omitted count as a passive mark, transfers the mean by the switch identity rather than total variation, transfers higher moments using global moment bounds, and retains the exact lattice phase. The Fourier endpoint cancellation, midpoint polynomial, variance correction, and leading Kolmogorov constant were checked.
 
-For mod-Poisson, the review checked the real-fugacity row insertion, distribution-free root averaging, finite one-root endpoint comparison, truncation-uniform observable bound, summable tilted means, common-rate uniform component, residual exponential integrability, and the uniform analytic/cumulant theorem. The profile part's trace-class series, marked saddle, rank-one determinant, residual-tail removal, and uniform complex passage were also checked. Its microscopic input has now been reviewed; its macroscopic root theorem still awaits this review's full proof pass. An undefined `b` in the rank-one functional was corrected to `v`.
+For mod-Poisson, the review checked the real-fugacity row insertion, distribution-free root averaging, finite one-root endpoint comparison, truncation-uniform observable bound, summable tilted means, common-rate uniform component, residual exponential integrability, and the uniform analytic/cumulant theorem. The profile part's trace-class series, marked saddle, rank-one determinant, residual-tail removal, and uniform complex passage were also checked. Its microscopic input has now been reviewed; its macroscopic root theorem has now passed this review's full proof check, as recorded below. An undefined `b` in the rank-one functional was corrected to `v`.
 
 **Strengthening:** combining the independently proved uniform analytic theorem with the total-cycle expansion at order two higher removes all log-log losses at each fixed order. The exact-mean Poisson error becomes O(1/log n), the second signed and midpoint errors become O((log n)^(-3/2)), and the mean and variance-minus-mean corrections are bounded for arbitrary comparable arrays. This is now proved as a separate corollary with an explicit theorem-level dependency; it does not use the profile or macroscopic asymptotics. Stale open-question language now points to the companion's identified profile limits. The source still states its earlier transfer estimates to expose the deduction.
 
-**Readiness:** total-cycle mathematical candidate after final reference and PDF checks; mod-Poisson profile submission waits for the macroscopic input review. No full review of sharp logarithmic order is claimed from its selected input modules alone.
+**Readiness:** total-cycle mathematical candidate after final reference and PDF checks; mod-Poisson is now a mathematical candidate following the completed macroscopic input review, subject to remaining references and submission checks. No full review of sharp logarithmic order is claimed from its selected input modules alone.
+
+### Spectral macroscopic PD/GEM
+
+The complete active spectral source has now received a fresh proof pass. The channel factorization, marked-measure compactness, finite slab compression, permanent-minor bounds, adaptive relative-prefix estimate, late-row contraction, scale-sensitive resolvent, stopped root-avoiding law, conditional root CDF, joint-event deletion bound, cutoff propagation, and residual-mass upgrade to ell-one were checked. The regularly varying and dyadic gap proofs and the slowly varying no-gap theorem also pass this review. No fatal gap was identified.
+
+Three local details are made explicit: choose the flatness constant at most log 2; use the pre-stopping index in the relative-prefix argument; and separate large m from the finitely many small m when expanding the harmonic product (which can have zero factors at small m). Kingman's page range 1–22 includes the discussion; that is now stated rather than treating the differing publisher article-only range 1–15 as a broken citation.
+
+The theorem resolves the macroscopic and longest-cycle questions for Sukhatme rates, every deterministic rearrangement of those rates, and the stated spectral classes. It does not resolve arbitrary positive arrays, gap necessity, or multiscale spectra. The original-measure comparable-rate root limit required by mod-Poisson is now checked, clearing that mathematical dependency. The stronger conditional interfaces for independence/peeling are also checked here, but that dependent manuscript still needs its own full proof pass. All 18 bibliography entries were checked against publisher, author, arXiv, or pinned repository records; the recent Luce/PD searches revealed no additional direct overlap beyond the distinctions already recorded. All 26 pages of the revised PDF were visually inspected. The source, deterministic build, 57 tests, and six registered finite consistency programs pass.
 
 ### Boundary laws
 
@@ -101,7 +109,7 @@ That repository adds four active subjects and one working strengthening: one-shu
 
 ### Existing publication reconciliation
 
-The official arXiv author search identifies the radial LRU paper as [arXiv:2605.26107v1](https://arxiv.org/abs/2605.26107), first submitted 25 May 2026. No other matching title in the two-repository collection was found in the seventeen returned records. The authenticated Hexagon account's complete nine-entry submission list, including pending and published entries, contained no matching manuscript when inspected on 1 December UTC (30 November local). No draft or deposit was created. Recheck before actual deposit; avoid duplicate submissions and record replacements separately.
+The official arXiv author search identifies the radial LRU paper as [arXiv:2605.26107v1](https://arxiv.org/abs/2605.26107), first submitted 25 May 2026. No other matching title in the two-repository collection was found in the seventeen returned records. The authenticated Hexagon account's complete nine-entry submission list, including pending and published entries, contained no matching manuscript when inspected on 1 December UTC (30 November local). No draft or deposit had been created at that initial inspection. The subsequent mesoscopic submission is recorded below; other candidate titles still require a final duplicate check before deposit.
 
 ### Luce manuscript coverage
 
@@ -109,13 +117,13 @@ Hexagon's [official policy](https://hexagonmath.org/about) explicitly permits po
 
 | Manuscript | This review's current coverage | Submission |
 | --- | --- | --- |
-| Mesoscopic switching | Full proof pass; separated-scale extension added | Candidate; not submitted |
+| Mesoscopic switching | Full proof pass; separated-scale extension added | Submitted: hexagon:2612.00049v1, processing |
 | Erdős–Turán order | Dependency map and bibliography inventory; full proof pass pending | Hold |
 | Sharp order Edgeworth | Imported-interface inspection only; arithmetic proof pending | Hold |
 | Functional Erdős–Turán | Dependency map inspected; proof pass pending | Hold |
 | Total-cycle Edgeworth | Full proof and actual imported modules checked; log-free strengthening added | Candidate; not submitted |
-| Mod-Poisson | Full proof read; uniform theorem passed; profile proof pending macroscopic input review | Hold for remaining dependency |
-| Independence/peeling | Dependency boundary and passive-mark definitions inspected; full proof pass pending | Hold |
+| Mod-Poisson | Full proof and both microscopic/macroscopic inputs checked | Candidate; references checked |
+| Independence/peeling | Full proof and actual input interfaces checked; complex PD cutoff domain enlarged | Candidate; proof, references and revised PDF checked |
 | Boundary laws | Full proof pass; repairs, attribution, and two counterexamples added | Hold for final prior-work assessment |
 | Bottom-window universality | Dependency map and bibliography inventory; full proof pass pending | Hold |
 | Sukhatme fixed points | Historical audit read; external overlap discovered; proof pass pending | Hold |
@@ -123,11 +131,37 @@ Hexagon's [official policy](https://hexagonmath.org/about) explicitly permits po
 | Global endpoint Poisson | Dependency map inspected; full proof and overlap comparison pending | Hold |
 | Endpoint short cycles | Dependency map inspected; full proof and overlap comparison pending | Hold |
 | Regular-profile cycles | Full proof pass; explicit trace bound and spatial sparse-entry law added; overlap compared | Candidate; not submitted |
-| Spectral PD/GEM | Main scope and literature inspected; full proof pass pending | Hold |
+| Spectral PD/GEM | Full proof, references and revised PDF checked | Candidate; not submitted |
 | Stratified Hammersley/LIS | Current literature comparison and attribution revised; full proof pass pending | Hold |
 
 ## Reproducibility and submission record
 
-The baseline 57 repository tests passed after the first source changes. The current batch passes all 57 repository tests, all 16 deterministic PDF checks, and all six registered mathematical verification programs in the matching Ubuntu 24.04 environment. All pages of the twelve changed PDFs were visually inspected; dense new arguments and the relocated regular-profile paragraph received enlarged-page inspection. No clipping, missing glyphs, or unresolved references were found. Current hashes are recorded in `output/pdf/manifest.json`. Remote CI is still to be checked for the committed PR head. Compilation alone does not verify a proof. Submission declarations, author understanding, and license are not inferred from an AI audit. Submitted, processing, and publicly live are distinct states. No automation or publication claim has been created.
+The baseline 57 repository tests passed after the first source changes. The current batch passes all 57 repository tests, all 16 deterministic PDF checks, and all six registered mathematical verification programs in the matching Ubuntu 24.04 environment. All pages of the twelve changed PDFs were visually inspected; dense new arguments and the relocated regular-profile paragraph received enlarged-page inspection. No clipping, missing glyphs, or unresolved references were found. Current hashes are recorded in `output/pdf/manifest.json`. The first batch passed remote CI and was merged in PR #37 at d7ebdd8; the companion-repository first batch passed CI and was merged in PR #14 at 9077dde. The 1 December follow-up requires its own committed-head CI. Compilation alone does not verify a proof. Submission declarations, author understanding, and license are not inferred from an AI audit. Submitted, processing, and publicly live are distinct states. No automation or publication claim has been created.
 
 The host's pdfTeX 1.40.28 did not reproduce the CI snapshots. An isolated Ubuntu 24.04 environment with the workflow's package set was prepared, and its rebuild of the unchanged order paper matched the committed SHA-256 exactly (`459ae2a13d023557c30cc9a55343a0128f8582c8df74dabb47a0baeb02d31301`). The changed PDFs were generated and byte-checked with that matching environment, without weakening the repository's byte-level check.
+
+
+## 1 December follow-up
+
+The regular-profile concentration citation now points to Petrov's Chapters III and VII, distinguishing inequalities from local-limit background. The archival recovery test explicitly reverses this one bibliographic replacement; frozen sources are unchanged.
+
+### Independence and peeling
+
+The complete manuscript and its actual imported interfaces have now been checked. The finite prescribed-cycle deletion preserves square matching rows, its cutoff hierarchy controls all propagated coefficients, and the weighted good-slab argument uses unconditional second moments rather than conditioning a good-event probability on a rare cycle. The passive-mark Stein comparison, both exceptional annular sets, stage-uniform errors, fixed-order moment/cumulant transfer, and backward summability pass. The PD factorial measure, cutoff recurrence, Dickman identification and Cauchy differentiation also pass. The Dickman density is indeed Theorem 1.1 of Caravenna–Sun–Zygouras, verified in arXiv:1805.01465v4.
+
+**Strengthening:** the same derivative estimate gives locally uniform analytic convergence on the parabolic domain `|w| - Re(w) < 1`, with error `O_K(epsilon^(1-a_K))` for `a_K=max_K(|w|-Re(w))`. In particular the error is `O(epsilon)` on every bounded nonnegative real interval. This concerns the limiting PD partition only. The existing disk and cumulant estimates follow. The classical scale-invariant Poisson conditioning representations of Arratia–Barbour–Tavaré (1999) are now cited, and a stray rho in the annular error list is corrected to omega. Companion citations now point to the reviewed 89b1a7c revision and use the corrected mesoscopic title.
+
+### Mesoscopic submission
+
+After explicit private-upload and final-submission approvals, Hexagon received the exact d7ebdd8 source on **1 December 2026, 04:17:38 UTC**, assigning **hexagon:2612.00049v1**. The ZIP and extracted source hashes matched, static precheck had no warnings, and the 29-page server preview succeeded. The receipt status is **processing**; public release has not yet been confirmed. The public-safe provenance and hashes are recorded in `submissions/mesoscopic-2612.00049v1.json`. The author selected CC BY 4.0 and supplied standing declarations of mixed text origin, some human understanding, GPT and Claude use, plus disclosure of this Codex revision. These answers apply to later papers without asking again; they do not replace manuscript-specific readiness review.
+
+
+### Reference reconciliation for the next submission batch
+
+The regular-profile, total-cycle, mod-Poisson, spectral, and independence bibliographies were checked against the identified primary records and internal sources. Framework references were distinguished from proof inputs: the manuscripts prove the required Stein first-difference bounds, moment inequality, Fourier/smoothing lemmas, and cutoff recurrence internally. The DLMF gamma-ratio formulas are 5.11.12–13; the Diaconis seminar record is 4 December 2025. Publisher records confirm the Barbour–Brown, Barbour–Kowalski–Nikeghbali, Kowalski–Nikeghbali, Mukherjee, Nikeghbali–Zeindler, Hoeffding, Kingman, Plackett, Rényi, Ewens and Sukhatme metadata. McCullagh's author-hosted paper confirms the Kolassa–McCullagh reference.
+
+One internal mod-Poisson citation could not be matched to a source under its printed unpublished-manuscript title anywhere in the checked repository history. It is replaced with the actual versioned `notes/working/profile-mod-poisson.md` note, and the surrounding claim now matches that note. This does not assert the unpublished manuscript never existed. It removes an unverifiable reference from the submission copy and changes no proof input. Companion links and the mesoscopic title are updated to the reviewed revision.
+
+Recent-topic searches inspected the latest arXiv Luce, Tsetlin, LRU and coupon-collector results and Hexagon's complete returned Luce, Tsetlin, residual-mass, LRU, coupon and permutation searches (71 permutation records). No further directly overlapping result was identified for this batch. Tsetlin machines, group coupon drawings, and application-specific LLM cache eviction are different models. This is a dated literature search, not a guarantee of exhaustive coverage.
+
+The final follow-up build passes all 57 tests, all 16 deterministic PDF checks and all six registered consistency programs. The PD numerical recurrence check now covers ten real/complex parameters, including points outside the original radius-one-half disk. All 18 pages of the revised independence PDF and the changed mod-Poisson pages were visually inspected; the spectral and regular-profile changed pages were inspected separately. Remote CI must still pass on the final PR head.

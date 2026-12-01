@@ -114,7 +114,8 @@ def annular_check() -> dict:
 
 
 def pd_cutoff_check() -> dict:
-    ws = np.array([-0.4, -0.2, 0.2, 0.4, 0.2j, -0.2+0.1j], dtype=complex)
+    ws = np.array([-0.4, -0.2, 0.2, 0.4, 0.2j, -0.2+0.1j,
+                   1.0, 2.0, 1.0+1.0j, 2.0+2.0j], dtype=complex)
     previous = lambda x: 1.0 + ws*np.log(x)
     y = previous(2.0)
     levels = {2:y.copy()}
@@ -132,12 +133,13 @@ def pd_cutoff_check() -> dict:
             levels[k+1] = y.copy()
     target = np.exp(-np.euler_gamma*ws)/gamma(1+ws)
     errors = {}
-    radius = 0.45
+    exponents = np.abs(ws) - ws.real
+    assert np.all(exponents < 1)
     for x, value in levels.items():
         actual = np.exp(-ws*np.log(x))*value
         error = np.abs(actual-target)
-        bound = 2*radius**2/(1-2*radius)*x**(-(1-2*radius))
-        assert float(error.max()) <= bound+2e-9
+        bound = 2*np.abs(ws)**2/(1-exponents)*x**(-(1-exponents))
+        assert np.all(error <= bound+2e-9)
         errors[str(x)] = [float(a) for a in error]
     variance = []
     for eps in (0.6,0.4,0.25,0.1,1/128):
