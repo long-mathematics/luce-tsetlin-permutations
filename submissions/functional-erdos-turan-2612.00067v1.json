@@ -1,0 +1,24 @@
+{
+  "title": "Functional Erdős–Turán and Total-Cycle Laws for Comparable-Rate Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00067v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 05:34:31",
+  "submitted_repository_commit": "4742c844e06e3710867e32454418c96686b100a0",
+  "source_files": [
+    "papers/functional-erdos-turan/functional-luce-erdos-turan.tex"
+  ],
+  "source_zip_sha256": "6d51b2762c7c934cb25b1594cb5c67761def4bcd874f52d3b823eeceb0c0f64d",
+  "review_bundle_sha256": "fe34f5cc45f00c32f4f25d07c5ff2f3ec55793d7a4f50d35d8f7cea9ea41eef0",
+  "server_source_tree_sha256": "dbaed089c96e4a6bf48e04b7c1d9dc1974111f4b2fdf277d409bbe7c714c26a6",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00067v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 22
+  },
+  "note": "The receipt confirms submission, not public release."
+}

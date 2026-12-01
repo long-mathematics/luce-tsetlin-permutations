@@ -1,0 +1,24 @@
+{
+  "title": "An Erdős–Turán Law for Comparable-Rate Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00066v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 05:34:22",
+  "submitted_repository_commit": "4742c844e06e3710867e32454418c96686b100a0",
+  "source_files": [
+    "papers/erdos-turan-order/luce-erdos-turan.tex"
+  ],
+  "source_zip_sha256": "974c4468cd1cdc6f601ecb3cad0ce241656b8553ddf1f0f288dc19b5f8e97cbd",
+  "review_bundle_sha256": "fd6605914749972cc67a9867bb8fe55d985f192fc784352fa0e0e56ab38510a9",
+  "server_source_tree_sha256": "325c4fa320d28146e4958fa9b8ca5edaadd90916ab8b965d9a3fb5cbc55d2748",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00066v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 16
+  },
+  "note": "The receipt confirms submission, not public release."
+}

@@ -1,9 +1,9 @@
 {
-  "title": "Microscopic\u2013Macroscopic Independence and Poisson Peeling for Luce Permutations",
+  "title": "Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations",
   "service": "Hexagon",
   "identifier": "2612.00055v1",
-  "status": "processing",
-  "public_release_confirmed": false,
+  "status": "published",
+  "public_release_confirmed": true,
   "received_at_utc": "2026-12-01 04:44:35",
   "submitted_repository_commit": "4edcdfc55b6f4eacbe8b7b603bb84c40a1df37dc",
   "source_files": [
@@ -20,5 +20,9 @@
     "server_preview": "succeeded",
     "pages": 18
   },
-  "note": "The submission receipt confirms processing, not publication. Update this record after checking the public record."
+  "note": "Submission and public release are confirmed; exact submitted source hashes are retained above.",
+  "published_at_utc": "2026-12-01 05:31:45",
+  "public_record_url": "https://hexagonmath.org/abs/2612.00055v1",
+  "public_pdf_url": "https://hexagonmath.org/pdf/2612.00055v1",
+  "public_status_checked_at_utc": "2026-12-01T05:34:46.923958+00:00"
 }

@@ -29,7 +29,7 @@ The title and main theorem no longer call the result “Conjecture 13.1” witho
 
 **Strengthening:** the new `cor:separated-scales` gives mutually independent scale-invariant Poisson processes at any fixed number of asymptotically separated mesoscopic scales. Its joint Laplace proof uses the same uniform intensity estimate on the enclosing mesoscopic window, bounded total harmonic mass of the tested supports, and an exceptional root event of size at most a constant times the largest scale divided by n. It does not claim independence for a growing number of scales.
 
-**Readiness:** proof, bibliography, PDF and repository checks completed; submitted as hexagon:2612.00049v1, currently processing. This is a partial answer for comparable arrays, not a solution of all cycle questions for arbitrary weights.
+**Readiness:** proof, bibliography, PDF and repository checks completed; published as [hexagon:2612.00049v1](https://hexagonmath.org/abs/2612.00049v1). This is a partial answer for comparable arrays, not a solution of all cycle questions for arbitrary weights.
 
 ### Total-cycle approximations and mod-Poisson
 
@@ -96,7 +96,7 @@ The checked records distinguish manuscript dates, Git author/committer dates, an
 
 | Our manuscript | Common conclusions | Distinct scope or method to evaluate for release |
 | --- | --- | --- |
-| Regular-profile cycles | Fixed-point and joint short-cycle Poisson limits; their Theorems 1.3–1.4 include our bounded continuous-profile class | Submitted: hexagon:2612.00051v1, under review |
+| Regular-profile cycles | Fixed-point and joint short-cycle Poisson limits; their Theorems 1.3–1.4 include our bounded continuous-profile class | Published: [hexagon:2612.00051v1](https://hexagonmath.org/abs/2612.00051v1) |
 | Sukhatme fixed points | Leading mean and law of large numbers; their Corollary 1.9 also gives a joint cycle CLT | Direct anisotropic saddle method and Poisson limits on bounded windows of `log(a/b_n)`, distinct from Gaussian counts on `log(a)/log(n)` intervals |
 | Endpoint-regular universality | Leading right-power fixed-point means | Globally monotone uniformly regularly varying triangular arrays, slowly varying factors, displacement, tangent measure and microscopic permutation; no claim to cover their left poles |
 | Global endpoint Poisson | Fixed-point Gaussian behavior on the common right-power class | Quantitative total variation to a Poisson law with the exact mean, via an approximate-Palm rank transposition; broader regular variation, but no replacement of exact centering by a leading logarithm without another estimate |
@@ -135,21 +135,21 @@ Hexagon's [official policy](https://hexagonmath.org/about) explicitly permits po
 
 | Manuscript | This review's current coverage | Submission |
 | --- | --- | --- |
-| Mesoscopic switching | Full proof pass; separated-scale extension added | Submitted: hexagon:2612.00049v1, under review |
-| Erdős–Turán order | Full proof and references checked; exact-mean/L1 and random-rate consequences added | Candidate; PDF and checks passed |
+| Mesoscopic switching | Full proof pass; separated-scale extension added | Published: [hexagon:2612.00049v1](https://hexagonmath.org/abs/2612.00049v1) |
+| Erdős–Turán order | Full proof and references checked; exact-mean/L1 and random-rate consequences added | Submitted: hexagon:2612.00066v1, under review |
 | Sharp order Edgeworth | Imported-interface inspection only; arithmetic proof pending | Hold |
-| Functional Erdős–Turán | Full proof and references checked; uniform exact means, random environments, and empirical bridge added | Candidate; PDF and checks passed |
-| Total-cycle Edgeworth | Full proof and actual imported modules checked; log-free strengthening added | Submitted: hexagon:2612.00054v1, under review |
-| Mod-Poisson | Full proof and both microscopic/macroscopic inputs checked | Submitted: hexagon:2612.00053v1, under review |
-| Independence/peeling | Full proof and actual input interfaces checked; complex PD cutoff domain enlarged | Submitted: hexagon:2612.00055v1, under review |
+| Functional Erdős–Turán | Full proof and references checked; uniform exact means, random environments, and empirical bridge added | Submitted: hexagon:2612.00067v1, under review |
+| Total-cycle Edgeworth | Full proof and actual imported modules checked; log-free strengthening added | Published: [hexagon:2612.00054v1](https://hexagonmath.org/abs/2612.00054v1) |
+| Mod-Poisson | Full proof and both microscopic/macroscopic inputs checked | Published: [hexagon:2612.00053v1](https://hexagonmath.org/abs/2612.00053v1) |
+| Independence/peeling | Full proof and actual input interfaces checked; complex PD cutoff domain enlarged | Published: [hexagon:2612.00055v1](https://hexagonmath.org/abs/2612.00055v1) |
 | Boundary laws | Full proof pass; repairs, attribution, and two counterexamples added | Hold for final prior-work assessment |
 | Bottom-window universality | Dependency map and bibliography inventory; full proof pass pending | Hold |
 | Sukhatme fixed points | Historical audit read; external overlap discovered; proof pass pending | Hold |
 | Endpoint-regular universality | Hypotheses/preliminaries inspected; full proof and overlap comparison pending | Hold |
 | Global endpoint Poisson | Dependency map inspected; full proof and overlap comparison pending | Hold |
 | Endpoint short cycles | Dependency map inspected; full proof and overlap comparison pending | Hold |
-| Regular-profile cycles | Full proof pass; explicit trace bound and spatial sparse-entry law added; overlap compared | Submitted: hexagon:2612.00051v1, under review |
-| Spectral PD/GEM | Full proof, references and revised PDF checked | Submitted: hexagon:2612.00052v1, under review |
+| Regular-profile cycles | Full proof pass; explicit trace bound and spatial sparse-entry law added; overlap compared | Published: [hexagon:2612.00051v1](https://hexagonmath.org/abs/2612.00051v1) |
+| Spectral PD/GEM | Full proof, references and revised PDF checked | Published: [hexagon:2612.00052v1](https://hexagonmath.org/abs/2612.00052v1) |
 | Stratified Hammersley/LIS | Current literature comparison and attribution revised; full proof pass pending | Hold |
 
 ## Reproducibility and submission record
@@ -197,3 +197,11 @@ The complete signed-in eleven-entry account list was refreshed before the remain
 - Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations: `hexagon:2612.00055v1`, processing; [receipt record](../submissions/independence-peeling-2612.00055v1.json).
 
 The standing mixed-text-origin, partial-human-understanding, GPT/Claude development and Codex-audit disclosures, CC BY 4.0, and the author's four explicit confirmations apply to each. Processing receipts are not evidence of publication. Public status must be checked before marking a paper live.
+
+## Order submissions and public-release reconciliation, 1 December
+
+After explicit private-upload and separate final approvals, the scalar and functional order papers were submitted as `2612.00066v1` at 05:34:22 UTC and `2612.00067v1` at 05:34:31 UTC. Both use exact source commit `4742c844e06e3710867e32454418c96686b100a0`. The two prechecks were warning-free; source hashes and metadata matched; all 38 server-preview pages were reviewed. The few extraction-order differences in fractions, a prime, and superscripts were resolved by enlarged paired renders. The public-safe receipts retain the exact ZIP, bundle, and server source-tree hashes.
+
+The public API now confirms release of all six earlier Luce cycle deposits: `2612.00049v1` and `2612.00051v1` through `2612.00055v1`. Titles, identifiers, licenses, public URLs, and publication timestamps were reconciled against their receipts. README links and catalog statuses now distinguish these published records from the two order submissions. No manuscript source was changed in this status update.
+
+At the author's request, the broader audit pauses after these submissions and repository updates. The bottom-window source has been read in full, but its fresh reference/strengthening review is unfinished and no new version has been prepared. The remaining coverage boundaries above stay in force.

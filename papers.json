@@ -11,9 +11,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00049v1",
-        "status": "processing",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 04:17:38",
-        "record": "submissions/mesoscopic-2612.00049v1.json"
+        "record": "submissions/mesoscopic-2612.00049v1.json",
+        "published_at_utc": "2026-12-01 05:30:53",
+        "url": "https://hexagonmath.org/abs/2612.00049v1"
       }
     },
     {
@@ -24,7 +26,14 @@
       "status": "current-research",
       "dependencies": [
         "mesoscopic-switching"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00066v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 05:34:22",
+        "record": "submissions/erdos-turan-order-2612.00066v1.json"
+      }
     },
     {
       "id": "sharp-order-edgeworth",
@@ -46,7 +55,14 @@
       "dependencies": [
         "mesoscopic-switching",
         "erdos-turan-order"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00067v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 05:34:31",
+        "record": "submissions/functional-erdos-turan-2612.00067v1.json"
+      }
     },
     {
       "id": "total-cycle-edgeworth",
@@ -63,9 +79,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00054v1",
-        "status": "processing",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 04:44:31",
-        "record": "submissions/total-cycle-edgeworth-2612.00054v1.json"
+        "record": "submissions/total-cycle-edgeworth-2612.00054v1.json",
+        "published_at_utc": "2026-12-01 05:31:37",
+        "url": "https://hexagonmath.org/abs/2612.00054v1"
       }
     },
     {
@@ -82,9 +100,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00053v1",
-        "status": "processing",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 04:44:27",
-        "record": "submissions/mod-poisson-2612.00053v1.json"
+        "record": "submissions/mod-poisson-2612.00053v1.json",
+        "published_at_utc": "2026-12-01 05:31:30",
+        "url": "https://hexagonmath.org/abs/2612.00053v1"
       }
     },
     {
@@ -102,9 +122,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00055v1",
-        "status": "processing",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 04:44:35",
-        "record": "submissions/independence-peeling-2612.00055v1.json"
+        "record": "submissions/independence-peeling-2612.00055v1.json",
+        "published_at_utc": "2026-12-01 05:31:45",
+        "url": "https://hexagonmath.org/abs/2612.00055v1"
       }
     },
     {
@@ -165,9 +187,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00051v1",
-        "status": "processing",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 04:43:14",
-        "record": "submissions/regular-profile-cycles-2612.00051v1.json"
+        "record": "submissions/regular-profile-cycles-2612.00051v1.json",
+        "published_at_utc": "2026-12-01 05:31:14",
+        "url": "https://hexagonmath.org/abs/2612.00051v1"
       }
     },
     {
@@ -180,9 +204,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00052v1",
-        "status": "processing",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 04:44:23",
-        "record": "submissions/macroscopic-pd-2612.00052v1.json"
+        "record": "submissions/macroscopic-pd-2612.00052v1.json",
+        "published_at_utc": "2026-12-01 05:31:23",
+        "url": "https://hexagonmath.org/abs/2612.00052v1"
       }
     },
     {

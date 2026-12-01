@@ -21,17 +21,18 @@ These are asymptotic results for specified classes of Luce arrays. The LIS manus
 
 ## Submission review in progress
 
-The [30 November review](audits/submission-review-2026-11-30.md) records completed checks, remaining audits, and submission decisions separately. Six reviewed papers have been submitted to Hexagon on 1 December 2026. Their receipts confirm processing; public release is not yet confirmed. The table below links the source-bound submission records. The report compares Borga–Dubach’s LIS results and Sellke–Wang’s fixed-point/short-cycle results, records the documented development chronology, and distinguishes common conclusions from different hypotheses and methods. Overlap does not automatically exclude an independently developed paper from release.
+The [30 November review](audits/submission-review-2026-11-30.md) records completed checks, remaining audits, and submission decisions separately. Eight reviewed Luce papers have been submitted on 1 December 2026. Six are publicly available on Hexagon; the two order papers are under review. The records below retain exact source and bundle hashes. The review compares recent overlapping work and distinguishes common conclusions, independent methods, and documented development chronology.
 
-| Submitted paper | Hexagon identifier | Status |
-| --- | --- | --- |
-| Mesoscopic cycles | [2612.00049v1](submissions/mesoscopic-2612.00049v1.json) | Processing |
-| Microscopic Cycles and Sparse Entries for Regular Luce Profiles | [2612.00051v1](submissions/regular-profile-cycles-2612.00051v1.json) | Processing |
-| Spectral Poisson–Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements | [2612.00052v1](submissions/macroscopic-pd-2612.00052v1.json) | Processing |
-| An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations | [2612.00053v1](submissions/mod-poisson-2612.00053v1.json) | Processing |
-| Poisson Approximation and Lattice Edgeworth Expansions for Total Luce Cycles | [2612.00054v1](submissions/total-cycle-edgeworth-2612.00054v1.json) | Processing |
-| Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations | [2612.00055v1](submissions/independence-peeling-2612.00055v1.json) | Processing |
-
+| Paper | Hexagon identifier | Status | Source-bound receipt |
+| --- | --- | --- | --- |
+| Mesoscopic cycles of comparable-rate Luce permutations | [2612.00049v1](https://hexagonmath.org/abs/2612.00049v1) | Published | [Receipt](submissions/mesoscopic-2612.00049v1.json) |
+| Microscopic Cycles and Sparse Entries for Regular Luce Profiles | [2612.00051v1](https://hexagonmath.org/abs/2612.00051v1) | Published | [Receipt](submissions/regular-profile-cycles-2612.00051v1.json) |
+| Spectral Poisson–Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements | [2612.00052v1](https://hexagonmath.org/abs/2612.00052v1) | Published | [Receipt](submissions/macroscopic-pd-2612.00052v1.json) |
+| An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations | [2612.00053v1](https://hexagonmath.org/abs/2612.00053v1) | Published | [Receipt](submissions/mod-poisson-2612.00053v1.json) |
+| Poisson Approximation and Lattice Edgeworth Expansions for Total Luce Cycles | [2612.00054v1](https://hexagonmath.org/abs/2612.00054v1) | Published | [Receipt](submissions/total-cycle-edgeworth-2612.00054v1.json) |
+| Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations | [2612.00055v1](https://hexagonmath.org/abs/2612.00055v1) | Published | [Receipt](submissions/independence-peeling-2612.00055v1.json) |
+| An Erdős–Turán Law for Comparable-Rate Luce Permutations | `2612.00066v1` | Under review | [Receipt](submissions/erdos-turan-order-2612.00066v1.json) |
+| Functional Erdős–Turán and Total-Cycle Laws for Luce Permutations | `2612.00067v1` | Under review | [Receipt](submissions/functional-erdos-turan-2612.00067v1.json) |
 
 ## Current manuscripts
 
@@ -72,7 +73,7 @@ uniformly whenever the cycle length tends to infinity but remains $o(n)$. More g
 
 The proof develops the switching calculus used throughout the later series: a marked involutive clock-swap identity, selected-factor moment bounds, and a finite-endpoint mixing theorem in mean conditional total variation. It proves the short-root estimate internally and therefore does not depend on the macroscopic Poisson–Dirichlet theorem.
 
-**Status:** full internal proof review completed on 30 November 2026. A new corollary proves joint independence at any fixed number of separated mesoscopic scales. Submitted to Hexagon on 1 December 2026 as **2612.00049v1**; currently processing, with public release not yet confirmed.
+**Status:** full internal proof review completed on 30 November 2026. A new corollary proves joint independence at any fixed number of separated mesoscopic scales. Published on Hexagon on 1 December 2026 as [2612.00049v1](https://hexagonmath.org/abs/2612.00049v1).
 
 ### An Erdős–Turán law for comparable-rate Luce permutations
 
