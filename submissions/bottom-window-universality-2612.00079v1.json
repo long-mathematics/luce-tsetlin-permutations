@@ -1,0 +1,23 @@
+{
+  "title": "Bottom-Window Universality for Permuton-Sampled Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00079v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 08:20:49",
+  "submitted_repository_commit": "c9cecab164ccbf863e189d3d30b575934290395b",
+  "source_files": [
+    "papers/bottom-window-universality/bottom_window_luce.tex"
+  ],
+  "source_zip_sha256": "082f02a306461b9401f13cbcc1e05b85aeb0ce4da30175b98c9320b97a8a7462",
+  "review_bundle_sha256": "1d3bbfc2a848096cc98ba150cb220c8d4d0652c24a9686f4a86ad95af3a8cf1b",
+  "server_source_tree_sha256": "40c08edcffef321f13fd5971f8b74ab00f8e468b5f0377a4b6ecb435265ebd5a",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00079v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 23
+  }
+}

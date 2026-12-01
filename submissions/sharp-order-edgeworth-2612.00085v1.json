@@ -1,0 +1,23 @@
+{
+  "title": "A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for the Erdős–Turán Law of Comparable-Rate Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00085v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 08:24:03",
+  "submitted_repository_commit": "63b4c8163d984e55f10283bd611bc9b736b34667",
+  "source_files": [
+    "papers/sharp-order-edgeworth/luce-edgeworth.tex"
+  ],
+  "source_zip_sha256": "ac86311de57a613bfe16c7c16962a0341203e20021c9e30e832dd394d20f3f93",
+  "review_bundle_sha256": "4ff54981692c176da1ad075fef0d5dc82b5971ed6ba955927730b28a46d08c47",
+  "server_source_tree_sha256": "8a974a8a275b6dce4d87c7ecc1e4aa5037a50c9c5153c195aafe213c0445b124",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00085v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 39
+  }
+}

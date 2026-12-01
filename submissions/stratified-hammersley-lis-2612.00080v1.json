@@ -1,0 +1,23 @@
+{
+  "title": "Stratified Hammersley Laws for Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00080v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 08:20:54",
+  "submitted_repository_commit": "63b4c8163d984e55f10283bd611bc9b736b34667",
+  "source_files": [
+    "papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex"
+  ],
+  "source_zip_sha256": "0bde09182070b8277de4ffbad18b70fc703795fc39cc98561c2c56f41105aadc",
+  "review_bundle_sha256": "09a1d21028448c11db78f081ffac9863e211f07e3fa8946a1268fba4580a5ac8",
+  "server_source_tree_sha256": "754b0a7241e73f0e894427bf936a4ec4a01539efc6787738f926ced99a3c2cd1",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00080v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 33
+  }
+}

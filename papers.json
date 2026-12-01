@@ -46,7 +46,14 @@
       "dependencies": [
         "mesoscopic-switching",
         "erdos-turan-order"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00085v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 08:24:03",
+        "record": "submissions/sharp-order-edgeworth-2612.00085v1.json"
+      }
     },
     {
       "id": "functional-erdos-turan",
@@ -139,7 +146,14 @@
       "source": "papers/boundary-laws/boundary-laws.tex",
       "pdf": "output/pdf/boundary-laws.pdf",
       "status": "current-research",
-      "dependencies": []
+      "dependencies": [],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00078v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 08:20:44",
+        "record": "submissions/boundary-laws-2612.00078v1.json"
+      }
     },
     {
       "id": "bottom-window-universality",
@@ -147,7 +161,14 @@
       "source": "papers/bottom-window-universality/bottom_window_luce.tex",
       "pdf": "output/pdf/bottom_window_luce.pdf",
       "status": "current-research",
-      "dependencies": []
+      "dependencies": [],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00079v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 08:20:49",
+        "record": "submissions/bottom-window-universality-2612.00079v1.json"
+      }
     },
     {
       "id": "sukhatme-fixed-points",
@@ -163,7 +184,14 @@
       "source": "papers/endpoint-regular-universality/endpoint-regular-universality.tex",
       "pdf": "output/pdf/endpoint-regular-universality.pdf",
       "status": "current-research",
-      "dependencies": []
+      "dependencies": [],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00081v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 08:20:59",
+        "record": "submissions/endpoint-regular-universality-2612.00081v1.json"
+      }
     },
     {
       "id": "global-endpoint-poisson",
@@ -171,7 +199,14 @@
       "source": "papers/global-endpoint-poisson/global-endpoint-poisson.tex",
       "pdf": "output/pdf/global-endpoint-poisson.pdf",
       "status": "current-research",
-      "dependencies": []
+      "dependencies": [],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00082v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 08:21:04",
+        "record": "submissions/global-endpoint-poisson-2612.00082v1.json"
+      }
     },
     {
       "id": "endpoint-short-cycles",
@@ -181,7 +216,14 @@
       "status": "current-research",
       "dependencies": [
         "endpoint-regular-universality"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00083v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 08:21:09",
+        "record": "submissions/endpoint-short-cycles-2612.00083v1.json"
+      }
     },
     {
       "id": "regular-profile-cycles",
@@ -234,7 +276,14 @@
       "source": "papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex",
       "pdf": "output/pdf/stratified-hammersley-laws-luce.pdf",
       "status": "current-research",
-      "dependencies": []
+      "dependencies": [],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00080v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-01 08:20:54",
+        "record": "submissions/stratified-hammersley-lis-2612.00080v1.json"
+      }
     }
   ]
 }

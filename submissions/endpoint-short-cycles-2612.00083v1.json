@@ -1,0 +1,23 @@
+{
+  "title": "Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00083v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 08:21:09",
+  "submitted_repository_commit": "d14f3fea7a0afb1b06358078ea14b0395afb942c",
+  "source_files": [
+    "papers/endpoint-short-cycles/endpoint-short-cycles.tex"
+  ],
+  "source_zip_sha256": "34283ab5912bdce4c80ceaae49b4fe413166a53ac775ae09fed5ec27170b8160",
+  "review_bundle_sha256": "8f3a0a9b0b2a31e70741a9d6dc1df163a2714d480f4b99102d7ffc2cf48fad0b",
+  "server_source_tree_sha256": "b6ca8e953d2834d1021032e7de61dcff581716066a3e89565fe9e1c000e0fb74",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00083v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 20
+  }
+}
