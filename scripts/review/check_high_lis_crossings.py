@@ -3,6 +3,7 @@
 from bisect import bisect_left
 from collections import defaultdict
 from fractions import Fraction
+from functools import lru_cache
 from itertools import permutations
 from math import exp, factorial, prod
 
@@ -130,7 +131,59 @@ def check_pivotal_counts():
     print("Uniform pivotal counts agree with exact deletion through seven rows and the Bessel benchmark.")
 
 
+def check_recording_row_lift():
+    """Compare lifted path densities with independent hook-length counts."""
+    # Growth includes jumps in several rows and a changing maximizing gate.
+    trajectory = [(5, 2, 1), (5, 3, 1), (6, 3, 1), (6, 3, 2), (7, 3, 2)]
+    barrier = [8, 9, 3, 10, 8]
+    theta = Fraction(19, 3)
+
+    def inverse_hook_product(shape):
+        return Fraction(1, prod(
+            row_length - column + sum(other >= column for other in shape[row + 1:]) + 1
+            for row, row_length in enumerate(shape)
+            for column in range(1, row_length + 1)
+        ))
+
+    @lru_cache(maxsize=None)
+    def tableau_count(shape):
+        # Enumerate standard tableaux by the location of their largest entry.
+        if not shape:
+            return 1
+        count = 0
+        for i, width in enumerate(shape):
+            if i + 1 == len(shape) or width > shape[i + 1]:
+                smaller = list(shape)
+                smaller[i] -= 1
+                count += tableau_count(tuple(x for x in smaller if x))
+        return count
+
+    def density(path):
+        first = path[0]
+        weights = [Fraction(tableau_count(shape), factorial(sum(shape)))
+                   for shape in path]
+        return theta**sum(first) * weights[0]**2 * prod(
+            after / before for before, after in zip(weights, weights[1:])
+        )
+
+    base_density = density(trajectory)
+    base_score = max(shape[0] + tail for shape, tail in zip(trajectory, barrier))
+    ratios = {}
+    for shift in (-2, -1, 0, 1, 2):
+        lifted = [(row + shift, *lower) for row, *lower in trajectory]
+        actual_ratio = density(lifted) / base_density
+        endpoint_ratio = prod(inverse_hook_product(lifted[i]) /
+                              inverse_hook_product(trajectory[i]) for i in (0, -1))
+        assert actual_ratio == theta**shift * endpoint_ratio
+        assert max(shape[0] + tail for shape, tail in zip(lifted, barrier)) == base_score + shift
+        ratios[shift] = actual_ratio
+    for shift in (-1, 0, 1):
+        assert ratios[shift]**2 >= ratios[shift - 1] * ratios[shift + 1]
+    print("Two-sided recording-row lifts agree with exact tableau counts and barrier shifts.")
+
+
 def main():
+    check_recording_row_lift()
     check_pivotal_counts()
     rates = (3, 1, 4, 2, 6, 5)
     for cut, threshold in ((0, 2), (6, 4), (3, 3), (3, 4), (3, 5), (2, 7)):
