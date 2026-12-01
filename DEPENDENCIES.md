@@ -35,10 +35,15 @@ The rows are in exactly the `papers.json` order.
 | `stratified-hammersley-lis` | None |
 | `sukhatme-total-cycles` | `endpoint-short-cycles` |
 | `sukhatme-order` | `sukhatme-total-cycles` |
+| `luce-lis-fluctuations` | `stratified-hammersley-lis` |
 
 The graph is acyclic. Repository tests reject unknown document IDs and dependency cycles.
 
 ## Module-level dependency register
+
+### Increasing-subsequence fluctuations and maximizing curves
+
+The paper imports the first-order shape formula and dyadic corner moment bound from the stratified Hammersley paper. Borga and Dubach supply the monotone shape formulation and the iid conditional representation. The uniform-edge fluctuation and moment estimates come from Baik, Deift and Johansson. The rate-step, stability, optimizing-curve, suffix and local-rectangle arguments are proved in the manuscript. [Proof audit](audits/luce-lis-fluctuations.md)
 
 ### Sukhatme permutation order
 

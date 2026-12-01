@@ -144,6 +144,14 @@
       "pdf": "output/pdf/sukhatme-order.pdf",
       "pdf_sha256": "b787661aa0e199c344a56a44032ec7f0e5b10ec41d54df55a55ad004d241ccac",
       "pages": 9
+    },
+    {
+      "id": "luce-lis-fluctuations",
+      "source": "papers/luce-lis-fluctuations/luce-lis-fluctuations.tex",
+      "source_sha256": "1be4bd879232cdfee4221c8ae465ec0965aabb184906543786e23d9fba39ecac",
+      "pdf": "output/pdf/luce-lis-fluctuations.pdf",
+      "pdf_sha256": "5cfab0ce141a424e4a297357cb5f980ec731087400ca54eb21cc06d289b6cbd3",
+      "pages": 18
     }
   ]
 }
