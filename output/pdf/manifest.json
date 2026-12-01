@@ -148,10 +148,10 @@
     {
       "id": "luce-lis-fluctuations",
       "source": "papers/luce-lis-fluctuations/luce-lis-fluctuations.tex",
-      "source_sha256": "417c4ee2a836cad038577cbd883e3f5df3872a2c944f6c962cef4c8d53eff936",
+      "source_sha256": "4cdf97e2f3604c76c5e7725896542a3e1435da5dcd9c71ed58e105beec8c20c5",
       "pdf": "output/pdf/luce-lis-fluctuations.pdf",
-      "pdf_sha256": "a3177d8e2d2c2599cff48118b993188ad4fefacda9853312eb458a96e413c33c",
-      "pages": 31
+      "pdf_sha256": "a228516afc1af3b2e3407cad7bd3c027a8376b5f4025002259f3b4700c664b7a",
+      "pages": 41
     }
   ]
 }

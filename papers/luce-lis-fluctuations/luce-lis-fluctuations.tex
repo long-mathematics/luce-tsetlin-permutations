@@ -14,14 +14,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For ordinary Sukhatme weights $n,n-1,\ldots,1$, the longest increasing
-subsequence of a Luce permutation has standard deviation of exact order
-$n^{1/6}$. The same result holds for every fixed positive power of these
-weights and every positive nonincreasing $C^1$ profile. At the variational
-center, every subsequential law on this scale is bounded above by a
-scaled GUE Tracy--Widom law in stochastic order. A planar differential
-equation gives the ordinary first-order coefficient, approximately
-$3.07154$. The limiting distribution for ordinary weights remains open.
+For ordinary Sukhatme weights $n,n-1,\ldots,1$, we identify the
+limiting distribution of the longest increasing subsequence. With a
+first-order center approximately $3.07154\sqrt n$ (the exact coefficient
+is defined by an ordinary differential equation), the fluctuation scale
+is $n^{1/6}$. The limit is the maximum of directed-landscape path
+length minus an explicit quadratic integral along the path. In unit
+action time the coefficient of this penalty is asymptotic to
+$12/(1-s)^2$ at the slow endpoint. All fixed absolute moments converge.
+The same formula holds for every fixed positive power of the ordinary
+weights and every positive nonincreasing $C^1$ rate profile. In the
+natural coupling every nonconstant profile in this class has a strictly
+smaller limit than the homogeneous Tracy--Widom variable at the
+specified center and scale.
 
 For two consecutive constant-rate blocks we identify the fluctuation
 law at every pair of rates and positive block proportions. A boundary
@@ -48,6 +53,19 @@ the endpoint profile $f(x)=1-x$ are available in
 the GUE Tracy--Widom law and its moments \cite{BaikDeiftJohansson1999}.
 We write $\chi_2$ for a random variable with that law.
 
+\paragraph{The ordinary Sukhatme distribution.}
+For rates $n,n-1,\ldots,1$, Theorem~\ref{thm:global-lis-law} gives the
+limiting law of the full LIS requested on page 140 of \cite{CDK}.
+Its random input is the standard directed landscape. A deterministic
+penalty, computed from the maximizing clock curve, changes the weight
+of a path according to its squared distance from that curve. For
+constant rates the penalty vanishes and the classical GUE law returns.
+The proof identifies the joint limit of different sparse thinnings of
+the same Poisson passage field, then controls optimization all the way
+to the terminal clock singularity. The paper also treats the fluctuation
+question in \cite[\S1.6]{BD} for fixed positive nonincreasing smooth
+profiles. A general nonmonotone smooth profile remains open.
+
 \paragraph{A full law at a rate step.}
 Suppose the first $\lfloor0.9n\rfloor$ labels have rate one and all
 remaining labels have rate four. With probability tending to one the
@@ -72,7 +90,7 @@ fraction approaches one, the optimal rank satisfies
 $1-y\sim 2(1-x)/3$. A coupling with iid samples from the limiting permuton costs $O(\log n)$ in every finite moment norm for the ordinary profile. Theorem~\ref{thm:global-scale} gives the exact order $n^{1/6}$ for the standard deviation of the full LIS. Its proof bounds the loss along homogeneous maximizing chains on successively smaller squares near the slow endpoint. The local fluctuation result uses the original
 deterministic rows. For terminal depths $h$ through $h+m-1$, it applies
 whenever $\sqrt h\ll m\ll h^{7/8}$ in the clock windows specified in
-Section~\ref{sec:ordinary-box}. Identifying a single limiting distribution for the full array requires control of the competing paths at this scale.
+Section~\ref{sec:ordinary-box}. The global optimization over competing paths is carried out in Sections~\ref{sec:scalar-critical-thinning}--\ref{sec:ordinary-distribution}.
 
 \section{Tracy--Widom fluctuations for a fixed two-step profile}
 \label{sec:two-step-tw}
@@ -1608,7 +1626,7 @@ $P(3/2-\varepsilon)=4\sqrt{(3/2)e^{-3/2}}$. For
 $\varepsilon=10^{-7},10^{-9}$ this gives respectively $3.0715402759$
 and $3.0715402760$ at $v=0$.
 
-\paragraph{Fixed positive powers.}
+\paragraph{Fixed positive powers.}\label{sec:power-law-coefficient}
 Borga and Dubach ask whether their variational maximizer is unique
 \href{https://arxiv.org/html/2610.30382v2#S3.SS4.p2.1}{in \S3.4, after Remark 3.15}.
 The same calibration identifies the unique maximizing curve and the limiting
@@ -1668,8 +1686,7 @@ $\mathbb P(X>s)\le\mathbb P(\chi_2>s)$ for all real $s$.
 In particular $\operatorname{Var}(L_n)\asymp_f n^{1/3}$ as $n\to\infty$.
 \end{theorem}
 Thus the random full-array fluctuations have standard deviation of exact
-order $n^{1/6}$, including for ordinary Sukhatme weights. The theorem
-leaves the limiting distribution undetermined.
+order $n^{1/6}$, including for ordinary Sukhatme weights. Theorem~\ref{thm:global-lis-law} identifies the limiting distribution.
 
 \paragraph{Coordinates defined by the maximizing curve.}
 Write $\rho(x,t)=f(x)e^{-f(x)t}$, $T(x)=t_*(x)$, and define
@@ -2198,15 +2215,652 @@ at reference rate $f(i_0/n)$. The scalar law therefore holds up to
 $m=o(n^{7/8})$, and the full permutation comparison up to $m=o(n^{5/6})$.
 
 The rectangle law concerns the LIS of points retained in that rectangle.
-Passing to the full LIS requires controlling the maximization over entry
-and exit heights across many such rectangles on the fluctuation scale.
+The following sections identify the joint passage limit needed to optimize over all paths.
 
-\paragraph{Scope and provenance.}
-For ordinary weights the full LIS has standard deviation of order $n^{1/6}$. The comparison with homogeneous passage in Theorem~\ref{thm:global-scale} bounds all subsequential laws from above. Identifying one limiting law requires a matching distributional analysis of the loss from thinning. For a general fixed smooth nonconstant
-positive profile, a global limiting distribution is likewise open.
-OpenAI Codex generated this proof and draft and assisted with independent
-internal checks. The repository audit records the proof dependencies
-and numerical checks.
+\section{Critical homogeneous thinning under the same Poisson coupling}
+\label{sec:scalar-critical-thinning}
+
+Give the points of a planar Poisson process of intensity $N$ independent
+uniform $[0,1]$ marks. For $a\ge0$ retain the points whose mark is at
+most $r_N(a)=1-aN^{-1/3}$, for $N$ sufficiently large that the latter
+is nonnegative. Let $H_N^a(P,Q)$ be their increasing passage length
+between two ordered physical endpoints. Use the space--time coordinates
+\[
+ P_N(\xi,s)=(s+2N^{-1/6}\xi,s),\qquad
+ h_N(p,q)=2\sqrt N(t-s)+2N^{1/3}(\eta-\xi)
+\]
+for $p=(\xi,s),q=(\eta,t)$ with $s<t$, and define the centered
+field
+\[
+ K_N^a(p,q)=
+ \frac{H_N^a(P_N(p),P_N(q))-\sqrt{r_N(a)}\,h_N(p,q)}{N^{1/6}} .
+\]
+Every compact set of such space--time endpoint pairs becomes physically
+ordered for all sufficiently large $N$.
+
+The black-noise theorem of Himwich and Parekh \cite{HP} treats independence
+from microscopic driving noise. The coupling below compares the two
+macroscopic passage fields after thinning the same points. Dauvergne
+and Zhang \cite{DZKPZ} characterize the directed landscape by independent
+increments and KPZ fixed point marginals and use replacement of time slabs in their comparison argument \cite[\S1.3]{DZKPZ}. Here a deterministic bound
+proportional to slab duration identifies two coupled landscape copies.
+
+\begin{theorem}\label{thm:critical-thinning-coupling}
+For every finite $A$ and compact set $C\subset
+\{(\xi,s;\eta,t):s<t\}$, the original marked Poisson coupling
+satisfies
+\[
+ \sup_{0\le a\le A}\sup_{(p,q)\in C}
+           |K_N^a(p,q)-K_N^0(p,q)|\ \xrightarrow{\mathbb P}\ 0.
+\]
+The displayed supremum also converges to zero in every finite moment
+norm. In particular, all these centered fields share the same
+directed landscape limit. The assertion also holds with physical coordinates
+$(s+N^{-1/6}\xi,s-N^{-1/6}\xi)$ and tangent $2\sqrt N(t-s)$.
+\end{theorem}
+
+\begin{proof}
+The planar Poisson convergence theorem of
+Dauvergne and Vir\'ag \cite[Corollary~13.6 and Theorem~13.8(3)]{DV}
+gives compact convergence in law to the directed landscape
+$\mathcal L$ for $K_N^0$. Indeed rescaling the physical plane by
+$\sqrt N$ gives intensity one, longitudinal unit $\sqrt N$,
+spatial unit $2N^{1/3}$ and height unit $N^{1/6}$. For fixed $a$,
+write $r=r_N(a)$. In distribution $K_N^a$ is the standard field at
+intensity $rN$, evaluated at spatial coordinates
+$r^{1/6}\xi,r^{1/6}\eta$ and multiplied by $r^{1/6}$. This follows
+by substitution in both the coordinate map and tangent. Consequently
+it has the same marginal compact limit.
+
+Take any subsequential joint limit $(\mathcal L_0,\mathcal L_a)$ for
+fixed $a$. Marginal compact tightness gives joint subsequential
+tightness, equivalently one may extract on a countable dense set and
+use marginal stochastic equicontinuity. Both limit metrics are
+continuous directed landscapes. For deterministic disjoint time slabs
+their paired restrictions are independent: in the chosen coordinates
+physical second coordinate is time, so these restrictions depend on
+disjoint restrictions of the marked Poisson process. Common
+deterministic boundary lines carry no points almost surely. Independence
+passes to finite-dimensional laws and then to the continuous restricted
+fields by countable generation.
+
+For a fixed endpoint pair take one measurable longest chain of the
+unmarked process. Conditional on that process the number $D$ of its
+deleted points has binomial law with parameters
+$H_N^0(P_N(p),P_N(q))$ and $aN^{-1/3}$. On retaining the rest of that
+chain,
+\[
+ 0\le H_N^0(P_N(p),P_N(q))-H_N^a(P_N(p),P_N(q))\le D .
+\]
+The homogeneous limit gives $H_N^0/\sqrt N\to2(t-s)$ in probability.
+The conditional binomial variance therefore gives
+$D/N^{1/6}\to2a(t-s)$ in probability. One may apply conditional
+Chebyshev on $\{H_N^0\le C\sqrt N\}$ before letting $C$ increase.
+Meanwhile $(1-\sqrt r)h_N/N^{1/6}\to a(t-s)$. Subtracting the
+tangents with this sign gives almost surely in the limit
+\begin{equation}\label{eq:scalar-slab-bound}
+ |\mathcal L_0(p,q)-\mathcal L_a(p,q)|\le a(t-s)
+ \qquad(s<t).
+\end{equation}
+First take the countable intersection over rational endpoints and then
+use continuity. In particular, the bound holds for all spatial
+crossings, with no spatial cutoff.
+
+We prove that the limited difference in
+\eqref{eq:scalar-slab-bound} vanishes. Fix $p,q$ and write
+$H=\mathcal L_0(p,q)$, $H'=\mathcal L_a(p,q)$. Divide $[s,t]$ into
+$2^m$ equal temporal slabs, each of length $\delta$. Form $H_i$ by
+metric composition, using $\mathcal L_a$ on the first $i$ slabs
+and $\mathcal L_0$ on the others, so $H_0=H$ and $H_{2^m}=H'$.
+The composition takes the supremum over all spatial crossings at the
+cuts. Each $H_i$ has exactly the law of $H$: the chosen slabs are
+independent and have their usual directed landscape laws. The
+supremum is measurable by continuity and countable dense crossings.
+By \eqref{eq:scalar-slab-bound},
+$|H_i-H_{i-1}|\le a\delta$. Let $\mathcal G_{m,i}$ be the sigma
+field generated by both landscapes restricted to every slab other
+than $i$, including all their subintervals. Conditional on this field,
+replacing the $i$th slab leaves the conditional mean unchanged because
+the replacement has the same marginal law and the pair is independent
+of the other slabs. Hence the integrable difference $H_i-H_{i-1}$
+has conditional mean zero and
+\[
+ |\mathbb E[H(H-H')]|
+ \le a\sum_i\delta\,
+    \mathbb E|H-\mathbb E[H\mid\mathcal G_{m,i}]| .
+\]
+
+Here the right side tends to zero. For clarity, fix $v\in(s,t)$
+outside the countable set of dyadic division times and let $i_m(v)$
+index its containing slab. The sigma fields
+$\mathcal G_{m,i_m(v)}$ increase with $m$, up to completion: every
+metric internal to a previously revealed slab can be reconstructed
+from its revealed children by metric composition at the intervening
+time. Their union determines $H$. Indeed at any rational crossing
+$z$, the values $\mathcal L_0(p;(z,v))$ and
+$\mathcal L_0((z,v);q)$ are limits of values with respective terminal
+times approaching $v$ from below and initial times approaching $v$
+from above. Each approximating value with deterministic time bounded
+away from $v$ can be reconstructed from revealed subslabs at
+sufficient depth. Continuity gives the limits, and metric composition
+at $v$ followed by a supremum over rational $z$ recovers $H$.
+The upward martingale convergence theorem therefore gives
+$\mathbb E|H-\mathbb E[H\mid\mathcal G_{m,i_m(v)}]|\to0$.
+These expectations are bounded by $2\mathbb E|H|$. Integrating
+over $v$ proves the assertion by dominated convergence.
+
+Thus $\mathbb E[H H']=\mathbb E[H^2]$. The identical finite second
+moments of the two passage values imply $H=H'$ almost surely.
+Countably many endpoint pairs and continuity identify the entire
+two fields almost surely. As this applies to every subsequential
+joint limit, the two original fields differ by $o_{\mathbb P}(1)$
+uniformly on any fixed compact set for fixed $a$.
+
+Finally, apply the fixed-parameter conclusion at the points of a
+finite mesh in $[0,A]$. Between two consecutive mesh points use
+nesting of the uncentered lengths. On $C$ the normalized tangents
+$\sqrt{r_N(a)}h_N/N^{1/6}$ differ by at most a constant times the
+mesh width, uniformly for large $N$, by differentiation in $a$.
+Let the mesh width tend to zero. Raw nesting between $a=0,A$ also
+bounds this supremum by the two endpoint fields' absolute compact
+suprema plus a constant depending on $A,C$. The compact exponential
+upper and lower tails in (13.7) of Dauvergne--Vir\'ag bound every
+fixed moment of this majorant, giving the stated moment convergence.
+The symmetric coordinate map equals
+$P_N(\xi,s-N^{-1/6}\xi)$ exactly. This changes time arguments by
+$o(1)$ on compacts and cancels the spatial term of $h_N$ exactly, so
+the compact coupling statement transfers to those coordinates.
+\end{proof}
+
+\section{A continuum limit in action coordinates}\label{sec:lis-continuum}
+Quadratic potentials also arise in time-inhomogeneous KPZ equations
+and finite-temperature polymer models studied by Barraquand, Le Doussal
+and Rosso \cite{BLR}. Here the potential comes from a second derivative
+of a planar Poisson intensity along its optimizing curve, and the
+limiting objective is a directed-landscape path length.
+Let $R=R_N$ on $[0,T]^2$ satisfy $0\le R\le1$ and assume, uniformly for
+bounded $w$ and admissible arguments, that
+\begin{equation}\label{eq:lis-cont-potential}
+ N^{1/3}[1-R(s+N^{-1/6}w,s-N^{-1/6}w)]
+       \longrightarrow V(s,w)=4c(s)w^2
+\end{equation}
+for a continuous nonnegative $c$. More generally the proof works
+for any continuous $V\ge0$ in this local-uniform limit. Points
+$(w,s)$ denote physical coordinates $(s+N^{-1/6}w,s-N^{-1/6}w)$.
+For a Poisson process of intensity $NR(u,v)\,du\,dv$ define its
+directed passage field by
+\[
+ D_N(A,B)=N^{-1/6}\{H_N(A,B)-2\sqrt N\,(t-s)\},
+       \qquad A=(x,s),\quad B=(y,t),\quad s<t.
+\]
+Here $H_N$ is the increasing path length in the physical rectangle,
+with the initial endpoint excluded. Endpoints are admissible if their
+physical coordinates lie in the square. The directed landscape
+$\mathcal L$ uses the convention $\mathcal L(0,0;z,1)
+\overset d=\mathcal A_2(z)-z^2$. For a continuous path $\pi$
+from $A$ to $B$, write
+\[
+ |\pi|_{\mathcal L}=\inf_{\mathcal P}
+       \sum_{j}\mathcal L(\pi(s_{j-1}),s_{j-1};\pi(s_j),s_j)
+\]
+over finite partitions of $[s,t]$. The result is unchanged on using
+only nested dyadic refinements, by continuity for positive time gaps
+and the reverse triangle inequality.
+
+\begin{theorem}\label{thm:lis-cont-potential}
+For a Poisson cloud of the indicated intensity, the joint limiting field is
+\[
+ D_V(A,B)=\max_{\pi:A\to B}\left\{
+     |\pi|_{\mathcal L}-\int_s^t V(u,\pi(u))\,du\right\}.
+\]
+Convergence holds compactly in distribution for endpoints separated
+in time. At the edges $0,T$ only admissible prelimit endpoints are
+compared. The limiting field is continuous on $s<t$.
+\end{theorem}
+
+\paragraph{Coupling the scalar fields.}
+Use the points and marks of Theorem~\ref{thm:critical-thinning-coupling},
+retaining marks $U\le R$ in the actual cloud. Write $D_N^a$ for passage
+under retention $U\le1-aN^{-1/3}$, now with the common unthinned
+tangent subtracted. Jointly for countably many fixed rational $a\ge0$,
+and uniformly on each compact set of separated endpoints,
+\begin{equation}\label{eq:lis-scalar-joint}
+ D_N^a(A,B)\ \Longrightarrow\ \mathcal L(A,B)-a(t-s).
+\end{equation}
+The same landscape occurs for every $a$. The unthinned field can be
+included in its full graph topology by joint tightness and the scalar
+coupling theorem. In these symmetric coordinates the horizontal
+coordinate shear of \cite[Corollary~13.6]{DV} changes the landscape
+time at $(w,s)$ to $s-N^{-1/6}w$, which tends uniformly to $s$ on
+bounded sets. The linear center is unchanged.
+
+\paragraph{Compactness of all nearly optimal polygons.}
+Realize the preceding joint convergence along a subsequence on one
+probability space. One may retain the marked point configurations by
+sampling their regular conditional laws given the countable family of
+fields. All comparisons then hold pointwise. In particular for any
+$P_N\to P,\ Q_N\to Q$ with $P\ne Q$,
+\begin{equation}\label{eq:lis-cont-hypo}
+ \limsup_N D_N^0(P_N,Q_N)\le\mathcal L(P,Q).
+\end{equation}
+This follows from hypograph convergence after the near-identity
+coordinate shear above, including when $P,Q$ have the same time and
+different spatial coordinates, in which case the right side is
+$-\infty$. Endpoints of an increasing chain are joined by straight
+segments between successive vertices. Symmetric time is strictly
+increasing on nontrivial segments, so the resulting polygon is a
+continuous spatial graph.
+
+Fix any compact set of separated endpoint pairs and a finite $K$.
+All unthinned polygons between these endpoints with normalized weight
+at least $-K$ are asymptotically uniformly bounded and equicontinuous
+(in the usual sense that first $N\to\infty$, then the time increment
+tends to zero). To prove confinement, if a polygon visits $C=(\pm M,u)$,
+then its total weight is bounded above by
+$D_N^0(A_N,C)+D_N^0(C,B_N)$ by splitting at $C$. Use rational or
+integer $M$ larger than all endpoint spatial coordinates. On taking
+subsequential limits of the times and endpoints, both pairs of points
+are distinct, so \eqref{eq:lis-cont-hypo} applies. By
+\cite[Corollary~10.7 and Lemma~10.8]{DOV}, the supremum over the
+compact endpoints and all intermediate times of
+$\mathcal L(A,C)+\mathcal L(C,B)$ tends to $-\infty$ as $M\to\infty$.
+Thus no sufficiently large fixed $M$ can be crossed in the limit.
+
+Within this bounded strip, failure of equicontinuity would give
+two successive-in-time points $C_N,E_N$ whose limiting times agree but
+whose limiting positions differ. If this common time is strictly
+between the limiting endpoint times, split the total weight into
+three pieces:
+\[
+ -K\le D_N^0(A_N,C_N)+D_N^0(C_N,E_N)+D_N^0(E_N,B_N).
+\]
+By \eqref{eq:lis-cont-hypo} the middle term tends to $-\infty$, with
+the others bounded above. If the common time is the initial or final
+endpoint time, split instead into two pieces at whichever of $C_N,E_N$
+has limiting position different from that endpoint. This again
+contradicts the lower bound. The same argument applies directly to
+landscape paths of length at least $-K$. It also applies to concatenated
+polygons from different scalar clouds whenever the sum of their scalar
+weights is at least $-K$: the unthinned cloud contains every selected
+point. The compactness constants do not depend on the number or choice
+of slabs in such a concatenation.
+
+\paragraph{Lower approximation.}
+Throughout this argument the mesh is fixed while $N\to\infty$.
+Consider any admissible endpoints $A_N\to A,\ B_N\to B$ with $s<t$,
+and fix any continuous path $\pi$ between $A$ and $B$ with finite
+landscape length. Put a mesh of size $h$ on $[s,t]$, using nested
+refinements. Keep the interior mesh times $s_j$ and the sites
+$(\pi(s_j),s_j)$ fixed, and replace the first and last sites by
+$A_N,B_N$. Write $M=2+\|\pi\|_\infty$. On the strip $|w|\le M$,
+let $B$ be a finite bound on the potential and on the prelimit scaled
+thresholds $N^{1/3}(1-R)$ for large $N$ (in bounds involving this
+constant, $B$ denotes a number rather than the terminal site).
+Choose a spatial buffer $0<\delta<1/4$ and a rational rounding
+mesh $\epsilon>0$. For each time cell choose a scalar level by
+rounding upward the supremum of $V$ on the cell enlarged by
+time $h$ and within distance $2\delta$ of $\pi(s_{j-1})$, and
+then adding $\epsilon$. Extend $V$ by its one-sided endpoint
+values if an enlargement goes beyond the time interval.
+The levels belong to a finite rational set bounded by $B+2$.
+For each cell take a maximizing Poisson polygon for this constant
+level between its prescribed endpoints, and concatenate. Uniform
+positive-time convergence for these finitely many levels gives
+for the sum of the scalar weights the limit
+\[
+ \sum_j\mathcal L(\pi(s_{j-1}),s_{j-1};\pi(s_j),s_j)
+                     -\sum_j a_j(s_j-s_{j-1}).
+\]
+In particular its liminf is bounded below by
+$|\pi|_{\mathcal L}-(B+2)(t-s)$ independently of $h,\delta,\epsilon$
+(for $0<\epsilon<1$). Apply the preceding uniform compactness to these
+concatenations. For fixed $\delta$ and sufficiently fine $h$, all of
+their segments stay within distance $\delta$ of their initial positions
+for all sufficiently large $N$. Formally select the modulus for any
+integer $K> -|\pi|_{\mathcal L}+(B+2)(t-s)+1$ first, then the mesh
+within that modulus, and only then take $N\to\infty$. This also keeps
+the segments within the strip used to choose $B$. The first and last
+endpoint perturbations are eventually smaller than the spare buffers.
+By \eqref{eq:lis-cont-potential} the true deletion threshold on each
+segment is at most $a_j N^{-1/3}$. Every selected point is therefore
+present in the actual cloud. We conclude, letting first $N\to\infty$,
+then $h\downarrow0$ and finally $\delta,\epsilon\downarrow0$, that
+\[
+ \liminf_N D_N(A_N,B_N)\ge
+ |\pi|_{\mathcal L}-\int_s^t V(u,\pi(u))\,du .
+\]
+The argument holds for all such paths on the same convergence event:
+common uniform field bounds permit random endpoints and rational levels
+chosen using the limiting landscape. A landscape geodesic gives a
+finite lower bound in particular.
+
+\paragraph{Upper approximation and compact convergence.}
+Select actual maximizing polygons. The lower bound just proved and
+domination by the unthinned cloud put these polygons in the preceding
+compact family for some finite $K$. Accordingly, along a subsequence
+realizing the limsup, they converge uniformly to a continuous path
+$\pi$ (extend a path by its endpoint values over vanishing endpoint
+time discrepancies). Fix $\delta,\epsilon>0$ and a finite partition
+with oscillation of $\pi$ at most $\delta$ on each cell. In that cell
+round the infimum of $V$ downward on the same enlarged box used above,
+subtract $\epsilon$, and truncate at zero. The resulting scalar cloud
+contains every true point on the restricted polygon for large $N$.
+The true weight is at most the sum of its unrestricted scalar passage
+bounds between the actual successive interface sites. Taking $N\to\infty$
+gives the sum of the corresponding landscape passages at $\pi(s_j)$
+minus the lower potential sum. As nested meshes tend to zero the
+passage sums decrease to $|\pi|_{\mathcal L}$; shrinking the spatial
+and scalar buffers gives the path integral by uniform continuity.
+This proves the reverse inequality. In particular the displayed
+variational value is finite and the maximizing path is attained.
+
+For completeness, the same two approximations with the scalar fields
+$\mathcal L-a(t-s)$ themselves show that the limiting value is continuous
+in both endpoints: use landscape geodesics in the lower approximation
+and a maximizing sequence of paths in the upper approximation. The
+compactness just proved is valid in the continuum, and a geodesic on
+a cell has length equal to its passage value. The use of positive-time
+compact field convergence at moving endpoints is now replaced simply by
+continuity of $\mathcal L$. The variational upper approximation can
+equivalently use upper semicontinuity of path length under uniform
+convergence, which follows by taking any fixed partition before the
+infimum. Since the two bounds hold for every convergent sequence of
+admissible endpoints on the common event, they prove uniform convergence
+on compact sets with time gap bounded away from zero, in this
+subsequential coupling. The limiting law is independent of the chosen
+subsequence, proving Theorem~\ref{thm:lis-cont-potential}.
+
+\paragraph{A finite number of deterministic changes in time.}
+The conclusion also holds when $V$ has finitely many time discontinuities,
+is continuous on each intervening open interval and bounded on each
+bounded spatial strip, and \eqref{eq:lis-cont-potential} holds locally
+uniformly away from the change times. Require only that the prelimit
+scaled thresholds be uniformly bounded on each bounded strip, including
+near a change. For cutoffs at physical time-coordinate $u$ or $v$,
+the corresponding switch in symmetric time may therefore have a
+vanishing-width transition strip. In the two mesh comparisons, bracket
+cells within distance $\eta>0$ of a change between scalar levels $0$
+and a fixed rational upper bound on the strip. There are finitely
+many changes, so the integral and the approximating sums over the
+exceptional cells differ by $O(B(\eta+h))$ per change. Outside them
+the preceding uniform argument applies. Take $h\downarrow0$ and
+then $\eta\downarrow0$. In particular a density reset to $R=1$
+after one deterministic cutoff has the full point-to-point variational
+limit with potential reset to zero, and its prefix to a pinned cutoff
+point has the corresponding restricted point-to-point limit. Both can
+be constructed with the same landscape when using the same marked
+Poisson cloud.
+
+
+
+\section{Removing a terminal cutoff}\label{sec:terminal-reset}
+Write $D$ for the directed landscape in its parabolic normalization.
+By landscape scaling take terminal time one. Suppose $k\ge0$ is continuous
+on $[0,1)$ and $(1-t)^2 k(t)\le C<\infty$ near one.
+For a continuous path $\pi$ from $(0,0)$ to $(0,1)$ let $|\pi|_D$ be
+the infimum, over finite time partitions, of the sum of the landscape
+increments along that partition. Define
+\[
+ Z=\sup_\pi\left\{|\pi|_D-\int_0^1 k(s)\pi(s)^2\,ds\right\}.
+\]
+Let $U_h$ be the same variable with the integral stopped at $1-h$,
+and $P_h$ the penalized point-to-point value from $(0,0)$ to $(0,1-h)$
+with penalty on that interval. On the same landscape,
+\begin{equation}\label{eq:singular-terminal-reset}
+              U_h\downarrow Z,\qquad P_h\longrightarrow Z
+                         \qquad(h\downarrow0).
+\end{equation}
+The supremum in $Z$ is attained and finite almost surely.
+
+\paragraph{Short connections.}
+The landscape shape estimate \cite[Corollary~10.7]{DOV} gives simultaneously on bounded
+spatial boxes and times in $[0,1]$, with an almost surely finite
+random constant,
+\[
+ \left|D(x,s;y,s+b)+(y-x)^2/b\right|
+       \le C b^{1/3}\log^{4/3}(e^4/b)=:C e(b),\qquad 0<b\le1 .
+\]
+Its global form permits polylogarithmic growth in the spatial endpoints.
+Geodesics of duration $b\le1$ between points of a fixed compact spatial
+set stay in a larger random compact set, uniformly in those choices.
+Indeed the sum of the two parabolic terms through an intermediate position
+$z$ is the endpoint parabola minus $b(z-\ell)^2/[r(b-r)]$, where
+$0<r<b$ is elapsed time and $\ell$ is the linear interpolation.
+The global error is at most $C(1+\log(2+|z|))^C$ uniformly in $b,r$,
+since $a^{1/3}\log^{4/3}(2/a)$ is bounded for $0<a\le1$.
+So large $|z|$ violates the geodesic equality. Using the compact
+bound on that equality then gives the simultaneous estimate
+\[
+    |z-\ell|\le C b^{2/3}\log^{2/3}(e^4/b).
+\]
+Here $e(r)+e(b-r)\le C e(b)$ also for arbitrarily short subintervals.
+
+For $t=1-\delta$, take a geodesic from $(z,t)$ to $(0,t+\delta/2)$,
+$|z|$ bounded. Its penalized length is at least
+$-C z^2/\delta-C e(\delta)$. Indeed its landscape length is at least
+$-2z^2/\delta-Ce(\delta)$; its squared displacement from the origin
+is bounded by $Cz^2+C\delta^{4/3}\log^{4/3}(e^4/\delta)$, while
+the penalty coefficient is bounded by $C\delta^{-2}$. From the new
+origin continue along geodesics pinned at zero at each halving of
+remaining time. Each interval of length $b$ costs at most $C e(b)$,
+and the total cost is $O(e(\delta))$. One may stop at any target
+$1-h\ge t+\delta/2$ by using the remaining fraction of the last step.
+Its duration $b$ is at most the distance from its right endpoint to
+one, so the same penalty bound holds. One can also continue all the
+way to one: the path extends continuously there by its transversal
+bounds. The sum of the geodesic lengths lower bounds its landscape
+length, by the reverse triangle inequality up to finite dyadic times
+and then continuity from each fixed earlier endpoint. In particular
+the diagonal dyadic chain supplies a finite-cost competitor for $Z$.
+The upper bound $Z\le D(0,0;0,1)$ is finite.
+
+\paragraph{Convergence of both terminal operations.}
+Paths from $(0,0)$ to $(0,1)$ with landscape length at least any fixed
+finite $-K$ form a compact set in the uniform topology. Passage via
+$(x,t)$ bounds that length above by the sum of the two homogeneous
+landscape values. The global parabolas and polylogarithmic error put all
+$x$ in a bounded random set uniformly in $t$. For two points at times
+$s<t$ of any such path, bound its length above by the three landscape
+values before, between and after them. The outer values are uniformly
+bounded above in that compact set, and the middle one is at most
+$-|\pi(t)-\pi(s)|^2/(t-s)+C$. This gives a common $1/2$-H\"older bound.
+The length is upper semicontinuous as an infimum of continuous
+fixed-partition sums. The uniform compactness criterion proves the claim.
+
+Take near-maximizers of $U_h$ along $h\downarrow0$. They lie in a common
+compact path family by the uniform finite-cost lower bound and
+nonnegativity of the penalty. Pass to a uniform limit $\pi$. For fixed
+$b<1$ the penalty up to $b$ is continuous there. Upper semicontinuity
+and then monotone convergence give
+$\lim U_h\le|\pi|_D-\int_0^1k\pi^2\le Z$. The reverse bound is
+immediate. This proves attainment and finite penalty for $\pi$.
+
+Every finite-length path $\pi$ in this compact box obeys an endpoint
+estimate independent of $k$. Take $t_j=1-2^{-j}$, $j\ge0$,
+$\delta_j=1-t_j$ and $b_j=t_{j+1}-t_j$. The partition through
+$t_0,\ldots,t_J,1$ and the uniform parabolic bound give
+\[
+ \sum_{j<J}\frac{|\pi(t_{j+1})-\pi(t_j)|^2}{b_j}
+ \le -|\pi|_D+C\sum_{j<J}e(b_j)+C e(\delta_J).
+\]
+The infinite energy sum is finite, since $\sum_j e(b_j)<\infty$.
+As $\pi(1)=0$, Cauchy--Schwarz then gives
+$\pi(t_j)^2/\delta_j\le
+\sum_{i\ge j}|\pi(t_{i+1})-\pi(t_i)|^2/b_i\to0$.
+In particular this applies to the maximizer above. Its penalized length up to
+$t_j$ is at least $Z-Ce(\delta_j)$. Indeed landscape length is additive
+on path restrictions, the remaining landscape length is at most
+$D(\pi(t_j),t_j;0,1)\le Ce(\delta_j)$, and the remaining penalty is
+nonnegative. The connector now proves, simultaneously for all
+$0<h\le\delta_j/2$,
+\[
+ P_h\ge Z-C\pi(t_j)^2/\delta_j-Ce(\delta_j).
+\]
+Conversely compose a prefix with a homogeneous geodesic to $(0,1)$ in
+the reset problem. This gives
+$P_h\le U_h-D(0,1-h;0,1)\le U_h+Ce(h)$, proving
+\eqref{eq:singular-terminal-reset}.
+
+\paragraph{Comparison for the clock process.}
+Return to the normalized Poisson clock process of Section~\ref{sec:global-scale}.
+Write $X_N$ for its full passage after subtracting $2\sqrt N$ and dividing
+by $N^{1/6}$. Suppose its squared-distance loss estimate
+\eqref{eq:lis-square-loss} holds with a fixed constant, and its expansion
+on every compact initial portion of the diagonal has potential $k(s)w^2$
+as in \eqref{eq:lis-cont-potential}. These hypotheses are verified for
+the stated Luce profiles in Theorem~\ref{thm:global-lis-law}.
+Set the retention probability to one at symmetric times in $[1-h,1]$. The discrete reset value $U_{N,h}$ bounds full passage
+$X_N$ from above under the same full-passage tangent centering and
+global normalization by $N^{1/6}$. For fixed $h>0$ this reset density
+obeys the compact-slab hypotheses up to the final time, with the single
+deterministic interface $1-h$. Apply the assertion for a deterministic change of potential following Theorem~\ref{thm:lis-cont-potential}. Its potential is $k$ before the cut
+and zero afterwards. The point-to-point theorem gives
+$U_{N,h}\Rightarrow U_h$; a second point-to-point application to the
+pinned prefix with its own tangent center gives $P_{N,h}\Rightarrow P_h$.
+Only the transverse tubes on the active slabs enter the density
+expansion, and, there, the coefficients are regular for
+each fixed $h$. This finite-interface argument requires no
+additional uniformity as the interface tends to one.
+
+The actual thinned process on the terminal diagonal square of width
+$h$ has centered value $T_{N,h}$ satisfying
+$\|T_{N,h}\|_p\le C_p(h^{1/3}+N^{-1/6})$ in global edge units.
+Homogeneous passage provides the upper comparison. The disjoint
+dyadic squares of widths $a=h2^{-j}$ with $Na^2\ge1$ provide a lower
+comparison with centered norm at most
+$C_p\sum_j a^{1/3}+C_pN^{-1/6}$ by \eqref{eq:lis-square-loss} and the homogeneous transversal estimate. The mixed derivative proof of that estimate applies to every width $a$ with complementary coordinates in $[a,2a]$. If $Nh^2<1$, the count in that square has bounded moments, giving the same estimate.
+By concatenation, almost surely,
+\[
+             P_{N,h}+T_{N,h}\le X_N\le U_{N,h}.
+\]
+Both $X_N$ and $U_{N,h}$ have bounds in every finite moment norm uniform in $N,h$. The dyadic argument of Theorem~\ref{thm:global-scale} supplies the lower bound for $X_N$ and full homogeneous passage bounds $U_{N,h}$ from above. The same bounds apply to $P_{N,h}$ for $h<1/2$. For a lower
+comparison take the initial dyadic squares stopping before $1-h$
+and a final shorter square to $1-h$ if needed. Its width $a$ is at most the remaining time. Thus the defect is bounded by $C|u-v|^2/a^2$
+there as well: throughout the final square both complements are in
+one common dyadic shell and the mixed derivative is at most $C/a^2$.
+When $Na^2<1$ that width's tangent center costs at most two. The
+concatenated centers sum to the prefix center with $O(1)$ unscaled
+error. A homogeneous prefix gives the upper comparison.
+
+Uniform integrability and \eqref{eq:singular-terminal-reset} therefore
+give $\mathbb EU_h-\mathbb EP_h\to0$. More strongly, at the level
+of the same discrete cloud,
+\[
+ \lim_{h\downarrow0}\limsup_{N\to\infty}
+       \mathbb E|X_N-P_{N,h}|=0.
+\]
+Indeed $(X_N-P_{N,h})_-\le |T_{N,h}|$ and
+$\mathbb E(X_N-P_{N,h})\le\mathbb E(U_{N,h}-P_{N,h})$.
+Now use $|Y|=Y+2Y_-$. Bounds in larger moments give the analogous
+iterated limit in every finite moment norm. Combining these comparisons with Theorem~\ref{thm:lis-cont-potential}, $X_N\Rightarrow Z$ with convergence of all fixed absolute
+moments. This argument gives no rate in $h$ for the full error.
+
+
+\section{The limiting distribution for the full Sukhatme array}
+\label{sec:ordinary-distribution}
+
+Use the normalized action coordinates of Section~\ref{sec:global-scale}.
+For a positive nonincreasing $C^1$ profile on $[0,1]$ or a power
+$f(x)=(1-x)^\gamma$, $\gamma>0$, put
+\begin{equation}\label{eq:global-potential}
+ k_f(s)=\frac{-2d^2 f'(x(s))}
+               {f(x(s))\exp[-f(x(s))T(x(s))]},\qquad 0\le s<1 .
+\end{equation}
+Here $T$ is the maximizing raw clock graph and
+$s=d^{-1}\int_0^{x(s)}\sqrt{f(y)e^{-f(y)T(y)}T'(y)}\,dy$.
+These quantities depend only on $f$. Let $\mathcal L$ be the standard
+directed landscape in the convention of Section~\ref{sec:lis-continuum}.
+Define a random variable using all continuous paths with $\pi(0)=\pi(1)=0$,
+\begin{equation}\label{eq:global-limit-law}
+ Z_f=\max_{\pi}\left\{|\pi|_{\mathcal L}
+            -\int_0^1 k_f(s)\pi(s)^2\,ds\right\}.
+\end{equation}
+A path of infinite penalty or landscape length $-\infty$ has score
+$-\infty$.
+
+\begin{theorem}[Global Luce and Sukhatme LIS distribution]\label{thm:global-lis-law}
+For each of the profiles above and the deterministic rates $f((i-1)/n)$,
+\[
+  \frac{L_n-2d\sqrt n}{(nd^2)^{1/6}}\ \Longrightarrow\ Z_f .
+\]
+All fixed absolute moments converge. In particular
+$\operatorname{Var}(L_n)/(nd^2)^{1/3}\to\operatorname{Var}(Z_f)>0$.
+The same limits hold for iid samples from the Luce permuton.
+For a nonconstant profile, in the coupling of \eqref{eq:global-limit-law},
+$Z_f<\mathcal L(0,0;0,1)$ almost surely. For a constant profile the
+two variables agree. Thus the nonconstant law differs from standard
+GUE Tracy--Widom at the displayed center and scale.
+
+In particular this gives the limiting distribution requested by
+Chatterjee, Diaconis and Kim for the ordinary weights $n,n-1,\ldots,1$.
+Here $2d=C_{\rm S}\simeq3.0715402760$ and
+$k_f(s)\sim12/(1-s)^2$. The definition in
+\eqref{eq:global-limit-law} specifies the distribution in terms of a
+universal random field independent of the original permutation.
+\end{theorem}
+\begin{proof}
+The transformed iid clock density is $d^2R$. The mixed logarithmic
+derivative is $K(u,v)=-f'(x(u))x'(u)t'(v)$ and both first derivatives
+vanish along the diagonal. For $u>v$ the identity
+\[
+ \log R(u,v)=-\int_v^u da\int_v^a K(a,b)\,db
+\]
+follows by integration from the diagonal; for $u<v$ integrate on the
+other triangle. On every compact part of the diagonal before time one,
+$K$ is continuous up to $s=0$ on its one-sided domain. Hence, uniformly
+for bounded $z$ and admissible arguments there,
+\[
+ N^{1/3}\{1-R(s+N^{-1/6}z,s-N^{-1/6}z)\}
+       \longrightarrow 2K(s,s)z^2=k_f(s)z^2.
+\]
+Indeed $x'(s)t'(s)=d^2/[A(x(s))B(T(x(s)))]=d^2/\rho(x(s),T(x(s)))$.
+The mixed derivative estimates in \eqref{eq:lis-square-loss} give
+$0\le k_f(s)\le C/(1-s)^2$. For regular positive profiles the better
+bound is $C/(1-s)$.
+
+For powers write $r=1-x$, and use the optimal variables $v_*,z_*$
+in Section~\ref{sec:power-law-coefficient} with limits
+$\bar v=(\gamma+1/2)/\gamma$, $\bar z=\gamma+1/2$. We have
+$A\sim r^{-1/2}\sqrt{\bar z e^{-\bar v}}$ and
+$1-s\sim(2/d)\sqrt{\bar z e^{-\bar v} r}$. Formula
+\eqref{eq:global-potential} gives $k_f(s)=2d^2\gamma e^{v_*}/r$.
+In particular $(1-s)^2k_f(s)\to8\gamma(\gamma+1/2)$.
+For $\gamma=1$ this limit is $12$.
+
+Poissonize at mean sample size $m$ and set $N=md^2$. The hypotheses of
+the compact passage theorem hold after resetting the last time interval
+to homogeneous passage. The terminal-square estimate and removal of
+that reset in Section~\ref{sec:terminal-reset} give full convergence to
+\eqref{eq:global-limit-law}. The Poisson count sandwich and exact-row
+coupling in Theorem~\ref{thm:global-scale} transfer the law and uniform
+integrability to both fixed-size models. Nondegeneracy also follows
+from that theorem. Variance convergence now follows by taking moments.
+
+Metric composition gives $\max_\pi |\pi|_{\mathcal L}=\mathcal L(0,0;0,1)$.
+If $f$ is nonconstant, its derivative is strictly negative on some open
+interval; $k_f$ is positive there in action time. Equality would require
+an attaining penalized path to be a homogeneous maximizing path and
+to vanish on that interval. Fix a deterministic time $b$ inside it.
+Over all paths crossing at $y$, homogeneous passage via the cut equals
+$\mathcal L(0,0;y,b)+\mathcal L(y,b;0,1)$. These two independent
+parabolic Airy$_2$ slices have, after deterministic rescaling, locally
+Brownian absolutely continuous increments \cite{CH,DOV}. As in the
+finite-step comparison, their sum almost surely exceeds its value at
+zero somewhere arbitrarily near zero. A homogeneous maximizing path
+cannot pass through zero at this fixed time. This proves strictness.
+\end{proof}
+
+The strict comparison and integrability also give $\mathbb E Z_f<\mathbb E\chi_2$ for every nonconstant profile in the theorem. The law in \eqref{eq:global-limit-law} gives a variational description,
+including a convergent mean correction and variance coefficient. A
+closed scalar formula for its cumulative distribution and a comparison
+under other affine normalizations remain open. For arbitrary positive
+nonmonotone profiles, the sign needed for global thinning may fail and
+the deterministic variational problem may have competing maximizers.
+
+\paragraph{Provenance.}
+OpenAI Codex generated the new arguments and manuscript text and
+assisted with independent internal proof checks. The audit documents
+the external mathematical inputs and finite consistency checks.
 
 \begin{thebibliography}{99}
 \bibitem{CDK} S. Chatterjee, P. Diaconis and G. B. Kim.
@@ -2256,5 +2910,13 @@ Oxford University Press, 2013. \href{https://academic.oup.com/book/26549}{Publis
 Inhomogeneous geometric last passage percolation and the $q$-deformed
 Jacobi unitary ensemble.
 \href{https://arxiv.org/abs/2610.38646}{arXiv:2610.38646} (2026).
+\bibitem{HP} Z. Himwich and S. Parekh. The directed landscape is a black noise.
+\href{https://arxiv.org/abs/2404.16801}{Author manuscript}.
+\bibitem{DZKPZ} D. Dauvergne and L. Zhang. Characterization of the directed landscape from the KPZ fixed point.
+\href{https://arxiv.org/abs/2412.13032}{Author manuscript}.
+\bibitem{BLR} G. Barraquand, P. Le Doussal and A. Rosso.
+Stochastic growth in time dependent environments.
+\emph{Phys. Rev. E} \textbf{101} (2020), 040101.
+\href{https://arxiv.org/abs/1909.11557}{Author manuscript}.
 \end{thebibliography}
 \end{document}
