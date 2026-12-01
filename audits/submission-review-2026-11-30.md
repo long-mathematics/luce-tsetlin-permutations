@@ -1,5 +1,7 @@
 # Submission review, 30 November 2026
 
+The [1 December review of the eleven remaining drafts](remaining-manuscripts-2026-12-01.md) identifies nine standalone papers, the two companions withheld from separate submission, and the scope of their answers to open questions.
+
 This is a live, evidence-based internal review, not independent refereeing or formal verification. The starting repository revision is `24be08fabda1ceb6c8d27ac70afe611644c7ec63`. A prior audit's verdict is evidence to revisit, not a substitute for reading the active proof. No submission or publication is recorded without a receipt.
 
 ## Completed end-to-end proof reviews
