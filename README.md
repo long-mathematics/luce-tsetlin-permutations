@@ -21,7 +21,17 @@ These are asymptotic results for specified classes of Luce arrays. The LIS manus
 
 ## Submission review in progress
 
-The [30 November review](audits/submission-review-2026-11-30.md) records completed checks, remaining audits, and submission decisions separately. The mesoscopic-cycle paper was submitted on 1 December 2026 as **hexagon:2612.00049v1** and is processing; public release is not yet confirmed. See the [submission record](submissions/mesoscopic-2612.00049v1.json). The report compares Borga–Dubach’s LIS results and Sellke–Wang’s fixed-point/short-cycle results, records the documented development chronology, and distinguishes common conclusions from different hypotheses and methods. Overlap does not automatically exclude an independently developed paper from release.
+The [30 November review](audits/submission-review-2026-11-30.md) records completed checks, remaining audits, and submission decisions separately. Six reviewed papers have been submitted to Hexagon on 1 December 2026. Their receipts confirm processing; public release is not yet confirmed. The table below links the source-bound submission records. The report compares Borga–Dubach’s LIS results and Sellke–Wang’s fixed-point/short-cycle results, records the documented development chronology, and distinguishes common conclusions from different hypotheses and methods. Overlap does not automatically exclude an independently developed paper from release.
+
+| Submitted paper | Hexagon identifier | Status |
+| --- | --- | --- |
+| Mesoscopic cycles | [2612.00049v1](submissions/mesoscopic-2612.00049v1.json) | Processing |
+| Microscopic Cycles and Sparse Entries for Regular Luce Profiles | [2612.00051v1](submissions/regular-profile-cycles-2612.00051v1.json) | Processing |
+| Spectral Poisson–Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements | [2612.00052v1](submissions/macroscopic-pd-2612.00052v1.json) | Processing |
+| An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations | [2612.00053v1](submissions/mod-poisson-2612.00053v1.json) | Processing |
+| Poisson Approximation and Lattice Edgeworth Expansions for Total Luce Cycles | [2612.00054v1](submissions/total-cycle-edgeworth-2612.00054v1.json) | Processing |
+| Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations | [2612.00055v1](submissions/independence-peeling-2612.00055v1.json) | Processing |
+
 
 ## Current manuscripts
 

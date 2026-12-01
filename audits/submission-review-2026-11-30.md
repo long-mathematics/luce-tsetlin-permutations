@@ -165,3 +165,17 @@ One internal mod-Poisson citation could not be matched to a source under its pri
 Recent-topic searches inspected the latest arXiv Luce, Tsetlin, LRU and coupon-collector results and Hexagon's complete returned Luce, Tsetlin, residual-mass, LRU, coupon and permutation searches (71 permutation records). No further directly overlapping result was identified for this batch. Tsetlin machines, group coupon drawings, and application-specific LLM cache eviction are different models. This is a dated literature search, not a guarantee of exhaustive coverage.
 
 The final follow-up build passes all 57 tests, all 16 deterministic PDF checks and all six registered consistency programs. The PD numerical recurrence check now covers ten real/complex parameters, including points outside the original radius-one-half disk. All 18 pages of the revised independence PDF and the changed mod-Poisson pages were visually inspected; the spectral and regular-profile changed pages were inspected separately. Remote CI must still pass on the final PR head.
+
+## Five-paper Hexagon submission batch, 1 December UTC
+
+The regular-profile, spectral macroscopic-PD, analytic mod-Poisson, total-cycle Edgeworth, and independence/peeling papers were submitted from commit `4edcdfc55b6f4eacbe8b7b603bb84c40a1df37dc` after the author separately approved private upload and final submission. All five server prechecks were warning-free, all private compile previews succeeded, and uploaded ZIP/TeX hashes matched the approved sources. All 109 server PDF pages were rendered and visually inspected. Four extracted texts matched after whitespace normalization; the mod-Poisson extraction merely reversed the reading order of the numerator and denominator of 3/4 in (4.9), with both renderings correct.
+
+The complete signed-in eleven-entry account list was refreshed before the remaining private uploads: nine unrelated published papers, this audit's submitted mesoscopic paper, and this audit's new uncommitted regular-profile draft. No prior submission of any of the five was present. Public title/topic and contributor searches likewise found no earlier matching record.
+
+- Microscopic Cycles and Sparse Entries for Regular Luce Profiles: `hexagon:2612.00051v1`, processing; [receipt record](../submissions/regular-profile-cycles-2612.00051v1.json).
+- Spectral Poisson–Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements: `hexagon:2612.00052v1`, processing; [receipt record](../submissions/macroscopic-pd-2612.00052v1.json).
+- An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations: `hexagon:2612.00053v1`, processing; [receipt record](../submissions/mod-poisson-2612.00053v1.json).
+- Poisson Approximation and Lattice Edgeworth Expansions for Total Luce Cycles: `hexagon:2612.00054v1`, processing; [receipt record](../submissions/total-cycle-edgeworth-2612.00054v1.json).
+- Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations: `hexagon:2612.00055v1`, processing; [receipt record](../submissions/independence-peeling-2612.00055v1.json).
+
+The standing mixed-text-origin, partial-human-understanding, GPT/Claude development and Codex-audit disclosures, CC BY 4.0, and the author's four explicit confirmations apply to each. Processing receipts are not evidence of publication. Public status must be checked before marking a paper live.
