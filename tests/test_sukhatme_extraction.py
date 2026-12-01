@@ -9,6 +9,9 @@ class ExtractionTests(unittest.TestCase):
  def setUpClass(cls):cls.archive=ARCHIVE.read_text();cls.active=ACTIVE.read_text()
  def test_blocks_byte_preserved(self):
   for ss,se,am,bm in BLOCKS:self.assertEqual(self.active.split(am+'\n',1)[1].split(bm,1)[0],self.archive[self.archive.index(ss):self.archive.index(se,self.archive.index(ss))])
+ def test_revised_companion_citation(self):
+  source='https://github.com/long-mathematics/luce-tsetlin-permutations/blob/698ec947be17f38aacd2ee2e4ec3e62fd9948c08/papers/endpoint-regular-universality/endpoint-regular-universality.tex'
+  self.assertIn(source, self.active)
  def test_reference_and_citation_closure(self):
   labs=set(re.findall(r'\\label\{([^}]+)\}',self.active));refs=set(re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',self.active));self.assertFalse(refs-labs)
   cites=set();[cites.update(k.strip() for k in m.group(1).split(',')) for m in re.finditer(r'\\cite(?:\[[^\]]*\])*\{([^}]+)\}',self.active)];bib=set(re.findall(r'\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}',self.active));self.assertFalse(cites-bib)

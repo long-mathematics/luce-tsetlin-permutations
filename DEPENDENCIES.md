@@ -135,7 +135,7 @@ The scalar rate sums and partial-sum bound are proved in the paper. They feed th
 
 ### `endpoint-short-cycles`
 
-The source-to-target saddle and localization import Lemmas 4.1, 4.4, 4.6, 4.9, 4.11, 5.2, 5.3, 5.6 and Proposition 5.18 from [the versioned endpoint-regular paper](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/086065c91b6a82d845de419296b85133ec82a33f/papers/endpoint-regular-universality/endpoint-regular-universality.tex). The scheduled-deletion bound, logarithmic trace, cycle asymptotics, crossing estimate and moving-window theorem are proved in the short-cycle paper.
+The source-to-target saddle and localization import Lemmas 4.1, 4.4, 4.6, 4.9, 4.11, 5.2, 5.3, 5.6 and Proposition 5.18 from [the versioned endpoint-regular paper](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/698ec947be17f38aacd2ee2e4ec3e62fd9948c08/papers/endpoint-regular-universality/endpoint-regular-universality.tex). The scheduled-deletion bound, logarithmic trace, cycle asymptotics, crossing estimate and moving-window theorem are proved in the short-cycle paper.
 
 ### `regular-profile-cycles`
 

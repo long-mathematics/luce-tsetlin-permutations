@@ -76,9 +76,9 @@
     {
       "id": "sukhatme-fixed-points",
       "source": "papers/sukhatme-fixed-points/sukhatme-fixed-points.tex",
-      "source_sha256": "e9f3b510cc50eefc33ca79a3d180feb4c38a1ae779cc8032951357b29dc2129c",
+      "source_sha256": "766285a15076091af49ba4bdf0c3da694ca431db3d6c4a22b15300760d260ba6",
       "pdf": "output/pdf/sukhatme-fixed-points.pdf",
-      "pdf_sha256": "8004390ed30a4fab6a976464b7c63d4a79d1aee2e6009358a35f3f0f878e883e",
+      "pdf_sha256": "9589b4bc6ccbf183b6ada5ca8042fbbd28ab83582869dfb57410f84bdd7647fc",
       "pages": 37
     },
     {
@@ -100,9 +100,9 @@
     {
       "id": "endpoint-short-cycles",
       "source": "papers/endpoint-short-cycles/endpoint-short-cycles.tex",
-      "source_sha256": "57ed55af8f67fbb04ff80778dfecc5721e004e97a171a2f644f146364d766c2d",
+      "source_sha256": "4e62c5aff2c46ada43c14627390688c2217035e5c53a8e7c9e8fe6fdbd3bdf03",
       "pdf": "output/pdf/endpoint-short-cycles.pdf",
-      "pdf_sha256": "cbd4395cd6dfc4f25ff5df2c86c6e58b03e9550f75baa6adab5efb790ed9d4cd",
+      "pdf_sha256": "e7e162b0c434c38c543fcb8c8bc03276cdcc39cb9725535ce205bff6c4f753fc",
       "pages": 20
     },
     {
