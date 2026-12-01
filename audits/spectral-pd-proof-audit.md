@@ -1,6 +1,20 @@
 # Spectral PD(1) / Sukhatme proof and integration record
 
-Status date: 20 October 2026.
+## Revision of 1 December 2026
+
+Theorem 1.1 now requires only weak convergence of maximum-normalized rates to a law with no atom at zero. Corollary 9.3 answers both questions posed in [Hexagon v1](https://hexagonmath.org/abs/2612.00052v1). The broader theorem answers the longest-cycle part of the Chatterjee–Diaconis–Kim problem throughout this class. Questions 9.5, 9.7 and 9.8 and Conjecture 9.6 are open.
+
+- **Stability.** Gemini's weak compactness argument works because each kernel column belongs to $L^2$, the images of bounded occupations are bounded, and strict positivity forces a fixed point to be constant. The compactness step applies to the images under the adjoint. The identity minus that adjoint need only have a stability modulus on bounded centered functions. Orthogonal compression preserves the conclusion by the norm-defect identity. Lemma 2.4 gives a direct strengthening. On clock times at most one, the part of the row with rate at least $a$ gives a common density lower bound. The omitted row weight integrates to the marginal mass below $a$. The resulting modulus depends only on the rate marginal.
+- **Empirical transfer.** The normalized occupancy lies between minus one and one for every prefix. Center it again under the limiting cell law. The norm comparison, the centering error, and the empirical adjoint matrix error tend to zero on good data for a fixed partition. Only these errors and path endpoints can carry partition-dependent constants. Under a strict gap the direct empirical resolvent still gives the earlier linear estimate, including the fixed-partition endpoint term.
+- **Root and deletion.** A stopped auxiliary path with all available non-root closure targets used has residual-time error bounded by the inner occupancy error divided by the residual mass, plus regularity and one target. For interior fractions the number of closure opportunities stays away from the end of the harmonic product. Evaluate actual path estimates at the random closing time on the simultaneous prefix event. Subtraction of the deleted row or cell proportion costs at most the inverse remaining fraction. The deletion estimate is a joint probability bound.
+- **Cutoffs.** With an inner cutoff fixed, choose the next tolerance using the modulus before choosing the outer cutoff. The smallest tolerance then controls the common mesh. Only after fixing this partition take the population size large. Induction in reverse cutoff order gives the required regularity and conditional CDF bounds. The principal coefficient is included when choosing each tolerance. Averaging over the closure row contributes the late-root probability with coefficient one, and averaging a survival weight in [0,1] contributes each exceptional-event probability with coefficient one. Fixed-partition remainders retain their own constants until the final choice of population size.
+- **Sharpness.** Placing the fast labels first gives two independent uniform permutations on half the labels with probability tending to one. Placing them last gives a uniform composition of the two half-to-half bijections, and doubles all of its cycle lengths. These limits differ for the very same rate multiset. This establishes the failure of a general spectrum-only conclusion at an atom at zero.
+
+Gemini proposed normalization and bounded stability. Claude reviewed the argument and supplied the aligned-block example. Codex checked the displayed argument and developed the marginal bound and reversed-block calculation. This is an internal AI-assisted review. The modulus controls orbit occupation and supplies no finite-size PD convergence rate without quantitative empirical input.
+
+## October 2026 integration record for the spectral version
+
+The remaining sections describe the manuscript as reviewed on 20 October 2026, including the questions open at that date.
 
 This records the internal AI-assisted proof review, five mathematical repairs, two proved theorem promotions, and subsequent editorial review of the spectral manuscript. Separate internal reviews examined the dependency boundary, regeneration argument, and spectral-gap proofs. These reviews are not independent external refereeing, formal verification, or novelty certification.
 

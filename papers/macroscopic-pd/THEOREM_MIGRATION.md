@@ -2,7 +2,7 @@
 
 Integration date: 20 October 2026.
 
-The stable catalog ID is `macroscopic-pd`. Its sole active manuscript is now [Spectral Poisson–Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements](spectral-poisson-dirichlet-luce.tex), with [PDF](../../output/pdf/spectral-poisson-dirichlet-luce.pdf). It strictly extends the comparable-rate theorem and reproduces the proof framework needed for its conditional interfaces.
+The stable catalog ID is `macroscopic-pd`. Its sole active manuscript is now [Poisson–Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero](spectral-poisson-dirichlet-luce.tex), with [PDF](../../output/pdf/spectral-poisson-dirichlet-luce.pdf). It strictly extends the comparable-rate theorem and reproduces the proof framework needed for its conditional interfaces.
 
 The predecessor is preserved as [source](../../archive/macroscopic-pd-comparable/poisson-dirichlet-luce.tex), [PDF](../../archive/macroscopic-pd-comparable/poisson-dirichlet-luce.pdf), and [original extraction map](../../archive/macroscopic-pd-comparable/EXTRACTION_MAP.md). Its [extraction](../../audits/macroscopic-pd-extraction.md), [proof audit](../../audits/macroscopic-pd-proof-audit.md), and [repair record](../../audits/macroscopic-pd-repair-record.md) describe that historical version. They do not certify the additional spectral theorems. The [spectral audit](../../audits/spectral-pd-proof-audit.md) records the new proof scope and repairs.
 
@@ -10,7 +10,7 @@ The predecessor is preserved as [source](../../archive/macroscopic-pd-comparable
 
 | Comparable-rate label | Active spectral label | Meaning of the migration |
 | --- | --- | --- |
-| `thm:macroscopic-pd` | `thm:main-spectral` and `cor:comparable` | Theorem 1.1 gives the full spectral criterion; Corollary 8.1 recovers every comparable-rate array, including arrays without an empirical-law limit. |
+| `thm:macroscopic-pd` | `thm:main-spectral` and `cor:comparable` | Theorem 1.1 gives the no-atom-at-zero criterion; Corollary 8.1 recovers every comparable-rate array, including arrays without an empirical-law limit. |
 | `lem:pd-kernel-contraction` | `lem:channel-domination` and `cor:comparable` | Channel factorization controls arbitrary label–rate couplings; the comparable-support common component verifies the channel gap in the old regime. |
 | `lem:pd-slab-law` | `lem:slab-law` | Slab convergence and compression transfer the channel gap to the finite stochastic matrix. |
 | `lem:pd-residual-factorization` | `lem:residual-factorization` | The exact conditional residual permanental factorization is retained. |
@@ -27,7 +27,7 @@ The predecessor is preserved as [source](../../archive/macroscopic-pd-comparable
 | `eq:pd-deletion-joint` | `eq:deletion-joint` | The bad-deletion probability is a joint-event bound, not conditioning on an exact cycle length. |
 | `lem:pd-cdf-test` | `lem:cdf-test` | Conditional CDF testing is retained. |
 | `prop:pd-residual-uniforms` | `prop:residual-uniforms` | Finite-dimensional independent residual fractions use the repaired cutoff budget. |
-| `cor:pd-power-sums` | `cor:power-sums` | Power-sum convergence holds under the spectral criterion. |
+| `cor:pd-power-sums` | `cor:power-sums` | Power-sum convergence holds under the no-atom-at-zero criterion. |
 
 ## Downstream use
 
@@ -39,4 +39,4 @@ The predecessor is preserved as [source](../../archive/macroscopic-pd-comparable
 
 The proved promotions are `thm:dyadic-doubling` (Theorem 9.1) and `thm:slow-boundary` (Theorem 9.2). The latter establishes channel norm one for slowly varying lower tails; it does not establish failure of PD(1).
 
-The remaining labels are `q:sharpness` (Question 9.3, gap necessity), `q:log-linear-growth` (Question 9.5), `conj:multiscale` (Conjecture 9.6), `q:quantitative` (Question 9.7), and `q:exact-gap` (Question 9.8). These are not promoted by this integration.
+The 1 December revision retains `q:sharpness` as Corollary 9.3, resolving both questions in the first version. Its marginal stability modulus is uniform in the marked arrangement and the finite partition. Under a strict channel gap the original linear root and deletion interfaces still hold. The remaining questions are `q:log-linear-growth` (Question 9.5), `conj:multiscale` (Conjecture 9.6), `q:quantitative` (Question 9.7), and `q:exact-gap` (Question 9.8). These are not promoted by this integration.

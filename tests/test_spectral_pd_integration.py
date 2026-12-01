@@ -56,14 +56,13 @@ class SpectralPDIntegrationTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
         self.assertTrue(all(not d["source"].startswith(PREDECESSOR) for d in self.documents))
 
-    def test_full_spectral_criterion_and_subsequence_extension(self):
+    def test_gap_free_criterion_and_subsequence_extension(self):
         kind, theorem = declaration(self.text, "thm:main-spectral")
         self.assertEqual(kind, "theorem")
         theorem = " ".join(theorem.split())
         for fragment in (
             r"\nu_n\Rightarrow\nu",
             r"\nu(\{0\})=0",
-            r"q(\nu)<1",
             r"\Rightarrow \GEM(1)",
             r"\Rightarrow \PD(1)",
             r"\ell^1",
@@ -75,11 +74,16 @@ class SpectralPDIntegrationTests(unittest.TestCase):
         self.assertEqual(declaration(self.text, "cor:subsequential-spectral")[0], "corollary")
         self.assertEqual(declaration(self.text, "cor:comparable")[0], "corollary")
 
-    def test_proved_boundary_results_and_remaining_question(self):
+    def test_proved_boundary_results_and_gap_resolution(self):
         for label in ("thm:rv-gap", "thm:dyadic-doubling", "thm:slow-boundary"):
             with self.subTest(label=label):
                 self.assertEqual(declaration(self.text, label)[0], "theorem")
-        self.assertEqual(declaration(self.text, "q:sharpness")[0], "question")
+        self.assertEqual(declaration(self.text, "q:sharpness")[0], "corollary")
+        self.assertEqual(declaration(self.text, "lem:bounded-stability")[0], "lemma")
+        for label in ("thm:main-spectral", "cor:subsequential-spectral", "cor:random-environment"):
+            self.assertNotIn(r"q(\nu)<1", declaration(self.text, label)[1])
+        for label in ("q:log-linear-growth", "q:quantitative", "q:exact-gap"):
+            self.assertEqual(declaration(self.text, label)[0], "question")
 
     def test_conditional_interfaces_and_internal_reference_closure(self):
         labels = re.findall(r"\\label\{([^}]+)\}", self.text)
