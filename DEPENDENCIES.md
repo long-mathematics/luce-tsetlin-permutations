@@ -64,6 +64,8 @@ The count-only functional branch uses switching/free-depth endpoint control, Cam
 
 The joint logarithmic-order coordinate additionally imports the scalar paper's product--LCM comparison. The total-count mean estimate comes from the exact mean-switch identity rather than from total-variation moment transfer.
 
+The complete functional proof was reviewed on 1 December. Its new uniform exact-mean corollary uses the absolute intermediate mean error, omitted-range expectation bounds, and monotone product–LCM discrepancy. The random-environment extension uses fixed-ratio uniformity and tightness; the empirical bridge uses continuous mapping. Neither adds an active dependency. The mod-Poisson companion and classical DeLaurentis–Pittel theorem are context citations, not imported premises. The switching source is pinned to d7ebdd8 and scalar source to 56c86ff.
+
 ### `total-cycle-edgeworth` → `mesoscopic-switching`, `erdos-turan-order`, `sharp-order-edgeworth`, `mod-poisson`
 
 The precise active inputs are:

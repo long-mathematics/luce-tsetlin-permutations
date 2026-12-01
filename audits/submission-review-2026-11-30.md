@@ -57,6 +57,16 @@ Two consequences are now explicit. Evaluating the weighted differential equation
 
 The introduction identifies the actual permutation-order question in CDK, and limits its resolution to the comparable class. The obsolete monolithic source described as “under referee revision” is removed. The switching dependency now cites its exact reviewed source at `d7ebdd8` and drops the author's internal “Conjecture 13.1” numbering. The quantitative supplement is pinned but remains a separate review target. The eleven retained references were checked against primary publications, publisher/author records, and pinned sources; current Luce/Tsetlin/arithmetic-order searches did not identify another direct overlap. That search is not a priority certification. The 57 repository tests and all 16 deterministic/frozen-document checks pass. All 16 revised scalar-order pages were visually inspected, with enlarged inspection of the new corollaries. The existing exhaustive switching-identity and residual-set checks also pass; they supplement the asymptotic proof.
 
+### Functional count/order limits
+
+The entire active proof, including the abstract transfer appendix, was read on 1 December. The review checked unweighted dyadic intensity summation, the strict good-split cutoff, exceptional-source Hölder control, the Campbell identity for all bounded configuration tests, the dimension-free first-difference Stein factor, the independent-Poisson martingale covariance and Lindeberg conditions, harmonic-measure convergence for bounded Riemann-integrable weights, uniform omitted-range restoration, direct mean control, and monotone product–LCM transfer. No fatal gap was identified. The process-transfer citation now points to the approximation with matching means a(n,r), rather than its subsequently simplified 1/r version.
+
+Three consequences were made explicit: uniform exact-mean centering of both paths; conditional process convergence in probability for independent random rates with tight ratios, including conditional-mean centering; and the empirical logarithmic cycle-length Brownian bridge, independent of the limiting endpoint count. The random-rate result does not assert unconditional moment asymptotics. The mean proof uses the absolute switch error, not unbounded-statistic transfer from TV.
+
+All fourteen bibliography entries were checked against primary publisher records or exact repository versions. DeLaurentis–Pittel (1985) is added for the classical uniform-permutation Brownian process, empirical bridge, and functional route to Erdős–Turán; those phenomena are not presented as new. The extension is to arbitrary comparable Luce arrays through marked switching and a growing-vector total-variation theorem. The actual Chatterjee–Diaconis–Kim cycle/order questions are highlighted with this restricted scope. Stale companion titles and unspecified versions are replaced by pinned sources. The analytic companion's established profile constants and cumulant conclusions are acknowledged as separate results, with no dependency cycle.
+
+**Validation:** all 57 repository tests and all 16 deterministic document/frozen-archive checks pass. All 22 revised pages were visually inspected, including enlarged inspection of the new random-environment and bridge corollaries. Every pinned source link resolves at its cited commit. This review is internal and AI-assisted, not independent external refereeing or formal verification.
+
 ### Boundary laws
 
 All statements and proofs in the short standalone manuscript were read. The exponential identity, implantation, exact boundary identities, dominated-convergence limit, leakage partition, and logarithmic series test are valid under their stated hypotheses. The six historical clarifications were applied with recoverable archival markers. Infinite-product positivity and the integral test are proved directly; Borel–Cantelli and Tonelli now have specific textbook section references.
@@ -86,7 +96,7 @@ The checked records distinguish manuscript dates, Git author/committer dates, an
 
 | Our manuscript | Common conclusions | Distinct scope or method to evaluate for release |
 | --- | --- | --- |
-| Regular-profile cycles | Fixed-point and joint short-cycle Poisson limits; their Theorems 1.3–1.4 include our bounded continuous-profile class | Integrated lattice saddles and global gap envelopes; spectral trace bounds; sparse-entry, overlap, and spatial Poisson laws |
+| Regular-profile cycles | Fixed-point and joint short-cycle Poisson limits; their Theorems 1.3–1.4 include our bounded continuous-profile class | Submitted: hexagon:2612.00051v1, under review |
 | Sukhatme fixed points | Leading mean and law of large numbers; their Corollary 1.9 also gives a joint cycle CLT | Direct anisotropic saddle method and Poisson limits on bounded windows of `log(a/b_n)`, distinct from Gaussian counts on `log(a)/log(n)` intervals |
 | Endpoint-regular universality | Leading right-power fixed-point means | Globally monotone uniformly regularly varying triangular arrays, slowly varying factors, displacement, tangent measure and microscopic permutation; no claim to cover their left poles |
 | Global endpoint Poisson | Fixed-point Gaussian behavior on the common right-power class | Quantitative total variation to a Poisson law with the exact mean, via an approximate-Palm rank transposition; broader regular variation, but no replacement of exact centering by a leading logarithm without another estimate |
@@ -125,21 +135,21 @@ Hexagon's [official policy](https://hexagonmath.org/about) explicitly permits po
 
 | Manuscript | This review's current coverage | Submission |
 | --- | --- | --- |
-| Mesoscopic switching | Full proof pass; separated-scale extension added | Submitted: hexagon:2612.00049v1, processing |
-| Erdős–Turán order | Dependency map and bibliography inventory; full proof pass pending | Hold |
+| Mesoscopic switching | Full proof pass; separated-scale extension added | Submitted: hexagon:2612.00049v1, under review |
+| Erdős–Turán order | Full proof and references checked; exact-mean/L1 and random-rate consequences added | Candidate; PDF and checks passed |
 | Sharp order Edgeworth | Imported-interface inspection only; arithmetic proof pending | Hold |
-| Functional Erdős–Turán | Dependency map inspected; proof pass pending | Hold |
-| Total-cycle Edgeworth | Full proof and actual imported modules checked; log-free strengthening added | Candidate; not submitted |
-| Mod-Poisson | Full proof and both microscopic/macroscopic inputs checked | Candidate; references checked |
-| Independence/peeling | Full proof and actual input interfaces checked; complex PD cutoff domain enlarged | Candidate; proof, references and revised PDF checked |
+| Functional Erdős–Turán | Full proof and references checked; uniform exact means, random environments, and empirical bridge added | Candidate; PDF and checks passed |
+| Total-cycle Edgeworth | Full proof and actual imported modules checked; log-free strengthening added | Submitted: hexagon:2612.00054v1, under review |
+| Mod-Poisson | Full proof and both microscopic/macroscopic inputs checked | Submitted: hexagon:2612.00053v1, under review |
+| Independence/peeling | Full proof and actual input interfaces checked; complex PD cutoff domain enlarged | Submitted: hexagon:2612.00055v1, under review |
 | Boundary laws | Full proof pass; repairs, attribution, and two counterexamples added | Hold for final prior-work assessment |
 | Bottom-window universality | Dependency map and bibliography inventory; full proof pass pending | Hold |
 | Sukhatme fixed points | Historical audit read; external overlap discovered; proof pass pending | Hold |
 | Endpoint-regular universality | Hypotheses/preliminaries inspected; full proof and overlap comparison pending | Hold |
 | Global endpoint Poisson | Dependency map inspected; full proof and overlap comparison pending | Hold |
 | Endpoint short cycles | Dependency map inspected; full proof and overlap comparison pending | Hold |
-| Regular-profile cycles | Full proof pass; explicit trace bound and spatial sparse-entry law added; overlap compared | Candidate; not submitted |
-| Spectral PD/GEM | Full proof, references and revised PDF checked | Candidate; not submitted |
+| Regular-profile cycles | Full proof pass; explicit trace bound and spatial sparse-entry law added; overlap compared | Submitted: hexagon:2612.00051v1, under review |
+| Spectral PD/GEM | Full proof, references and revised PDF checked | Submitted: hexagon:2612.00052v1, under review |
 | Stratified Hammersley/LIS | Current literature comparison and attribution revised; full proof pass pending | Hold |
 
 ## Reproducibility and submission record
