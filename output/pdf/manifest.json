@@ -20,9 +20,9 @@
     {
       "id": "sharp-order-edgeworth",
       "source": "papers/sharp-order-edgeworth/luce-edgeworth.tex",
-      "source_sha256": "f3337332418c9255e711f5db0caefc29c0de6f2591f65cea2e477de979845719",
+      "source_sha256": "85c5d7be0ade9109264c43306ac778546b7ebd918d89333cd7b12bb8355a087a",
       "pdf": "output/pdf/luce-edgeworth.pdf",
-      "pdf_sha256": "cb557ce7cc8daa12739887ead9d161e2c3e1fe5abbe6de7d1c7a980fd6d4d610",
+      "pdf_sha256": "385251e56622f1e4af114bc561d76c9a405119556d7af33767151258a5fb4e4d",
       "pages": 39
     },
     {
@@ -124,9 +124,9 @@
     {
       "id": "stratified-hammersley-lis",
       "source": "papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex",
-      "source_sha256": "1f731ead6cf1f38821a05cae358b4542e12dc84e8eece1afb3322fc3f97a9141",
+      "source_sha256": "e1e50076d53b74c66fc500f9c7257b0993e68fb712d5784e03e39e678d094e6f",
       "pdf": "output/pdf/stratified-hammersley-laws-luce.pdf",
-      "pdf_sha256": "05ab122d14816ee7a901a978dc20fc470c03dcc738306866ed53a2077ab16d57",
+      "pdf_sha256": "c7cdca7e6e68e563fd3c34def67c929f025a885c3827b282349d23889696580c",
       "pages": 33
     }
   ]

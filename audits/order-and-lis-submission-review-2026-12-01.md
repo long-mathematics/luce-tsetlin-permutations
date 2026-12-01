@@ -4,7 +4,7 @@ Both manuscripts below are suitable for submission in their revised forms. This 
 
 ## Sharp Erdős–Turán and Edgeworth laws
 
-Theorem 1.9 now gives a uniform first-order expansion with error of order $L^{-3/5}(\log L)^{1/5}$, where $L=\log n$. Corollary 1.10 identifies the exact leading constant in Kolmogorov distance. Both results use the exact mean of the array and assume its rate ratio is bounded by a fixed $\kappa$. This quantifies the [published scalar CLT](https://hexagonmath.org/abs/2612.00066v1). It also supplies standalone proofs of the switching interfaces used by two other papers. [Source](../papers/sharp-order-edgeworth/luce-edgeworth.tex) · [39-page PDF](../output/pdf/luce-edgeworth.pdf).
+Theorem 1.9 now gives a uniform first-order expansion with error of order $L^{-3/5}(\log L)^{1/5}$, where $L=\log n$. Corollary 1.10 identifies the exact leading constant in Kolmogorov distance. Both results use the exact mean of the array and assume its rate ratio is bounded by a fixed $\kappa$. This quantifies the [published scalar CLT](https://hexagonmath.org/abs/2612.00066v1). Together these give a quantitative partial answer to the order-distribution question on p. 140 of Chatterjee–Diaconis–Kim for comparable-rate arrays. It also supplies standalone proofs of the switching interfaces used by two other papers. [Source](../papers/sharp-order-edgeworth/luce-edgeworth.tex) · [39-page PDF](../output/pdf/luce-edgeworth.pdf).
 
 | Location | Check and conclusion |
 | --- | --- |
@@ -19,7 +19,7 @@ The 1967 Erdős–Turán theorem establishes the uniform-permutation Gaussian li
 
 ## Stratified Hammersley laws and the Diaconis LIS questions
 
-This manuscript gives a **partial, first-order answer** to the LIS distribution question raised in the introduction of Chatterjee–Diaconis–Kim and in §5.3 of Borga–Chatterjee–Diaconis. It identifies deterministic limits, with concentration, on specified profile classes. The fluctuation distribution for the stated nonuniform profiles remains open. Inverting the ranking convention preserves LIS. [Source](../papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex) · [33-page PDF](../output/pdf/stratified-hammersley-laws-luce.pdf) · [Chatterjee–Diaconis–Kim](https://doi.org/10.1016/j.jalgebra.2023.08.009) · [Borga–Chatterjee–Diaconis](https://arxiv.org/abs/2509.07729v3).
+This manuscript gives a **partial, first-order answer** to the LIS distribution question on p. 140 of Chatterjee–Diaconis–Kim and in §5.3 of Borga–Chatterjee–Diaconis. It identifies deterministic limits, with concentration, on specified profile classes. The fluctuation distribution for the stated nonuniform profiles remains open. Inverting the ranking convention preserves LIS. [Source](../papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex) · [33-page PDF](../output/pdf/stratified-hammersley-laws-luce.pdf) · [Chatterjee–Diaconis–Kim](https://doi.org/10.1016/j.jalgebra.2023.08.009) · [Borga–Chatterjee–Diaconis](https://arxiv.org/abs/2509.07729v3).
 
 | Location | Check and conclusion |
 | --- | --- |
