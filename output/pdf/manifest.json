@@ -44,17 +44,17 @@
     {
       "id": "mod-poisson",
       "source": "papers/mod-poisson/luce_mod_poisson.tex",
-      "source_sha256": "58d63a92d100def987237d3d61e6a0d9accd8ea7a9087d0af20866b32a06164e",
+      "source_sha256": "e529ebf69ce2244a2d5b13ec35bc52a5bd962e758dd829fd1f0ea3abf87bb7b9",
       "pdf": "output/pdf/luce-mod-poisson.pdf",
-      "pdf_sha256": "3574b9dbe4c4cbc25c5d1f89c885226dc5f8368954f0fdf56a04c0391ef9d21b",
+      "pdf_sha256": "8ba54bf4c6b6a59781368ab1667fe2a6db460adcfe94941428ad3201fdc5005a",
       "pages": 21
     },
     {
       "id": "independence-peeling",
       "source": "papers/independence-peeling/luce_independence_peeling.tex",
-      "source_sha256": "029f762121c09f8033f5df333c9361ccc12153716a854465e97e3613b201a0c5",
+      "source_sha256": "2c3bed1341374d6fa57a7f7deb7c62ad5beaf0e65e35588dbd0a50d5d9e764dc",
       "pdf": "output/pdf/luce-independence-peeling.pdf",
-      "pdf_sha256": "27bb0f5393ca3429876ec0a3d1771dbaee35b3bd235b0e10b6fb0876c2ada90a",
+      "pdf_sha256": "f39be706ac36841a4c589a6c03eccf58f6ce766de12dde28157deef041c7cae7",
       "pages": 18
     },
     {

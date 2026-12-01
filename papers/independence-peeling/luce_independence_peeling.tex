@@ -963,7 +963,7 @@ length is $O((\log n)^3/n)$; hence all nonreset terms in
 Lemma~\ref{lem:finite-intensity}, are bounded by
 $n^{-c_1}(\log n)^{C_1}$ for some $c_1>0$.
 For the upper annulus, its largest relative length is $O(x^{-A})$.
-The terms $dh,d\rho,\rho,\delta,\delta^{1/2}L_\delta$ are bounded by
+The terms $dh,d\omega,\omega,\delta,\delta^{1/2}L_\delta$ are bounded by
 \[
  C_{\varkappa,A,D}(1+\log x)^C x^{-a_0 A}
 \]
@@ -1090,11 +1090,27 @@ $N_\eps=\#\{j:P_j>\eps\}$.
 This appendix is independent of the Luce conditioning and switching
 arguments.  Its error is a function of the cutoff in the limiting
 partition, not of the finite permutation size.
+The relation between Poisson--Dirichlet partitions and scale-invariant
+Poisson processes is classical; see Arratia--Barbour--Tavar\'e
+\cite{ArratiaBarbourTavare1999} for conditioning representations and
+total-variation comparisons.  Here we use a cutoff recurrence to obtain
+the following complex transform estimate.
 
 \begin{theorem}[Analytic cutoff law for $\PD(1)$]\label{thm:PD-analytic}
 Let $\mathbf P\sim\PD(1)$ and
 $N_\varepsilon=\#\{j:P_j>\varepsilon\}$.
-For every $0<\varrho<1/2$, uniformly for complex $|w|\le\varrho$,
+Put
+\[
+ \Omega=\{w\in\mathbb C:|w|-\Re w<1\}.
+\]
+For every compact $K\subset\Omega$, set
+$a_K=\max_{w\in K}(|w|-\Re w)<1$.  Uniformly for $w\in K$,
+\begin{equation}\label{eq:PD-analytic-domain}
+ \varepsilon^w\E(1+w)^{N_\varepsilon}
+ =\frac{e^{-\gamma w}}{\Gamma(1+w)}
+   +O_K(\varepsilon^{1-a_K}).
+\end{equation}
+In particular, for every $0<\varrho<1/2$, uniformly for $|w|\le\varrho$,
 \begin{equation}\label{eq:PD-analytic}
  \varepsilon^w\E(1+w)^{N_\varepsilon}
  =\frac{e^{-\gamma w}}{\Gamma(1+w)}
@@ -1103,6 +1119,9 @@ For every $0<\varrho<1/2$, uniformly for complex $|w|\le\varrho$,
 \end{equation}
 Here $\varepsilon^w=\exp(w\log\varepsilon)$ uses the real logarithm,
 and $\gamma$ is Euler's constant.
+The domain $\Omega$ contains the whole nonnegative real axis; on every
+bounded interval of that axis the error in
+\eqref{eq:PD-analytic-domain} is $O(\varepsilon)$.
 \end{theorem}
 
 \begin{lemma}[Factorial moment measures of $\PD(1)$]
@@ -1162,18 +1181,19 @@ Thus for all $t\ge0$,
 almost everywhere.
 
 For $t\ge\log2$, set $d(t)=-\log(1-e^{-t})\le2e^{-t}$.  Then
-$\log(e^t-1)=t-d(t)$.  By
+$\log(e^t-1)=t-d(t)$.  For a compact $K\subset\Omega$, let
+$M_K=\max_{w\in K}|w|$.  By
 \eqref{eq:PD-cutoff-recurrence}--\eqref{eq:PD-derivative-bound},
 \begin{align}
  \partial_t\Psi(t,w)
  &=we^{-wt}\{\Phi(t-d(t),w)-\Phi(t,w)\},\notag\\
  |\partial_t\Psi(t,w)|
  &\le |w|^2d(t)e^{(|w|-\Re w)t}
- \le2\varrho^2e^{-(1-2\varrho)t},\qquad |w|\le\varrho<1/2.
+ \le2M_K^2e^{-(1-a_K)t},\qquad w\in K.
  \label{eq:PD-integrable-derivative}
 \end{align}
 This integrable bound proves locally uniform convergence of
-$\Psi(t,\cdot)$ on $|w|<1/2$, with error $O_\varrho(e^{-(1-2\varrho)t})$.
+$\Psi(t,\cdot)$ on $\Omega$, with error $O_K(e^{-(1-a_K)t})$.
 The limiting function is analytic.
 
 It remains to identify that function.  For real $w>0$, let
@@ -1193,8 +1213,11 @@ see \cite[Theorem~1.1]{CaravennaSunZygouras2019}.
 There is no atom at one, and integration gives
 $e^{-\gamma w}/\Gamma(1+w)$ for the limit of
 \eqref{eq:PD-dickman-probability}.
-The identity theorem identifies the analytic limit on $|w|<1/2$.
-Integrating \eqref{eq:PD-integrable-derivative} proves the stated rate.
+The domain $\Omega$ is connected (in coordinates $w=x+iy$, it is
+$x>(y^2-1)/2$), so the identity theorem identifies the analytic limit
+throughout $\Omega$.  Integrating \eqref{eq:PD-integrable-derivative}
+proves \eqref{eq:PD-analytic-domain}; on $|w|\le\varrho$ use
+$a_K\le2\varrho$ to recover \eqref{eq:PD-analytic}.
 \end{proof}
 
 \begin{proposition}[Small-threshold PD cumulants]\label{prop:PD-cumulants}
@@ -1245,6 +1268,12 @@ which proves the final bound.
 \small\raggedright
 \setlength{\itemsep}{3pt}
 
+\bibitem{ArratiaBarbourTavare1999}
+R.~Arratia, A.~D.~Barbour, and S.~Tavar\'e,
+The Poisson--Dirichlet distribution and the scale-invariant Poisson process,
+\emph{Combinatorics, Probability and Computing} \textbf{8} (1999), 407--416.
+\url{https://doi.org/10.1017/S0963548399003910}.
+
 \bibitem{BarbourHolstJanson1992}
 A.~D.~Barbour, L.~Holst, and S.~Janson,
 \emph{Poisson Approximation},
@@ -1272,30 +1301,30 @@ Enumerative theory for the Tsetlin library,
 \Needspace{5\baselineskip}
 \bibitem{LongMesoscopic2026}
 C.~D.~Long,
-\emph{Mesoscopic cycles of comparable-rate Luce permutations: a switching proof of Conjecture 13.1},
+\emph{Mesoscopic cycles of comparable-rate Luce permutations},
 research manuscript, 2026.
 Repository \texttt{long-mathematics/luce-tsetlin-permutations},
-revision \texttt{38f195dc5b30}.
+revision \texttt{89b1a7c2582ef}.
 \path{papers/mesoscopic-switching/mesoscopic-luce-cycles.tex}.
-\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/38f195dc5b30812ebbf084764016e857a68b9a1c/papers/mesoscopic-switching/mesoscopic-luce-cycles.tex}{Pinned source}.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/89b1a7c2582ef99a36fef245dc61c4ce63b7e01b/papers/mesoscopic-switching/mesoscopic-luce-cycles.tex}{Pinned source}.
 
 \bibitem{LongMicroscopic2026}
 C.~D.~Long,
 \emph{Microscopic cycles and sparse entries for regular Luce profiles},
 research manuscript, 2026.
 Repository \texttt{long-mathematics/luce-tsetlin-permutations},
-revision \texttt{38f195dc5b30}.
+revision \texttt{89b1a7c2582ef}.
 \path{papers/regular-profile-cycles/regular-profile-cycles.tex}.
-\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/38f195dc5b30812ebbf084764016e857a68b9a1c/papers/regular-profile-cycles/regular-profile-cycles.tex}{Pinned source}.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/89b1a7c2582ef99a36fef245dc61c4ce63b7e01b/papers/regular-profile-cycles/regular-profile-cycles.tex}{Pinned source}.
 
 \bibitem{LongOrderEdgeworth2026}
 C.~D.~Long,
 \emph{A sharp Berry--Esseen theorem and first Edgeworth expansion for the Erd\H{o}s--Tur\'an law of comparable-rate Luce permutations},
 research manuscript, 2026.
 Repository \texttt{long-mathematics/luce-tsetlin-permutations},
-revision \texttt{38f195dc5b30}.
+revision \texttt{89b1a7c2582ef}.
 \path{papers/sharp-order-edgeworth/luce-edgeworth.tex}.
-\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/38f195dc5b30812ebbf084764016e857a68b9a1c/papers/sharp-order-edgeworth/luce-edgeworth.tex}{Pinned source}.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/89b1a7c2582ef99a36fef245dc61c4ce63b7e01b/papers/sharp-order-edgeworth/luce-edgeworth.tex}{Pinned source}.
 
 \bibitem{LongPD2026}
 C.~D.~Long,
@@ -1304,25 +1333,25 @@ under arbitrary rate arrangements},
 research manuscript, 20 October 2026.
 Repository \texttt{long-mathematics/luce-tsetlin-permutations},
 \path{papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex}.
-\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/81462993a7400f972a3d75583d447fbeccf1e7b3/papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex}{Pinned repository source}.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/89b1a7c2582ef99a36fef245dc61c4ce63b7e01b/papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex}{Pinned repository source}.
 
 \bibitem{LongTotalCycles2026}
 C.~D.~Long,
 \emph{Poisson approximation and lattice Edgeworth expansions for total Luce cycles},
 research manuscript, 2026.
 Repository \texttt{long-mathematics/luce-tsetlin-permutations},
-revision \texttt{38f195dc5b30}.
+revision \texttt{89b1a7c2582ef}.
 \path{papers/total-cycle-edgeworth/total-cycle-edgeworth.tex}.
-\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/38f195dc5b30812ebbf084764016e857a68b9a1c/papers/total-cycle-edgeworth/total-cycle-edgeworth.tex}{Pinned source}.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/89b1a7c2582ef99a36fef245dc61c4ce63b7e01b/papers/total-cycle-edgeworth/total-cycle-edgeworth.tex}{Pinned source}.
 
 \bibitem{LongModPoisson2026}
 C.~D.~Long,
 \emph{An exact uniform component and analytic mod-Poisson convergence for Luce permutations},
 research manuscript, 2026.
 Repository \texttt{long-mathematics/luce-tsetlin-permutations},
-revision \texttt{38f195dc5b30}.
+revision \texttt{89b1a7c2582ef}.
 \path{papers/mod-poisson/luce_mod_poisson.tex}.
-\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/38f195dc5b30812ebbf084764016e857a68b9a1c/papers/mod-poisson/luce_mod_poisson.tex}{Pinned source}.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/89b1a7c2582ef99a36fef245dc61c4ce63b7e01b/papers/mod-poisson/luce_mod_poisson.tex}{Pinned source}.
 
 \bibitem{Luce1959}
 R.~D.~Luce, \emph{Individual Choice Behavior: A Theoretical Analysis},
