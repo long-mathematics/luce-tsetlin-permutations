@@ -108,17 +108,17 @@
     {
       "id": "regular-profile-cycles",
       "source": "papers/regular-profile-cycles/regular-profile-cycles.tex",
-      "source_sha256": "887354f2eb27da88ca29f67f37a132c28cc7f9ad803f79e57b2b6e52daa8403e",
+      "source_sha256": "52f02f51519002580b98f8f21d76b1ee8d80678b7c60b8b67d79b09ecf0babd7",
       "pdf": "output/pdf/regular-profile-cycles.pdf",
-      "pdf_sha256": "e6e2fd75d2da6a6def0444eb75f0dcf8baee68cc7a32840f3f2c19a0eaf74ace",
+      "pdf_sha256": "9384f2decfbac0184b680692b35c18abaf73912d943193b878f69a77c9955424",
       "pages": 30
     },
     {
       "id": "macroscopic-pd",
       "source": "papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex",
-      "source_sha256": "06e4c2487c6b5af6ed89b55a58637ff87adf80a583e418dae2a07ab2b5170c49",
+      "source_sha256": "7123231effc7721dac9240f240b88a0fdbfaace7d2450808ade5a072fdc5d1ae",
       "pdf": "output/pdf/spectral-poisson-dirichlet-luce.pdf",
-      "pdf_sha256": "1201e63b6dbf4d628a2c1abfc40ca5be3835971e6b83146da7f3e926308e840f",
+      "pdf_sha256": "828aa469a32bcc91cca39cf5731b65333ef84542c62fd1234fff4a7ee53bff84",
       "pages": 26
     },
     {

@@ -836,7 +836,7 @@ $O(v_m^{1/4})$.  Summing the drift and writing $u=s_r/m$ yields
  \qquad
  \eta_m=O(v_m^{1/4}+v_m).
 \]
-Choose $\beta_0$ so that $C\beta_0\le1/2$.  The elementary bound
+Choose $\beta_0\le\log 2$ so that $C\beta_0\le1/2$.  The elementary bound
 \[
  \sup_{0\le u\le1}|u^{1+a}-u|\le C|a|,
  \qquad |a|\le1/2,
@@ -848,8 +848,10 @@ then gives
 \]
 uniformly before the stopping time.
 
-If $s_\tau<a_m$, the upper power bound forces $N_\tau/m_b=o(1)$.  If instead
-$N_\tau<a_m$, the lower power bound forces $s_\tau/m=o(1)$.  Both normalized
+If $s_\tau<a_m$, then $s_{\tau-1}<a_m+1$, so the upper power bound
+at $\tau-1$ forces $N_\tau/m_b=o(1)$.  If instead $N_\tau<a_m$,
+then $N_{\tau-1}<a_m+1$, and the lower power bound at $\tau-1$ forces
+$s_\tau/m=o(1)$.  Both normalized
 remaining counts are nonincreasing after $\tau$, so the same estimate holds for
 all later prefixes.  A union bound over the fixed number of categories proves
 \eqref{eq:relative-prefix}.  Deleting or forbidding finitely many targets
@@ -1114,14 +1116,17 @@ $x\in[\zeta,1-\zeta]$ and $|a|\le1/2$,
 \end{lemma}
 
 \begin{proof}
+First suppose $m\ge4/\zeta$, so all factors are uniformly positive.
 Expand the logarithm.  Since $m-j\ge\zeta m$,
 \[
  \sum_{j<s}\log\left(1-\frac c{m-j}\right)
  =-c\sum_{j<s}\frac1{m-j}+O_\zeta(m^{-1}),
 \]
 and the harmonic sum equals
-$\log(m/(m-s))+O_\zeta(m^{-1})$.  The second assertion follows from the
-mean-value theorem in the exponent.
+$\log(m/(m-s))+O_\zeta(m^{-1})$.  For the finitely many smaller $m$, the ratio of the product to
+$(1-s/m)^c$ is bounded uniformly by a constant depending on $\zeta$,
+since $1-s/m\ge\zeta$; enlarging the error constant covers zero factors too.
+The second assertion follows from the mean-value theorem in the exponent.
 \end{proof}
 
 \subsection{A uniform residual fraction}
@@ -2043,7 +2048,7 @@ O. Kallenberg.
 
 \bibitem{Kingman1975}
 J. F. C. Kingman.
-\newblock Random discrete distributions.
+\newblock Random discrete distributions (with discussion).
 \newblock \emph{Journal of the Royal Statistical Society, Series B}
 37 (1975), 1--22.
 \newblock \href{https://doi.org/10.1111/j.2517-6161.1975.tb01024.x}

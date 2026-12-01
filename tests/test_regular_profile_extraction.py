@@ -27,6 +27,11 @@ def active_block(text, start_marker, end_marker):
     return text.split(start_marker + "\n", 1)[1].split(end_marker, 1)[0]
 
 def strip_repairs(text):
+    # Reverse the explicitly recorded 1 December bibliography clarification.
+    text = text.replace(
+        r"See also Petrov \cite[Chapters III and VII]{Petrov1975} for concentration and local-limit background.",
+        r"See Petrov \cite[Chapter VII]{Petrov1975} for both estimates.",
+    )
     return re.sub(
         r"\n% BEGIN AUDIT REPAIR [^\n]+\n.*?% END AUDIT REPAIR [^\n]+\n",
         "",
