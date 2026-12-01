@@ -1,0 +1,23 @@
+{
+  "title": "Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00081v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 08:20:59",
+  "submitted_repository_commit": "d14f3fea7a0afb1b06358078ea14b0395afb942c",
+  "source_files": [
+    "papers/endpoint-regular-universality/endpoint-regular-universality.tex"
+  ],
+  "source_zip_sha256": "5033f892fc0bb9c7cbe5abdf57e6f0c273d933b3b678cbbc15b21ec31c5ce0a1",
+  "review_bundle_sha256": "628fa1c5cd8ccf96cdcf94ea68411aafe7e1463a7fadccbcf20f1e9cff954912",
+  "server_source_tree_sha256": "830f01998cf1a2ffdb51a447ef927e6d60b21cae0faad6418e4b1adfae3eb61d",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00081v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 40
+  }
+}

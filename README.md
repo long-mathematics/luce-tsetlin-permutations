@@ -19,9 +19,9 @@ Manuscript author: **Christopher D. Long**.
 
 These are asymptotic results for specified classes of Luce arrays. The LIS manuscript establishes first-order limits in the stated profile classes; Tracy–Widom fluctuations, finer endpoint universality, and general positive-weight arrays remain outside its scope.
 
-## Submission review in progress
+## Hexagon submissions and publications
 
-The [30 November review](audits/submission-review-2026-11-30.md) records completed checks, remaining audits, and submission decisions separately. All eight reviewed Luce papers submitted on 1 December 2026 are publicly available on Hexagon. The records below retain exact source and bundle hashes. The review compares recent overlapping work and distinguishes common conclusions, independent methods, and documented development chronology.
+The table tracks each submitted version. Published identifiers link to the verified public record. Each receipt identifies the submitted Git commit and records hashes for the source archive, reviewed bundle, and server source tree. The [30 November review](audits/submission-review-2026-11-30.md) records the initial submission decisions, literature comparisons, and development chronology. The [1 December review](audits/remaining-manuscripts-2026-12-01.md) gives the decisions for the remaining manuscripts and identifies the two companion drafts.
 
 | Paper | Hexagon identifier | Status | Source-bound receipt |
 | --- | --- | --- | --- |
@@ -34,6 +34,12 @@ The [30 November review](audits/submission-review-2026-11-30.md) records complet
 | Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations | [2612.00055v1](https://hexagonmath.org/abs/2612.00055v1) | Published | [Receipt](submissions/independence-peeling-2612.00055v1.json) |
 | An Erdős–Turán Law for Comparable-Rate Luce Permutations | [2612.00066v1](https://hexagonmath.org/abs/2612.00066v1) | Published | [Receipt](submissions/erdos-turan-order-2612.00066v1.json) |
 | Functional Erdős–Turán and Total-Cycle Laws for Luce Permutations | [2612.00067v1](https://hexagonmath.org/abs/2612.00067v1) | Published | [Receipt](submissions/functional-erdos-turan-2612.00067v1.json) |
+| Boundary Laws for Luce Rankings | `2612.00078v1` | Under review | [Receipt](submissions/boundary-laws-2612.00078v1.json) |
+| Bottom-Window Universality for Permuton-Sampled Luce Permutations | `2612.00079v1` | Under review | [Receipt](submissions/bottom-window-universality-2612.00079v1.json) |
+| Stratified Hammersley Laws for Luce Permutations | `2612.00080v1` | Under review | [Receipt](submissions/stratified-hammersley-lis-2612.00080v1.json) |
+| Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations | `2612.00081v1` | Under review | [Receipt](submissions/endpoint-regular-universality-2612.00081v1.json) |
+| Poisson Approximation for the Total Number of Fixed Points of Endpoint-Regular Luce Permutations | `2612.00082v1` | Under review | [Receipt](submissions/global-endpoint-poisson-2612.00082v1.json) |
+| Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations | `2612.00083v1` | Under review | [Receipt](submissions/endpoint-short-cycles-2612.00083v1.json) |
 
 ## Current manuscripts
 
