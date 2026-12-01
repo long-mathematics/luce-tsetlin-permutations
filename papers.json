@@ -298,6 +298,16 @@
         "url": "https://hexagonmath.org/abs/2612.00080v1",
         "published_at_utc": "2026-12-01 09:15:42"
       }
+    },
+    {
+      "id": "sukhatme-total-cycles",
+      "title": "The total number of cycles of a Sukhatme permutation",
+      "source": "papers/sukhatme-total-cycles/sukhatme-total-cycles.tex",
+      "pdf": "output/pdf/sukhatme-total-cycles.pdf",
+      "status": "current-research",
+      "dependencies": [
+        "endpoint-short-cycles"
+      ]
     }
   ]
 }

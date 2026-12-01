@@ -128,6 +128,14 @@
       "pdf": "output/pdf/stratified-hammersley-laws-luce.pdf",
       "pdf_sha256": "c7cdca7e6e68e563fd3c34def67c929f025a885c3827b282349d23889696580c",
       "pages": 33
+    },
+    {
+      "id": "sukhatme-total-cycles",
+      "source": "papers/sukhatme-total-cycles/sukhatme-total-cycles.tex",
+      "source_sha256": "1a6aacdb12412d76babc48c25a3ae16cc6b1bd7e0d53a29e77dd46df9ffc51fd",
+      "pdf": "output/pdf/sukhatme-total-cycles.pdf",
+      "pdf_sha256": "5cea1b2abbbd1764429819c9d643d6a0401fd957ca78cff11df06f6a9ab1e226",
+      "pages": 12
     }
   ]
 }

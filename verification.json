@@ -33,6 +33,15 @@
         "--output",
         ".build/verification/independence_peeling.json"
       ]
+    },
+    {
+      "script": "scripts/review/check_sukhatme_total.py",
+      "args": [
+        "--reps",
+        "0",
+        "--output",
+        ".build/verification/sukhatme-total-cycles.txt"
+      ]
     }
   ]
 }
