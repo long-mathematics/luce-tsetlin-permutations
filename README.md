@@ -47,9 +47,9 @@ The [30 November review](audits/submission-review-2026-11-30.md) records complet
 - **Boundary Laws for Luce Rankings** — [PDF](output/pdf/boundary-laws.pdf) · [Source](papers/boundary-laws/boundary-laws.tex) · *audited current-research manuscript*
 - **Bottom-Window Universality for Permuton-Sampled Luce Permutations** — [PDF](output/pdf/bottom_window_luce.pdf) · [Source](papers/bottom-window-universality/bottom_window_luce.tex) · *current-research; internally audited*
 - **Sukhatme Fixed Points and the Terminal Poisson Process** — [PDF](output/pdf/sukhatme-fixed-points.pdf) · [Source](papers/sukhatme-fixed-points/sukhatme-fixed-points.tex) · *audited specialization; standalone deposit held*
-- **Endpoint-Regular Fixed-Point Universality** — [PDF](output/pdf/endpoint-regular-universality.pdf) · [Source](papers/endpoint-regular-universality/endpoint-regular-universality.tex) · *internally audited and strengthened*
-- **Global Endpoint Poisson Approximation** — [PDF](output/pdf/global-endpoint-poisson.pdf) · [Source](papers/global-endpoint-poisson/global-endpoint-poisson.tex) · *internally audited and strengthened*
-- **Endpoint Short Cycles** — [PDF](output/pdf/endpoint-short-cycles.pdf) · [Source](papers/endpoint-short-cycles/endpoint-short-cycles.tex) · *internally audited and strengthened*
+- **Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations** — [PDF](output/pdf/endpoint-regular-universality.pdf) · [Source](papers/endpoint-regular-universality/endpoint-regular-universality.tex) · *internally audited and strengthened*
+- **Poisson Approximation for the Total Number of Fixed Points of Endpoint-Regular Luce Permutations** — [PDF](output/pdf/global-endpoint-poisson.pdf) · [Source](papers/global-endpoint-poisson/global-endpoint-poisson.tex) · *internally audited and strengthened*
+- **Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations** — [PDF](output/pdf/endpoint-short-cycles.pdf) · [Source](papers/endpoint-short-cycles/endpoint-short-cycles.tex) · *internally audited and strengthened*
 - **Microscopic Cycles and Sparse Entries for Regular Luce Profiles** — [PDF](output/pdf/regular-profile-cycles.pdf) · [Source](papers/regular-profile-cycles/regular-profile-cycles.tex) · *audited current manuscript*
 - **Poisson–Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero** — [PDF](output/pdf/spectral-poisson-dirichlet-luce.pdf) · [Source](papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex) · *audited current manuscript*
 
@@ -225,7 +225,7 @@ For the singular decreasing-rate profile, this paper proves logarithmic fixed-po
 
 Direct proof for linear rates. All main conclusions specialize from the endpoint-regular manuscript. Hold as a repository companion. [Audit and version comparison](audits/endpoint-family-2026-12-01.md).
 
-### Endpoint-regular fixed-point universality
+### Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations
 
 [PDF](output/pdf/endpoint-regular-universality.pdf) · [LaTeX](papers/endpoint-regular-universality/endpoint-regular-universality.tex)
 
@@ -233,7 +233,7 @@ For uniformly endpoint-regularly varying terminal arrays, the paper proves a log
 
 Local Poisson fixed points, displacement, tangent measure and almost-sure stabilization of direct and inverse microscopic ranks under common exponential clocks. [Audit and version comparison](audits/endpoint-family-2026-12-01.md).
 
-### Global endpoint Poisson approximation
+### Poisson Approximation for the Total Number of Fixed Points of Endpoint-Regular Luce Permutations
 
 [PDF](output/pdf/global-endpoint-poisson.pdf) · [LaTeX](papers/global-endpoint-poisson/global-endpoint-poisson.tex)
 
@@ -241,7 +241,7 @@ This paper strengthens the endpoint fixed-point theory to a global total-variati
 
 Quantitative approximation of the divergent fixed-point count by a Poisson law with exact mean, with total-variation error of order $1/\sqrt{\log n}$. The standardized count is asymptotically normal. Includes the Sukhatme case of BCD §5.2. [Audit and version comparison](audits/endpoint-family-2026-12-01.md).
 
-### Endpoint short cycles
+### Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations
 
 [PDF](output/pdf/endpoint-short-cycles.pdf) · [LaTeX](papers/endpoint-short-cycles/endpoint-short-cycles.tex)
 

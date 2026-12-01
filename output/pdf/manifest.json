@@ -84,25 +84,25 @@
     {
       "id": "endpoint-regular-universality",
       "source": "papers/endpoint-regular-universality/endpoint-regular-universality.tex",
-      "source_sha256": "4f3cbc6d13127013c9ae527b224e5f4ed291890271cdf9d00b38512dd6b76507",
+      "source_sha256": "62b831610e6850c4aab3cdecd53de7063f6c90531e23db04e42271846afcc0fe",
       "pdf": "output/pdf/endpoint-regular-universality.pdf",
-      "pdf_sha256": "98bb0da4e5f85aab693b5ed4e22c2e497c3ec30759a80145ec472e6d8cbfbf01",
+      "pdf_sha256": "2ab345d864810e0966cd3d65dc359046c0402144396036a1de51aea209f7cc2d",
       "pages": 40
     },
     {
       "id": "global-endpoint-poisson",
       "source": "papers/global-endpoint-poisson/global-endpoint-poisson.tex",
-      "source_sha256": "ef79f5f8a3ee58ea8ea8e746e4222e49036f96c67499a8d99ea71f304e5bacf6",
+      "source_sha256": "8a1b88d6638593967a212d7ef8b887a0edde99fda451329434de3404630036e5",
       "pdf": "output/pdf/global-endpoint-poisson.pdf",
-      "pdf_sha256": "d5b86d499a09cb18113c93d24ace10aa3989ba7d703f774122f1e2d7a02229da",
+      "pdf_sha256": "b05ef0c2d6dcbcadca5f9f44073d5669289bf0de612c2f2397826adcb407bc7f",
       "pages": 21
     },
     {
       "id": "endpoint-short-cycles",
       "source": "papers/endpoint-short-cycles/endpoint-short-cycles.tex",
-      "source_sha256": "4e62c5aff2c46ada43c14627390688c2217035e5c53a8e7c9e8fe6fdbd3bdf03",
+      "source_sha256": "9bbb1670777b35ffdc8cabb9eb2c9d6e00411a18ff4b98a6df6a0f5b70edbeff",
       "pdf": "output/pdf/endpoint-short-cycles.pdf",
-      "pdf_sha256": "e7e162b0c434c38c543fcb8c8bc03276cdcc39cb9725535ce205bff6c4f753fc",
+      "pdf_sha256": "1086f1fafc5aa8b78e133c985f8c763594752fa50b197eeedcc091983c34193d",
       "pages": 20
     },
     {
