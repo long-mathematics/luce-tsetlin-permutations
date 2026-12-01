@@ -308,6 +308,16 @@
       "dependencies": [
         "endpoint-short-cycles"
       ]
+    },
+    {
+      "id": "sukhatme-order",
+      "title": "The order of a Sukhatme permutation",
+      "source": "papers/sukhatme-order/sukhatme-order.tex",
+      "pdf": "output/pdf/sukhatme-order.pdf",
+      "status": "current-research",
+      "dependencies": [
+        "sukhatme-total-cycles"
+      ]
     }
   ]
 }

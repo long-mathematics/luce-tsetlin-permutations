@@ -34,10 +34,15 @@ The rows are in exactly the `papers.json` order.
 
 | `stratified-hammersley-lis` | None |
 | `sukhatme-total-cycles` | `endpoint-short-cycles` |
+| `sukhatme-order` | `sukhatme-total-cycles` |
 
 The graph is acyclic. Repository tests reject unknown document IDs and dependency cycles.
 
 ## Module-level dependency register
+
+### Sukhatme permutation order
+
+The total-cycle paper supplies the common-rate path decomposition and the dyadic bounds for long cycles avoiding the marks. Its fixed-power count limit supplies the residual Gaussian component in the joint theorem. The present manuscript proves the first and second physical-mass estimates, prime-power overlap bound, mean-square comparison, and uniform truncation in original cycle length. The external uniform inputs are the theorems of Erdős–Turán and DeLaurentis–Pittel. [Proof audit](audits/sukhatme-order.md)
 
 ### Sukhatme total cycles
 

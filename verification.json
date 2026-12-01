@@ -42,6 +42,13 @@
         "--output",
         ".build/verification/sukhatme-total-cycles.txt"
       ]
+    },
+    {
+      "script": "scripts/review/check_sukhatme_order.py",
+      "args": [
+        "--output",
+        ".build/verification/sukhatme-order.txt"
+      ]
     }
   ]
 }
