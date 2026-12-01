@@ -4,17 +4,17 @@
     {
       "id": "mesoscopic-switching",
       "source": "papers/mesoscopic-switching/mesoscopic-luce-cycles.tex",
-      "source_sha256": "3054c73c11ae8c416201b752c9ba432e8adec6905122746a63d080adcfd3945f",
+      "source_sha256": "72916b39ecb265e8361c386bd5ecd778104c96f3672b0296afd398fbacb50694",
       "pdf": "output/pdf/mesoscopic-luce-cycles.pdf",
-      "pdf_sha256": "502f81f91bbd63e5534fdbf10ba219bea60b6f9a40473f9e844d811009f75421",
-      "pages": 28
+      "pdf_sha256": "c17b664d9ffe8b89f9793ef7c5d34032842bae65e6a1aab6f284648c264612e5",
+      "pages": 29
     },
     {
       "id": "erdos-turan-order",
       "source": "papers/erdos-turan-order/luce-erdos-turan.tex",
-      "source_sha256": "cf628b24b6ef70b1b54ce91b849096562091b406ee05525156e016c2787f50a3",
+      "source_sha256": "0f272d73dc04687d35bed1fcc8d77d4052186e7b4c13cb50dfaa4fb70c46307f",
       "pdf": "output/pdf/luce-erdos-turan.pdf",
-      "pdf_sha256": "459ae2a13d023557c30cc9a55343a0128f8582c8df74dabb47a0baeb02d31301",
+      "pdf_sha256": "33ee1bc16b97ef84792aacfb0ec71f3522f9ccaafc337ef42bde73dd9485ff35",
       "pages": 15
     },
     {
@@ -36,17 +36,17 @@
     {
       "id": "total-cycle-edgeworth",
       "source": "papers/total-cycle-edgeworth/total-cycle-edgeworth.tex",
-      "source_sha256": "374a65e72f182d09b90bb4993d01aa3204d257a71d7f269c3e81b12fd99493aa",
+      "source_sha256": "3fe0ff8130306ee65380164fec17c146edaf7a6c771b6db9e85758ddce42788b",
       "pdf": "output/pdf/total-cycle-edgeworth.pdf",
-      "pdf_sha256": "a7da9bd3aa7b1ab7fc12a33161d6020359a05f23ad73b479614965dc255c9f81",
-      "pages": 13
+      "pdf_sha256": "d59bf2f621289c8db0c9dd8434ca0b6f89f84e5ee631b52cda13f96da3ed7c8a",
+      "pages": 14
     },
     {
       "id": "mod-poisson",
       "source": "papers/mod-poisson/luce_mod_poisson.tex",
-      "source_sha256": "ad96eb52f7eb53cd7b20115dfae0134a03a59c9367af8af273c04f96aac6ebcc",
+      "source_sha256": "58d63a92d100def987237d3d61e6a0d9accd8ea7a9087d0af20866b32a06164e",
       "pdf": "output/pdf/luce-mod-poisson.pdf",
-      "pdf_sha256": "90d19bb8feb2fe18f2ca8da0c7f8ce7b67ab439d37692541c18ec3b6bbc722c1",
+      "pdf_sha256": "3574b9dbe4c4cbc25c5d1f89c885226dc5f8368954f0fdf56a04c0391ef9d21b",
       "pages": 21
     },
     {
@@ -60,58 +60,58 @@
     {
       "id": "boundary-laws",
       "source": "papers/boundary-laws/boundary-laws.tex",
-      "source_sha256": "e02f3632fc0eb3a6951b448fc5c7545bf3729730825e59a2ba4ff617cde6a971",
+      "source_sha256": "3a7a2d3f7a4c33872f0c7e69fb9a9a69977d544064d84ddf08514e1f801f093e",
       "pdf": "output/pdf/boundary-laws.pdf",
-      "pdf_sha256": "30472b330245caa74e65d4519969bec23c926a937f5f7be35185a643cb4d691d",
-      "pages": 6
+      "pdf_sha256": "e4b86c88390a543d00ceec74c3e92eded8f7e5f83b6254ac325f1acda5537134",
+      "pages": 8
     },
     {
       "id": "bottom-window-universality",
       "source": "papers/bottom-window-universality/bottom_window_luce.tex",
-      "source_sha256": "2f17ac13775871b45ce9f03720e9bc490d5b85595e135ccb2d233cccfec15aa1",
+      "source_sha256": "b16f7e39efc54d7d9ec9ce99b1790b515db07e45bab5aceda91380f63bcd991f",
       "pdf": "output/pdf/bottom_window_luce.pdf",
-      "pdf_sha256": "59a0d0ce01b0b596853a774df8a4248382a09e443688384896b51e2a8471b0ba",
+      "pdf_sha256": "91266278fab8323465346b8ad99e01436b86b13d58ddc2ffd02d8cc2263bcb36",
       "pages": 21
     },
     {
       "id": "sukhatme-fixed-points",
       "source": "papers/sukhatme-fixed-points/sukhatme-fixed-points.tex",
-      "source_sha256": "889a9b143609de2c0aef075bbb0654832d13f5dffdfded3679eca8065d50732f",
+      "source_sha256": "dea55e560925e3ee3b6dd688de8d99558bf1f05226baab6e5ee17d8a23ad3ea4",
       "pdf": "output/pdf/sukhatme-fixed-points.pdf",
-      "pdf_sha256": "5033e06faa439d179dc9b7a4611aabe7867b0bf9b0887db22072b72f7964e039",
-      "pages": 36
+      "pdf_sha256": "340fa919eedfa51279db5b3961062a66cb6bfbbf0bd2d0da10c1736571361c5c",
+      "pages": 37
     },
     {
       "id": "endpoint-regular-universality",
       "source": "papers/endpoint-regular-universality/endpoint-regular-universality.tex",
-      "source_sha256": "d120b2e7d64df58ffdf4b986bcabb33e2f1276addcca741f38db6f62445d31c2",
+      "source_sha256": "77d04bedc7570ccd8b01c787ea137846654ed8d77e665caf330d498659a102f6",
       "pdf": "output/pdf/endpoint-regular-universality.pdf",
-      "pdf_sha256": "556a7211603425d8c8930cf63d368906aae818bc5bed10715b56657317e91561",
+      "pdf_sha256": "2020d14348aa0ca6d1489431150d6368d63cfc30cea3bfa6623f4b519e1c497a",
       "pages": 39
     },
     {
       "id": "global-endpoint-poisson",
       "source": "papers/global-endpoint-poisson/global-endpoint-poisson.tex",
-      "source_sha256": "86a3a60d2f7b7dc63944e10c5aca2c86f0bb279ac489103778f45223bf65752f",
+      "source_sha256": "92a3137a369428cb86b4c7634688998c1f1fad329819d5250b8f8240931acb69",
       "pdf": "output/pdf/global-endpoint-poisson.pdf",
-      "pdf_sha256": "471e878289890ec42f4d775cf3867f342389125aee7f766f701c303c4218e6aa",
+      "pdf_sha256": "dd93b5fa3d26acde835c48510c0fe8d3d19ac424e561c09001043d45a28c4641",
       "pages": 53
     },
     {
       "id": "endpoint-short-cycles",
       "source": "papers/endpoint-short-cycles/endpoint-short-cycles.tex",
-      "source_sha256": "3267d5e2d8bbce2ce9b4491be52ed9c9f9677d1b2908e7ab6af6b1c675fb43d2",
+      "source_sha256": "605e24714c101229d8a9dbeb1cbc12f2f30ca59ada47c58f312314b078de9100",
       "pdf": "output/pdf/endpoint-short-cycles.pdf",
-      "pdf_sha256": "d6497272e6ace59cf742f0d30ba30269a0f62306740dcd5c8138e9e5d70432dc",
+      "pdf_sha256": "5c0f7c27f24717d507e5eda585344bd27d32c3fc3951d752b981e19a65309e63",
       "pages": 54
     },
     {
       "id": "regular-profile-cycles",
       "source": "papers/regular-profile-cycles/regular-profile-cycles.tex",
-      "source_sha256": "df0c78bc08ae7a5e0e55d4f51ff7bb57cbca5bb2c95fb1c2cf95e58d613e0511",
+      "source_sha256": "887354f2eb27da88ca29f67f37a132c28cc7f9ad803f79e57b2b6e52daa8403e",
       "pdf": "output/pdf/regular-profile-cycles.pdf",
-      "pdf_sha256": "aebd3e848c4e1922562f1c0a91007b341206cef4e39d257ca9a4ab682ea99ce6",
-      "pages": 28
+      "pdf_sha256": "e6e2fd75d2da6a6def0444eb75f0dcf8baee68cc7a32840f3f2c19a0eaf74ace",
+      "pages": 30
     },
     {
       "id": "macroscopic-pd",
@@ -124,9 +124,9 @@
     {
       "id": "stratified-hammersley-lis",
       "source": "papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex",
-      "source_sha256": "7b8d39d8deb5f10bfa9e491854718f9eaae647e55dc739c1802418f890f5ccdd",
+      "source_sha256": "1b4eae64660ffe3de8106fc41d42b6d5dcb1b08ee1a8c44f5b78995b74918a22",
       "pdf": "output/pdf/stratified-hammersley-laws-luce.pdf",
-      "pdf_sha256": "f9b9e8664de6a2ab46e2378dea3f835561c9f2d2727399f6028f5a049e6ca149",
+      "pdf_sha256": "190141f17c401c69ac437bb33c57572d37e4e7bc6b438fe6dc5cc978d291a0ef",
       "pages": 31
     }
   ]

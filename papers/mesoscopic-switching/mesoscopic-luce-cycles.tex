@@ -41,8 +41,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Mesoscopic cycles of comparable-rate Luce permutations:\\
-a switching proof of Conjecture~13.1}
+\title{Mesoscopic cycles of comparable-rate Luce permutations}
 \author{Christopher D. Long}
 \date{}
 
@@ -94,6 +93,15 @@ Thus both the domain and the range of $\sigma_n$ are identified with
 $[n]:=\{1,\dots,n\}$.  This is the exponential-race representation of
 the Luce ranking model; see Luce~\cite{Luce1959}.
 
+Chatterjee, Diaconis, and Kim ask about the cycle structure of Luce
+permutations in their introduction~\cite{CDK2024}; Borga, Chatterjee,
+and Diaconis raise joint cycle-count questions in
+Section~5.2 of~\cite{BCD2026}. The results here answer the mesoscopic
+part of these questions for uniformly comparable rate arrays. They do
+not address arbitrary positive arrays or fixed-length cycles. The name
+``Conjecture 13.1'' in an earlier draft referred to the author's archived
+research manuscript, not to a numbered conjecture of those authors.
+
 For a permutation $\sigma$, let $C_r(\sigma)$ denote its number of
 $r$-cycles, let $L_\sigma(v)$ be the length of the cycle containing $v$,
 and write
@@ -120,7 +128,7 @@ bounds.  Corollary~\ref{cor:root-crude} gives
 Consequently no macroscopic $\mathrm{PD}(1)$ or $\mathrm{GEM}(1)$ input
 is used in this paper.
 
-\begin{theorem}[Conjecture~13.1]\label{thm:main}
+\begin{theorem}[Mesoscopic cycle laws]\label{thm:main}
 Assume~\eqref{eq:comparable}.
 
 \begin{enumerate}[label=\textnormal{(\roman*)}]
@@ -2148,6 +2156,50 @@ Daley--Vere-Jones~\cite[Proposition~11.1.VIII]{DVJ2008}.  Therefore
 \]
 \end{proof}
 
+\begin{corollary}[Independence of separated mesoscopic scales]
+\label{cor:separated-scales}
+Fix an integer $s\geq1$. Suppose
+$a_{n,1}\to\infty$, $a_{n,s}=o(n)$, and
+$a_{n,j}/a_{n,j+1}\to0$ for $1\leq j<s$. Under
+\eqref{eq:comparable}, the vector of random measures
+\[
+ \left(\sum_{C\in\Cyc(\sigma_n)}\delta_{|C|/a_{n,j}}\right)_{j=1}^s
+\]
+converges jointly, in the product vague topology on $(0,\infty)$,
+to $s$ independent Poisson point processes, each with intensity $\dd x/x$.
+\end{corollary}
+
+\begin{proof}
+Choose $f_j\in C_c^+((0,\infty))$ and set
+$g_{n,r}=\sum_{j=1}^s f_j(r/a_{n,j})$ and
+$Y_n=\sum_r g_{n,r}C_{n,r}$. For all large $n$ the supports in the
+length coordinate are disjoint. Their union lies between
+$u a_{n,1}$ and $v a_{n,s}$ for fixed $0<u<v<\infty$;
+this is a mesoscopic window. Moreover
+$\sum_r g_{n,r}/r=O(1)$, since $s$ is fixed. The first-moment theorem
+and Jensen's inequality therefore give the same uniform positive lower
+bound for $\E e^{-tY_n}$ as in Lemma~\ref{lem:partition-lower}.
+
+For every tested length $r$, a split of a cycle longer than
+$r+v a_{n,s}$ changes $Y_n$ by exactly $g_{n,r}$. The exceptional
+root probability is at most $C_\kappa a_{n,s}/n=o(1)$.
+Selected-factor truncation and Theorem~\ref{thm:intensity-L1}, uniformly
+over the enclosing mesoscopic window, repeat the proof of
+Proposition~\ref{prop:tilted-intensity} with $g_{n,r}$ in place of
+$f_{n,r}$. Its error is summable because the total harmonic mass
+of the tested supports is bounded. Consequently
+\[
+ \log\E e^{-Y_n}
+ =-\sum_r\frac{1-e^{-g_{n,r}}}{r}+o(1)
+ \longrightarrow
+ -\sum_{j=1}^s\int_0^\infty(1-e^{-f_j(x)})\frac{\dd x}{x}.
+\]
+Disjointness of the length supports justifies the last sum. This is
+the joint Laplace functional of the stated independent processes.
+The random-measure convergence criterion used above, applied on the
+disjoint union of $s$ copies of $(0,\infty)$, proves the conclusion.
+\end{proof}
+
 \section{Dependency audit, scope, and extensions}
 
 The proof of Theorem~\ref{thm:main} is self-contained under the
@@ -2232,6 +2284,20 @@ provide reusable inputs for these questions.
 \end{remark}
 
 \begin{thebibliography}{99}
+
+\bibitem{BCD2026}
+J.~Borga, S.~Chatterjee, and P.~Diaconis,
+\emph{Permuton and local limits for the Luce model},
+\href{https://arxiv.org/abs/2509.07729v3}{arXiv:2509.07729v3},
+29 September 2026; accepted for publication in the
+\emph{Annals of Applied Probability}.
+
+\bibitem{CDK2024}
+S.~Chatterjee, P.~Diaconis, and G.~B. Kim,
+\emph{Enumerative theory for the Tsetlin library},
+Journal of Algebra \textbf{655} (2024), 139--162.
+\href{https://doi.org/10.1016/j.jalgebra.2023.08.009}
+{doi:10.1016/j.jalgebra.2023.08.009}.
 
 \bibitem{BLM2013}
 S.~Boucheron, G.~Lugosi, and P.~Massart,

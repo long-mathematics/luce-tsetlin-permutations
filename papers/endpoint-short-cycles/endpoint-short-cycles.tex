@@ -48,6 +48,21 @@ This source is a mechanical extraction from the frozen 139-page Luce manuscript 
 
 The extraction preserves every theorem hypothesis, identity, limiting statement, topology, quantifier, and proof step in the selected theorem package. It does not audit, repair, strengthen, weaken, or modernize the mathematics. Its status remains a working mechanical extraction until a separate adversarial audit is completed.
 
+\section{Relation to current work}
+The joint-cycle question is posed in \cite[Section~5.2]{BCD2026}.
+Sellke and Wang \cite[Theorems~1.6 and~1.7]{SellkeWang2026} prove
+joint Gaussian limits and logarithmic-location laws for short cycles of
+sampled power profiles. On the common right-zero class their convolution
+coefficients agree with $\alpha_{\gamma,r}$ below (reversing the sign of
+all logarithmic increments leaves the return convolution unchanged).
+Their Gaussian conclusion is stronger than the leading factorial-moment
+asymptotics and laws of large numbers asserted here. This paper treats a
+different class of globally monotone, uniformly endpoint-regular
+triangular arrays, allows slowly varying factors, and develops a
+scheduled-deletion cycle envelope and discrete logarithmic trace method.
+The fixed-order moment asymptotics here must not be used by themselves
+to claim a central limit theorem.
+
 \section{Exponential and Gumbel input}
 
 % BEGIN ARCHIVED BLOCK: exponential-race-input
@@ -4148,6 +4163,21 @@ In the Sukhatme case this coefficient is $\mathrm K_0(2)$.
 % END ARCHIVED BLOCK: endpoint-short-cycles
 
 \begin{thebibliography}{99}
+
+\bibitem{SellkeWang2026}
+M. Sellke and J. Wang.
+\newblock Fixed Points and Short Cycles of Luce Permutations:
+Poisson Limits and Power-Law Endpoint Singularities.
+\newblock Public manuscript, repository version 4 October 2026,
+commit \texttt{385ad1efa1f4}, inspected 30 November 2026.
+\newblock \href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Versioned source}.
+
+\bibitem{BCD2026}
+J. Borga, S. Chatterjee, and P. Diaconis.
+\newblock Permuton and local limits for the Luce model.
+\newblock arXiv:2509.07729v3, revised 29 September 2026.
+\newblock \url{https://arxiv.org/abs/2509.07729v3}.
+
 
 \bibitem{Petrov1975}
 V. V. Petrov.

@@ -25,11 +25,11 @@
 \newtheorem{remark}[theorem]{Remark}
 \title{Poisson Approximation and Lattice Edgeworth Expansions\\for Total Luce Cycles}
 \author{Christopher D. Long}
-\date{11 October 2026}
+\date{11 October 2026; revised 30 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $K_n$ be the total number of cycles of a Luce permutation whose exponential-clock rates have uniformly bounded ratio, and let $\mu_n=\E K_n$. We prove an exact-mean Poisson approximation with total-variation error $O_\kappa((\log\log n)^2/\log n)$ and a sharp Berry--Esseen bound of order $(\log n)^{-1/2}$. The first lattice Edgeworth expansion gives the exact leading Kolmogorov constant $2/(3\sqrt{2\pi})$. Retaining the second Poisson difference gives a continuity-corrected second-order expansion with the exact coefficient $\Var K_n-\mu_n$; exact-variance standardization absorbs that coefficient. More generally, we obtain a signed Poisson--Charlier expansion at every fixed order. The proof combines a polynomially accurate passive-mark Poisson core from the comparable-rate switching theory with an elementary discrete smoothing argument. We state the precise imported modules; the nonlinear arithmetic analysis of logarithmic permutation order is not used. Profile-dependent limiting mean constants and analytic mod-Poisson convergence remain separate questions.
+Let $K_n$ be the total number of cycles of a Luce permutation whose exponential-clock rates have uniformly bounded ratio, and let $\mu_n=\E K_n$. We prove an exact-mean Poisson approximation with total-variation error $O_\kappa(1/\log n)$ and a sharp Berry--Esseen bound of order $(\log n)^{-1/2}$. The first lattice Edgeworth expansion gives the exact leading Kolmogorov constant $2/(3\sqrt{2\pi})$. Retaining the second Poisson difference gives a continuity-corrected second-order expansion with the exact coefficient $\Var K_n-\mu_n$; exact-variance standardization absorbs that coefficient. More generally, we obtain a signed Poisson--Charlier expansion at every fixed order. The proof combines a polynomially accurate passive-mark Poisson core from the comparable-rate switching theory with an elementary discrete smoothing argument. The final removal of log-log losses uses the uniform analytic bound of the companion mod-Poisson paper; it requires no limiting rate profile. We state the precise imported modules; the nonlinear arithmetic analysis of logarithmic permutation order is not used. Profile-dependent limiting mean constants and analytic mod-Poisson convergence are established separately in that companion paper.
 \end{abstract}
 \tableofcontents
 
@@ -122,7 +122,7 @@ If $s_n^2=\Var K_n$ and $z=(k+1/2-\mu_n)/s_n$, then
 Since $\ell^3/L^{3/2}=o(L^{-1})$, the second-order term is resolved, even though $c_n$ is not assumed bounded or convergent. The exact leading constant in \eqref{eq:constant} also holds with scale $\sqrt{\mu_n}$ or $s_n$.
 
 \subsection*{Dependency and review boundary}
-The model and local-limit background are developed in the Luce literature \cite{CDK,BCD}. Our probabilistic inputs are precisely the marked swap and free-depth endpoint modules of \cite{Switch}, the two-cycle bound of \cite{Order}, and the polynomial intensity/passive-mark and fixed-order domination modules of \cite{OrderQuant}. These modules are stated below with their source labels. We do not import the logarithmic-order Berry--Esseen or Edgeworth conclusions, prime-power linearization, or the nonlinear arithmetic remainder analysis. The new analytic transfer is proved here. Its elementary Poisson/Charlier ingredients are related to the general signed-approximation framework of \cite{BKN}; no novelty claim is made for those standard tools. The lattice convention is consistent with the classical lattice Edgeworth framework \cite{KM}.
+The model and local-limit background are developed in the Luce literature \cite{CDK,BCD}. Our probabilistic inputs are precisely the marked swap and free-depth endpoint modules of \cite{Switch}, the two-cycle bound of \cite{Order}, and the polynomial intensity/passive-mark and fixed-order domination modules of \cite{OrderQuant}. These modules are stated below with their source labels. We do not import the logarithmic-order Berry--Esseen or Edgeworth conclusions, prime-power linearization, or the nonlinear arithmetic remainder analysis. The analytic transfer is proved here. Section~\ref{sec:log-free} additionally imports only the uniform analytic bound of \cite[Theorem~1.1]{ModPoisson}, proved there independently of its microscopic and macroscopic asymptotic inputs. The earlier bounds are retained below to separate the smoothing argument from this final strengthening. Its elementary Poisson/Charlier ingredients are related to the general signed-approximation framework of \cite{BKN}; no novelty claim is made for those standard tools. The lattice convention is consistent with the classical lattice Edgeworth framework \cite{KM}.
 
 This is a research manuscript with explicit upstream dependencies, not a formal verification certificate. The repository preserves the scoped functional audit and the two source proof notes separately. Historical rejected total-cycle candidates are not dependencies. The profile mean limit is not inferred from this paper's normal approximation.
 
@@ -520,6 +520,61 @@ Finally the first-order correction in \eqref{eq:first} is bounded by
 \]
 Its maximum is $2/(3\sqrt{2\pi})$, at zero. Indeed, by symmetry take $x\ge0$. After removing the common Gaussian factor, the derivative equals $x(x^2-6)/6$ on $[0,1]$ and $-x^3/6$ on $[1,\infty)$; both ranges decrease away from zero. For the matching lower bound choose an integer $k_n$ nearest $\mu_n$ and $x_n=(k_n-\mu_n)/\sqrt L$. Then $x_n\to0$ and $\psi(k_n)=1/2$, so the smooth and lattice corrections add to $(1/6+1/2)\varphi(0)$. Since $\ell^2/L=o(L^{-1/2})$, this proves \eqref{eq:constant}. Changes to the other stated scales are smaller than first order by \eqref{eq:variance}. The proof of Theorem~\ref{thm:first} is complete.
 
+\section{Removing the log-log losses}\label{sec:log-free}
+
+The later uniform analytic bound in \cite[Theorem~1.1]{ModPoisson}
+strengthens the preceding fixed-order transfer estimates for the entire
+comparable-rate class. Its proof uses real fugacities and an exact common-rate
+uniform component; it does not assume a limiting profile or the macroscopic
+root law used for the separate profile theorem in that paper.
+
+\begin{corollary}[Log-free fixed-order approximations]\label{cor:log-free}
+Under \eqref{eq:rates},
+\[
+ \mu_n=\log n+O_\kappa(1),\qquad c_n=O_\kappa(1).
+\]
+For each fixed integer $m\ge1$, the exact coefficients in
+\eqref{eq:coefficients} satisfy $\alpha_{n,j}=O_{\kappa,m}(1)$ for
+$0\le j\le m$, and
+\[
+ \frac12\left\|\Law(K_n)-\sum_{j=0}^m
+             \alpha_{n,j}\Delta^jp_{\mu_n}\right\|_1
+ =O_{\kappa,m}\bigl(L^{-(m+1)/2}\bigr).
+\]
+In particular, the error in \eqref{eq:main-poisson} is $O_\kappa(L^{-1})$,
+the remainder in \eqref{eq:first} is $O_\kappa(L^{-1})$, and the remainders
+in \eqref{eq:signed}, \eqref{eq:second}, and \eqref{eq:variance-scaled}
+are $O_\kappa(L^{-3/2})$. The exact leading Kolmogorov constant is unchanged.
+\end{corollary}
+
+\begin{proof}
+The cited theorem bounds $\mu_n-H_n$ and every fixed factorial cumulant
+of order at least two, uniformly in the comparable-rate class. The Taylor
+coefficients of
+\[
+ e^{-\mu_n w}\E(1+w)^{K_n}
+ =\exp\left\{\sum_{j\ge2}
+                 \kappa_j^F(K_n)\frac{w^j}{j!}\right\}
+\]
+are therefore bounded at every fixed order. This proves the coefficient,
+mean, and variance-minus-mean assertions. Apply Theorem~\ref{thm:fixed-order}
+at order $m+2$. Dropping its two final terms costs, by
+Lemma~\ref{lem:charlier},
+\[
+ O_{\kappa,m}\bigl(L^{-(m+1)/2}+L^{-(m+2)/2}\bigr).
+\]
+Its remainder is
+$O_{\kappa,m}(\ell^{m+3}L^{-(m+3)/2})
+ =o_{\kappa,m}(L^{-(m+1)/2})$.
+This gives the stated signed approximation, with $m=1$ and $m=2$
+giving the two particular total-variation bounds. The lattice arguments
+already proved use only those bounds and the estimates on $\mu_n-L$ and
+$c_n$; with the new bounded estimates their first- and second-order
+remainders become respectively $O(L^{-1})$ and $O(L^{-3/2})$.
+The fractional-part argument remains the exact threshold throughout.
+All orders are fixed before selecting the higher-order core cutoff.
+\end{proof}
+
 \section{Profile limits, exact phases, and open questions}\label{sec:open}
 Let $d_n=\mu_n-L$. Equation~\eqref{eq:first}, evaluated at the actual shifted threshold, gives unconditionally
 \begin{equation}\label{eq:log-center}
@@ -530,7 +585,7 @@ Let $d_n=\mu_n-L$. Equation~\eqref{eq:first}, evaluated at the actual shifted th
  +O_\kappa(\ell^2/L).
 \end{split}
 \end{equation}
-A separate sampled-profile theorem $d_n\to\kappa_f$ would replace $d_n$ here by $\kappa_f$ with an $o(L^{-1/2})$ error. Likewise, a theorem $c_n\to c_f$ would replace $c_n$ in \eqref{eq:second} with an $o(L^{-1})$ error. Neither limit is proved here. In particular, \eqref{eq:main-be} with center $L$ is not obtained at the same sharp rate merely from $d_n=O_\kappa(\ell)$.
+The companion sampled-profile theorem \cite[Theorem~1.2]{ModPoisson} gives $d_n\to\gamma+A_f$, and therefore replaces $d_n$ here by $\gamma+A_f$ with an $o(L^{-1/2})$ error. The same companion theorem gives $c_n\to-\zeta(2)$, which replaces $c_n$ in \eqref{eq:second} with an $o(L^{-1})$ error. These profile limits are cited for context; they are not used in the comparable-array approximation bounds. The bounded mean shift in Corollary~\ref{cor:log-free} also gives the $O_\kappa(L^{-1/2})$ Berry--Esseen bound with center $L$. Its leading correction still contains the exact $d_n$, so the universal leading Kolmogorov constant is asserted with exact-mean centering.
 
 Small changes inside a fractional-part function are not uniformly negligible at its discontinuities. Any approximate center must be used through its actual threshold as in \eqref{eq:log-center}, rather than substituted silently inside $\psi$.
 
@@ -538,15 +593,17 @@ For uniform permutations, the classical identity
 \[
  \E z^{K_n}=\frac{\Gamma(n+z)}{\Gamma(z)\Gamma(n+1)}
 \]
-gives $\mu_n=H_n$ and $c_n=-H_n^{(2)}\to-\zeta(2)$; the associated mod-Poisson residue is discussed in \cite{KN}. The Luce fixed-order theorem does not prove convergence to an analogous analytic residue: its order-dependent constants and exact finite-$n$ coefficients do not supply locally uniform complex convergence. The speculative profile-residue formulation is recorded separately under \texttt{notes/working/}, not as a theorem or proof input.
+gives $\mu_n=H_n$ and $c_n=-H_n^{(2)}\to-\zeta(2)$; the associated mod-Poisson residue is discussed in \cite{KN}. The Luce fixed-order theorem does not prove convergence to an analogous analytic residue: its order-dependent constants and exact finite-$n$ coefficients do not supply locally uniform complex convergence. The earlier speculative profile-residue note under \texttt{notes/working/} is superseded, for positive continuous profiles, by the independent analytic argument of \cite{ModPoisson}. Identification of a residue for arbitrary comparable arrays without profile convergence remains outside these results.
 
 \subsection*{Reproducibility}
 The repository contains the source proof notes, their source manifests, the scoped functional audit, and executable checks for discrete Taylor identities, Charlier norm identities, passive splits, midpoint coefficients, lattice phases, and Poisson-plus-mark smoothing. The checks include the exactly known uniform-permutation distribution. These are finite algebraic and numerical consistency checks, not an independent proof of the upstream endpoint theorem, not novelty certification, and not Lean formalization. The original monograph and rejected historical candidate remain in the immutable archive.
 
 \begin{thebibliography}{99}
+\bibitem{ModPoisson} C. D. Long, \emph{An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations}, research manuscript, 2026. Theorem~1.1 (uniform analytic control) is the sole added proof input for Section~\ref{sec:log-free}; the profile theorem is cited only for context. \href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/main/papers/mod-poisson/luce_mod_poisson.tex}{Canonical source}.
+
 \bibitem{BB} A. D. Barbour and T. C. Brown, Stein's method and point process approximation, \emph{Stochastic Processes and their Applications} \textbf{43} (1992), 9--31. \href{https://doi.org/10.1016/0304-4149(92)90073-Y}{doi:10.1016/0304-4149(92)90073-Y}.
 \bibitem{BKN} A. D. Barbour, E. Kowalski and A. Nikeghbali, Mod-discrete expansions, \emph{Probability Theory and Related Fields} \textbf{158} (2014), 859--893. \href{https://doi.org/10.1007/s00440-013-0498-8}{doi:10.1007/s00440-013-0498-8}.
-\bibitem{BCD} J. Borga, S. Chatterjee and P. Diaconis, Permuton and local limits for the Luce model, preprint, arXiv:2509.07729. \url{https://arxiv.org/abs/2509.07729}.
+\bibitem{BCD} J. Borga, S. Chatterjee and P. Diaconis, Permuton and local limits for the Luce model, preprint, arXiv:2509.07729v3, revised 29 September 2026. \url{https://arxiv.org/abs/2509.07729v3}.
 \bibitem{CDK} S. Chatterjee, P. Diaconis and G. Kim, Enumerative theory for the Tsetlin library, \emph{Journal of Algebra} \textbf{655} (2024), 139--162. \href{https://doi.org/10.1016/j.jalgebra.2023.08.009}{doi:10.1016/j.jalgebra.2023.08.009}.
 \bibitem{KM} J. E. Kolassa and P. McCullagh, Edgeworth series for lattice distributions, \emph{Annals of Statistics} \textbf{18} (1990), 981--985. \href{https://doi.org/10.1214/aos/1176347637}{doi:10.1214/aos/1176347637}.
 \bibitem{KN} E. Kowalski and A. Nikeghbali, Mod-Poisson convergence in probability and number theory, \emph{International Mathematics Research Notices} \textbf{2010}, 3549--3587. \href{https://doi.org/10.1093/imrn/rnq019}{doi:10.1093/imrn/rnq019}.

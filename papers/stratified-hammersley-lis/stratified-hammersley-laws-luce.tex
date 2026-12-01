@@ -81,7 +81,8 @@ exponential clocks, Luce permutations.  For every positive continuous Luce
 profile we obtain the full permutation shape field, longest increasing and
 decreasing subsequence laws, robustness under a sublinear set of bounded-rate
 errors, and stability in the profile.  These results establish first-order
-LIS asymptotics for the stated classes, addressing the question posed by
+LIS asymptotics for the stated classes, complementing the overlapping
+Luce LIS results of Borga and Dubach and addressing the question posed by
 Chatterjee, Diaconis, and Kim and by Borga, Chatterjee, and Diaconis.
 
 Finally, we develop a dyadic corner estimate for endpoint-degenerate rate
@@ -131,6 +132,35 @@ again singled out the LIS problem in their Section~5.3
 \cite{BorgaChatterjeeDiaconis2026}.  The two papers use inverse permutation
 conventions, but $\LIS(\sigma)=\LIS(\sigma^{-1})$, so the distinction is
 irrelevant here.
+
+\paragraph{Recent overlapping work.}
+Borga and Dubach~\cite{BorgaDubach2026}, posted 21 October 2026 and
+revised 29 October, also establish first-order LIS results for Luce
+permutations. Their Theorem~1.6 gives an order-of-growth formula for
+arbitrary nonincreasing weights in terms of logarithmic rate blocks.
+Their Theorem~1.7 identifies a variational constant for positive,
+finite, nonincreasing $C^1$ profiles on $[0,1)$ for which $-\log f$
+is convex and the expected LIS has order $\sqrt n$. This includes the
+Sukhatme profile. The existence of a Sukhatme first-order LIS constant
+and the variational law therefore overlap on this common class. The
+constants agree after the increasing change of clock coordinate
+$y=A_f(t)$. The repository records a version of the present manuscript
+dated 20 October 2026, before their first arXiv posting; see the
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/commit/40afaeb}{dated source snapshot}.
+This independently developed approach remains useful for its proof
+method and the distinctions described next.
+
+The present manuscript develops a deterministic-fibre theorem
+for general independent scores, a complete regular-profile shape field,
+localization, and bounded-rate sparse-error stability. Its positive
+continuous Luce profiles need not be monotone, differentiable, or
+log-concave. The endpoint result supplies LIS and LDS laws under the
+stated dyadic comparability hypothesis, and the explicit Sukhatme trial
+curve gives a certified lower bound. These distinctions do not subsume
+the arbitrary monotone-array growth theorem of~\cite{BorgaDubach2026}.
+See also the recent survey~\cite{BorgaFerayWinkler2026}, which discusses
+both Luce permutons and the Borga--Dubach results. Fluctuation laws remain
+outside the conclusions of both first-order comparisons made here.
 
 A permuton limit by itself cannot determine the $\sqrt n$-scale LIS: a
 vanishing fraction of planted points can preserve the permuton while creating
@@ -2258,6 +2288,18 @@ N. H. Bingham, C. M. Goldie, and J. L. Teugels.
 Cambridge University Press, Cambridge, 1987.
 \newblock \href{https://doi.org/10.1017/CBO9780511721434}
 {doi:10.1017/CBO9780511721434}.
+
+\bibitem{BorgaDubach2026}
+J.~Borga and V.~Dubach.
+\newblock The longest increasing subsequences of Luce permutations and permutons.
+\newblock \href{https://arxiv.org/abs/2610.30382v2}{arXiv:2610.30382v2},
+29 October 2026.
+
+\bibitem{BorgaFerayWinkler2026}
+J.~Borga, V.~F\'eray, and P.~Winkler.
+\newblock Permutons.
+\newblock \href{https://arxiv.org/abs/2611.12104v1}{arXiv:2611.12104v1},
+9 November 2026.
 
 \bibitem{BorgaChatterjeeDiaconis2026}
 J. Borga, S. Chatterjee, and P. Diaconis.
