@@ -1,0 +1,109 @@
+"""Exact single and paired upcrossing probabilities for a finite Luce clock race."""
+
+from bisect import bisect_left
+from collections import defaultdict
+from fractions import Fraction
+from itertools import permutations
+from math import prod
+
+
+def prefix_lengths(order):
+    tops = []
+    lengths = [0]
+    for label in order:
+        j = bisect_left(tops, label)
+        if j == len(tops):
+            tops.append(label)
+        else:
+            tops[j] = label
+        lengths.append(len(tops))
+    return lengths
+
+
+def suffix_rates(order, rates):
+    totals = [0] * (len(order) + 1)
+    for i in reversed(range(len(order))):
+        totals[i] = totals[i + 1] + rates[order[i]]
+    return totals
+
+
+def orders(labels, rates):
+    for order in permutations(labels):
+        totals = suffix_rates(order, rates)
+        mass = prod(Fraction(rates[v], totals[i]) for i, v in enumerate(order))
+        yield order, totals, mass
+
+
+def split_law(rates, cut, threshold):
+    """Integrate all interleavings conditional on each block's internal clock order.
+
+    A set bit at position j-1 records an upcrossing at the left record j.
+    The second key is the event that the score starts at or above threshold.
+    """
+    result = defaultdict(Fraction)
+    left = list(orders(range(cut), rates))
+    right = list(orders(range(cut, len(rates)), rates))
+    for x, x_rates, x_mass in left:
+        a = prefix_lengths(x)
+        for y, y_rates, y_mass in right:
+            b = prefix_lengths(-i for i in reversed(y))[::-1]
+            states = {(0, 0): Fraction(1)}
+            for elapsed in range(len(rates)):
+                next_states = defaultdict(Fraction)
+                for (i, mask), mass in states.items():
+                    j = elapsed - i
+                    total = x_rates[i] + y_rates[j]
+                    if i < len(x):
+                        up = a[i] + b[j] < threshold <= a[i+1] + b[j]
+                        new_mask = mask | (1 << a[i]) if up else mask
+                        next_states[i+1, new_mask] += mass * Fraction(x_rates[i], total)
+                    if j < len(y):
+                        next_states[i, mask] += mass * Fraction(y_rates[j], total)
+                states = next_states
+            for (_, mask), mass in states.items():
+                result[b[0] >= threshold, mask] += x_mass * y_mass * mass
+    return dict(result)
+
+
+def direct_law(rates, cut, threshold):
+    """Sum the full permutation weights and inspect each actual sequence of clocks."""
+    result = defaultdict(Fraction)
+    for order, _, mass in orders(range(len(rates)), rates):
+        score = []
+        record = []
+        for t in range(len(rates) + 1):
+            l = prefix_lengths(i for i in order[:t] if i < cut)[-1]
+            r = prefix_lengths(i for i in order[t:] if i >= cut)[-1]
+            score.append(l + r)
+            record.append(l)
+        mask = sum(1 << (record[t]-1) for t in range(1, len(score))
+                   if score[t-1] < threshold <= score[t])
+        assert (max(score) >= threshold) == (prefix_lengths(order)[-1] >= threshold)
+        result[score[0] >= threshold, mask] += mass
+    return dict(result)
+
+
+def main():
+    rates = (3, 1, 4, 2, 6, 5)
+    for cut, threshold in ((0, 2), (6, 4), (3, 3), (3, 4), (3, 5), (2, 7)):
+        exact = split_law(rates, cut, threshold)
+        assert exact == direct_law(rates, cut, threshold)
+        assert sum(exact.values()) == 1
+    law = split_law(rates, 3, 4)
+    for mask in (1, 2, 4, 3, 5, 6, 7):
+        prob = sum(p for (_, active), p in law.items() if active & mask == mask)
+        print(f"Required record mask {mask:03b}: {prob} ({float(prob):.8f})")
+    rates = (1, 1, 300, 3000)
+    tails = []
+    for k in (2, 3, 4):
+        law = split_law(rates, 2, k)
+        tails.append(sum(v for (initial, mask), v in law.items() if initial or mask))
+    assert tails == [Fraction(136801, 249301),
+                     Fraction(810869795732331, 12273697441646051411),
+                     Fraction(1, 119898922)]
+    assert tails[1]**2 < tails[0]*tails[2]
+    print("Four-row survival probabilities:", *(str(v) for v in tails))
+
+
+if __name__ == "__main__":
+    main()
