@@ -14,19 +14,26 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study the longest increasing subsequence of an ordering of independent
-exponential clocks. A fixed positive two-rate profile has GUE Tracy--Widom
-fluctuations when the slower initial block dominates. Uniformly over
-rate arrays close to constant, relative spread $o(n^{-1/3})$ suffices
-for the classical edge law at center $2\sqrt n$. Analytic perturbations
-show why a larger uniform window requires a different centering.
-For nonincreasing smooth profiles with finite variational value, we prove uniqueness of the maximizing curve. A smooth strictly increasing profile can have two maximizers. For ordinary
-Sukhatme weights a planar differential equation identifies that curve,
-the first-order coefficient (approximately $3.07154$) and its terminal
-slope. We prove Tracy--Widom fluctuations in moving clock rectangles
-and a resampling bound for the slowest rows. The global fluctuation
-law for ordinary Sukhatme weights and the law for a general fixed
-smooth nonconstant profile remain open.
+For ordinary Sukhatme weights $n,n-1,\ldots,1$, the longest increasing
+subsequence of a Luce permutation has standard deviation of exact order
+$n^{1/6}$. The same result holds for every fixed positive power of these
+weights and every positive nonincreasing $C^1$ profile. At the variational
+center, every subsequential law on this scale is bounded above by a
+scaled GUE Tracy--Widom law in stochastic order. A planar differential
+equation gives the ordinary first-order coefficient, approximately
+$3.07154$. The limiting distribution for ordinary weights remains open.
+
+For two consecutive constant-rate blocks we identify the fluctuation
+law at every pair of rates and positive block proportions. A boundary
+optimum gives the GUE law, an interior optimum gives a supremum of
+two independent Airy processes, and competing optima give the maximum
+of two independent contributions. A critical boundary gives the
+Airy$_{2\to1}$ marginal. For any finite nonincreasing step profile,
+the law is a directed-landscape variational formula with an explicit
+quadratic term at each change of rate. At the profile-dependent center,
+every nonincreasing array whose smallest-to-largest rate ratio tends to one has GUE fluctuations at any rate of convergence. We also prove uniqueness of
+the maximizing curve for nonincreasing smooth profiles of finite
+variational value.
 \end{abstract}
 \section{The fluctuation questions}
 A Luce permutation sorts independent exponential clocks, one for each
@@ -48,12 +55,12 @@ full LIS has exactly the length of the LIS within the first block.
 Consequently its center is $2\sqrt{\lfloor0.9n\rfloor}$ and its
 fluctuations on the $\lfloor0.9n\rfloor^{1/6}$ scale have law $\chi_2$
 in the limit. A smooth strictly increasing profile with two maximizing curves is constructed in Section~\ref{sec:smooth-coexistence}. Theorem~\ref{thm:two-step-tw} specifies the range of
-parameters and gives convergence of moments. Sections~\ref{sec:near-flat-tw}
+parameters and gives convergence of moments. Theorem~\ref{thm:lis-two-step-gluing} determines the limiting laws throughout the two-rate phase diagram. Sections~\ref{sec:near-flat-tw}
 and~\ref{sec:lis-rate-stability} treat small perturbations of rates.
 The centering $2\sqrt n$ already needs qualification for analytic
 arrays converging to the constant profile at relative spread
 of order $n^{-1/3}$. Section~\ref{sec:lis-finite-blocks} bounds the
-fluctuation scale for any fixed number of constant-rate blocks.
+fluctuation scale for any fixed number of constant-rate blocks. Theorem~\ref{thm:lis-several-blocks} identifies the law for all nonincreasing step profiles and whenever the block cuts have a unique nondegenerate interior optimum.
 
 \paragraph{A maximizing curve for the full ordinary array.}
 Borga and Dubach ask whether their variational formula has a unique
@@ -62,11 +69,10 @@ We prove this for nonincreasing $C^1$ profiles with summable square roots of rat
 profile gives ordinary Sukhatme rates $n,n-1,\ldots,1$ up to a common
 factor and the grid convention in \cite{Shape}. As the limiting label
 fraction approaches one, the optimal rank satisfies
-$1-y\sim 2(1-x)/3$. A coupling with iid samples from the limiting permuton costs $O(\log n)$ in every finite moment norm for the ordinary profile. This is smaller than the proposed $n^{1/6}$ fluctuation scale. The local fluctuation result uses the original
+$1-y\sim 2(1-x)/3$. A coupling with iid samples from the limiting permuton costs $O(\log n)$ in every finite moment norm for the ordinary profile. Theorem~\ref{thm:global-scale} gives the exact order $n^{1/6}$ for the standard deviation of the full LIS. Its proof bounds the loss along homogeneous maximizing chains on successively smaller squares near the slow endpoint. The local fluctuation result uses the original
 deterministic rows. For terminal depths $h$ through $h+m-1$, it applies
 whenever $\sqrt h\ll m\ll h^{7/8}$ in the clock windows specified in
-Section~\ref{sec:ordinary-box}. Joining local limits across optimizing
-paths is an additional issue for the full LIS.
+Section~\ref{sec:ordinary-box}. Identifying a single limiting distribution for the full array requires control of the competing paths at this scale.
 
 \section{Tracy--Widom fluctuations for a fixed two-step profile}
 \label{sec:two-step-tw}
@@ -87,7 +93,7 @@ each finite $p\ge1$,
 \begin{equation}\label{eq:two-step-bdj}
  \|H_k-2\sqrt k\|_p\le C_p(1+k)^{1/6}.
 \end{equation}
-Only this homogeneous theorem is imported in the two-step argument.
+The boundary comparison below uses this one-point estimate.
 
 \begin{theorem}[Two constant positive rates in the boundary regime]
 \label{thm:two-step-tw}
@@ -203,30 +209,391 @@ also has a shape interpretation: \eqref{eq:two-step-uniform} yields
 \]
 in probability for any fixed $\alpha$ and $r>0$. For $r>2$, equality
 $\sqrt{\alpha}=h_r\sqrt{1-\alpha}$ gives both a boundary and an interior
-shape maximizer. No fluctuation law on that transition is asserted here.
+shape maximizer. The limiting law at this transition, together with the
+interior and borderline cases, follows from the joint passage estimates
+in the next section.
 
-\paragraph{At the transition.}
-At $\sqrt\alpha=h_r\sqrt{1-\alpha}$ with $r>2$, the boundary-centered
-variable $(L_n-2\sqrt m)/m^{1/6}$ cannot converge to $\chi_2$. To see
-this, take the competing interior cut $x_*=1-(r-1)^{-2}$. Center the
-first-block boundary value $H_m^{(1)}$ and the two interior contributions
-$A_n(x_*),B_n(x_*)$ at their respective deterministic shapes
-$2\sqrt m,2\sqrt{m(1-x_*)},2\sqrt{(n-m)x_*^r}$. Write $H,A,B$ for
-the three results divided by $m^{1/6}$. The last two centers sum to
-$2\sqrt m+O(n^{-1/2})$ by the equality of the shapes and rounding.
-The boundary value converges to $\chi_2$, and $A,B$ converge marginally
-to positive multiples of $\chi_2$ by conditioning on their binomial
-occupancies. Their random square-root centers differ from the displayed
-ones by $O_{\mathbb P}(1)$. Moreover $B$ is independent of $(H,A)$.
-Fix $t$ with $0<\mathbb P(\chi_2\le t)<1$. Choose $K$ so that
-$\mathbb P(H\le t, A\ge-K)$ is bounded below by a positive constant
-for all large $n$. The independent event $B>t+K+2$ also has probability
-bounded away from zero, since the GUE law has an unbounded right tail.
-On their intersection the full normalized LIS exceeds $t+1$, while
-$H\le t$. Since the full LIS always dominates the boundary value,
-its limiting upper CDF at $t$ is strictly below that of $\chi_2$.
-The joint law of the competing optima is still needed to identify
-the distribution there.
+\section{The fluctuation law throughout the two-step phase diagram}
+\label{sec:lis-two-step-gluing}
+
+The first $\lfloor pn\rfloor$ rows have rate $a$, and the remaining
+rows have rate $ra$, where $0<p<1$ and $r,a>0$ are fixed. For the cut
+coordinate $x=e^{-at}$ define $p_1=p$, $p_2=1-p$,
+$q_1(x)=1-x$ and $q_2(x)=x^r$. Put
+\[
+ S(x)=2\sum_{i=1}^2\sqrt{p_iq_i(x)},\quad S_*=\max_{[0,1]}S .
+\]
+All limits below use the common normalization
+$Z_n=(L_n-\sqrt n S_*)/n^{1/6}$. Independent copies of the stationary
+Airy$_2$ process are denoted by $\mathcal A_1,\mathcal A_2$. Each
+one-point marginal is GUE Tracy--Widom. The subscripts index independent
+copies, not different Airy ensembles.
+
+If $x_*\in(0,1)$ is a maximizing cut, define
+\[
+ d_i=(p_iq_i(x_*))^{1/6},\qquad
+ c_i=\frac{d_iq_i'(x_*)}{2q_i(x_*)},
+\]
+and
+\[
+ V_*=\sup_{z\in\mathbb R}
+ \left\{\sum_{i=1}^2 d_i\mathcal A_i(c_i z)
+                  +\tfrac12 S''(x_*) z^2\right\}.
+\]
+\begin{theorem}\label{thm:lis-two-step-gluing}
+The following limits hold in distribution and with convergence of every
+finite absolute moment.
+\begin{enumerate}
+\item If $S$ has a unique interior maximum, then $Z_n\Rightarrow V_*$.
+\item If $S$ is maximized both at $0$ and at an interior point $x_*$,
+then $Z_n\Rightarrow \max\{p^{1/6}\chi_2,V_*\}$, where $\chi_2$ is
+independent of both Airy processes.
+\item If $0$ is the unique maximizing cut and $S'(0+)<0$, then
+$Z_n\Rightarrow p^{1/6}\chi_2$.
+\item At $r=2,\ p=4/5$ one has
+\[
+ Z_n\ \Longrightarrow\ p^{1/6}\sup_{s\ge0}
+                \{\mathcal A_1(s)-s^2\}.
+\]
+The half-line supremum has the one-point Airy$_{2\to1}$ law at parameter
+zero by Quastel and Remenik \cite{QR}.
+\end{enumerate}
+These limits also hold for iid samples of size $n$ from the corresponding
+two-step Luce permuton.
+\end{theorem}
+
+For $r<2$ there is always one interior maximum. For $r=2$ it is
+interior when $p<4/5$, and the strict boundary case occurs when $p>4/5$.
+For $r>2$ define
+\[
+ h_r=\left(1-\frac1{(r-1)^2}\right)^{(r-2)/2}
+        \left(1+\frac1{r-1}\right).
+\]
+The interior, coexistence and strict boundary cases occur, respectively,
+when $\sqrt{p/(1-p)}$ is less than, equal to, or greater than $h_r$.
+Indeed $S'(x)=0$ is equivalent to
+$r x^{r/2-1}\sqrt{1-x}=\sqrt{p/(1-p)}$. Its left side is strictly
+decreasing for $r\le2$ and has one strict interior maximum for $r>2$.
+In the latter case the larger root, when it exists, is a strict local
+maximum of $S$. Equality of its value and $S(0)$ occurs precisely at
+the maximum of $x^{r/2-1}(1+\sqrt{1-x})$, namely $h_r$. A double root
+of $S'$ is not a local maximum. In particular any interior maximizing
+point has $S''(x_*)<0$, and $x=1$ is never optimal.
+
+\begin{proof}
+\textit{Reduction to homogeneous Poisson rectangles.}
+In a homogeneous block, adding independent uniform first coordinates
+and sorting by them preserves the joint law of all cut-restricted
+subsequence lengths. Applying the block clock CDF to the heights gives
+a uniform planar point sample in the unit square. In the second block
+reflect both coordinates, making its above-cut LIS a below-cut LIS
+of height $q_2(x)$. In the first block the height is $q_1(x)$.
+Reflection of both coordinates preserves the chain length. Write
+$H_i(x)$ for these two independent processes. Splitting and concatenating
+chains gives $L_n=\max_x(H_1(x)+H_2(x))$. Strict and weak cut conventions
+can be matched before reflection. At a point-clock equality the corresponding
+alternative convention changes the score by at most one, uniformly in
+$x$, because all heights are distinct almost surely.
+
+We first use independent Poisson samples in the two squares with
+intensities
+\[
+ k_i=p_i n+O(\sqrt n\log n).
+\]
+The fixed-count result follows by sandwiching all cuts simultaneously.
+Sample iid points sequentially within each block and use Poisson counts
+with means $\lfloor p_i n\rfloor\pm 2\sqrt n\log n$ for the lower and
+upper experiments (an $O(1)$ floor change is immaterial). A Chernoff
+bound shows the actual block count lies between its two Poisson
+comparators outside an event of probability $O_D(n^{-D})$ for every
+$D$. The same is true for the binomial pair of counts in an iid
+two-step permuton sample. Counts for the two blocks of each Poisson
+experiment can be taken independent, and the iid streams independent
+of all counts. In each sandwich the positions and hence all chain
+comparisons are nested. Changing the intensity as above shifts the
+deterministic center of either block by at most $O(\log n)$, uniformly
+in the cut. Consequently the two bounding scalar limits will coincide.
+
+\textit{Homogeneous endpoint estimates.}
+Let $H_k(q)$ be the below-height-$q$ length for an intensity-$k$
+Poisson cloud in the unit square. For $q_0>0$ put $t=\sqrt{kq_0}$.
+Transposition and rescaling the two coordinates send this process to
+unit intensity in a rectangle with endpoint
+$(tq/q_0,t)$ and origin $(0,0)$. Write $L(u,v)$ for that homogeneous
+passage length. For fixed compact sets of $s$,
+\[
+ \frac{L(t+2t^{2/3}s,t)-2\sqrt{t(t+2t^{2/3}s)}}{t^{1/3}}
+          \ \Longrightarrow\ \mathcal A_1(s)
+\]
+in the topology of uniform convergence to a continuous limit. Moreover,
+for any $R<\infty$ there are $c_R,C_R>0$ such that, for all sufficiently
+large $t$ and all $u\ge0$,
+\begin{equation}\label{eq:lis-airy-box-tail}
+ \mathbb P\left(\sup_{|s|\le R}
+  \frac{|L(t+2t^{2/3}s,t)-2\sqrt{t(t+2t^{2/3}s)}|}{t^{1/3}}>u\right)
+       \le C_R e^{-c_R u}.
+\end{equation}
+The normalization is the one in
+Cator and Pimentel \cite[(1.1) and Theorem~1]{CP}.
+Both conclusions for arbitrary real $t\to\infty$, and the uniform
+supremum-tail bound, follow from
+Dauvergne and Vir\'ag \cite[Corollary~13.6 and Theorem~13.8(3)]{DV}. Their horizontal and
+height units are $2t^{2/3}$ and $t^{1/3}$. Centering by the exact
+square-root shape instead of its tangent subtracts
+$-s^2+O_R(t^{-1/3})$ in height units. For the box bound, apply (13.7)
+to the compact set of start $(0,0)$ and endpoints $(s,1)$,
+$|s|\le R$. Its exponential bound on the positive supremum and
+cubic exponential bound on the negative supremum imply
+\eqref{eq:lis-airy-box-tail}.
+
+Here are two coarser estimates also used at the endpoints. Outside
+a set of probability $O_D(n^{-D})$, uniformly over $0\le q\le b\le1$
+for a fixed deterministic $b$ and $k\asymp n$,
+\begin{equation}\label{eq:lis-glue-coarse}
+ |H_k(q)-2\sqrt{kq}|
+  \le C_{\eta,D}\big((1+kb+\log n)^{1/6} n^\eta+\sqrt{\log n}\big)
+\end{equation}
+for any fixed $\eta>0$. Indeed the retained Poisson count $N(q)$,
+uniformly on a mesh of heights with spacing $1/k$ and then by
+monotonicity between adjacent heights, satisfies
+$|\sqrt{N(q)}-\sqrt{kq}|\le C_D\sqrt{\log n}$. This follows from the
+Poisson Bernstein inequality at each mesh point, also inserting the
+point $b$. The total count is $O(n)$ off a superpolynomially small
+event and $N(b)\le C_D(1+kb+\log n)$. Conditional on the total count,
+the first coordinates of the $j$ points with smallest heights are in
+uniform relative order for each deterministic $j$. The uniform
+permutation moment bound
+$\|H_j-2\sqrt j\|_s\le C_s(1+j)^{1/6}$ of
+\href{https://arxiv.org/abs/math/9810105}{Baik--Deift--Johansson,
+Theorem~1.2}, followed by a union bound over $j\le Cn$ with $s$ large,
+gives \eqref{eq:lis-glue-coarse}. All polynomially small exceptional
+sets below may have arbitrarily large fixed exponents. The total
+Poisson count has $L^s$ norm $O_s(n)$, so their contributions can also
+be discarded in any specified finite moment.
+
+\textit{Interior cuts.}
+Set $x=x_*+n^{-1/6}z$. In block $i$ the spatial parameter in the
+preceding homogeneous theorem is
+$t^{1/3}(q_i(x)/q_i(x_*)-1)/2\to c_i z$ and the height multiplier
+$t^{1/3}/n^{1/6}\to d_i$, uniformly on compact $z$-intervals.
+Subtracting the exact two block shapes, using independence and adding
+back the second-order Taylor expansion of $S$ gives process convergence
+on every compact interval to the process in $V_*$. The $O(\log n)$
+error from the sandwich intensities is negligible uniformly.
+
+To justify the unrestricted maximum, choose a small fixed neighborhood
+of $x_*$ with $S_*-S(x)\ge c|x-x_*|^2$ throughout. In any unit interval
+$j\le z\le j+1$ in this neighborhood, apply the homogeneous
+box estimate separately at its own reference height
+$q_i(x_*+j n^{-1/6})$. Both heights are bounded away from zero. Their
+derivatives are bounded, so the entire interval is covered by one
+homogeneous box of fixed size. Constants are uniform in $j$ and $n$,
+since every rescaled $t$ tends uniformly to infinity. Thus, for
+$|j|\ge2$, the probability that the maximum on this interval exceeds
+$\sqrt n S_*+u n^{1/6}$ is at most
+$C\exp[-c(u+j^2)]$ for $u\ge0$, with an adjusted constant to cover
+the intensity errors. For a lower comparison value
+$\sqrt n S_*-B n^{1/6}$ the bound is $C\exp[-c(j^2-B)]$
+when $c'j^2\ge 2B$, after adjusting constants. The score at the
+reference cut is tight by the homogeneous theorem. First fixing $B$
+and then sending the cut radius to infinity localizes the local
+optimizer; the empirical score at a cut outside fixed neighborhoods
+of all shape maximizers has an order-$\sqrt n$ deficit by
+\eqref{eq:lis-glue-coarse} with $b=1$. The union bound on the upper
+tails also gives all fixed moments for the normalized local maximum,
+while its lower tail is bounded at the reference cut. This proves the
+interior assertion and the limit and uniform integrability of the
+interior contribution in the coexistence case.
+
+\textit{The boundary.}
+Only $r\ge2$ can give a boundary maximum. In a fixed sufficiently
+small one-sided neighborhood of zero the gap is at least $c x$ if
+$S'(0+)<0$, or at least $c x^2$ at $r=2,\ p=4/5$.
+Set $\eta=1/100$. The coarse estimate with $b=1$, applied also at
+$x=0$, shows that the neighborhood maximum is attained with
+$x\le n^{-1/3+2\eta}$ in the former case and
+$x\le n^{-1/6+\eta}$ in the latter, up to the polynomial errors
+already described. In both cases throughout this window
+$k_2 q_2(x)\le C n^{2/3+2\eta}$.
+Applying \eqref{eq:lis-glue-coarse} on this smaller second-block
+height range shows its centered error is $o(n^{1/6})$ in every fixed
+$L^s$, uniformly in the window: the exponent
+$(2/3+2\eta)/6+\eta$ is smaller than $1/6$.
+
+In the linear-gap case the window has size $o(n^{-1/6})$. The first
+block's shape-centered process differs there from its value at zero
+by $o_{\mathbb P}(n^{1/6})$ by compact process convergence and
+continuity. The bound \eqref{eq:lis-airy-box-tail} makes the
+approximation valid in every finite $L^s$. The sum of the deterministic
+shapes is at most its value at zero up to $O(\log n)$, and zero itself
+is admissible. The boundary maximum is therefore $H_1(0)+o_{L^s}(n^{1/6})$.
+
+In the quadratic case set $x=n^{-1/6}z$ with $z\ge0$. On compacts
+the limit process is
+\[
+ p^{1/6}\mathcal A_1(-p^{1/6}z/2)-\sqrt p\,z^2/4 .
+\]
+In fact $q_2(x)=x^2$ makes its shape exactly linear, canceling the
+linear first-block term, and its centered fluctuations were bounded
+above. The quadratic gap and \eqref{eq:lis-airy-box-tail} in unit
+$z$-intervals for the first block alone now yield the same localization
+and moment bounds as for the interior. The second-block uniform error
+on the window tends to zero in all fixed norms after rescaling.
+Substitution $s=-p^{1/6}z/2$ gives the stated half-line supremum
+by time reversal of the stationary Airy$_2$ process.
+
+\textit{Independence at coexistence.}
+The endpoint $q_1(0)=1$ and the interior endpoint $q_1(x_*)<1$ are
+on distinct macroscopic rays in the same first-block Poisson square.
+We show the boundary value and the compact interior process are
+asymptotically independent. For any finite collection of the interior
+cut coordinates $z$, write the corresponding unit-square endpoints
+as $v=(1,q_1(x_*+n^{-1/6}z))$ and also include $v=(1,1)$.
+For a fixed $0<e<1$ split the passage to each $v$ at $e v$.
+Let $X_v,Y_v,I_v$ denote the full, suffix, and initial passage
+values, respectively centered by their exact rectangular shapes and
+divided by $n^{1/6}$. The respective unscaled shapes are $2t$,
+$2(1-e)t$, and $2et$, $t=\sqrt{k_1 v_2}$. Almost surely the deterministic
+split points contain no Poisson points. Superadditivity gives
+$X_v-Y_v\ge I_v$. Hence
+\[
+ \mathbb E |X_v-Y_v|
+ \le |\mathbb E X_v-\mathbb E Y_v|+2\mathbb E|I_v|.
+\]
+The homogeneous one-point convergence and moment bounds, applied at
+$t,(1-e)t,et$, give, along each such endpoint sequence,
+$\limsup_n\mathbb E |X_v-Y_v|\le
+ C[1-(1-e)^{1/3}+e^{1/3}]$.
+
+For each fixed $e$, restrict each suffix from $ev$ to $v$ to a fixed
+narrow tube about its limiting line segment. One union of tubes
+contains all the interior suffixes, and a disjoint tube contains the
+boundary suffix, since their limiting rays are distinct and their
+horizontal coordinate is at least $e$. Restricting changes no suffix
+value with probability tending to one. Indeed a passage leaving the
+tube has to meet a fixed compact set separated from the straight
+segment. The sum of the shapes before and after any such point is
+strictly smaller than the endpoint shape by the strict
+Cauchy--Schwarz inequality, uniformly by compactness. Approximate
+the crossing point by a fixed fine rectangular mesh, enlarging both
+rectangles to bound both passage values from above. Uniform continuity
+preserves the gap. The homogeneous one-point law of large numbers on
+the finitely many mesh rectangles and on the full suffix proves the
+claim, also for the moving endpoints by deterministic bracketing.
+Restricted passage values in the disjoint tubes are independent.
+For bounded Lipschitz tests of the two groups, replacing the original
+centered values by suffix values therefore factorizes their joint
+expectation with error $O(e^{1/3})$ in the $\limsup_n$. Sending
+$e\downarrow0$ gives independence of the limiting finite-dimensional
+laws. Compact process tightness on the interior upgrades this to
+independence of its entire limit and the boundary variable.
+The independent second block and the localization already proved
+then give the maximum of the two independent limits in the theorem.
+
+All Poisson comparisons have bounded moments of every fixed order for
+their maxima after normalization, as established in each case; their
+values outside the relevant fixed neighborhoods contribute negligibly
+by the coarse estimate and the total-count moment bound. Applying the
+initial stochastic sandwich gives distributional convergence and
+uniform integrability of every fixed power for the fixed-count and
+iid-permuton versions alike.
+\end{proof}
+
+\paragraph{Transition windows.}
+The same proof gives the following limits when the block fraction $p_n$
+varies. Center here by $2\sqrt{\lfloor p_n n\rfloor}$, keeping the
+denominator $n^{1/6}$. First let $r=2$, $p_n\to4/5$ and suppose
+\[
+ n^{1/6}(2\sqrt{1-p_n}-\sqrt{p_n})\longrightarrow g\in\mathbb R.
+\]
+With $d=(4/5)^{1/6}$ and $h=g/d^2$, the limiting law is
+\[
+   d\left[\mathcal A_{2\to1}(h)+(\max\{h,0\})^2\right].
+\]
+Indeed the additional linear term in the normalized boundary process
+is $g z$; its quadratic coefficient converges to $-\sqrt{4/5}/4$.
+For bounded $g$ the quadratic gap still controls every unit box
+outside a fixed radius, uniformly. Using $s=-dz/2$, completing
+the square and translating the stationary process gives
+$d[\sup_{s\le h}(\mathcal A_1(s)-s^2)+h^2]$, which yields the formula
+by the same Quastel--Remenik theorem.
+
+For $r>2$ let $p_c=h_r^2/(1+h_r^2)$ and suppose
+$n^{1/3}(p_n-p_c)\to\lambda\in\mathbb R$. The limiting law is
+\[
+ \max\left\{p_c^{1/6}\chi_2,\
+ V_*-\lambda\frac{1-\sqrt{1-x_*}}{\sqrt{p_c}(1-p_c)}\right\},
+\]
+with independent branches and with $x_*,V_*$ evaluated at $p_c$.
+At the interior maximizing point the $p$-derivative of
+$S(x_*)-2\sqrt p$ equals the displayed negative coefficient of
+$\lambda$, by the equal-shape identity. The $p$-perturbation of the
+$x$-slope is $O(n^{-1/3})$, negligible on compact cut-coordinate
+windows. Uniformly in the two fixed neighborhoods the new normalized
+shape differs from its critical value by a bounded amount, so the
+same quadratic and linear localization estimates apply. The Poisson
+comparison, independence argument and moment bounds in both transition
+windows remain valid for these bounded perturbations.
+
+\paragraph{Comparison with homogeneous composition.}
+At an interior maximum $S'(x_*)=0$ gives
+$\kappa=d_1^2|c_1|=d_2^2|c_2|>0$. Let $T_i=d_i^3$.
+Independent Airy$_2$ processes are reversible. By independent
+increments, Airy marginals, and metric composition of the
+directed landscape \cite{DOV},
+\[
+ \sup_z\left\{\sum_i d_i\mathcal A_i(c_i z)
+        -\kappa^2(1/T_1+1/T_2)z^2\right\}
+              \ \overset{d}=\ (T_1+T_2)^{1/3}\chi_2.
+\]
+Indeed the two terms with parabolas are the independent passage fields
+from $(0,0)$ to $(\kappa z,T_1)$ and from that point to
+$(0,T_1+T_2)$, up to reversing the arguments of the independent
+processes. The quadratic coefficient in $V_*$ exceeds that of this
+comparison by
+\[
+ b=\tfrac12 S''(x_*)+\sum_i d_i c_i^2
+    =\sum_i\frac{\sqrt{p_iq_i(x_*)}\,q_i''(x_*)}{2q_i(x_*)}
+    =\tfrac12 r(r-1)\sqrt{1-p}\,x_*^{r/2-2}.
+\]
+Both suprema are attained almost surely: for example the stationary
+Airy processes have exponential tails for their maxima over translates
+of a unit interval by \eqref{eq:lis-airy-box-tail} and convergence on
+compacts, and both quadratic coefficients are strictly negative.
+Almost surely neither maximum is attained at zero. Indeed increments
+of each Airy$_2$ process on a compact interval are absolutely continuous
+with respect to Brownian increments by
+Corwin and Hammond \cite{CH}. Reflecting
+one argument, taking independent copies, summing, and adding a smooth
+deterministic drift preserves absolute continuity of the increments
+with respect to those of a nondegenerate Brownian motion. Brownian
+motion almost surely exceeds its value at zero arbitrarily close on
+the right. Thus under the displayed coupling $V_*$ is strictly larger
+than the homogeneous value almost surely for $r>1$, by testing at the
+homogeneous maximizer; it is strictly smaller for $r<1$, by testing
+at its own maximizer. For $r=1$ the two values agree. This comparison
+identifies the effect of using the homogeneous center and scale fixed
+by the two block masses. It leaves open comparisons under other affine
+normalizations.
+
+\paragraph{Smooth profiles.}
+The raw-clock density of a differentiable positive rate profile $f$
+is $\rho(x,t)=f(x)e^{-f(x)t}$. A smooth order isomorphism with
+smooth inverse on a connected open rectangle changes the two coordinates
+separately, up to swapping them. In fact its Jacobian and inverse
+Jacobian have nonnegative entries, hence are both monomial. The choice
+of diagonal or antidiagonal is locally constant by nonsingularity.
+A separate change of coordinates can flatten the intensity only if it
+factorizes, whereas $\partial_x\partial_t\log\rho=-f'(x)$. Consequently
+a global reduction to homogeneous Poisson points by such a coordinate
+change is possible only for a constant profile. For general twice
+differentiable positive densities the large-deviation bounds of
+Deuschel and Zeitouni \cite{DZi} concern
+fixed relative deviations. The Luce variational theorem of
+\href{https://arxiv.org/html/2610.30382v2#S1.SS6}{Borga--Dubach}
+gives the first-order scale. Byun, Jung and Simm \cite{BJS} derive Airy and Bessel laws for a spatially inhomogeneous geometric last-passage model on a lattice. Their weights and passage problem differ from the independent Luce clocks here. A fixed-block Airy limit
+also gives no uniform bound as the number of interfaces diverges.
+
 
 \section{Near-constant rates and the scale of deterministic centering}
 \label{sec:near-flat-tw}
@@ -738,6 +1105,189 @@ concatenated. Applying the simultaneous bound before maximizing gives
 $O_D(n^{-D})$. The deterministic bound $L^\uparrow\le n$ and
 $D_n\le2\sqrt{dn}$ gives the claimed $L^p$ estimate by taking $D>p$.
 
+\section{Several rate blocks and the directed landscape}
+\label{sec:lis-several-blocks}
+
+Fix $k\ge2$, proportions $p_i>0$ summing to one, and rates
+$\lambda_i>0$. Use consecutive blocks of $np_i+O(1)$ rows with the
+indicated rates. Write $F_i(t)=1-e^{-\lambda_i t}$, and let
+$t_0=0\le t_1\le\cdots\le t_{k-1}\le t_k=\infty$. Define
+\[
+ Q_i(t)=F_i(t_i)-F_i(t_{i-1}),\qquad
+ S(t)=2\sum_{i=1}^k\sqrt{p_iQ_i(t)}.
+\]
+Denote by $L_n$ the global LIS, and by $\mathcal L$ the standard
+directed landscape, whose time-one point-to-point marginal is GUE
+Tracy--Widom.
+
+\begin{theorem}\label{thm:lis-several-blocks}
+Suppose $S$ has a unique maximizing vector $t^*$, with every finite
+cut strictly inside $(0,\infty)$, the cuts strictly increasing, and
+$D^2S(t^*)$ negative definite. Put $Q_i=Q_i(t^*)$,
+$T_i=\sqrt{p_iQ_i}$, $b_i=\sum_{h\le i} T_h$, $b_0=0$, and
+\[
+ w_j=\sqrt{p_j/Q_j}\, F'_j(t_j^*)
+     =\sqrt{p_{j+1}/Q_{j+1}}\, F'_{j+1}(t_j^*)>0
+       \qquad(1\le j<k).
+\]
+With $y_0=y_k=0$, the normalized length
+$(L_n-\sqrt n S(t^*))/n^{1/6}$ converges in law and in every finite
+absolute moment to
+\begin{equation}\label{eq:lis-several-landscape}
+ \sup_{y\in\mathbb R^{k-1}}\left\{
+  \sum_{i=1}^k \mathcal L(y_{i-1},b_{i-1};y_i,b_i)
+  +\sum_{j=1}^{k-1}\frac{2(\lambda_{j+1}-\lambda_j)}{w_j}\,y_j^2
+ \right\}.
+\end{equation}
+The same law holds for iid samples of size $n$ from the associated
+permuton. Every positive nonincreasing sequence of block rates satisfies
+the hypotheses. For every fixed proportion vector the hypotheses hold on an
+open neighborhood of the constant rate vector.
+\end{theorem}
+
+\begin{proof}
+First coordinate order is fixed within each block. As in
+Section~\ref{sec:lis-two-step-gluing}, randomizing those coordinates
+independently and applying $F_i$ to heights gives independent uniform
+square samples. At a prescribed cut vector the maximal score is the sum
+of the $k$ within-block rectangle lengths, with respective heights
+$Q_i(t)$. Maximizing over cuts gives the global length, up to a bounded
+error if the convention for cut equality is changed. Use the simultaneous
+Poisson count sandwich of Section~\ref{sec:lis-two-step-gluing}, now in
+the fixed $k$ blocks, with respective intensities
+$m_i=np_i+O(\sqrt n\log n)$. It also brackets the multinomial block
+counts of an iid permuton sample. The perturbation of every total
+deterministic shape is $O(\log n)$.
+
+Put $\sigma_i=T_i^{1/3}$ and let $t_j=t_j^*+n^{-1/6}z_j$ for the
+finite cuts, taking endpoint displacements $z_0=z_k=0$. In block $i$
+translate its reference lower height to zero and transpose the axes.
+The linear change to unit Poisson intensity gives
+horizontal spatial distances $\sqrt{m_iQ_i}\,\Delta F_i/Q_i$ from
+the reference endpoints and a fixed time length $s_i=\sqrt{m_iQ_i}$.
+The planar Poisson landscape theorem of
+Dauvergne and Vir\'ag \cite[Corollary~13.6 and Theorem~13.8(3)]{DV}
+uses space unit $2s_i^{2/3}$ and height unit $s_i^{1/3}$.
+Consequently the start and end spatial coordinates tend, uniformly on
+compact sets of $z$, to
+\[
+ u_i=\frac{\sigma_i F'_i(t_{i-1}^*)}{2Q_i}\,z_{i-1},
+ \qquad
+ v_i=\frac{\sigma_i F'_i(t_i^*)}{2Q_i}\,z_i,
+\]
+where the first start and final end are fixed at zero.
+The height multiplier is $s_i^{1/3}/n^{1/6}\to\sigma_i$.
+Thus after centering by the individual exact shapes, the limit of the
+sum on compact sets is
+\[
+ \sum_i\sigma_i
+ \big[\mathcal L_i(u_i,0;v_i,1)+(v_i-u_i)^2\big],
+\]
+with independent time-one sheets $\mathcal L_i$. The compensating
+square comes from subtracting the exact rectangle shape in place of
+its tangent. Restoring the total shape relative to its optimum adds
+$\tfrac12 z^{\mathsf T}D^2S(t^*)z$, since the first derivative vanishes.
+
+For global localization, compactify each cut by $1-e^{-t_j}$.
+The shape extends continuously to the closed ordered simplex. Outside
+any fixed neighborhood of its unique maximizer there is a strict
+macroscopic gap. The coarse bound of
+Section~\ref{sec:lis-two-step-gluing} applies uniformly to all height
+intervals in each block with error $O_D(n^{1/6+\eta})$ outside an
+event of probability $O_D(n^{-D})$, for every $D,\eta>0$. In detail,
+use a mesh of width $1/m_i$ for both height endpoints and Poisson
+Bernstein bounds for the square roots of all interval counts.
+For intervals between mesh points, enlarge or shrink to grid
+endpoints; the square roots of their mean counts differ by $O(1)$.
+Conditional on a total count $N=O(n)$, any consecutive deterministic
+set of $j$ height ranks induces a uniform permutation of size $j$,
+and there are at most $(N+1)^2$ such sets. The uniform permutation
+moment bound and a union bound finish the estimate. Count tails have
+all the required moments, so the discarded events contribute
+negligibly to every fixed normalized moment.
+
+Near the optimum the shape gap is at least $c\|t-t^*\|^2$. Cover
+rescaled cut space by unit cubes with integer lower corners $J$.
+In each cube recenter the separate Poisson rectangles at that cube's
+reference cuts. The reference heights are uniformly bounded below,
+and all start and end spatial increments in landscape units are
+bounded. The two-ended compact-box exponential bound (13.7) of
+Dauvergne--Vir\'ag therefore applies uniformly there to each centered
+rectangle score. The exact-shape centering changes the bound by a
+bounded amount in these units. A union bound gives probability at most
+$C\exp[-c(B+\|J\|^2)]$ that its normalized score exceeds $B\ge0$.
+For comparison with the score $-B$ use the same estimate with
+$\|J\|^2$ large relative to $B$. Since the number of cubes with
+$j\le\|J\|<j+1$ is $O_k((1+j)^{k-2})$, the summable bound localizes
+the maximum to a tight set of $z$. The reference score controls the
+lower tail. This proves convergence of maxima, uniform integrability
+of every fixed power, and almost sure attainment of the limiting
+supremum (equivalently, pass the cube bounds to the limit and use
+Borel--Cantelli). The Poisson sandwiches transfer these conclusions
+to both sampling schemes.
+
+To rewrite the limit, the two expressions for $w_j$ are precisely the
+stationarity equation at the $j$th cut. Set $y_j=w_jz_j/2$. Then
+$\sigma_i^2u_i=y_{i-1}$ and $\sigma_i^2v_i=y_i$. The landscape
+$1{:}2{:}3$ scaling and its independent time slabs identify the
+uncorrected terms $\sigma_i\mathcal L_i(u_i,0;v_i,1)$ with the
+successive landscape increments in \eqref{eq:lis-several-landscape}.
+For the deterministic correction, differentiating $S$ twice gives
+\[
+ \tfrac12 z^{\mathsf T}D^2S(t^*)z+\sum_i\sigma_i(v_i-u_i)^2
+  =\tfrac12\sum_{j<k} w_j
+    \left(\frac{F''_j(t_j^*)}{F'_j(t_j^*)}
+    -\frac{F''_{j+1}(t_j^*)}{F'_{j+1}(t_j^*)}\right) z_j^2 .
+\]
+The identity $F_i''/F_i'=-\lambda_i$ yields the claimed formula.
+
+To verify the hypotheses for all nonincreasing block rates, introduce
+$a_j=e^{-\lambda_jt_j}$, $a_0=1$, $a_k=0$ and write $r_i=\lambda_i/\lambda_{i-1}\le1$ for $i\ge2$.
+We have $Q_1=1-a_1$ and $Q_i=a_{i-1}^{r_i}-a_i$ for $i\ge2$.
+Each $Q_i$ is concave in $a$, so the closed feasible set
+$\{a\in[0,1]^{k-1}:Q_i\ge0\ \forall i\}$ is convex. If any $Q_i$
+vanishes at a candidate maximum, mix its vector with one having
+all $Q_i>0$, giving the interior vector weight $\epsilon$. A zero
+term gains at least a constant times $\sqrt\epsilon$, while concavity
+bounds the loss from each positive term by $O(\epsilon)$. Thus every
+maximum has all $Q_i>0$, forcing all cuts finite, positive and strictly
+ordered. In this interior the negative Hessian of $S$ dominates a
+positive weighted sum of the Gram forms
+$(\nabla Q_i\cdot z)^2$ for $i<k$, by the chain rule and concavity of
+$Q_i$. Their gradients span because the Jacobian in $a$ is triangular
+with diagonal $-1$. This gives strict concavity and uniqueness, and at
+the stationary point the invertible change to raw clock cuts preserves
+negative definiteness.
+
+Finally, when all rates are equal, in their common distribution
+coordinate the shape maximizes $2\sum_i\sqrt{p_i\Delta_i}$ over
+height increments $\Delta_i\ge0$ summing to one. Its unique maximizer
+is $\Delta_i=p_i$ by Cauchy--Schwarz, with negative definite Hessian
+in the interior cut coordinates. The compactified shapes vary
+uniformly with the rates and in $C^2$ near these interior cuts. Local
+strict concavity and the strict gap outside a small neighborhood
+therefore persist under every sufficiently small perturbation.
+\end{proof}
+
+In the coupling of \eqref{eq:lis-several-landscape}, dropping the
+quadratic insertions yields
+$\mathcal L(0,0;0,b_k)\overset d=b_k^{1/3}\chi_2$ by metric
+composition. If the rates are nondecreasing with at least one strict
+jump, the limit in \eqref{eq:lis-several-landscape} is almost surely
+strictly larger than this homogeneous comparison variable. For
+nonincreasing rates with a strict jump it is strictly smaller.
+Indeed at a fixed interface $b_j$ the homogeneous optimal crossing
+cannot equal zero: maximizing over all the other interfaces gives two
+independent parabolic Airy$_2$ slices, whose sum has Brownian
+absolutely continuous increments locally by
+Corwin and Hammond \cite{CH}, and hence
+almost surely exceeds its value at zero somewhere nearby. For positive
+insertions test a homogeneous maximizing vector; for negative
+insertions equality would force a maximizing vector for the perturbed
+problem to be a homogeneous optimizer with zero crossing at a strict
+jump. The comparison uses the scale $b_k^{1/3}$ and makes no assertion
+about other affine normalizations.
+
 \section{A unique maximizing curve for regular nonincreasing rates}
 \label{sec:regular-optimum}
 Let $f\in C^1([0,1])$ be positive and nonincreasing. The raw-clock
@@ -1101,6 +1651,349 @@ convergence. Consequently
    \Gamma(1+1/\gamma)\bar v^{-1/\gamma}(1-x).
 \]
 
+\section{The global fluctuation scale for decreasing rates}\label{sec:global-scale}
+Let $f$ be a positive nonincreasing $C^1$ function on $[0,1]$, or let
+$f(x)=(1-x)^\gamma$ for a fixed $\gamma>0$. Write $L_n$ for the full
+LIS at rates $f((i-1)/n)$, $t_*$ for the maximizing clock graph above,
+and $2d$ for its variational value. Ordinary Sukhatme weights have
+$\gamma=1$ and $2d=C_{\rm S}$, the coefficient in
+Proposition~\ref{prop:ordinary-optimum}. Put
+\[
+ X_n=\frac{L_n-2d\sqrt n}{(nd^2)^{1/6}}.
+\]
+\begin{theorem}\label{thm:global-scale}
+For every finite $p\ge1$, $\sup_n\mathbb E|X_n|^p<\infty$.
+Every subsequential weak limit $X$ satisfies
+$\mathbb P(X>s)\le\mathbb P(\chi_2>s)$ for all real $s$.
+In particular $\operatorname{Var}(L_n)\asymp_f n^{1/3}$ as $n\to\infty$.
+\end{theorem}
+Thus the random full-array fluctuations have standard deviation of exact
+order $n^{1/6}$, including for ordinary Sukhatme weights. The theorem
+leaves the limiting distribution undetermined.
+
+\paragraph{Coordinates defined by the maximizing curve.}
+Write $\rho(x,t)=f(x)e^{-f(x)t}$, $T(x)=t_*(x)$, and define
+\[
+ A(x)=\sqrt{\rho(x,T(x))T'(x)},\qquad
+ B(T(x))=\sqrt{\rho(x,T(x))/T'(x)}.
+\]
+Both integrals $\int_0^1A(x)\,dx$ and $\int_0^\infty B(t)\,dt$
+equal $d$. The maps $u=d^{-1}\int_0^x A$, $v=d^{-1}\int_0^t B$
+preserve order and send $t=T(x)$ to the diagonal. Their inverses
+are denoted by $x(u),t(v)$. Along the optimizer,
+\[
+ \frac{d}{dt}\log B(t)=-f(T^{-1}(t)).
+\]
+Indeed $T'>0$ on compact interior intervals. Compactly supported
+smooth variations of $T$ preserve monotonicity for small variation
+parameters. The Euler--Lagrange equation for $2\sqrt{\rho T'}$ gives
+$\frac{d}{dx}B(T(x))=-f(x)A(x)$, which is the asserted derivative.
+The regular shooting equations and the power-profile system give the
+required interior differentiability. In the new coordinates the density
+is $d^2 R(u,v)$, where $R=\rho/(AB)$ equals one on the diagonal, and
+\begin{equation}\label{eq:lis-thinning}
+ \log R(u,v)=\int_{T(x(u))}^{t(v)}[f(T^{-1}(b))-f(x(u))]\,db\le0.
+\end{equation}
+The sign follows from monotonicity on either side of the diagonal.
+
+The same majorant bounds the action of every monotone curve passing
+through $(u,v)$ by $2d(\sqrt{uv}+\sqrt{(1-u)(1-v)})$, by
+Cauchy--Schwarz on the two portions. Its deficit from the optimum is
+therefore at least $d(u-v)^2/2$, since the homogeneous deficit divided by $d$
+is the sum of $(\sqrt u-\sqrt v)^2$ and
+$(\sqrt{1-u}-\sqrt{1-v})^2$.
+
+For $I=[1-2h,1-h]$, $h=2^{-j}$, $j\ge1$, there is a constant $K_f$
+independent of $j$ such that
+\begin{equation}\label{eq:lis-square-loss}
+ 0\le1-R(u,v)\le K_f |u-v|^2/h^2,\qquad (u,v)\in I^2 .
+\end{equation}
+In fact the mixed derivative of $\log R$ equals
+$-f'(x(u))x'(u)t'(v)$, and its two first derivatives vanish on
+the diagonal. For regular $f$, Theorem~\ref{thm:regular-optimum}
+gives $A=q^{-1}\asymp1$, $1-u\asymp1-x$, $w_*\asymp1-x$, and
+$T'=1/(f w_* q^2)$. Hence $x'(u)=O(1)$ and $t'(v)=O((1-v)^{-1})$.
+For the power profiles put $s=-\log(1-x)$ and use the variables
+$v_*(s),z_*(s)$ of the preceding section. They satisfy
+$T'=z_*(s)(1-x)^{-\gamma-1}$ and
+$A(x)=(1-x)^{-1/2}\sqrt{e^{-v_*(s)}z_*(s)}\asymp(1-x)^{-1/2}$.
+Thus $1-x(u)\asymp(1-u)^2$, $x'(u)\asymp1-u$ and
+$t'(v)\asymp(1-v)^{-2\gamma-1}$. On $I^2$ the mixed derivative is
+$O_f(h^{-2})$ in both cases. Integrating from the diagonal twice
+inside $I^2$ gives \eqref{eq:lis-square-loss}.
+
+\paragraph{Independent thinning on a diagonal square.}
+Poissonize the iid sample of clocks with mean sample size $m$, and put
+$N=md^2$. By \eqref{eq:lis-thinning} it is an independent thinning
+of intensity $N$ on the unit square, retaining a point $(u,v)$ with
+probability $R(u,v)$. The full homogeneous passage $H$ dominates the
+thinned LIS. It has center $2\sqrt N$, scale $N^{1/6}$, and the
+Tracy--Widom limit with convergence of moments
+\cite{BaikDeiftJohansson1999}.
+
+Take a square $I^2$ as above with $a=Nh^2\ge1$. Let $H_I$ be its
+homogeneous LIS and select a longest chain measurably from the
+unmarked process. Write $W_I$ for the largest distance $|u-v|/h$
+among the selected points, zero for an empty chain. The homogeneous
+Poisson passage and transversal bounds give, for every fixed $p\ge1$,
+\[
+ \|H_I-2\sqrt a\|_p\le C_p a^{1/6},\qquad
+ \|W_I\|_p\le C_p a^{-1/6}.
+\]
+For the first bound one may condition on a Poisson count and use the
+uniform-permutation moment theorem; the Poisson change of square-root
+center is bounded in every fixed moment norm. For the second,
+rescale to unit intensity on a square of side $\sqrt a$ and apply
+Hammond and Sarkar \cite[Theorem~2.6]{HS}, taking the integer scaling parameter $k=\lceil\sqrt a\rceil$ and the time $\sqrt a/k$. Their spatial scale there
+is $(\sqrt a)^{2/3}$, and their exponential tail integrates to all
+fixed moments. Bounded $a$ follows from $W_I\le1$.
+
+If $D_I$ selected points are lost, their conditional mean is at most
+$K_f H_I W_I^2$. Conditional independence of the deletion indicators
+and expansion of integer factorial moments give
+$\mathbb E[D_I^k\mid\text{cloud}]\le C_k(1+(K_f H_I W_I^2)^k)$
+for integers $k\ge1$. By H\"older's inequality
+$\|H_I W_I^2\|_k\le \|H_I\|_{2k}\|W_I\|_{4k}^2=O_k(a^{1/6})$.
+Consequently $\|D_I\|_p=O_{f,p}(a^{1/6})$ for every finite $p$.
+Selection before marking is essential to this estimate.
+
+All surviving chains on successive diagonal squares concatenate. Use
+all dyadic squares with $Nh^2\ge1$. Their centers $2\sqrt N h$ sum
+to $2\sqrt N-O(1)$, since the omitted terminal interval has length
+$O(N^{-1/2})$. Minkowski's inequality bounds the total moment error by
+$C_{f,p}N^{1/6}\sum_{j\ge1}2^{-j/3}$. This is a lower comparison for
+the thinned LIS. Together with $H$ it gives the claimed moment bound
+for the Poissonized model and the one-sided Tracy--Widom comparison.
+
+\paragraph{Transfer to the deterministic rows.}
+Use an infinite iid sequence and Poisson counts of means
+$m_\pm=n\pm\sqrt n\log n$, for sufficiently large $n$. The counts
+bracket $n$ except on an event of probability $O_A(n^{-A})$ for every
+fixed $A$. On this event's complement monotonicity brackets the
+fixed-sample LIS by its two Poissonized versions. Their centers differ
+from $2d\sqrt n$ by $O_f(\log n)$, and their scales have ratio tending
+to one. The exceptional event contributes $o(1)$ to each normalized
+fixed-sample moment since the LIS is at most $n$. The coupling of
+Section~\ref{sec:lis-rate-stability} then costs $O_{f,p}(\log(en))$
+in $L^p$ for the deterministic rows. This proves tightness, the moment
+bounds and the stochastic upper bound for every weak limit.
+
+Finally a finite point mass cannot be stochastically dominated by
+$\chi_2$, whose support is unbounded below. Thus every weak limit is
+nondegenerate. If $\operatorname{Var}(X_n)$ approached zero along a
+subsequence, tightness would give a further weak limit, and uniform
+integrability of the squared variables would give it variance zero.
+This proves the variance lower bound. The second moment bound gives
+the upper bound.\qed
+
+\subsection{A profile-dependent center for arrays tending to equal rates}
+\begin{theorem}[Monotone profiles converging uniformly to a constant]
+\label{thm:steep-flat}
+Let $f=f_n$ be nonincreasing positive continuous profiles with $f(0)=1$
+and $\epsilon=1-f(1)\to0$. Let $2d=2d_n$ denote the variational value
+of $f_n$. For the LIS $L_n$ of the exact deterministic rows with rates
+$f((i-1)/n)$,
+\[
+ (L_n-2d\sqrt n)/(nd^2)^{1/6}\ \Longrightarrow\ \chi_2 .
+\]
+Every fixed absolute moment converges.
+\end{theorem}
+\begin{proof}
+We first work with individually $C^1$ profiles. Throughout we take
+$n$ large enough that $f\ge1/2$.
+Use the regular-profile calibration $A,B,T,u,v$ and $R$ from Section~\ref{sec:global-scale} for each $n$. The raw density is $\rho(x,t)=f(x)e^{-f(x)t}$. Comparing
+it with $(1-\epsilon)e^{-t}$ and $e^{-(1-\epsilon)t}$ gives
+$\sqrt{1-\epsilon}\le d\le(1-\epsilon)^{-1/2}$ by the separable
+variational formula (or Cauchy--Schwarz with the density quantile path).
+The identity $(\log B)'=-f(T^{-1}(t))$ gives
+\[
+ B(t)\le\int_t^\infty B(s)\,ds=d(1-v)\le2B(t).
+\]
+In particular $B(0)\asymp1$, $t'(v)\le2/(1-v)$ and $t(0)=0$.
+The contact identity on the diagonal gives
+\[
+ A(x)=\frac{f(x)}{B(0)}
+  \exp\!\left\{\int_0^{T(x)}[f(T^{-1}(s))-f(x)]\,ds\right\}.
+\]
+Thus $A\ge c$, $1-u(x)\ge c(1-x)$, and
+$A(x)\le C e^{\epsilon T(x)}\le C(1-x)^{-2\epsilon}$,
+with absolute constants. The last inequality uses $T(x)=t(u(x))$.
+For measurable $0\le g\le1$ with $\int_0^1 g\le b$ we consequently
+have $\int_0^1 g A\le C b^{1-2\epsilon}$ by rearrangement, uniformly
+for $\epsilon\le1/4$.
+
+\paragraph{Enclosing the exact rows.}
+Use $m_\pm=n\pm3\sqrt n\log n$ on separate probability spaces,
+$D=10n^{-1/2}\log n$, and extend $f$ by its endpoint values. For
+either choice of $m$ use a Poisson process of intensity $m\,dx\,dt\,dz$,
+$0\le x\le1$, $t>0$, $0\le z\le e^{-t/2}$. Scan in increasing $x$.
+At label $i=1+\#\{\text{previous accepted points}\}$ accept if
+$z\le\rho((i-1)/n,t)$. Conditional on all the past, the next waiting
+distance has exponential rate $m$, independent of the next score, whose
+density is $\rho((i-1)/n,\cdot)$. This follows by independent increments
+and thinning while $i$ is fixed, extending the process to $x>1$ when
+needed. Induction identifies the counting process $K(x)$ as rate-$m$
+Poisson independent of the sequence of exact-row scores.
+Except on an event of probability $O_k(n^{-k})$ for every $k$, we have
+$\sup_{x\le1}|K(x)-mx|\le2\sqrt n\log n$, by the exponential martingale
+maximal inequality. On that event $|(i-1)/n-x|\le D$ at every inspected
+point (use the left count), and $K(1)\le n$ for $m_-$, $K(1)\ge n$
+for $m_+$. With endpoint arguments clipped as above put
+\[
+ \ell(x,t)= f(x+D)e^{-f(x-D)t},\qquad
+ g(x,t)= f(x-D)e^{-f(x+D)t}.
+\]
+The points below these deterministic thresholds are Poisson processes
+of intensities $m\ell$ and $mg$. At every inspected point on the good
+event $\ell\le\rho((i-1)/n,t)\le g$. Therefore the LIS at $m_-\ell$
+bounds the exact LIS from below in the first coupling, and the LIS
+at $m_+g$ bounds it from above in the second. Each coupling contains
+the exact unconditional law for the first $n$ scores.
+
+\paragraph{Upper bound.}
+Take $T_n=c_n\log n$, with $c_n=\min(\log\log n,\epsilon^{-1/2})$,
+interpreting the second term as infinite when $\epsilon=0$.
+Then $c_n\to\infty$, $\epsilon c_n=o(1)$, and the probability of
+any candidate above $T_n$ is at most $2m e^{-T_n/2}=O_k(n^{-k})$.
+On $0\le x\le1-D$ the upper intensity is bounded above by
+\[
+ m\,A(x+D)B(t)f(x-D)/f(x+D).
+\]
+The factor $f(x-D)/f(x+D)-1$ is bounded by $1$, and its integral
+is at most $C\epsilon D$ by monotonicity and Fubini. The rearrangement
+bound, applied after shifting, shows that the horizontal integral of
+this majorant's first factor (without $m$) is at most
+$d+O(D^{1-2\epsilon})$. On $1-D<x\le1$ and $t\le T_n$,
+$g(x,t)/B(t)\le C e^{\epsilon T_n}=n^{o(1)}$.
+The entire truncated cloud is therefore dominated by a separable
+Poisson process whose mean can be chosen to be
+$N_+=md^2+O(m D^{1-2\epsilon}+mD n^{o(1)})=md^2+n^{1/2+o(1)}$.
+Here the horizontal density can be enlarged to attain any larger
+prescribed mean. Change each coordinate by its marginal distribution
+function to obtain the homogeneous LIS. Its center differs from
+$2d\sqrt n$ by $n^{o(1)}=o(n^{1/6})$ and its scale is asymptotic
+to $(nd^2)^{1/6}$.
+
+\paragraph{Lower bound.}
+Discard points with $x<D$ and write $y=x-D$. Up to $y=1-D$
+the remaining intensity is $m c(y)\rho(y,t)$, where
+$c(y)= f(y+2D)/f(y)\le1$. Set $N=md^2$,
+$u=u(y)$, and $w=\int_0^u c(y(s))\,ds$, where $y(s)$ denotes the
+inverse action coordinate. The domain in $w$ runs to $w_e$.
+The resulting process thins a homogeneous process of intensity $N$
+on $[0,w_e]\times[0,1]$ by the probabilities $R(u(w),v)$. Since
+$\int_0^1(1-c)\,dy\le C\epsilon D$, rearrangement gives
+\[
+ 0\le u(w)-w\le\eta,\qquad 1-w_e\le\eta,\qquad
+ \eta=C D^{1-2\epsilon}=n^{-1/2+o(1)} .
+\]
+The second estimate includes the discarded interval $1-D<y<1$.
+Extend the homogeneous process to the full unit square and call its
+LIS $H$. Write $L_-$ for the restricted, thinned LIS just constructed;
+then $H\ge L_-$.
+
+Let $\mu=-d(f\circ y)$ in action coordinates, with total mass
+$\epsilon$. By the contact identity for $\log R$, whenever $u,v$ and
+all intermediate values are $\le1-h/2$,
+\[
+ 1-R(u,v)\le -\log R(u,v)
+       \le(4/h)|u-v|\,\mu([u\wedge v,u\vee v]).
+\]
+Consider diagonal intervals $I=[1-2h,1-h]$ of width $h\ge n^{-2/5}$
+inside the unit square; $h$ can be any of the successive dyadic widths
+after reserving an initial square. Then $1-h\le w_e$, $u(w)\le1-h/2$
+for $w\in I$. Put $a=Nh^2$ and $r=ha^{-1/6}$.
+Uniformly for these $h$, $\eta=o(r)$, since
+$r=N^{-1/6}h^{2/3}\gg n^{-1/2+o(1)}$.
+On an unmarked longest chain let $W=\max |w-v|/h$.
+The homogeneous transversal estimate gives
+$\|hW/r\|_p\le C_p$ for every fixed $p$. Put $S=hW+\eta$.
+For a given $s$ charged by $\mu([u(w)\wedge v,u(w)\vee v])$ both
+$|w-s|$ and $|v-s|$ are at most $2S$. Therefore the conditional expected
+number $M_I$ of points deleted from this chain satisfies
+\[
+ M_I\le (4/h)\int S H_{I,s}(2S)\,d\mu(s),
+\]
+where $H_{I,s}(b)$ is the homogeneous LIS in the intersection
+$I^2\cap[s-b,s+b]^2$. For deterministic $b$, the homogeneous
+moment estimate gives $\|H_{I,s}(b)\|_q
+\le C_q(1+\sqrt N b)$, uniformly in $s,I$.
+To handle the random $S$, split $S\le r$ and $2^{j-1}r<S\le2^j r$,
+$j\ge1$. The latter event has probability $O_k(2^{-jk})$ for each $k$.
+H\"older's inequality gives
+\[
+ \|S H_{I,s}(2S)/h\|_p
+ \le C_p\sum_{j\ge0}\frac{2^j r}{h}
+ (1+\sqrt N 2^j r)2^{-j k/(2p)}
+ \le C_p a^{1/6}
+\]
+using $k>6p$. Minkowski now gives $\|M_I\|_p\le C_p\epsilon a^{1/6}$.
+The independent marking bound gives an $L^p$ norm
+$O_p(1+\epsilon a^{1/6})$ for the deletion count, and its expectation
+is at most $C\epsilon a^{1/6}$. On the initial square $[0,1-\delta]^2$
+with fixed $0<\delta<1/2$, the same proof uses $4/\delta$ for the
+clock derivative and the width $1-\delta$ for its transversal scale;
+hence its mean loss is $O(\epsilon N^{1/6}/\delta)$.
+
+Concatenate the first surviving chain with the chains in terminal
+squares of widths $h=\delta2^{-j}$, $j\ge1$, stopping at the last
+$h\ge n^{-2/5}$. Their omitted homogeneous centers sum to
+$O(\sqrt N n^{-2/5})=o(N^{1/6})$. The homogeneous moment errors in the
+terminal squares sum to $O_p(N^{1/6}\delta^{1/3})$, with constants
+depending only on $p$. The extra additive constants from marking
+sum to $O(\log n)$. In particular $(L_--2\sqrt N)/N^{1/6}$ is bounded
+in every finite moment norm, taking any fixed $\delta$. Comparing the
+first-square homogeneous mean with that of $H$ by the homogeneous
+moment limit gives
+\[
+ \limsup_n N^{-1/6}\mathbb E(H-L_-)
+ \le |\mathbb E\chi_2|\,[1-(1-\delta)^{1/3}]
+      +C\delta^{1/3}.
+\]
+Letting $\delta\downarrow0$ proves the required homogeneous edge
+limit for this lower bound. The two couplings squeeze the exact-row
+law, since both normalizations are asymptotically equivalent.
+For moment bounds bracket the positive and negative normalized parts
+separately; on the exceptional events use the deterministic bound
+$L_n\le n$. Uniform bounds in larger moments give convergence of
+each fixed absolute moment.
+
+For continuous $f_n$, choose positive smooth monotone approximants
+with log-rates within $e^{-n}$ uniformly, normalizing both profiles
+at zero. Such approximants follow by extending each profile constantly
+past the endpoints and mollifying its logarithm to sufficiently high
+accuracy. Independent maximal couplings of the $n$ exponential scores
+fail with probability $O(ne^{-n})$, since their rowwise common
+subdensity has mass at least $e^{-e^{-n}}$. Their variational values
+also agree to relative error $O(e^{-n})$: if $|\log(g/f)|\le b$,
+then $e^{-2b}\rho_{e^{b}f}(x,t)\le\rho_g(x,t)
+\le e^{2b}\rho_{e^{-b}f}(x,t)$, and constant rescaling of all
+rates leaves the variational value unchanged by a clock change.
+Thus the centering and moment conclusions transfer.
+\end{proof}
+
+\begin{corollary}\label{cor:lis-monotone-array-shape}
+For any positive nonincreasing triangular array with
+$\lambda_{n,n}/\lambda_{n,1}\to1$, take the piecewise constant
+profile equal to $\lambda_{n,i}/\lambda_{n,1}$ on
+$[(i-1)/n,i/n)$. With $2d_n$ its variational value, the conclusion
+of Theorem~\ref{thm:steep-flat} holds for the array.
+\end{corollary}
+\begin{proof}
+Choose the value at one equal to the last cell value. Smooth each
+interior jump in an interval immediately to its left, using monotone
+interpolation on disjoint intervals of total length at most $e^{-n}$.
+This preserves every sampled grid value. For large $n$ both profiles
+take values in $[1/2,1]$, so their densities are at most $e^{-t/2}$.
+On any increasing path, Cauchy--Schwarz bounds the action on the
+altered intervals by $2(e^{-n}\int_0^\infty e^{-t/2}\,dt)^{1/2}$:
+in a monotone parametrization the horizontal mass on those intervals
+is at most $e^{-n}$ and the weighted vertical mass is at most the
+displayed integral. Thus the two suprema differ by $O(e^{-n/2})$,
+negligible after multiplication by $\sqrt n$. Apply
+Theorem~\ref{thm:steep-flat} to the interpolated profiles.
+\end{proof}
+
 \section{Truncating or resampling the slow rows}\label{sec:ordinary-resample}
 Let $P_{n,m}$ be the LIS of the first $n-m$ clocks, let $R_m$ be the
 LIS of the last $m$, and let $\mathcal F_{n-m}$ contain the first
@@ -1139,6 +2032,56 @@ mean square of their difference is twice the conditional variance.
 \end{proof}
 The conditional expectation in this proposition retains the effect of
 the slow rows on the best continuation of each prefix chain.
+
+\subsection{A deterministic continuation cost for the slow rows}
+\label{sec:slow-continuation}
+Throughout this section the clocks of terminal depth $a$ have rate $a$.
+Write $L_n$ for the ordinary Sukhatme LIS. Fix $1\le m<n$ and a raw
+clock threshold $t\ge0$. Let $P_{n,m}(t)$ count the longest increasing
+chain in the first $n-m$ rows among clocks at most $t$, and let $S_m(t)$
+count the longest increasing chain in the final $m$ rows among clocks
+strictly greater than $t$. Put $\mu_m(t)=\mathbb E S_m(t)$. To sample $S_m(t)$, row $a\le m$ is retained independently
+with probability $e^{-at}$, and the conditional excesses over $t$ are
+fresh independent exponentials of rates $a$. This is a deterministic
+one-variable terminal cost, computable, for instance, from a finite
+sum over retained subsets and their Luce rank orders.
+
+\begin{proposition}\label{prop:slow-terminal-cost}
+For each fixed $1\le p<\infty$,
+\[
+ \left\|L_n-\sup_{t\ge0}\{P_{n,m}(t)+\mu_m(t)\}\right\|_p
+ \le C_p\{m^{1/4}\sqrt{\log(2+m)}+\log(2+m)\}.
+\]
+In particular the replacement costs $o(n^{1/6})$ whenever
+$m=o(n^{2/3}/(\log(2+n))^2)$. It also has this property after
+subtracting the respective expectations.
+\end{proposition}
+\begin{proof}
+There is an exact concatenation identity
+$L_n=\sup_t(P_{n,m}(t)+S_m(t))$. Split any longest chain at its last
+prefix clock (use $t=0$ if its prefix is empty); conversely, each
+eligible prefix chain concatenates with each eligible suffix chain.
+Thus the error is at most $\sup_t|S_m(t)-\mu_m(t)|$.
+
+For each $t$ the LIS of retained independent clocks is self-bounding. In fact, deleting one row decreases it by zero or one, and each row
+whose deletion decreases it appears in every longest chain, giving a
+sum of decrements at most $S_m(t)$. The standard self-bounding
+Bernstein inequality \cite[Chapter~6]{BLM} gives
+\[
+ \mathbb P\{|S_m(t)-\mu_m(t)|>z\}
+ \le 2\exp\{-c z^2/(\mu_m(t)+z)\},\qquad z>0.
+\]
+The bound $\mu_m(t)\le\mu_m(0)\le C\sqrt m$ follows from the dyadic
+corner-chain estimate of the stratified Hammersley paper (Lemma 11.2).
+The nonincreasing function $\mu_m(t)$ is continuous by the finite
+independent-clock construction and dominated convergence, with value
+zero at infinity. Choose a deterministic grid, including zero and
+infinity, so the change in $\mu_m$ between consecutive grid points is
+at most one, using at most $2+\lceil\mu_m(0)\rceil$ points. Monotonicity
+of $S_m$ now bounds its uniform centered error by one plus the maximum
+of its absolute centered grid errors. A union bound and integration of
+the displayed Bernstein tail give the claimed norm bound.
+\end{proof}
 
 \section{Tracy--Widom fluctuations in a moving clock rectangle}
 \label{sec:ordinary-box}
@@ -1259,16 +2202,13 @@ Passing to the full LIS requires controlling the maximization over entry
 and exit heights across many such rectangles on the fluctuation scale.
 
 \paragraph{Scope and provenance.}
-The first-order maximizing path and the one-rectangle fluctuation
-limit give different information about the ordinary array. The
-global random optimization still requires estimates for competing
-paths on the fluctuation scale. For a general fixed smooth nonconstant
+For ordinary weights the full LIS has standard deviation of order $n^{1/6}$. The comparison with homogeneous passage in Theorem~\ref{thm:global-scale} bounds all subsequential laws from above. Identifying one limiting law requires a matching distributional analysis of the loss from thinning. For a general fixed smooth nonconstant
 positive profile, a global limiting distribution is likewise open.
 OpenAI Codex generated this proof and draft and assisted with independent
 internal checks. The repository audit records the proof dependencies
 and numerical checks.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{CDK} S. Chatterjee, P. Diaconis and G. B. Kim.
 Enumerative theory for the Tsetlin library.
 \emph{Journal of Algebra} \textbf{655} (2024), 139--162.
@@ -1282,11 +2222,39 @@ The longest increasing subsequences of Luce permutations and permutons.
 On the distribution of the length of the longest increasing subsequence
 of random permutations. \emph{J. Amer. Math. Soc.} \textbf{12} (1999),
 1119--1178. \href{https://arxiv.org/abs/math/9810105}{Author manuscript}.
+\bibitem{HS} A. Hammond and S. Sarkar. Modulus of continuity for polymer fluctuations and weight profiles in Poissonian last passage percolation. \emph{Electron. J. Probab.} \textbf{25} (2020).
+\href{https://arxiv.org/abs/1804.07843}{Author manuscript}.
 \bibitem{DZ} J.-D. Deuschel and O. Zeitouni.
 Limiting curves for i.i.d. records. \emph{Ann. Probab.} \textbf{23}
 (1995), 852--878. \href{https://cims.nyu.edu/~zeitouni/pdf/recordfinalsent.pdf}{Author manuscript}.
 \bibitem{DKW} P. Massart. The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality.
 \emph{Ann. Probab.} \textbf{18} (1990), 1269--1283.
 \href{https://doi.org/10.1214/aop/1176990746}{Publisher record}.
+\bibitem{DV} D. Dauvergne and B. Vir\'ag.
+The scaling limit of the longest increasing subsequence.
+\href{https://arxiv.org/abs/2104.08210v4}{arXiv:2104.08210v4} (2026).
+\bibitem{CP} E. Cator and L. P. R. Pimentel.
+On the local fluctuations of last-passage percolation models.
+\href{https://arxiv.org/abs/1311.1349}{Author manuscript}.
+\bibitem{QR} J. Quastel and D. Remenik.
+Supremum of the Airy$_2$ process minus a parabola on a half line.
+\emph{J. Stat. Phys.} \textbf{150} (2013), 442--456.
+\href{https://arxiv.org/abs/1111.2565}{Author manuscript}.
+\bibitem{DOV} D. Dauvergne, J. Ortmann and B. Vir\'ag.
+The directed landscape. \emph{Acta Math.} \textbf{229} (2022), 201--285.
+\href{https://arxiv.org/abs/1812.00309}{Author manuscript}.
+\bibitem{CH} I. Corwin and A. Hammond.
+Brownian Gibbs property for Airy line ensembles.
+\href{https://arxiv.org/abs/1108.2291}{Author manuscript}.
+\bibitem{DZi} J.-D. Deuschel and O. Zeitouni.
+On increasing subsequences of iid samples.
+\href{https://arxiv.org/abs/math/9803035}{Author manuscript}.
+\bibitem{BLM} S. Boucheron, G. Lugosi and P. Massart.
+\emph{Concentration Inequalities: A Nonasymptotic Theory of Independence}.
+Oxford University Press, 2013. \href{https://academic.oup.com/book/26549}{Publisher record}.
+\bibitem{BJS} S.-S. Byun, Y.-G. Jung and N. Simm.
+Inhomogeneous geometric last passage percolation and the $q$-deformed
+Jacobi unitary ensemble.
+\href{https://arxiv.org/abs/2610.38646}{arXiv:2610.38646} (2026).
 \end{thebibliography}
 \end{document}

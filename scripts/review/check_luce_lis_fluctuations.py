@@ -65,7 +65,7 @@ def time_and_clock_action(epsilon):
 
     def clock_graph(x):
         u = 1 - x
-        v, z, _ = sol.sol(horizon + math.log(u))
+        v, z, _ = sol.sol(horizon + np.log(u))
         return v / u, z / (u * u)
 
     # Raw-clock integrand uses t and dt/dx in physical x coordinates.
@@ -86,7 +86,20 @@ def time_and_clock_action(epsilon):
             "backwards-time orbit left the trapping region")
     require(abs(clock_action - integrated_action) < 2e-9,
             "physical clock quadrature disagrees with the integrated control payoff")
+    # Compare the actual density to its tangent product on and off the graph.
+    labels = 1 - np.exp(-np.linspace(0, 0.95 * horizon, 51))
+    clocks, slopes = clock_graph(labels)
+    rates = 1 - labels
+    diagonal_log_density = np.log(rates) - rates * clocks
+    log_a = (diagonal_log_density + np.log(slopes)) / 2
+    log_b = (diagonal_log_density - np.log(slopes)) / 2
+    log_ratio = np.log(rates[:, None]) - rates[:, None] * clocks - log_a[:, None] - log_b
+    require(np.max(log_ratio) < 1e-10, "clock density exceeded the separable upper bound")
+    require(np.max(np.abs(np.diag(log_ratio))) < 1e-11, "envelope missed the maximizing curve")
+    require(np.max(log_ratio[~np.eye(len(labels), dtype=bool)]) < 0,
+            "off-curve density did not decrease for ordinary weights")
     return {"z_at_zero_time_ode": float(z_zero), "truncated_log_time": horizon,
+            "tangent_product_comparisons": int(log_ratio.size),
             "action_from_discounted_payoff_ode": float(integrated_action),
             "physical_clock_action_before_cutoff": finite_action,
             "equilibrium_tail_approximation": tail, "physical_action_with_tail": clock_action}
@@ -154,12 +167,50 @@ def check_split():
     return {"permutations_for_split_identity": tested, "six_label_first_block_equality": str(equal_probability)}
 
 
+def check_three_block_curvature():
+    """Compare the three-block shape Hessian against the two interface corrections."""
+    rates = np.array([3.0, 1.7, 0.8])
+    cuts = np.array([0.4, 1.3])
+    shifts = np.array([0.7, -0.3])
+    def masses(times):
+        boundaries = np.r_[0, times, np.inf]
+        return np.exp(-rates * boundaries[:-1]) - np.exp(-rates * boundaries[1:])
+
+    mass = masses(cuts)
+    left = rates[:-1] * np.exp(-rates[:-1] * cuts)
+    right = rates[1:] * np.exp(-rates[1:] * cuts)
+    ratios = np.r_[1, np.cumprod(left / right)]
+    proportions = ratios ** 2 * mass
+    proportions /= proportions.sum()
+    w = np.sqrt(proportions[:-1] / mass[:-1]) * left
+    require(np.allclose(w, np.sqrt(proportions[1:] / mass[1:]) * right),
+            "chosen block proportions do not give stationary cuts")
+
+    def shape(t):
+        return 2 * np.sqrt(proportions * masses(t)).sum()
+
+    step = 2e-4
+    half_hessian = (shape(cuts + step * shifts) - 2 * shape(cuts)
+                    + shape(cuts - step * shifts)) / (2 * step ** 2)
+    times = np.sqrt(proportions * mass)
+    y = w * shifts / 2
+    quadratic_cost = np.sum(2 * np.diff(rates) * y ** 2 / w)
+    landscape_parabolas = np.sum(np.diff(np.r_[0, y, 0]) ** 2 / times)
+    residual = abs(half_hessian + landscape_parabolas - quadratic_cost)
+    require(residual < 1e-7 and quadratic_cost < 0 and half_hessian < 0,
+            "three-block curvature disagrees with landscape correction")
+    return {"rates": rates.tolist(), "cut_times": cuts.tolist(),
+            "two_interface_correction": float(quadratic_cost),
+            "finite_difference_residual": float(residual)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="also write the JSON report here")
     args = parser.parse_args()
     results = check()
     results["two_block_exact_checks"] = check_split()
+    results["three_block_curvature"] = check_three_block_curvature()
     report = json.dumps(results, indent=2, allow_nan=False) + "\n"
     print(report, end="")
     if args.output is not None:
