@@ -136,9 +136,9 @@ Hexagon's [official policy](https://hexagonmath.org/about) explicitly permits po
 | Manuscript | This review's current coverage | Submission |
 | --- | --- | --- |
 | Mesoscopic switching | Full proof pass; separated-scale extension added | Published: [hexagon:2612.00049v1](https://hexagonmath.org/abs/2612.00049v1) |
-| Erdős–Turán order | Full proof and references checked; exact-mean/L1 and random-rate consequences added | Submitted: hexagon:2612.00066v1, under review |
+| Erdős–Turán order | Full proof and references checked; exact-mean/L1 and random-rate consequences added | Published as [2612.00066v1](https://hexagonmath.org/abs/2612.00066v1) |
 | Sharp order Edgeworth | Imported-interface inspection only; arithmetic proof pending | Hold |
-| Functional Erdős–Turán | Full proof and references checked; uniform exact means, random environments, and empirical bridge added | Submitted: hexagon:2612.00067v1, under review |
+| Functional Erdős–Turán | Full proof and references checked; uniform exact means, random environments, and empirical bridge added | Published as [2612.00067v1](https://hexagonmath.org/abs/2612.00067v1) |
 | Total-cycle Edgeworth | Full proof and actual imported modules checked; log-free strengthening added | Published: [hexagon:2612.00054v1](https://hexagonmath.org/abs/2612.00054v1) |
 | Mod-Poisson | Full proof and both microscopic/macroscopic inputs checked | Published: [hexagon:2612.00053v1](https://hexagonmath.org/abs/2612.00053v1) |
 | Independence/peeling | Full proof and actual input interfaces checked; complex PD cutoff domain enlarged | Published: [hexagon:2612.00055v1](https://hexagonmath.org/abs/2612.00055v1) |
@@ -202,6 +202,11 @@ The standing mixed-text-origin, partial-human-understanding, GPT/Claude developm
 
 After explicit private-upload and separate final approvals, the scalar and functional order papers were submitted as `2612.00066v1` at 05:34:22 UTC and `2612.00067v1` at 05:34:31 UTC. Both use exact source commit `4742c844e06e3710867e32454418c96686b100a0`. The two prechecks were warning-free; source hashes and metadata matched; all 38 server-preview pages were reviewed. The few extraction-order differences in fractions, a prime, and superscripts were resolved by enlarged paired renders. The public-safe receipts retain the exact ZIP, bundle, and server source-tree hashes.
 
-The public API now confirms release of all six earlier Luce cycle deposits: `2612.00049v1` and `2612.00051v1` through `2612.00055v1`. Titles, identifiers, licenses, public URLs, and publication timestamps were reconciled against their receipts. README links and catalog statuses now distinguish these published records from the two order submissions. No manuscript source was changed in this status update.
+The public API now confirms release of all six earlier Luce cycle deposits: `2612.00049v1` and `2612.00051v1` through `2612.00055v1`. Titles, identifiers, licenses, public URLs, and publication timestamps were reconciled against their receipts. At that check the two order papers were still in screening. No manuscript source was changed in this status update.
 
 At the author's request, the broader audit pauses after these submissions and repository updates. The bottom-window source has been read in full, but its fresh reference/strengthening review is unfinished and no new version has been prepared. The remaining coverage boundaries above stay in force.
+
+## Public release on 1 December 2026
+
+- An Erdős–Turán Law for Comparable-Rate Luce Permutations appeared at 2026-12-01 06:16:39 UTC. [2612.00066v1](https://hexagonmath.org/abs/2612.00066v1)
+- Functional Erdős–Turán and Total-Cycle Laws for Comparable-Rate Luce Permutations appeared at 2026-12-01 06:16:33 UTC. [2612.00067v1](https://hexagonmath.org/abs/2612.00067v1)
