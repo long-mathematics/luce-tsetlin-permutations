@@ -204,7 +204,7 @@ For arbitrary comparable-rate arrays, a quantitative two-annulus Poisson compari
 
 This paper isolates the finite top-window identities and infinite bottom-window leakage theory from the archived monolith. It proves that the exact top-window total-variation distance equals the collision probability of the corresponding product sample, gives the exact one-sided relative defect, and identifies the total mass lost by a limiting bottom-window law. A vanishing-block construction records why permuton convergence alone cannot control microscopic statistics.
 
-The bottom labels and clock heights converge jointly, including coordinates that escape every finite set. A sharp small-atom criterion for the top-window birthday approximation follows from Camarri and Pitman. Two counterexamples concern the stated hypotheses of the June 2023 CDK preprint. See the [December proof and literature review](audits/boundary-review-2026-12-01.md).
+The bottom labels and clock heights converge jointly, including coordinates that escape every finite set. A sharp small-atom criterion for the top-window birthday approximation follows from Camarri and Pitman. Two counterexamples concern Theorems 3.1 and 3.2 on page 147 of the published CDK paper and in its preprint. Remark 3.6(a) already points to heavy-atom limits. See the [December proof and literature review](audits/boundary-review-2026-12-01.md).
 
 ### Bottom-window universality for permuton-sampled Luce permutations
 

@@ -80,6 +80,8 @@ Luce model, Tsetlin library, permuton, bottom window, exponential race, regular 
 
 The Luce model assigns a probability distribution to permutations by sequential size-biased sampling without replacement; it goes back to Luce's choice-theoretic work \cite{Luce}.  This law is also the stationary distribution of the Tsetlin library and appears in ranking models and related random-order constructions.  Permutons, introduced in \cite{HKMRS}, encode global limits of permutation sequences.  Chatterjee, Diaconis, and Kim \cite{CDK} determined the asymptotic laws of the top and bottom $k$ cards for broad deterministic weight sequences.  Borga, Chatterjee, and Diaconis \cite{BCD} subsequently identified permuton and local limits for Luce permutations and, in their Section~2.4, compared an exact Luce permutation with an independent permutation sampled from its limiting permuton.
 
+For a fixed countable sequence of clock rates, the joint limit of retained and escaping labels is described in~\cite{LongBoundary}. Here the sample of rates changes with $n$, and the horizontal ranks of the random sample are part of the limiting law.
+
 The comparison is especially delicate at a vanishing endpoint.  Conditional on the ordered horizontal coordinates of the permuton sample, the sampled permutation is itself Luce distributed, but with random weights.  If $U_{1:n}<\cdots<U_{n:n}$ are the order statistics of $n$ independent uniforms, the conditional weights are
 \[
   f(U_{1:n}),\ldots,f(U_{n:n});
@@ -993,7 +995,7 @@ The common factor $S_{n+1}^{-1}$ has no effect on the Luce ordering.  Therefore,
 \end{equation}
 in decreasing order.  In particular, the finite models are nested under one coupling.
 
-The permuton-sampled integral below appears in \cite[Proposition~27 and the following paragraph]{PitmanTran}; the deterministic-profile integral appears in \cite[Section~4.2]{CDK}.
+The permuton-sampled integral below appears in \cite[Proposition~27 and the following paragraph]{PitmanTran}; the deterministic-profile integral appears in \cite[p.~152, following Theorem~4.2]{CDK}.
 
 \begin{proposition}[Linear last-label probabilities]
 \label{prop:bcd-constant}
@@ -1031,7 +1033,7 @@ Alternatively, condition on $S_1=s$ and use the probability generating functiona
   \ \middle|\ S_1=s\right]
   =\exp\left(-\frac{s e^{-t}}{t}\right).
 \]
-Integrating over $S_1\sim\Exp(1)$ yields the same formula.  Equation \eqref{eq:exact-linear-constant} is \eqref{eq:p-exact-general} with $\gamma=1$, followed by the substitution $y=e^{-t}$; it also appears in \cite[Section~4.2]{CDK}.
+Integrating over $S_1\sim\Exp(1)$ yields the same formula.  Equation \eqref{eq:exact-linear-constant} is \eqref{eq:p-exact-general} with $\gamma=1$, followed by the substitution $y=e^{-t}$; it also appears in \cite[p.~152, following Theorem~4.2]{CDK}.
 \end{proof}
 
 \begin{corollary}[A rigorous crossing]
@@ -1615,6 +1617,9 @@ O.~Kallenberg,
 \newblock \emph{Foundations of Modern Probability}, third edition,
 \newblock Probability Theory and Stochastic Modelling, vol.~99,
   Springer, Cham, 2021.
+
+\bibitem{LongBoundary}
+C.~D. Long, \emph{Boundary laws for Luce rankings}, \href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/e7c1920953640fd5c56c7d25e9a5c9312557fece/papers/boundary-laws/boundary-laws.tex}{research manuscript} (2026).
 
 \bibitem{Luce}
 R.~D. Luce,
