@@ -60,18 +60,18 @@
     {
       "id": "boundary-laws",
       "source": "papers/boundary-laws/boundary-laws.tex",
-      "source_sha256": "3a7a2d3f7a4c33872f0c7e69fb9a9a69977d544064d84ddf08514e1f801f093e",
+      "source_sha256": "8bcdc5bc751213d00874e4f1ed0a2a234d0127dc06e945a2fe982cc21c634bb4",
       "pdf": "output/pdf/boundary-laws.pdf",
-      "pdf_sha256": "e4b86c88390a543d00ceec74c3e92eded8f7e5f83b6254ac325f1acda5537134",
-      "pages": 8
+      "pdf_sha256": "ead81efd8eaf74f9212f8a02a4764dbdb0dd80aea3b1b06bab0cc10392b4d010",
+      "pages": 10
     },
     {
       "id": "bottom-window-universality",
       "source": "papers/bottom-window-universality/bottom_window_luce.tex",
-      "source_sha256": "b16f7e39efc54d7d9ec9ce99b1790b515db07e45bab5aceda91380f63bcd991f",
+      "source_sha256": "8c6e89b81f1c3ab136a5e1630fcde7deac86aa67334d649e64e2768e751df003",
       "pdf": "output/pdf/bottom_window_luce.pdf",
-      "pdf_sha256": "91266278fab8323465346b8ad99e01436b86b13d58ddc2ffd02d8cc2263bcb36",
-      "pages": 21
+      "pdf_sha256": "b218b144c1c8d18b17bfe891070db84b8ec124910a09986a9f11d3b4f4588278",
+      "pages": 23
     },
     {
       "id": "sukhatme-fixed-points",
