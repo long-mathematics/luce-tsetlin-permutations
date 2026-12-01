@@ -4,7 +4,10 @@ from bisect import bisect_left
 from collections import defaultdict
 from fractions import Fraction
 from itertools import permutations
-from math import prod
+from math import exp, factorial, prod
+
+import numpy as np
+from scipy.special import jv
 
 
 def prefix_lengths(order):
@@ -83,7 +86,52 @@ def direct_law(rates, cut, threshold):
     return dict(result)
 
 
+def check_pivotal_counts():
+    """Check Poisson deletion by whole permutations and the homogeneous Bessel formula."""
+    mean = 0.25
+    t = mean**0.5
+    max_size = 7
+    previous_tail = defaultdict(Fraction)
+    mass_at_length = defaultdict(float)
+    pivotal_mass = defaultdict(float)
+    for size in range(1, max_size + 1):
+        masses = defaultdict(int)
+        pivotals = defaultdict(int)
+        for order in permutations(range(size)):
+            length = prefix_lengths(order)[-1]
+            masses[length] += 1
+            for index in range(size):
+                shortened = order[:index] + order[index + 1:]
+                pivotals[length] += prefix_lengths(shortened)[-1] < length
+        tail = defaultdict(Fraction)
+        count = factorial(size)
+        poisson_weight = exp(-mean) * mean**size / count
+        for k in reversed(range(1, size + 1)):
+            tail[k] = tail[k + 1] + Fraction(masses[k], count)
+            assert Fraction(pivotals[k], count) == size * (tail[k] - previous_tail[k])
+            mass_at_length[k] += poisson_weight * masses[k] / count
+            pivotal_mass[k] += poisson_weight * pivotals[k] / count
+        previous_tail = tail
+
+    missing_mass = mean**(max_size + 1) / factorial(max_size + 1) / (1 - mean / (max_size + 2))
+    for k in (1, 2, 3):
+        indices = np.arange(k - 1, k + 19)
+        orders = indices[:, None] + np.arange(1, 22)
+        basis = jv(orders, 2*t)
+        complement = np.eye(len(indices)) - basis @ basis.T
+        gap_probability = np.linalg.det(complement)
+        a = jv(indices + 1, 2*t)
+        b = jv(indices, 2*t)
+        resolved_a = np.linalg.solve(complement, a)
+        predicted_mass = gap_probability * (resolved_a @ a)
+        predicted_pivotal_mass = t * gap_probability * (resolved_a @ b)
+        assert abs(predicted_mass - mass_at_length[k]) < missing_mass + 1e-12
+        assert abs(predicted_pivotal_mass - pivotal_mass[k]) < k * missing_mass + 1e-12
+    print("Uniform pivotal counts agree with exact deletion through seven rows and the Bessel benchmark.")
+
+
 def main():
+    check_pivotal_counts()
     rates = (3, 1, 4, 2, 6, 5)
     for cut, threshold in ((0, 2), (6, 4), (3, 3), (3, 4), (3, 5), (2, 7)):
         exact = split_law(rates, cut, threshold)

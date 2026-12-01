@@ -4175,6 +4175,105 @@ variable of the same mean, at distance $p_i(1-e^{-p_i})\le p_i^2$,
 and add them. This proves the Gumbel conclusion under the stated
 estimate. Establishing its uniform relative accuracy remains open.
 
+\paragraph{Homogeneous calibration.}
+Let $L$ be the longest increasing chain of a homogeneous Poisson
+sample of mean $t^2$ in the unit square. Conditional on $L=k$,
+let $B$ be the number of points belonging to every chain of length
+$k$. For fixed $C<\infty$, as $t\to\infty$,
+\begin{equation}\label{eq:bessel-pivotal-edge}
+ k\ge 2t-Ct^{1/3},\qquad k/(2t)\to1
+ \quad\Longrightarrow\quad
+ {\mathbb E}[B\mid L=k]\sim t .
+\end{equation}
+In the moderate upper tail, if the integer $k$ is written
+$k=2t+t^{1/3}h$, where $h\to\infty$ and $h=o(t^{2/3})$, then
+\begin{equation}\label{eq:bessel-hazard}
+ 1-\frac{{\mathbb P}(L\ge k+1)}{{\mathbb P}(L\ge k)}
+       \sim 2t^{-1/3}\sqrt h .
+\end{equation}
+The estimates describe the homogeneous point-to-point model.
+
+Write $j_m=J_m(2t)$ for the Bessel functions.
+Johansson's discrete Bessel process on the integer particles
+$\lambda_j-j$ has largest particle $L-1$
+\cite[Theorem~1.3 and Lemma~3.7(ii)]{JohanssonBessel}.
+Thus $F_k=\mathbb P(L<k)=\det(I-K_k)$ is the gap probability
+on $\{k-1,k,\ldots\}$. Relabeling this set by $i=0,1,\ldots$ gives
+\[
+ K_k(i,j)=\sum_{m\ge0}j_{k+i+m}j_{k+j+m},\qquad
+ a_i=j_{k+i},\quad b_i=j_{k+i-1},\quad R_k=(I-K_k)^{-1}.
+\]
+The kernel is a positive trace-class contraction with $F_k>0$
+for $k\ge1$. Its fixed-$t$ index difference and fixed-$k$
+parameter derivative telescope:
+\[
+ K_k-K_{k+1}=a\otimes a,\qquad
+ \partial_tK_k=a\otimes b+b\otimes a .
+\]
+For the derivative use $\partial_t j_m=j_{m-1}-j_{m+1}$.
+The Bessel series decays factorially in its order on compact
+$t$-intervals, justifying differentiation in trace norm.
+The rank-one determinant identity and Fredholm differentiation give
+\[
+ {\mathbb P}(L=k)=F_k\langle R_k a,a\rangle,\qquad
+ \partial_t{\mathbb P}(L\ge k)=2F_k\langle R_k a,b\rangle .
+\]
+The deletion identity at $u=k-1$ now yields the exact quotient
+\[
+ {\mathbb E}[B\mid L=k]
+       =t\,\frac{\langle R_k a,b\rangle}{\langle R_k a,a\rangle},
+\]
+since differentiation in log intensity is $(t/2)\partial_t$
+at a fixed integer threshold.
+
+In~\eqref{eq:bessel-pivotal-edge} the homogeneous Tracy--Widom limit
+bounds $F_k$ away from zero. Hence $I\le R_k\le F_k^{-1}I$ by the
+product formula for $F_k$. We show $\|a-b\|=o(\|a\|)$ directly.
+With $d_m=j_m-j_{m-1}$, the Bessel recurrence and summation by
+parts yield
+\[
+ \sum_{m\ge k}d_m^2=\sum_{m\ge k}(2-m/t)j_m^2-j_{k-1}d_k .
+\]
+Here $j_{k-1}^2+j_k^2=o(\sum_{m\ge k}j_m^2)$. Otherwise divide
+all $j_m$ by $(j_{k-1}^2+j_k^2)^{1/2}$ along a violating subsequence
+and pass to a limit of this initial unit vector. For each fixed
+offset $s$, the normalized tail converges by the recurrence
+$j_{m+1}+j_{m-1}=(m/t)j_m$ to a nonzero affine sequence in $s$,
+since $k/t\to2$. Its squared partial sums grow without bound,
+contradicting the bounded normalized tail norm. The summation
+identity now gives $\|a-b\|=o(\|a\|)$. Apply it in the exact quotient
+to get~\eqref{eq:bessel-pivotal-edge}.
+
+For~\eqref{eq:bessel-hazard} set $\theta=\operatorname{arcosh}(k/(2t))$.
+Then $\theta\sim t^{-1/3}\sqrt h\to0$ and $t\theta^3\to\infty$.
+The homogeneous edge limit gives $F_k\to1$, hence
+$T_k=\operatorname{tr}K_k\le-\log F_k\to0$. Positivity of the kernel
+and the determinant product show $1-F_k\sim T_k$, while the exact
+atom formula gives $\mathbb P(L=k)\sim\|a\|^2$.
+
+The needed Bessel sums follow from the positive continued fraction.
+Write $q_m=j_{m+1}/j_m$, $m\ge k$. Large-order factorial asymptotics
+and backward recurrence show $0<q_m<1$, with
+$q_m=[(m+1)/t-q_{m+1}]^{-1}$. Iteration with denominator
+coefficient $2\cosh\theta$ and terminal upper bound one gives
+$q_m\le e^{-\theta}$. Uniformly for $k\le m\le k+M/\theta$ at
+fixed $M$, $(1-q_m)/\theta\to1$. Indeed iterate a lower bound
+through $d=\lceil D/\theta\rceil$ steps from zero using the common
+larger coefficient $2\cosh\theta'=(k+\lceil M/\theta\rceil+d+1)/t$.
+The iteration gives $\sinh(d\theta')/\sinh((d+1)\theta')$.
+At fixed $D,M$, $\theta'/\theta\to1$ because $t\theta^3\to\infty$,
+so the upper limit of $(1-q_m)/\theta$ is at most $\coth D$.
+Let $D\to\infty$ and use the global upper bound on $q_m$.
+Consequently $j_{k+s}/j_k\to e^{-x}$ whenever $s\theta\to x\ge0$
+at finite $x$, with the bound $e^{-s\theta}$ for every integer $s\ge0$.
+Riemann sums and geometric domination give
+\[
+ \|a\|^2=\sum_{s\ge0}j_{k+s}^2\sim\frac{j_k^2}{2\theta},
+ \qquad T_k=\sum_{s\ge0}(s+1)j_{k+s}^2
+             \sim\frac{j_k^2}{4\theta^2}.
+\]
+Their ratio proves~\eqref{eq:bessel-hazard}.
+
 \paragraph{Several maximizing curves.}
 Suppose the finite family of global maximizers contains a degenerate
 curve. With the contact orders $2p_j$ and exponents $\gamma_j$ of
@@ -4251,6 +4350,7 @@ has not been recorded.
 \bibitem{BB} R. Basu and S. Bhattacharjee. Limit theorems for extrema of Airy processes. \href{https://arxiv.org/abs/2406.11826}{Author manuscript}.
 \bibitem{LM} M. L\"owe and F. Merkl. Moderate deviations for longest increasing subsequences: the upper tail. \emph{Commun. Pure Appl. Math.} \textbf{54} (2001), 1488--1520. \href{https://pure.tue.nl/ws/files/3380521/553767.pdf}{Author manuscript}.
 \bibitem{ChenPu} L. Chen and F. Pu. Gumbel fluctuations of the maximum of the Airy$_1$ process. \href{https://arxiv.org/abs/2611.23658}{arXiv:2611.23658} (November 2026).
+\bibitem{JohanssonBessel} K. Johansson. Discrete orthogonal polynomial ensembles and the Plancherel measure. \emph{Ann. of Math.} \textbf{153} (2001), 259--296. \href{https://annals.math.princeton.edu/2001/153-1/p05}{Published version}.
 \bibitem{DDV} S. Das, D. Dauvergne and B. Vir\'ag. Upper tail large deviations of the directed landscape. \href{https://arxiv.org/abs/2405.14924}{Author manuscript}.
 \bibitem{DT} S. Das and L.-C. Tsai. Solving marginals of the LDP for the directed landscape. \href{https://arxiv.org/abs/2405.17041}{Author manuscript}.
 \bibitem{GHZ} S. Ganguly, M. Hegde and L. Zhang. Brownian bridge limit of path measures in the upper tail of KPZ models. \href{https://arxiv.org/abs/2311.12009}{Author manuscript}.
