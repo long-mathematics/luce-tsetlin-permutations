@@ -318,6 +318,16 @@
       "dependencies": [
         "sukhatme-total-cycles"
       ]
+    },
+    {
+      "id": "luce-lis-fluctuations",
+      "title": "Edge fluctuations and maximizing curves for Luce increasing subsequences",
+      "source": "papers/luce-lis-fluctuations/luce-lis-fluctuations.tex",
+      "pdf": "output/pdf/luce-lis-fluctuations.pdf",
+      "status": "current-research",
+      "dependencies": [
+        "stratified-hammersley-lis"
+      ]
     }
   ]
 }

@@ -1,0 +1,1292 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={Edge fluctuations and maximizing curves for Luce increasing subsequences},pdfauthor={Christopher D. Long}}
+\title{Edge fluctuations and maximizing curves for Luce increasing subsequences}
+\author{Christopher D. Long}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the longest increasing subsequence of an ordering of independent
+exponential clocks. A fixed positive two-rate profile has GUE Tracy--Widom
+fluctuations when the slower initial block dominates. Uniformly over
+rate arrays close to constant, relative spread $o(n^{-1/3})$ suffices
+for the classical edge law at center $2\sqrt n$. Analytic perturbations
+show why a larger uniform window requires a different centering.
+For nonincreasing smooth profiles with finite variational value, we prove uniqueness of the maximizing curve. A smooth strictly increasing profile can have two maximizers. For ordinary
+Sukhatme weights a planar differential equation identifies that curve,
+the first-order coefficient (approximately $3.07154$) and its terminal
+slope. We prove Tracy--Widom fluctuations in moving clock rectangles
+and a resampling bound for the slowest rows. The global fluctuation
+law for ordinary Sukhatme weights and the law for a general fixed
+smooth nonconstant profile remain open.
+\end{abstract}
+\section{The fluctuation questions}
+A Luce permutation sorts independent exponential clocks, one for each
+label. Its longest increasing subsequence (LIS) can be read in the
+sequence of clock values in label order, since ranking the clocks
+preserves comparisons and inversion preserves the LIS length.
+Chatterjee, Diaconis and Kim ask for the distribution of this statistic
+\cite[p.~140]{CDK}. Borga and Dubach discuss its fluctuations in
+\cite[\S1.6]{BD}. Deuschel and Zeitouni developed the variational description of limiting curves for iid planar samples \cite{DZ}. First-order shape theorems for regular profiles and
+the endpoint profile $f(x)=1-x$ are available in
+\cite{BD,Shape}. At equal rates, Baik, Deift and Johansson identify
+the GUE Tracy--Widom law and its moments \cite{BaikDeiftJohansson1999}.
+We write $\chi_2$ for a random variable with that law.
+
+\paragraph{A full law at a rate step.}
+Suppose the first $\lfloor0.9n\rfloor$ labels have rate one and all
+remaining labels have rate four. With probability tending to one the
+full LIS has exactly the length of the LIS within the first block.
+Consequently its center is $2\sqrt{\lfloor0.9n\rfloor}$ and its
+fluctuations on the $\lfloor0.9n\rfloor^{1/6}$ scale have law $\chi_2$
+in the limit. A smooth strictly increasing profile with two maximizing curves is constructed in Section~\ref{sec:smooth-coexistence}. Theorem~\ref{thm:two-step-tw} specifies the range of
+parameters and gives convergence of moments. Sections~\ref{sec:near-flat-tw}
+and~\ref{sec:lis-rate-stability} treat small perturbations of rates.
+The centering $2\sqrt n$ already needs qualification for analytic
+arrays converging to the constant profile at relative spread
+of order $n^{-1/3}$. Section~\ref{sec:lis-finite-blocks} bounds the
+fluctuation scale for any fixed number of constant-rate blocks.
+
+\paragraph{A maximizing curve for the full ordinary array.}
+Borga and Dubach ask whether their variational formula has a unique
+smooth optimizing curve \cite[\S3.4, after Remark~3.15]{BD}.
+We prove this for nonincreasing $C^1$ profiles with summable square roots of rate-band widths, including the positive profiles bounded away from zero, and solve the endpoint problem for $f(x)=1-x$. This last
+profile gives ordinary Sukhatme rates $n,n-1,\ldots,1$ up to a common
+factor and the grid convention in \cite{Shape}. As the limiting label
+fraction approaches one, the optimal rank satisfies
+$1-y\sim 2(1-x)/3$. A coupling with iid samples from the limiting permuton costs $O(\log n)$ in every finite moment norm for the ordinary profile. This is smaller than the proposed $n^{1/6}$ fluctuation scale. The local fluctuation result uses the original
+deterministic rows. For terminal depths $h$ through $h+m-1$, it applies
+whenever $\sqrt h\ll m\ll h^{7/8}$ in the clock windows specified in
+Section~\ref{sec:ordinary-box}. Joining local limits across optimizing
+paths is an additional issue for the full LIS.
+
+\section{Tracy--Widom fluctuations for a fixed two-step profile}
+\label{sec:two-step-tw}
+
+Write $L_n$ for the LIS of a Luce permutation with labels in their
+original order. In the independent-clock construction,
+$X_i\sim{\rm Exp}(\lambda_i)$ and $L_n$ is exactly the longest strictly
+increasing subsequence of $(X_1,\ldots,X_n)$. Ranking the clocks
+preserves their comparisons, and inversion exchanges the draw-order
+and label-to-rank conventions without changing LIS. The sequence of
+labels is not reversed here.
+
+Let $H_k$ be the LIS of a uniform permutation on $k$ labels and put
+$H_0=0$. Baik, Deift and Johansson \cite{BaikDeiftJohansson1999} proved
+convergence in law of $(H_k-2\sqrt k)/k^{1/6}$ to the GUE Tracy--Widom
+variable $\chi_2$ and convergence of its moments. In particular, for
+each finite $p\ge1$,
+\begin{equation}\label{eq:two-step-bdj}
+ \|H_k-2\sqrt k\|_p\le C_p(1+k)^{1/6}.
+\end{equation}
+Only this homogeneous theorem is imported in the two-step argument.
+
+\begin{theorem}[Two constant positive rates in the boundary regime]
+\label{thm:two-step-tw}
+Fix $a>0$, $r>2$, and $0<\alpha<1$. Give the first
+$m=\lfloor\alpha n\rfloor$ labels rate $a$ and the rest rate $ra$.
+Define
+\[
+ h_r=\left(1-\frac1{(r-1)^2}\right)^{(r-2)/2}
+             \left(1+\frac1{r-1}\right).
+\]
+Suppose $\sqrt{\alpha}>h_r\sqrt{1-\alpha}$; in particular,
+$\alpha>4/5$ suffices for every $r>2$. Let $H_m^{(1)}$ be the LIS of
+the first block in the same realization. For every finite $p\ge1$,
+\[
+ \|L_n-H_m^{(1)}\|_p=o(n^{1/6}),\qquad
+ \frac{L_n-2\sqrt m}{m^{1/6}}\ \Longrightarrow\ \chi_2
+\]
+with convergence of all moments. Thus the version centered by
+$\mathbb E L_n$ has limit $\chi_2-\mathbb E\chi_2$ at the same scale,
+and $\operatorname{Var}(L_n)/m^{1/3}\to\operatorname{Var}(\chi_2)$.
+If $r>3$, then $\mathbb P(L_n=H_m^{(1)})\to1$.
+\end{theorem}
+
+\begin{proof}
+For $0\le x\le1$, put $y=-a^{-1}\log x$, with $y=+\infty$ at
+$x=0$. Let $A_n(x)$ be the first-block LIS restricted to clocks at
+most $y$, and $B_n(x)$ the second-block LIS restricted to clocks
+strictly greater than $y$. Splitting a chain between the label blocks,
+and conversely concatenating chains, gives the exact identity
+\[
+ L_n=\max_{0\le x\le1}\{A_n(x)+B_n(x)\}.
+\]
+At $x=0$ the sum is $H_m^{(1)}$, and at $x=1$ it is the LIS of the
+entire second block. Let $N_1(x)$ and $N_2(x)$ be the two retained
+counts. Their means are $m(1-x)$ and $(n-m)x^r$, respectively.
+
+For any fixed $\epsilon,D>0$, outside an event of probability
+$O_{\epsilon,D}(n^{-D})$, simultaneously for all $x$,
+\begin{equation}\label{eq:two-step-uniform}
+ \left|A_n(x)-2\sqrt{m(1-x)}\right|
+ +\left|B_n(x)-2\sqrt{(n-m)x^r}\right|
+       \le C_{\epsilon,D}n^{1/6+\epsilon}.
+\end{equation}
+To see the uniformity, consider all deterministic counts
+$k=0,\ldots,m$ of the smallest first-block clocks, and the analogous
+$k$ largest second-block clocks. For each $k$ the order induced on the
+selected rows is a uniform permutation of size $k$, since within a
+block the clocks are iid and continuous. A union bound over at most
+$2(n+1)$ choices and \eqref{eq:two-step-bdj}, with a fixed even moment
+$p>(D+2)/\epsilon$, gives the stated deviations from $2\sqrt{k}$.
+For the counts, if $U_1,\ldots,U_M$ are iid uniform and $N(v)$ counts
+$U_i\le v$, then
+\[
+ \sup_{0\le v\le1}\left|\sqrt{N(v)}-\sqrt{Mv}\right|
+               \le C_D\sqrt{\log n}
+\]
+with probability $1-O_D(n^{-D})$ for $M\le n$, $n\ge2$.
+At $v=j/M$ the binomial Bernstein bound yields
+$|N(v)-j|\le C(\sqrt{j s}+s)$ with failure probability at most
+$2e^{-s}$. For $j\le s$ this bounds both square roots by $C'\sqrt s$;
+for $j>s$ divide by $\sqrt j$. Interpolate between consecutive grid
+points using monotonicity and take $s=(D+3)\log n$.
+The same bound holds with a strict threshold, by one-sided limits.
+Applying the probability integral transform separately in the two
+blocks gives \eqref{eq:two-step-uniform}, without replacing the
+permutation ranks by independent quantiles.
+
+The function $x^{r/2-1}(1+\sqrt{1-x})$ has maximum $h_r$ on $[0,1]$.
+Indeed, setting $z=\sqrt{1-x}$ reduces it to
+$(1-z)^{(r-2)/2}(1+z)^{r/2}$, which is maximized at
+$z=1/(r-1)$. The strict hypothesis and $m/n\to\alpha$ therefore give
+a constant $c>0$ such that for all $x\in[0,1]$ and all large $n$,
+\begin{equation}\label{eq:two-step-gap}
+ 2\sqrt m-2\sqrt{m(1-x)}-2\sqrt{(n-m)x^r}
+                             \ge c\sqrt n\,x .
+\end{equation}
+Here $1-\sqrt{1-x}=x/(1+\sqrt{1-x})$ and $1+\sqrt{1-x}\le2$.
+Thus $x=0$ is the unique maximizing threshold for the deterministic
+shape. Since $h_r<2$, the simpler condition in the statement suffices.
+
+Choose $2/(3r)<d<1/3$, set $x_n=n^{-d}$, and take
+$\epsilon<1/3-d$. At every $x\ge x_n$ the gap in
+\eqref{eq:two-step-gap} dominates the errors in
+\eqref{eq:two-step-uniform} there and at $x=0$. Hence outside the
+exceptional event every optimizer lies below $x_n$, and
+\[
+ 0\le L_n-H_m^{(1)}\le B_n(x_n)
+\]
+by monotonicity of $B_n$ and $A_n(x)\le H_m^{(1)}$. Conditional on
+$N_2(x_n)=k$, $B_n(x_n)$ has law $H_k$.
+The binomial moment bound
+$\|N_2(x_n)\|_p\le C_p(1+n x_n^r)$ follows for integer $p$ by expanding
+in falling factorials, and extends to smaller exponents. Thus by
+\eqref{eq:two-step-bdj},
+$\|B_n(x_n)\|_p\le C_p(1+\sqrt{n x_n^r})=o(n^{1/6})$.
+On the exceptional event use the deterministic upper bound $n$ and
+choose $D>2p$. This proves the $L^p$ approximation. The homogeneous
+limit, its moments, and the exact-mean version now transfer from
+$H_m^{(1)}$. For $r>3$ one may also choose $d>1/r$; then
+$\mathbb P(N_2(x_n)>0)\le nx_n^r=o(1)$.
+\end{proof}
+
+The rate profile in Theorem~\ref{thm:two-step-tw} is positive and
+bounded with one fixed interior jump. Its maximizing threshold is at
+the boundary of the split problem. Neither structural feature is among
+the hypotheses of the conjecture for a smooth positive profile with
+a nondegenerate interior maximizing path. The phase condition above
+also has a shape interpretation: \eqref{eq:two-step-uniform} yields
+\[
+ \frac{L_n}{2\sqrt n}\ \longrightarrow\
+ \max_{0\le x\le1}
+   \left(\sqrt{\alpha(1-x)}+\sqrt{1-\alpha}\,x^{r/2}\right)
+\]
+in probability for any fixed $\alpha$ and $r>0$. For $r>2$, equality
+$\sqrt{\alpha}=h_r\sqrt{1-\alpha}$ gives both a boundary and an interior
+shape maximizer. No fluctuation law on that transition is asserted here.
+
+\paragraph{At the transition.}
+At $\sqrt\alpha=h_r\sqrt{1-\alpha}$ with $r>2$, the boundary-centered
+variable $(L_n-2\sqrt m)/m^{1/6}$ cannot converge to $\chi_2$. To see
+this, take the competing interior cut $x_*=1-(r-1)^{-2}$. Center the
+first-block boundary value $H_m^{(1)}$ and the two interior contributions
+$A_n(x_*),B_n(x_*)$ at their respective deterministic shapes
+$2\sqrt m,2\sqrt{m(1-x_*)},2\sqrt{(n-m)x_*^r}$. Write $H,A,B$ for
+the three results divided by $m^{1/6}$. The last two centers sum to
+$2\sqrt m+O(n^{-1/2})$ by the equality of the shapes and rounding.
+The boundary value converges to $\chi_2$, and $A,B$ converge marginally
+to positive multiples of $\chi_2$ by conditioning on their binomial
+occupancies. Their random square-root centers differ from the displayed
+ones by $O_{\mathbb P}(1)$. Moreover $B$ is independent of $(H,A)$.
+Fix $t$ with $0<\mathbb P(\chi_2\le t)<1$. Choose $K$ so that
+$\mathbb P(H\le t, A\ge-K)$ is bounded below by a positive constant
+for all large $n$. The independent event $B>t+K+2$ also has probability
+bounded away from zero, since the GUE law has an unbounded right tail.
+On their intersection the full normalized LIS exceeds $t+1$, while
+$H\le t$. Since the full LIS always dominates the boundary value,
+its limiting upper CDF at $t$ is strictly below that of $\chi_2$.
+The joint law of the competing optima is still needed to identify
+the distribution there.
+
+\section{Near-constant rates and the scale of deterministic centering}
+\label{sec:near-flat-tw}
+
+\begin{theorem}[Uniform Tracy--Widom window]
+\label{thm:near-flat-tw}
+For positive triangular rates define the relative spread by
+\[
+ \delta_n=\frac{\max_i\lambda_{n,i}}{\min_i\lambda_{n,i}}-1.
+\]
+If $\delta_n=o(n^{-1/3})$, then $(L_n-2\sqrt n)/n^{1/6}$ converges to
+$\chi_2$ in law and in all moments. Consequently the centered
+version converges to $\chi_2-\mathbb E\chi_2$.
+\end{theorem}
+
+\begin{proof}
+Write $\ell=\min_i\lambda_{n,i}$, $u=\max_i\lambda_{n,i}$.
+Fix $D>0$, and let $b_n=\lceil4n\delta_n+C_D\log(2n)\rceil$,
+so that $b_n=o(n^{2/3})$. Two couplings give lower and upper uniform
+permutation comparisons, separately with failure probability $O_D(n^{-D})$.
+
+For the lower comparison mark row $i$, given its clock $t$, with
+probability $e^{-(u-\lambda_{n,i})t}$. Its mark probability is
+$\lambda_{n,i}/u\ge(1+\delta_n)^{-1}$. Conditional on the set of
+marks the retained clocks are iid of rate $u$. The mark count is at
+least $n-b_n$ except with the stated probability by the binomial
+Chernoff bound for independent failures. In their original label
+order the first $n-b_n$ retained rows are a subsequence. Their LIS
+has the uniform law $H_{n-b_n}$ conditional on sufficient marks;
+on failure that comparison variable may be filled independently
+with the same law.
+
+For the upper comparison take an infinite stream of iid proposals of
+rate $\ell$. For each row $i$ in order, accept the first new proposal
+$t$ that passes an independent acceptance test of probability
+$e^{-(\lambda_{n,i}-\ell)t}$. The accepted value has exactly the clock
+density $\lambda_{n,i}e^{-\lambda_{n,i}t}$. The acceptance probability
+is $\ell/\lambda_{n,i}\ge(1+\delta_n)^{-1}$, and the numbers of
+trials in different rows are independent geometric variables. The
+total number of proposals is at most $n+b_n$, except with the stated
+probability: it is dominated by the time of the $n$th success in
+Bernoulli trials with success probability $(1+\delta_n)^{-1}$.
+In both tail estimates above the relevant binomial failure mean is
+at most $(n+b_n)\delta_n$; for large $n$ this is less than $b_n/2$,
+so $C_D$ can be chosen uniformly. The original word is then a
+subsequence of the first $n+b_n$ iid proposals. Their LIS is
+$H_{n+b_n}$, even though the stopping event may depend on the
+proposals.
+
+Both uniform comparisons, centered by $2\sqrt n$ and scaled by
+$n^{1/6}$, converge to $\chi_2$ by \eqref{eq:two-step-bdj} and BDJ,
+since $|\sqrt{n\pm b_n}-\sqrt n|=o(n^{1/6})$. Their CDF inequalities
+with vanishing failure probability prove the claimed weak convergence.
+Their respective lower and upper tails also bound the negative and
+positive parts of the centered statistic in every fixed moment.
+On failure use $0\le L_n\le n$ and increase $D$ as needed. These
+bounds give uniform integrability of every fixed power, proving the
+moment assertion.
+\end{proof}
+
+\begin{proposition}[Analytic arrays with a supercritical centering shift]
+\label{prop:analytic-tilt}
+Take any $\eta_n\downarrow0$ with $\eta_n n^{1/3}\to\infty$ and
+let $\lambda_{n,i}=1+\eta_n(1-i/n)$. These are samples of positive
+analytic profiles converging to $1$ in every fixed $C^k$ norm, yet
+\[
+  \frac{L_n-2\sqrt n}{n^{1/6}}\ \longrightarrow\ +\infty
+ \qquad\text{in probability}.
+\]
+Even at $\eta_n=c\,n^{-1/3}$ for sufficiently large \emph{fixed} $c$,
+the statistic centered by $2\sqrt n$ cannot converge to $\chi_2$.
+Thus the little-oh window in Theorem~\ref{thm:near-flat-tw} cannot be
+replaced uniformly by a big-oh window. These examples leave open the
+exact-mean fluctuation law for a fixed smooth nonconstant profile.
+\end{proposition}
+
+\begin{proof}
+Use the increasing clock coordinate $z=1-e^{-t}$. For
+$g(x)=1-x$ and $\eta=\eta_n$, the density of $z_i$ is
+$\lambda_{n,i}(1-z)^{\eta g(i/n)}$ on $(0,1)$.
+Partition $[0,1]$ into $k=8$ successive intervals $I_j$ of equal
+width $\Delta=1/k$, assigning any shared endpoint consistently.
+In each block of labels $i/n\in I_j$ put $g_j^*=\max_{\overline I_j}g$.
+Keep a row only when $z_i\in I_j$, and then independently retain
+it with probability $(1-z_i)^{\eta(g_j^*-g(i/n))}$. The kept
+subdensity on the interval is proportional to
+$(1-z)^{\eta g_j^*}$, with row-dependent constant $\lambda_{n,i}$.
+The kept count $M_j$ is Poisson-binomial with mean
+\[
+ m_j=\Big(\sum_{i/n\in I_j}\lambda_{n,i}\Big)
+                     \int_{I_j}(1-z)^{\eta g_j^*}\,dz .
+\]
+Conditional on the retained row set the scores in that block are iid
+and continuous. Their LIS therefore has law $H_{M_j}$. Since
+$m_j\asymp n$ for fixed $k$, $M_j-m_j=O_{\mathbb P}(\sqrt n)$ and
+\eqref{eq:two-step-bdj} gives a block LIS of
+$2\sqrt{m_j}+O_{\mathbb P}(n^{1/6})$.
+The blocks concatenate because their label and score intervals are
+ordered in the same direction.
+
+Write $\bar g_j=\Delta^{-1}\int_{I_j}g(x)\,dx$.
+Taylor expansion in $\eta$ and the row Riemann sum give, uniformly over
+these finitely many blocks,
+\[
+ \frac{m_j}{n}=\Delta^2\left[
+ 1+\eta\left(\bar g_j+
+       \frac{g_j^*}{\Delta}\int_{I_j}\log(1-z)\,dz\right)
+               +O_k(\eta^2+n^{-1})\right].
+\]
+At the last interval the same expansion follows from
+$0\le e^{-v}-1+v\le v^2/2$ for $v\ge0$ and integrability of
+$\log^2(1-z)$. Hence
+\[
+ 2\sum_j\sqrt{m_j}
+   =2\sqrt n+\eta\sqrt n\,[c_k+O_k(\eta)]+O_k(n^{-1/2}),
+ \qquad
+ c_k=\int_0^1g(x)\,dx+\sum_j g_j^*\int_{I_j}\log(1-z)\,dz .
+\]
+Since $0\le g_j^*-g(z)\le\Delta$ and
+$\int_0^1|\log(1-z)|\,dz=1$, we have
+\[
+ c_k\ge\int_0^1(1-z)(1+\log(1-z))\,dz-\Delta
+       =\frac14-\Delta=\frac18 .
+\]
+The concatenated lower bound has stochastic error $O_{\mathbb P}(n^{1/6})$.
+Its positive deterministic increment dominates that scale if
+$\eta n^{1/3}\to\infty$.
+
+At $\eta=c n^{-1/3}$ the concatenated lower bound, after subtracting
+$2\sqrt n$ and dividing by $n^{1/6}$, converges in distribution to
+\[
+ c\,c_k+\Delta^{1/3}\sum_{j=1}^k\chi_2^{(j)},
+\]
+where the $\chi_2^{(j)}$ are independent copies. Indeed the row
+blocks are independent, $(M_j/n)^{1/6}\to\Delta^{1/3}$ in probability,
+and the random shift $2(\sqrt{M_j}-\sqrt{m_j})=O_{\mathbb P}(1)$
+in each block is negligible on the fluctuation scale. Apply BDJ
+conditionally on $M_j$. For any continuity point $t$ of $\chi_2$ with
+$\mathbb P(\chi_2>t)<1$, the displayed lower bound has limiting
+probability of exceeding $t$ arbitrarily close to one by taking $c$
+large, because $c_k>0$. Its limiting distribution is continuous.
+This excludes the unshifted Tracy--Widom limit for all sufficiently
+large fixed $c$.
+\end{proof}
+
+\section{A smooth increasing profile with two maximizing curves}
+\label{sec:smooth-coexistence}
+
+\begin{proposition}
+Some positive $C^\infty$ rate profile $f$ on $[0,1]$, with
+$\inf f'>0$, has at least two distinct maximizing curves for its LIS
+shape functional.
+\end{proposition}
+
+\begin{proof}
+Use clock coordinate $y=1-e^{-t/2}$. For rates $f\ge1$ the row density
+$\rho_f(x,y)=2f(x)(1-y)^{2f(x)-1}$ extends continuously to the top
+edge whenever $f$ is continuous. The action of a completed increasing
+curve $\gamma=(X,Y)$ from $(0,0)$ to $(1,1)$ is
+$2\int\sqrt{\rho_f(X,Y)X'Y'}$. Such curves, parametrized by $X+Y$,
+form a compact family in the uniform metric. For continuous density the
+action is upper semicontinuous. Indeed, on each parameter interval it
+is at most twice the maximum of $\sqrt\rho$ along that piece times
+$\sqrt{\Delta X\Delta Y}$. The sums of these bounds on dyadic partitions
+converge to the action by continuity and Lebesgue differentiation.
+The curves passing through $x=\alpha$ at some height with
+$u=(1-y)^2$ in a prescribed closed set form a closed family. Their
+maximum is therefore attained.
+
+Fix $r>2$. With rates $1$ before $\alpha$ and $r$ after it, the
+maximum constrained to cross at survival coordinate $u=e^{-t}$ is
+\[
+ 2G_\alpha(u)=2\sqrt\alpha\sqrt{1-u}
+              +2\sqrt{1-\alpha}\,u^{r/2}.
+\]
+Indeed each constant block becomes a uniform rectangle in its own
+clock distribution coordinate, where Cauchy--Schwarz is attained by a
+straight line. At $\sqrt{\alpha_c}=h_r\sqrt{1-\alpha_c}$, the
+factorization in Section~\ref{sec:two-step-tw} shows that the only
+maximizers are $0$ and $u_*=1-(r-1)^{-2}$. Choose disjoint closed
+neighborhoods $I_0,I_*$ of these points in $[0,1]$, separated by
+a nonempty interval. The maximum outside their relative interiors has
+a strictly positive gap at $\alpha_c$. Shrink $I_0$ if necessary:
+since $r>2$, $G_\alpha(u)<G_\alpha(0)$ for all $u\in I_0\setminus
+\{0\}$ uniformly for $\alpha$ near $\alpha_c$. Choose nearby
+$\alpha_-<\alpha_c<\alpha_+$ so the gap outside the two interiors
+persists throughout this parameter interval. At $\alpha_-$ the maximum
+in $I_*$ strictly exceeds the one in $I_0$, by testing $u_*$; at
+$\alpha_+$ the strict reverse holds by uniqueness of the boundary
+maximum.
+
+Let $b$ be a smooth nondecreasing cutoff, zero on $(-\infty,0]$ and
+one on $[1,\infty)$. Replace the two-step profile by
+\[
+ f_{\alpha,\varepsilon,\sigma}(x)
+ =1+(r-1)b((x-\alpha)/\varepsilon)+\sigma x .
+\]
+With $\sigma=0$, any curve's action changes by at most
+$2\sqrt{2r\varepsilon}$: the two densities agree outside the strip of
+width $\varepsilon$, and either strip action lies between zero and
+this bound by Cauchy--Schwarz. Adding $\sigma x$ changes all actions by
+$o(1)$ uniformly as $\sigma\downarrow0$, since
+$(a,y)\mapsto\sqrt{2a(1-y)^{2a-1}}$ is uniformly continuous on
+$[1,r+1]\times[0,1]$ and $\int\sqrt{X'Y'}\le1$. Choose positive
+$\varepsilon,\sigma$ small enough to preserve both strict endpoint
+inequalities and the intervening gap to curves crossing outside the
+two interiors.
+
+For either closed neighborhood the constrained maximum for this fixed
+smooth family is continuous in $\alpha$. Indeed, between nearby cuts
+use the increasing piecewise affine map of $[0,1]$ taking one cut to
+the other and fixing both endpoints. Applying it to $X$ preserves the
+crossing height and is bijective on the two constrained families. Its
+two slopes tend to one and the pulled-back row densities converge
+uniformly, giving a uniform $o(1)$ change in action. The two constrained
+maxima thus agree at some intermediate cut and, by the gap, both are
+global. No single curve attains both: its intersection with the cut is
+an interval of heights and would include a forbidden intermediate
+crossing. The resulting smooth profile has $f'\ge\sigma>0$.
+\end{proof}
+
+This example concerns deterministic nonuniqueness in the increasing-rate
+orientation. The fluctuation law at such coexistence remains open.
+
+\section{Stability under changes of the rates}\label{sec:lis-rate-stability}
+
+For a sequence of independent exponential scores $X_i$ with rates
+$\theta_i>0$, let $L^\uparrow(X)$ and $L^\downarrow(X)$ be the lengths
+of its longest increasing and decreasing subsequences in label order.
+These are the two subsequence lengths of the Luce ranking. We use
+$L^\pm$ for either choice, with the same choice on both sides of a
+comparison.
+
+\begin{theorem}[Coupled subsequence lengths]\label{thm:lis-rate-stability}
+Suppose the labels can be partitioned into sets $I_j$, with
+$m_j=|I_j|$, on each of which the largest rate is at most $K$ times
+the smallest rate. Suppose positive rates $\theta'_i$ satisfy
+$\max_i|\log(\theta'_i/\theta_i)|\le\delta\le1$.
+There is a coupling, valid simultaneously for both signs, such that
+\[
+ \mathbb E|L^\pm(X)-L^\pm(X')|
+       \le C_K \delta \sum_j\sqrt{m_j}.
+\]
+More precisely, with $\delta_i=|\log(\theta'_i/\theta_i)|$ define
+\[
+ A=\sum_j\int_0^\delta
+          \sqrt{\#\{i\in I_j:\delta_i\ge t\}}\,dt .
+\]
+For every finite $p\ge1$ the same coupling satisfies
+\[
+ \|L^\pm(X)-L^\pm(X')\|_p\le C_{K,p}(A+A^{1/p}).
+\]
+Either rate vector may be multiplied by a common scalar before the
+comparison, since that operation preserves its ranking.
+\end{theorem}
+
+\begin{proof}
+In row $i$ write $a_i=\min(\theta_i,\theta'_i)$,
+$b_i=\max(\theta_i,\theta'_i)$. Both score densities dominate
+$h_i(x)=a_i e^{-b_i x}$ for $x>0$. With probability $a_i/b_i$ use
+one common sample of density $b_i e^{-b_i x}$ for both scores.
+Otherwise sample from their respective normalized residual densities.
+Perform the couplings independently over the rows, and call a common
+sample marked. For $\lambda=\theta_i$ or $\theta'_i$, conditional on
+the corresponding score being $x$, the probability of an unmarked row
+is
+\[
+ 1-\frac{a_i}{\lambda}e^{-(b_i-\lambda)x}
+ \le C\delta_i(1+\lambda x).
+\]
+Indeed $1-a_i/\lambda\le\delta_i$ and
+$b_i/\lambda-1\le e^{\delta_i}-1\le(e-1)\delta_i$.
+When the rates agree the scores agree almost surely.
+
+We first bound the weight of any monotone subsequence restricted to
+$m$ rows whose rates belong to $[a,Ka]$. For $k=0,1,\ldots$ let
+$H_k$ be the maximum length of a subsequence of the chosen sign using
+these rows with $k\le aX_i<k+1$. For $s$ prescribed labels in their
+natural order, the probability of scores in that band with the required
+relative order is at most $(Ke^{-k})^s/s!$. This follows by integrating
+the product density, bounded above by $(Ka e^{-k})^s$, on an ordered
+simplex of volume $a^{-s}/s!$. Consequently
+\[
+ \mathbb P(H_k\ge s)\le\frac{(Km e^{-k})^s}{(s!)^2},
+ \qquad \mathbb E H_k\le C\sqrt{Km e^{-k}}.
+\]
+For $v=Km e^{-k}\le1$ the sum of the probability bounds is at most
+$Cv$. For $v>1$, sum trivially up to $2e\sqrt v$ and use
+$s!\ge(s/e)^s$ beyond that point. The integral estimate holds for
+both signs and for arbitrary positions of the $m$ labels. If $P$ is
+any monotone subsequence of that sign, then
+\[
+ \sum_{i\in P\text{ among these rows}}(1+\theta_iX_i)
+ \le\sum_{k\ge0}(1+K(k+1))H_k.
+\]
+The right side has expectation at most $C_K\sqrt m$. In fact its
+$L^p$ norm is at most $C_{K,p}\sqrt m$ for every fixed $p\ge1$.
+For $p\ge2$ the same tail sum, weighted by
+$s^p-(s-1)^p$, gives $\|H_k\|_p\le C_p(\sqrt v+v^{1/p})$.
+Use Minkowski's inequality and sum the exponentially decaying bands,
+noting $m^{1/p}\le\sqrt m$ for $m\ge1$. Smaller norms are bounded by
+the second norm, and empty sets contribute zero.
+
+Fix a measurable choice of a longest subsequence of $X$, for example
+the lexicographically first one. Its marked labels still form a
+subsequence of $X'$. The positive part of the loss is therefore at
+most its number of unmarked labels. Condition on the full score vector
+$X$ and apply the conditional failure bound. Integrating the identity
+$\delta_i=\int_0^\delta\mathbf 1_{\{\delta_i\ge t\}}\,dt$ and applying
+the band estimate on each deterministic subset of $I_j$ bounds the
+expected loss by the asserted integral. More generally let $G$ be the
+number of unmarked labels in this chosen subsequence. Given $X$, its
+indicators are independent Bernoulli variables, and their conditional
+mean $\mu$ is bounded by the corresponding weighted optimal cost.
+Minkowski's inequality for the integral over deterministic subsets
+and the preceding band estimate give $\|\mu\|_p\le C_{K,p}A$.
+For a Bernoulli sum, $\mathbb E[G^p\mid X]\le C_p(\mu+\mu^p)$:
+expand integer moments in falling factorials, bounding each factorial
+moment by the corresponding power of $\mu$. For noninteger $p$ use
+the next integer moment, directly if $\mu\le1$ and by Jensen's
+inequality if $\mu>1$. Thus $\|G\|_p\le C_{K,p}(A^{1/p}+A)$.
+Repeat with $X'$ to bound the opposite loss. The rates of $X'$ in
+every $I_j$ have ratio at most $e^2K$, so all constants have the
+asserted dependencies.
+\end{proof}
+
+For globally comparable rates take one set in the theorem. If, in
+terminal label coordinates, the rate ratio on each dyadic shell
+$(2^{j-1},2^j]$ is bounded by $K$ (including a possible partial last
+shell), their square-root sizes sum to $O(\sqrt n)$. This includes
+ordinary Sukhatme rates, positive fixed powers of these rates, and
+arrays with $c a_n i^\gamma\le\theta_i\le C a_n i^\gamma$ in terminal
+coordinates for fixed $c,C>0$, $\gamma>0$, and any $a_n>0$. In all
+these cases the expected discrepancy is $O_K(\delta\sqrt n)$.
+If $\delta=o(n^{-1/3})$, the difference divided by $n^{1/6}$ tends to
+zero in every finite $L^p$. This transfers any edge limit and finite
+moment convergence at that scale already
+proved for the reference array, with its deterministic centering or
+with each law centered by its own expectation. In particular perturbing
+equal rates gives the GUE Tracy--Widom law for either sign by the
+uniform-permutation theorem of Baik--Deift--Johansson
+\cite{BaikDeiftJohansson1999}. For the law centered by its expectation,
+the limiting Tracy--Widom variable is centered by its own mean.
+
+\subsection{A comparison with iid permuton samples}
+
+For positive $f$ on $[0,1)$ let $L^\pm_{n,f}$ be the subsequence
+length for the deterministic rates $f((j-1)/n)$, $1\le j\le n$. Define
+$\widehat L^\pm_{n,f}$ by drawing $n$ iid points as follows: sample
+$U$ uniformly on $(0,1)$ and, given $U$, draw a clock with rate $f(U)$.
+Rank each coordinate of the points. Applying the common unconditional
+clock distribution function to their heights does not change the
+permutation and makes the second marginal uniform. These are thus
+subsequence lengths of an iid sample from the Luce permuton. Conditional
+on the ordered first coordinates $U_{(j)}$, their permutation is a
+Luce ranking with rates $f(U_{(j)})$, as in
+\href{https://arxiv.org/html/2610.30382v2#S3.SS1}{Borga--Dubach,
+Lemma 3.1}.
+
+If $\log f$ is Lipschitz on $[0,1)$, the two models can be coupled so
+that for every fixed $p\ge1$,
+\[
+ \|L^\pm_{n,f}-\widehat L^\pm_{n,f}\|_p=O_{f,p}(1).
+\]
+If, more generally, $g(u)=f(1-u)$ obeys
+\begin{equation}\label{eq:lis-log-depth}
+ |\log g(u)-\log g(v)|\le K|\log u-\log v|,\qquad 0<u,v\le1,
+\end{equation}
+then the coupled bound is $O_{K,p}(\log(en))$. In particular it holds
+for all fixed power profiles $f(x)=(1-x)^\gamma$, including ordinary
+Sukhatme rates. Both bounds are $o(n^{1/6})$ in every finite $L^p$.
+Thus an edge-scale distribution or moment limit in either model
+transfers to the other with the same normalization. This implication
+also holds with each statistic centered at its own mean.
+
+For the regular case choose the canonical independent exponentials for
+the deterministic rows independently of all the $U$'s. Given the
+ordered coordinates, couple each new row conditionally to its canonical
+score using the common-subdensity coupling above. This keeps the canonical
+score vector independent of the ordered coordinates and gives the
+correct conditional law of the sample scores. The largest log-rate
+discrepancy $\Delta$ is bounded by the Lipschitz constant times
+$\max_j|U_{(j)}-(j-1)/n|$. The Dvoretzky--Kiefer--Wolfowitz bound \cite{DKW} for
+the uniform empirical distribution function gives
+$\|\sqrt n\,\Delta\|_q=O_{f,q}(1)$ for every fixed $q\ge1$.
+Indeed each quantile difference is at most $1/n$ plus the maximum
+empirical distribution function error. On $\Delta\le1$, one block
+in Theorem~\ref{thm:lis-rate-stability} bounds the conditional $p$-th
+moment by $C_{f,p}[(\sqrt n\,\Delta)^p+\sqrt n\,\Delta]$.
+On $\Delta>1$ the length difference is at most $n$, and the probability
+is $O_{f,q}(n^{-q/2})$ for every fixed $q$. This proves the first bound.
+
+For \eqref{eq:lis-log-depth} use terminal indices $i=n+1-j$.
+Let $S_i$ be the partial sums of $n+1$ independent mean-one exponential
+variables. The uniform spacings representation gives the joint law
+\[
+ \big(1-U_{(n+1-i)}\big)_{i=1}^n
+        \ \overset{d}=\ \big(S_i/S_{n+1}\big)_{i=1}^n .
+\]
+It follows by normalizing $n+1$ independent exponentials, whose
+proportions have the constant Dirichlet density on the unit simplex.
+Compare $g(i/n)$ with $g(S_i/S_{n+1})$ on shells
+$m\le i<2m$, $m=1,2,4,\ldots$, truncated at $n$. The deterministic
+rate ratio on each shell is at most $2^K$. Write
+\[
+ V_m=\max_{m\le i<2m,\,i\le n}|S_i-i|/m,qquad
+ W_n=|S_{n+1}-n|/n .
+\]
+For every fixed $q\ge1$,
+$\|V_m\|_q\le C_q m^{-1/2}$ and $\|W_n\|_q\le C_q n^{-1/2}$.
+For example, for even $q\ge2$ expansion of the $q$-th centered
+moment of the sum gives $O_q(m^{q/2})$, since contributing terms have
+each index repeated at least twice. Apply Doob's maximal inequality to
+the centered partial sums and use a larger even moment for smaller $q$.
+
+Fix $a_K>0$ so small that $|y-1|\le a_K$ implies
+$|\log y|\le2|y-1|$ and $4K a_K\le1$. On the event
+$V_m,W_n\le a_K$, the largest log-rate discrepancy in this shell
+satisfies $\Delta_m\le2K(V_m+W_n)\le1$. Conditional on the partial
+sums, consider a longest chain in either full score vector. The number
+of its unmarked rows in this good shell has conditional $p$-th moment
+at most
+\[
+ C_{K,p}\big[(\sqrt m\,\Delta_m)^p+\sqrt m\,\Delta_m\big].
+\]
+This is precisely the band and conditional Bernoulli estimate in the
+proof of Theorem~\ref{thm:lis-rate-stability}, applied to the
+restriction of the full optimal chain to this shell. No assumption
+about the rates outside this shell enters the estimate. On a bad shell
+use the deterministic bound $m$ on the number of affected rows.
+By the preceding moment bounds the bad-shell probability is at most
+$C_{K,q}m^{-q/2}$. Taking $q>2p$, the unconditional $L^p$ cost of
+each shell is $O_{K,p}(1)$. Restrict the full optimal chain to all its
+marked rows, which preserve their order in both vectors. Summing the
+shell losses by Minkowski's inequality and allowing either direction
+of comparison proves the logarithmic bound.
+
+\section{A bound at the edge scale for finitely many rate blocks}
+\label{sec:lis-finite-blocks}
+
+Consider $d$ contiguous blocks of $n_j$ labels with
+$\sum_j n_j=n$, and suppose the scores in block $j$ are iid with a
+continuous strictly increasing distribution function $F_j$ on their
+common score interval. This includes arbitrary choices of a positive
+constant Luce rate in each block. We give the proof for increasing
+subsequences; replacing every score by its negative gives the
+decreasing version with the corresponding reflected distributions.
+Write $D_n$ for
+\[
+ 2\max_{-\infty=y_0\le y_1\le\cdots\le y_d=+\infty}
+       \sum_{j=1}^d
+       \sqrt{n_j\big(F_j(y_j)-F_j(y_{j-1})\big)} .
+\]
+The cuts lie in the extended score line. Compactness gives a maximum.
+For every fixed $d$ and every $1\le p<\infty$,
+\begin{equation}\label{eq:lis-finite-block-edge}
+ \|L^\uparrow-D_n\|_p
+     =O_{d,p}\big(n^{1/6}(\log(en))^{2/3}\big).
+\end{equation}
+No separation between distinct block rates is required.
+
+To see this, first consider the LIS $\ell_m$ of a uniform permutation.
+For $m\le n$ and any fixed $D>0$, outside an event of probability
+$O_D(n^{-D})$,
+\[
+ |\ell_m-2\sqrt m|\le C_D n^{1/6}(\log(en))^{2/3},
+\]
+uniformly in the choice of $m$. Here only a tail estimate for each
+individual $m$ is used. The lower tail follows from
+\cite[(1.7)]{BaikDeiftJohansson1999}; a threshold below zero has zero
+probability. For the upper tail use Seppäläinen's Poissonized bound as stated in
+\cite[(1.18)--(1.19)]{BaikDeiftJohansson1999}. At mean $M^2$,
+$M=\lceil\sqrt m\rceil\ge1$, it bounds the chance of exceeding
+$\lfloor xM\rfloor$ by $\exp(-M I(x))$, $x\ge2$, where
+$I'(x)=2\operatorname{arcosh}(x/2)$ and $I(2)=0$.
+The probability of at least $m$ Poisson points is bounded below by an
+absolute positive constant, by the Poisson CLT as $M\to\infty$ and
+the finitely many remaining cases. Adding iid points cannot reduce the
+LIS. This transfers the bound to $m$ points up to a constant factor.
+Since $I(2+z)\ge c\min(z^{3/2},z)$ for $z\ge0$, taking a threshold
+$2\sqrt m+T$ with $T\ge6$ bounds its upper tail by
+$C\exp[-c\min(T^{3/2}n^{-1/4},T)]$; rounding the threshold changes
+$T$ by at most three. The case $m=0$ is immediate.
+
+For each block transform its scores by $F_j$. For any interval
+with endpoints on the grid $\{0,1/n,\ldots,1\}$, the number $M_I$ of
+scores in it is binomial with mean $\mu_I=n_j|I|$. The binomial
+Bernstein inequality gives $|\sqrt{M_I}-\sqrt{\mu_I}|
+\le C_D\sqrt{\log(en)}$ except with probability $O_D(n^{-D})$;
+for example, first bound $|M_I-\mu_I|$ by
+$C_D(\sqrt{\mu_I\log(en)}+\log(en))$, and distinguish
+$\mu_I\le\log(en)$ and $\mu_I>\log(en)$. Conditional on $M_I$, the
+relative order of the scores in the interval is uniform. Apply the
+preceding two-sided bound conditionally, uniformly in $M_I$. There
+are $O(d n^2)$ grid intervals. A union bound with an increased $D$
+gives the resulting estimate simultaneously. Any other interval lies
+between its inner and outer grid approximations; an empty inner interval
+is allowed. Their binomial means differ by at most four, which changes
+the square-root center by at most two. Thus the LIS for every interval
+in each block differs from twice the square root of its mean occupancy
+by $O_D(n^{1/6}(\log(en))^{2/3})$, simultaneously.
+
+The LIS of all blocks equals the maximum of the sum of the blockwise
+LIS lengths on the successive intervals $(y_{j-1},y_j]$. Any increasing
+subsequence supplies admissible cuts between the groups of scores it
+uses, and optimal subsequences on successive intervals can be
+concatenated. Applying the simultaneous bound before maximizing gives
+\eqref{eq:lis-finite-block-edge} outside an event of probability
+$O_D(n^{-D})$. The deterministic bound $L^\uparrow\le n$ and
+$D_n\le2\sqrt{dn}$ gives the claimed $L^p$ estimate by taking $D>p$.
+
+\section{A unique maximizing curve for regular nonincreasing rates}
+\label{sec:regular-optimum}
+Let $f\in C^1([0,1])$ be positive and nonincreasing. The raw-clock
+form of the first-order action for clocks of sampled rates $f(i/n)$ is
+\[
+ J(t)=2\int_0^1\sqrt{f(x)e^{-f(x)t(x)}t'_{\rm ac}(x)}\,dx,
+\]
+over nondecreasing clock graphs, including zero-action vertical segments
+\cite[Lemma~3.14]{BD}. Set $a=-f'/f\ge0$, $h(w)=-w\log w$ on $[0,1]$,
+and $h(0)=0$. The transformed variable $w=e^{-f(x)t(x)}$ satisfies
+\begin{equation}\label{eq:regular-state}
+ dw=(a h(w)-c)\,dx-d\nu,\qquad c=f w\,t'_{\rm ac}\ge0,\qquad
+ J=2\int_0^1\sqrt c\,dx .
+\end{equation}
+Here $\nu$ is a nonnegative singular measure. Initial and final
+downward jumps complete the path from $w(0-)=1$ to $w(1)=0$.
+For a finite clock graph these statements follow by the chain rule for
+monotone functions, applied on compact intervals. They persist at
+infinite clock time by taking the one-sided limit and setting $w=0$.
+In particular $w$ has bounded variation: its positive variation is
+at most $\int a/e$ and its negative variation is bounded by that
+quantity plus one.
+
+\begin{theorem}\label{thm:regular-optimum}
+The action has a unique maximizing clock graph on $[0,1)$ up to
+zero-action endpoint completion. It is continuously differentiable,
+strictly increasing, starts at zero, and diverges at one. It is
+$t_*=-\log(w_*)/f$, where
+\begin{equation}\label{eq:regular-shoot}
+ w_*'=a h(w_*)-q^{-2},\qquad q'=a(1+\log w_*)q,\qquad
+ w_*(0)=1,\quad w_*(1)=0,
+\end{equation}
+and $q$ has a finite positive limit at one. More precisely,
+$w_*(x)\sim(1-x)/q(1)^2$. The value of the optimum is
+$2\int_0^1q^{-1}\,dx$.
+\end{theorem}
+\begin{proof}
+Temporarily choose $q(0)=b>0$. The equations have a unique local
+solution while $w>0$ and $q>0$. The vector field at $w=1$ points inward,
+so $w\le1$. Write $A=\max a$. For $x\le1$, $q(x)\le b e^A$.
+For sufficiently small $b$, $w'\le A/e-e^{-2A}/b^2<-2$, so the
+solution reaches zero before one. For large $b$, use $r=q/b$. The
+equations for $(w,r)$ have parameter $b^{-2}$ in the first equation.
+At parameter zero the solution is $w=1$, $r=\exp(\int_0^x a)$.
+Continuous dependence in a neighborhood of that trajectory gives
+$w>0$ throughout $[0,1]$ when $b$ is large.
+
+Here are details at the singular boundary of the shooting problem.
+For $b$ in a compact subinterval of $(0,\infty)$, the uniform upper
+bound on $q$ gives constants $k,\epsilon>0$ such that $w'\le-k$
+as soon as $w\le\epsilon$. Until then the equation for $\log q$ has
+bounded derivative, uniformly for $x\le1$. During the final descent,
+\[
+ \int |\log w(x)|\,dx\le k^{-1}\int_0^\epsilon |\log u|\,du .
+\]
+Consequently $q$ stays uniformly bounded below as well. A trajectory
+can end early only by hitting $w=0$, which it reaches with finite
+negative limiting derivative. Parameters giving a hit strictly before
+one form an open set: choose a preceding level with $w$ so small that
+$w/k$ is less than the time left to one, and use continuous dependence
+up to that level. Parameters giving a positive value at one also form
+an open set. Both sets are nonempty and disjoint. By connectedness a
+parameter between them gives a first hit at one. For this solution
+$q$ has a positive finite limit there and $w'\to -q(1)^{-2}$.
+The identity in \eqref{eq:regular-state} gives
+$t_*'=1/(f w_*q^2)>0$. The resulting clock graph is admissible.
+
+For any competing graph write $c_*=q^{-2}$, and set
+$H(w,w_*)=h(w_*)+h'(w_*)(w-w_*)-h(w)$.
+Since $h''(w)=-1/w\le-1$, continuity gives
+$H(w,w_*)\ge(w-w_*)^2/2$ whenever $0<w_*\le1$. Integration by parts
+in \eqref{eq:regular-state} and $q'=-qa h'(w_*)$ gives the exact gap
+\[
+ J(t_*)-J(t)=\int_{[0,1]}q\,d\nu+
+ \int_0^1 q\left(a H(w,w_*)+(\sqrt c-\sqrt{c_*})^2\right)dx.
+\]
+Indeed on $[0,S]$, $S<1$, the extra boundary term is
+$q(S)(w(S)-w_*(S))$. In the limit it accounts exactly for any final
+downward jump from $w(1-)$ to zero. Equivalently integrate over the
+completed interval, whose two graphs have common endpoints. The
+coefficient $q'$ is integrable at one by the preceding bound on
+$|\log w_*|$. All terms thus have the indicated limits. Equality
+forces $\nu=0$ and $c=c_*$ almost everywhere. Both graphs then solve the
+same initial value problem $w'=a h(w)-c_*$ as long as they are positive.
+Local uniqueness on compact positive $w$-intervals gives $w=w_*$
+up to every $S<1$, including on flat parts of $f$. This proves the
+claim and also uniqueness of the successful shooting parameter.
+\end{proof}
+
+\begin{theorem}[A vanishing endpoint]\label{thm:finite-tail-optimum}
+Suppose $f\in C^1([0,1))$ is positive and nonincreasing. Normalize
+$f(0)=1$ and write $I_k=\{x:2^{-k-1}< f(x)\le2^{-k}\}$ for $k\ge0$.
+If $\sum_k\sqrt{|I_k|}<\infty$, the raw-clock action has a unique
+maximizer on $[0,1)$, up to zero-action endpoint completion. It is
+strictly increasing, is $C^1$ on every compact subinterval, starts at
+zero and tends to infinity at one. It solves \eqref{eq:regular-shoot}
+in the interior with $w_*=e^{-ft_*}$. This includes the profile class
+in \cite[Theorem~3.13 and \S3.4]{BD}, using their rate-band criterion
+for square-root LIS growth. When $f$ tends to zero the terminal value
+of $w_*$ need not be zero.
+\end{theorem}
+\begin{proof}
+The action of any admissible graph on $I_k\cap[S,1)$ is at most
+$2\sqrt{2|I_k\cap[S,1)|}$. Indeed, if $u=2^{-k-1}$,
+then $f e^{-ft}\le 2u e^{-ut}$ there. Since the band is an interval
+and the clock graph is nondecreasing,
+$\int u e^{-ut(x)}t'_{\rm ac}(x)dx\le1$, including in the presence
+of vertical jumps. Apply Cauchy--Schwarz in the horizontal coordinate.
+The sum of these bounds tends to zero as $S\uparrow1$ by dominated
+convergence, uniformly in the graph. Conversely, on each positive-width
+band $I_k$ let the clock rise linearly from $2^k$ to $2^{k+1}$.
+The band action is at least $(\sqrt2/e)\sqrt{|I_k|}$ since
+$f>2^{-k-1}$ and $ft\le2$. Finitely many such trials concatenate
+in rate order and can be continued horizontally after the final band.
+Thus summability is equivalent to finiteness of the variational value.
+
+Fix $T_j\uparrow1$. The previous shooting and calibration argument on
+$[0,T_j]$ gives an optimal pair $w_j,q_j$ with $w_j(T_j)=0$.
+Let $C_j$ be its action. Any full graph restricts to a competitor
+after completing its right endpoint by a vertical segment. Conversely
+the finite optimum can be stopped just before $T_j$ and extended
+by a constant clock value, losing arbitrarily little action.
+The uniform tail bound therefore gives $C_j\to\sup J$.
+
+The initial values $b_j=q_j(0)$ are bounded above. In fact, while
+$w_j\ge1/2$, the second shooting equation gives $q_j'\ge0$, and
+$w_j'\ge-b_j^{-2}$. Hence $b_j>\sqrt2$ prevents a hit before one.
+They are bounded away from zero by the small-$b$ argument on any fixed
+initial subinterval with bounded $a$. Take a convergent subsequence of
+$b_j$, with limit $b>0$. The corresponding trajectory cannot reach zero
+strictly before one. Around any alleged interior hit one can use a compact
+subinterval on which $a$ is bounded and the uniform transverse descent
+estimate in Theorem~\ref{thm:regular-optimum}. Nearby initial values
+would then also hit before one at times bounded away from one.
+Thus $w_j,q_j$ converge locally to a positive pair $w_*,q$ along the
+subsequence. The graph $t_*=-\log(w_*)/f$ has positive derivative there.
+Local convergence of the actions and the uniform tail bound give
+$J(t_*)=\lim C_j$.
+
+For any full optimizer restrict it to $[0,T_j]$ and make its final
+downward jump in the state $w$. The nonnegative terms in the finite
+calibration identity sum to $C_j-J_{[0,T_j]}(t)\to0$. On any fixed
+$[0,S]$ this forces $\nu=0$ and $c=q^{-2}$ almost everywhere by the
+local convergence of $q_j$ and $q_j^{-1}$. Uniqueness of the
+initial value problem on compact positive-state intervals again
+gives $w=w_*$.
+
+Finally the strictly increasing $t_*$ has an extended endpoint limit.
+If it were finite and $f(1-)=0$, then $w_*\to1$. Sufficiently near
+one, $w_*>3/4$ and $q$ is nondecreasing with a positive lower bound.
+For $S$ close enough to one and large $j$ we would have
+$w_j(S)>2/3$, and a common positive lower bound on $q_j(S)$.
+While $w_j\ge1/2$ its derivative is bounded below uniformly,
+preventing the required hit at $T_j$. If $f(1-)>0$ and $t_*$ is
+bounded, $w_*$ instead has a positive lower bound $2\delta$ on the
+whole interval, for some $0<\delta<1/2$. Here
+$\int_0^1 a=\log(f(0)/f(1-))<\infty$. Until $w_j<\delta$,
+$q_j\ge b_j\exp[-|1+\log\delta|\int a]$ by its differential
+equation. The same lower bound on $w'_j$ gives the contradiction near
+one. Thus in both cases $t_*$ diverges.
+\end{proof}
+
+\section{The maximizing curve for the ordinary Sukhatme profile}
+\label{sec:ordinary-optimum}
+
+Write $L_n$ for the longest increasing subsequence of the Luce permutation
+with the label rates $n,n-1,\ldots,1$. Ordering independent exponential
+clocks gives its LIS as the longest increasing subsequence of the clock
+values in label order. Multiplying all clocks by $n$ leaves that order
+unchanged. The limiting raw-clock density is then
+$(1-x)e^{-(1-x)t}$, where $x$ is label fraction. The established
+first-order law gives $L_n/\sqrt n\to C_{\rm S}$ in probability and in
+mean, with
+\begin{equation}\label{eq:ordinary-action}
+ C_{\rm S}=\sup_t 2\int_0^1
+    \sqrt{(1-x)e^{-(1-x)t(x)}t'_{\rm ac}(x)}\,dx .
+\end{equation}
+Here $t$ ranges over nondecreasing right-continuous clock graphs and
+$t'_{\rm ac}$ is the density of the absolutely continuous part of their
+derivative. This is the clock formulation of
+\href{https://arxiv.org/html/2610.30382v2#S3}{Borga--Dubach, Theorem 3.13 and Lemma 3.14}; their normalization divides the LIS by $2\sqrt n$.
+See also \href{https://hexagonmath.org/abs/2612.00080v1}{\emph{Stratified Hammersley Laws for Luce Permutations}, Corollary 11.6}.
+One can derive the clock form from the rank form by the change of vertical
+coordinate
+\[
+ y=F(t)=1-\frac{1-e^{-t}}{t},\qquad F(0)=0.
+\]
+On compact finite-clock intervals the rank density at $(x,F(t))$ is
+$(1-x)e^{-(1-x)t}/F'(t)$. Substitution in the action cancels $F'(t)$.
+A monotone graph can contain jumps or a singular continuous part. In
+a monotone parametrization by horizontal plus vertical displacement,
+vertical travel over a Lebesgue-null set of abscissae has horizontal
+derivative zero almost everywhere on that part, so contributes zero
+mixed action. On the remaining graph the ordinary substitution uses
+$t'_{\rm ac}$. Taking increasing compact label and clock cutoffs recovers
+\eqref{eq:ordinary-action}. An initial vertical segment and the right
+boundary segment needed to end at rank one have zero action.
+
+Set $s=-\log(1-x)$ and define
+\[
+ v(s)=e^{-s}t(1-e^{-s}),\quad w(s)=e^{-v(s)},\quad
+ h(w)=-w\log w\quad(0\le w\le1),\quad h(0)=0.
+\]
+For every competing graph $w$ is right-continuous, locally of bounded
+variation, with initial left value $w(0-)=1$. Its singular derivative is
+nonpositive. At smooth points,
+$h(w)-w'=w(v+v')=w e^{-2s}t'_{\rm ac}(x)$. The same identity between
+absolutely continuous derivatives holds almost everywhere by the BV
+chain rule on finite-clock intervals. A jump of $t$ decreases $w$, and
+its nonnegative singular continuous derivative has the same sign after
+multiplication by the derivative of the decreasing exponential. Hence
+for a nonnegative measure $\nu$ singular with respect to $ds$,
+\begin{equation}\label{eq:ordinary-state}
+ dw=(h(w)-c)\,ds-d\nu,
+ \qquad c=h(w)-w'_{\rm ac}\ge0,\qquad
+ J(w)=2\int_0^\infty e^{-s/2}\sqrt{c(s)}\,ds .
+\end{equation}
+The initial downward jump is included in $\nu$. The substitution
+$dx=e^{-s}ds$ shows that $J$ equals the action in
+\eqref{eq:ordinary-action}. If a completed graph reaches infinite clock
+time at a finite abscissa, set $w=0$ thereafter. The measure relation
+extends across this point by one-sided limits, or by first stopping at
+finite clock times. In particular, it suffices to bound $J$ on the
+larger class of $[0,1]$-valued states satisfying
+\eqref{eq:ordinary-state}, and to exhibit a clock graph attaining that
+bound.
+
+\begin{proposition}\label{prop:ordinary-optimum}
+Let $(v_*,z_*)$ be the branch of
+\begin{equation}\label{eq:ordinary-ode}
+ v'=z-v,\qquad z'=z(v+z-3)
+\end{equation}
+which starts at $v_*(0)=0$ and approaches $(3/2,3/2)$ through
+$v<3/2$, $3/2<z<3-v$. It exists and is unique. The unique maximizing
+clock graph, up to parametrization and zero-action endpoint completion,
+is
+\[
+ t_*(x)=\frac{v_*(-\log(1-x))}{1-x},\qquad
+ C_{\rm S}=2\sqrt{z_*(0)}.
+\]
+With $w_*=e^{-v_*}$ and every admissible $w$, the following quantitative
+bound holds:
+\begin{equation}\label{eq:ordinary-rigidity}
+ C_{\rm S}-J(w)\ge\frac1{2\sqrt3}
+      \int_0^\infty e^{-s/2}|w(s)-w_*(s)|^2\,ds .
+\end{equation}
+The maximizing graph has terminal raw time
+$t_*(x)\sim 3/[2(1-x)]$, and its rank coordinate satisfies
+$1-F(t_*(x))\sim\tfrac23(1-x)$.
+\end{proposition}
+
+\begin{proof}
+The Jacobian of \eqref{eq:ordinary-ode} at the equilibrium is
+$\left(\begin{smallmatrix}-1&1\\3/2&3/2\end{smallmatrix}\right)$,
+with eigenvalues $2,-3/2$. The negative eigenspace is tangent to
+$z-3/2=-(v-3/2)/2$. The stable manifold theorem yields a unique
+smooth local branch approaching the equilibrium from the specified
+region. Extend it backward. Inside the region $v'>0$ and $z'<0$.
+At $z=3/2$ with $v<3/2$, the backward vector points into $z>3/2$;
+at $v+z=3$ it points into $v+z<3$ since the forward derivative of
+$v+z$ is $3-2v>0$. Thus the backward extension stays in the region
+until $v=0$. It reaches zero in finite time: after any fixed interior
+$v_0<3/2$ the forward speed $z-v$ is at least $3/2-v_0$ for
+$0\le v\le v_0$, and $(v,z)$ stays in a bounded set. This fixes the
+time origin. In particular $0\le v_*<3/2$ and $3/2<z_*<3$ throughout.
+
+Put $c_*=w_*z_*$ and $\lambda=c_*^{-1/2}$. The first equation gives
+$w_*'=h(w_*)-c_*$, and $t_*(x)$ is increasing since its derivative is
+$e^{2s}z_*(s)>0$. The second equation gives
+\[
+ (\log c_*)'=2v_*-3=2(h'(w_*)-1/2),\qquad
+ q'=-q h'(w_*),\qquad q=e^{-s/2}\lambda.
+\]
+Both $\lambda$ and its reciprocal are bounded, so $q(s)\to0$. For
+$0\le w\le1$ the bound $h''(w)=-1/w\le-1$ in the interior gives by
+continuity
+\[
+ H(w,w_*):=h(w_*)+h'(w_*)(w-w_*)-h(w)\ge\tfrac12(w-w_*)^2.
+\]
+Also
+$2\sqrt{c_*}+\lambda(c-c_*)-2\sqrt c
+ =\lambda(\sqrt c-\sqrt{c_*})^2$. Integrate these identities against
+the discount, substitute \eqref{eq:ordinary-state}, and integrate
+$q\,d(w-w_*)$ by parts on $[0,S]$, using their common left initial
+value. For each finite $S$ the candidate action minus the competing
+action restricted to this interval is
+\begin{align*}
+ &q(S)(w(S)-w_*(S))+\int_{[0,S]}q\,d\nu\\
+ &\hspace{12mm}+\int_0^S q(s)\left[H(w,w_*)+
+             (\sqrt c-\sqrt{c_*})^2\right]ds .
+\end{align*}
+The endpoint term tends to zero. The identity also bounds the competing
+action by a finite quantity before taking $S\to\infty$. Therefore $w_*$
+achieves the supremum, and $q\ge e^{-s/2}/\sqrt3$ proves
+\eqref{eq:ordinary-rigidity}. Equality forces $w=w_*$ almost everywhere,
+and then at every finite $s$ by right continuity. The limits for the raw
+and rank coordinates follow from $v_*(s)\to3/2$ and the displayed $F$.
+
+Finally put $\mathcal H=2\sqrt{c_*}+\lambda(h(w_*)-c_*)$.
+Differentiation, using $\lambda=1/\sqrt{c_*}$ and the costate identity
+above, gives $\mathcal H'=\tfrac12\lambda w_*'$, and hence
+$(e^{-s/2}\mathcal H)'=-e^{-s/2}\sqrt{c_*}$. The boundedness of
+$\mathcal H$ and $\mathcal H(0)=\sqrt{z_*(0)}$ give the stated formula
+for $C_{\rm S}$.
+\end{proof}
+
+For numerical orientation, integrate
+$dz/dv=z(v+z-3)/(z-v)$ backward from
+$(v,z)=(3/2-\varepsilon,3/2+\varepsilon/2)$ to $v=0$ using an adaptive
+eighth-order Runge--Kutta method. With $\varepsilon=10^{-5}$ and
+$10^{-7}$ this gives $z_*(0)\simeq2.3585899168$ and
+$C_{\rm S}\simeq3.0715402760$. The initial data use the tangent to the
+stable manifold. These values are numerical approximations.
+As a check by action integration, solve simultaneously for the discounted
+future action $P$, with
+$dP/dv=(P/2-2\sqrt{ze^{-v}})/(z-v)$ and terminal approximation
+$P(3/2-\varepsilon)=4\sqrt{(3/2)e^{-3/2}}$. For
+$\varepsilon=10^{-7},10^{-9}$ this gives respectively $3.0715402759$
+and $3.0715402760$ at $v=0$.
+
+\paragraph{Fixed positive powers.}
+Borga and Dubach ask whether their variational maximizer is unique
+\href{https://arxiv.org/html/2610.30382v2#S3.SS4.p2.1}{in \S3.4, after Remark 3.15}.
+The same calibration identifies the unique maximizing curve and the limiting
+LIS coefficient for each power profile $f(x)=(1-x)^\gamma$, $\gamma>0$.
+Use $s=-\log(1-x)$, $v=e^{-\gamma s}t$, $w=e^{-v}$ and
+$c=\gamma h(w)-w'_{\rm ac}$. The independence-clock action with row density
+$(1-x)^\gamma\exp[-(1-x)^\gamma t]$ again equals
+$2\int e^{-s/2}\sqrt c\,ds$, with
+$dw=(\gamma h(w)-c)ds-d\nu$. This profile is covered by the endpoint
+shape theorem cited above. Define $z=c/w$ along the candidate. Its
+system and positive equilibrium are
+\[
+ v'=z-\gamma v,\quad z'=z(z+\gamma v-2\gamma-1),\qquad
+ \bar z=\gamma+\tfrac12,\quad \bar v=\bar z/\gamma .
+\]
+At the equilibrium the linearization has characteristic polynomial
+$P(\xi)=\xi^2-\xi/2-2\gamma\bar z$. Its negative eigenvalue lies in
+$(-2\gamma,-\gamma)$, by $P(-2\gamma)>0>P(-\gamma)$. The stable slope
+$dz/dv=\gamma+\xi$ therefore lies between $-\gamma$ and zero. Its
+left branch enters $\bar z<z<2\gamma+1-\gamma v$. The backward vector
+points into the region on both boundaries: the forward derivative of $z$
+is negative on $z=\bar z$ for $v<\bar v$, and that of $z+\gamma v$ is
+$\gamma(z-\gamma v)>0$ on its upper boundary. On $0\le v\le v_0<\bar v$
+its forward $v$-speed is at least $\bar z-\gamma v_0>0$. The branch
+therefore reaches $v=0$ in finite backward time. Denote the resulting
+solution with $v_*(0)=0$ by $(v_*,z_*)$.
+
+Now $(\log c_*)'=2(\gamma h'(w_*)-1/2)$. The preceding BV integration
+uses $\gamma h$ in place of $h$, and $c_*\le 2\gamma+1$. It proves
+global uniqueness and the same gap inequality with coefficient
+$\gamma/(2\sqrt{2\gamma+1})$. The Hamiltonian identity still yields
+$C_\gamma=2\sqrt{z_*(0)}$ for the constant multiplying $\sqrt n$.
+The maximizing raw clock is $t_*(x)=v_*(s)/(1-x)^\gamma$. In particular
+$t_*(x)\sim\bar v/(1-x)^\gamma$. The rank survival integral
+$1-F_\gamma(t)=\int_0^1e^{-t u^\gamma}\,du$ is asymptotic to
+$\Gamma(1+1/\gamma)t^{-1/\gamma}$ by substitution and monotone
+convergence. Consequently
+\[
+ 1-F_\gamma(t_*(x))\sim
+   \Gamma(1+1/\gamma)\bar v^{-1/\gamma}(1-x).
+\]
+
+\section{Truncating or resampling the slow rows}\label{sec:ordinary-resample}
+Let $P_{n,m}$ be the LIS of the first $n-m$ clocks, let $R_m$ be the
+LIS of the last $m$, and let $\mathcal F_{n-m}$ contain the first
+$n-m$ clocks. The suffix has exactly the $m$-row Sukhatme law and is
+independent of $\mathcal F_{n-m}$. Its dyadic rate comparability is at
+most two, so $\|R_m\|_p\le C_p\sqrt m$ for each fixed finite $p\ge1$
+by \href{https://hexagonmath.org/abs/2612.00080v1}{the dyadic corner-chain estimate, Lemma 11.2}.
+Deterministically $P_{n,m}\le L_n\le P_{n,m}+R_m$. Thus for
+$m=o(n^{1/3})$ the error in deleting these rows, divided by $n^{1/6}$,
+tends to zero in $L^p$, also after subtracting the respective means.
+
+\begin{proposition}\label{prop:ordinary-resampling}
+One has $\operatorname{Var}(L_n\mid\mathcal F_{n-m})\le\mathbb E R_m$
+almost surely. Let $\widetilde L_n$ be obtained by independently
+resampling the last $m$ clocks while preserving the first $n-m$. Then
+\[
+ \|L_n-\mathbb E[L_n\mid\mathcal F_{n-m}]\|_2\le C m^{1/4},
+ \qquad \|L_n-\widetilde L_n\|_2\le \sqrt2 C m^{1/4}.
+\]
+In particular the two errors are $o(n^{1/6})$ if $m=o(n^{2/3})$.
+\end{proposition}
+\begin{proof}
+For a suffix index $i$, let $L_n^{(-i)}$ be the LIS after omitting this
+index. Its decrement is zero or one. If it is one, $i$ appears in every
+longest chain. Choosing any longest chain shows that the number of such
+suffix indices is at most $R_m$. Conditional variance tensorization for
+the independent suffix clocks, and the minimizing property of conditional
+expectation in each one-coordinate variance, give
+\[
+ \operatorname{Var}(L_n\mid\mathcal F_{n-m})
+ \le \sum_{i>n-m}\mathbb E[(L_n-L_n^{(-i)})^2\mid\mathcal F_{n-m}]
+ \le \mathbb E[R_m\mid\mathcal F_{n-m}]=\mathbb E R_m.
+\]
+The two resampled full lengths are conditionally iid, so the conditional
+mean square of their difference is twice the conditional variance.
+\end{proof}
+The conditional expectation in this proposition retains the effect of
+the slow rows on the best continuation of each prefix chain.
+
+\section{Tracy--Widom fluctuations in a moving clock rectangle}
+\label{sec:ordinary-box}
+Consider a deterministic ordered set of rows with independent exponential
+clocks of rates $\lambda_i>0$, and retain the clocks falling in a
+deterministic slab $[t,t+d]$, $t\ge0$, $d>0$. Write $L_{\rm box}$ for
+the longest increasing subsequence of the retained clocks in row order.
+Take a deterministic reference rate $\lambda_*>0$ and set
+\[
+ M=\sum_i e^{-\lambda_i t}(1-e^{-\lambda_i d}),\qquad
+ \varepsilon=d\max_i|\lambda_i-\lambda_*| .
+\]
+All data may vary along the sequence of experiments.
+
+\begin{proposition}\label{prop:ordinary-box-tw}
+If $M\to\infty$ and $\varepsilon M^{1/3}\to0$, then
+\[
+ (L_{\rm box}-2\sqrt M)/M^{1/6}\ \Longrightarrow\ \chi_2,
+\]
+where $\chi_2$ has the GUE Tracy--Widom law. Under the stronger condition
+$\varepsilon\sqrt M\to0$, the joint law of the retained row set and its
+relative permutation is within $o(1)$ in total variation of the same set
+with a conditionally uniform permutation.
+\end{proposition}
+
+\begin{proof}
+The retained row indicators are independent, with expected count $M$.
+Write $K$ for their sum. Since
+$\operatorname{Var}K\le M$, the event $|K-M|\le M^{7/12}$ has probability
+tending to one. Conditional on the retained row set, its excess heights
+over $t$ are independent, with densities proportional to $e^{-au}$ on
+$[0,d]$ for each retained rate $a=\lambda_i$. Let $g$ denote the normalized
+density at rate $\lambda_*$. If $f_a$ is the normalized density at rate
+$a$, then
+\[
+ e^{-\varepsilon}\le f_a(u)/g(u)\le e^{\varepsilon}.
+\]
+Indeed the unnormalized tilt $e^{-(a-\lambda_*)u}$ has largest-to-smallest
+ratio at most $e^\varepsilon$ on the slab.
+
+For the lower comparison, independently retain each of the $K$ excess
+heights a second time with probability $e^{-\varepsilon}g(u)/f_a(u)$.
+Conditioned on the first set, the second indicators are independent
+Bernoulli of mean $e^{-\varepsilon}$. Given both sets, their heights
+are iid with density $g$. For the upper comparison, generate all $K$
+heights in sequence from one iid stream of $g$ proposals, accepting a
+proposal for row $a$ with probability $e^{-\varepsilon}f_a(u)/g(u)$
+and continuing to the next row after its first acceptance. The numbers
+of proposals for successive rows are independent geometrics on the
+positive integers with parameter $e^{-\varepsilon}$. The accepted word
+has the required conditional law and is a subsequence of the proposal
+stream. No conditioning on the total proposal count is used to assert
+that the stream itself is iid.
+
+For explicit deterministic horizons put
+\[
+ r_M=\left\lceil 5M(e^{\varepsilon}-1)+5M^{7/12}\right\rceil,
+ \quad k_-=\lfloor M-r_M\rfloor,\quad k_+=\lceil M+r_M\rceil .
+\]
+For large $n$, $r_M=o(M^{2/3})$ and $k_->0$. Uniformly over first sets
+with $|K-M|\le M^{7/12}$, the second count is at least $k_-$ and the
+upper construction uses at most $k_+$ proposals, each with probability
+$1-o(1)$. This follows from their means $K e^{-\varepsilon}$ and
+$K e^{\varepsilon}$ and their variances $O(M)$ by Chebyshev. On success
+the lower first $k_-$ retained observations or the first $k_+$ upper
+proposals give the corresponding LIS inequalities. In the lower
+construction the retained iid values can be extended with fresh iid
+values if fewer than $k_-$ are present. In either construction the
+bounded failure probability adds $o(1)$ to the distribution-function
+comparison. The two bounding LIS variables have the uniform permutation
+laws on $k_-$ and $k_+$ letters. Since $k_\pm=M+o(M^{2/3})$, their
+centers $2\sqrt{k_\pm}$ differ from $2\sqrt M$ by $o(M^{1/6})$, and
+their scales are equivalent to $M^{1/6}$. The uniform LIS theorem of
+\href{https://arxiv.org/abs/math/9810105}{Baik, Deift and Johansson}
+gives the claimed limit by squeezing.
+
+For the total-variation estimate, write $G(a)=\log\int_0^d e^{-au}du$.
+Then $G''(a)$ is the variance of a variable in $[0,d]$, hence is at
+most $d^2/4$. Taylor's formula gives
+$D(f_a\Vert g)\le(a-\lambda_*)^2d^2/8$. Add the relative entropies given the
+retained row set and average: the joint relative entropy to the same
+sets with conditionally iid $g$ heights is at most $M\varepsilon^2/8$.
+Pinsker's inequality and mapping heights to their ranks bound the joint
+total variation by $\varepsilon\sqrt M/4$.
+\end{proof}
+
+\paragraph{Ordinary Sukhatme rectangles.}
+Use unscaled clocks of rates $a=n+1-i$. Fix $\alpha\ge0$ and $\beta>0$.
+For $h\to\infty$, take rows with terminal depths $h,\ldots,h+m-1$,
+$h+m-1\le n$, and choose
+\[
+ t=\alpha/h,\qquad d=\beta m/h^2,\qquad
+ M=\sum_{a=h}^{h+m-1}e^{-at}(1-e^{-ad}).
+\]
+If $h^{1/2}=o(m)$ and $m=o(h)$, then $M\sim\beta e^{-\alpha}m^2/h$,
+since $a/h=1+O(m/h)$ and $ad=O(m/h)$. At reference rate $h$,
+$\varepsilon\le md=\beta m^2/h^2$. Thus for $m=o(h^{7/8})$ the scalar
+Tracy--Widom conclusion holds, and for $m=o(h^{5/6})$ the full relative
+permutation comparison holds, in both cases with $h^{1/2}=o(m)$.
+The scalar centering uses the exact $M$. When $h=o(n)$ the slow-end
+optimizer has unscaled clock height asymptotic to $(3/2)/h$, explaining
+the location and time scale of these rectangles.
+
+\paragraph{Interior rectangles of a Lipschitz profile.}
+Let $\lambda_i=f(i/n)$ for a profile positive and Lipschitz near an
+interior point $x_0$. Take the $m$ successive rows starting at
+$i_0=\lfloor nx_0\rfloor$ and the slab $[t_0,t_0+\beta m/n]$ for fixed
+$t_0\ge0$, $\beta>0$. When $\sqrt n=o(m)$ and $m=o(n)$,
+\[
+ M\sim\beta f(x_0)e^{-t_0 f(x_0)}m^2/n,
+ \qquad \varepsilon=O(m^2/n^2)
+\]
+at reference rate $f(i_0/n)$. The scalar law therefore holds up to
+$m=o(n^{7/8})$, and the full permutation comparison up to $m=o(n^{5/6})$.
+
+The rectangle law concerns the LIS of points retained in that rectangle.
+Passing to the full LIS requires controlling the maximization over entry
+and exit heights across many such rectangles on the fluctuation scale.
+
+\paragraph{Scope and provenance.}
+The first-order maximizing path and the one-rectangle fluctuation
+limit give different information about the ordinary array. The
+global random optimization still requires estimates for competing
+paths on the fluctuation scale. For a general fixed smooth nonconstant
+positive profile, a global limiting distribution is likewise open.
+OpenAI Codex generated this proof and draft and assisted with independent
+internal checks. The repository audit records the proof dependencies
+and numerical checks.
+
+\begin{thebibliography}{9}
+\bibitem{CDK} S. Chatterjee, P. Diaconis and G. B. Kim.
+Enumerative theory for the Tsetlin library.
+\emph{Journal of Algebra} \textbf{655} (2024), 139--162.
+\href{https://doi.org/10.1016/j.jalgebra.2023.08.009}{Publisher record}.
+\bibitem{BD} J. Borga and V. Dubach.
+The longest increasing subsequences of Luce permutations and permutons.
+\href{https://arxiv.org/abs/2610.30382v2}{arXiv:2610.30382v2} (2026).
+\bibitem{Shape} C. D. Long. Stratified Hammersley laws for Luce permutations.
+\href{https://hexagonmath.org/abs/2612.00080v1}{Hexagon 2612.00080v1} (2026).
+\bibitem{BaikDeiftJohansson1999} J. Baik, P. Deift and K. Johansson.
+On the distribution of the length of the longest increasing subsequence
+of random permutations. \emph{J. Amer. Math. Soc.} \textbf{12} (1999),
+1119--1178. \href{https://arxiv.org/abs/math/9810105}{Author manuscript}.
+\bibitem{DZ} J.-D. Deuschel and O. Zeitouni.
+Limiting curves for i.i.d. records. \emph{Ann. Probab.} \textbf{23}
+(1995), 852--878. \href{https://cims.nyu.edu/~zeitouni/pdf/recordfinalsent.pdf}{Author manuscript}.
+\bibitem{DKW} P. Massart. The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality.
+\emph{Ann. Probab.} \textbf{18} (1990), 1269--1283.
+\href{https://doi.org/10.1214/aop/1176990746}{Publisher record}.
+\end{thebibliography}
+\end{document}

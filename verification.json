@@ -49,6 +49,13 @@
         "--output",
         ".build/verification/sukhatme-order.txt"
       ]
+    },
+    {
+      "script": "scripts/review/check_luce_lis_fluctuations.py",
+      "args": [
+        "--output",
+        ".build/verification/luce-lis-fluctuations.json"
+      ]
     }
   ]
 }

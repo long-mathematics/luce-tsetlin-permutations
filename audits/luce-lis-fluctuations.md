@@ -1,0 +1,27 @@
+# Fluctuations and maximizing curves for Luce increasing subsequences
+
+The new manuscript addresses the longest-increasing-subsequence question for several classes of Luce weights. For a fixed two-step profile in the stated boundary regime it obtains the global GUE Tracy–Widom law, including exact-mean centering and convergence of all moments. It gives a sharp uniform window of relative spread near equal rates for which the classical centering works. The ordinary Sukhatme and general fixed smooth positive-profile **global fluctuation laws remain open**. [Manuscript](../output/pdf/luce-lis-fluctuations.pdf) · [Original distribution question](https://doi.org/10.1016/j.jalgebra.2023.08.009)
+
+## The variational question
+
+Borga and Dubach explicitly ask about uniqueness of a smooth maximizer after Remark 3.15. The manuscript proves uniqueness for every positive, nonincreasing, locally continuously differentiable profile of finite first-order variational value, including their square-root-growth profile class. It obtains the ordinary Sukhatme maximizer from a planar differential equation, giving an exact implicit first-order coefficient and numerical value about 3.07154 in the normalization by the square root of the size. Borga and Dubach use twice that denominator. A separate construction gives two maximizers for a smooth strictly increasing positive profile. These results resolve the deterministic uniqueness question in the stated monotone class. [Borga–Dubach, §3.4](https://arxiv.org/html/2610.30382v2#S3.SS4.p2.1) · [Earlier shape and trial-curve bounds](https://hexagonmath.org/abs/2612.00080v1)
+
+## Checks of the arguments
+
+| Result | What was checked |
+| --- | --- |
+| Fixed two-rate profile | The maximum over clock thresholds is exact. Uniform permutations within the homogeneous blocks supply moment bounds. The strict variational gap localizes every maximizing threshold, and the remaining fast rows contribute less than the fluctuation scale. The critical example uses an independent second block and does not identify the limiting law at the transition. |
+| Nearly constant arrays | Independent thinning supplies a lower homogeneous subsequence. Sequential rejection sampling includes all accepted clocks in an upper homogeneous sequence. A smooth family of triangular arrays gives a centering shift, including at sufficiently large fixed critical amplitude. |
+| Coupling and nonuniform samples | A common clock subdensity bounds the deletion cost along either selected optimal chain. Independent spacings in terminal label order control quantile errors for exact rows and iid samples of the Luce permuton. For ordinary weights the comparison costs at most logarithmic order in every fixed moment norm. |
+| Monotone profiles | Shooting on compact intervals has an interior solution. Nonnegative terms in the calibrated action gap account for jumps, including endpoint completion. A uniform rate-band tail estimate and compact exhaustion give existence and uniqueness for every finite-value nonincreasing profile under the smoothness hypothesis. |
+| A smooth example with two optima | Two separated crossing heights tie for an appropriate step profile. Smoothing the jump changes the action uniformly in all curves. A continuous shift of the smooth transition restores the tie, and a strict gap at intermediate heights rules out a single curve crossing both neighborhoods. |
+| Ordinary endpoint | The stable branch stays in the trapping region and reaches the required initial clock coordinate. Independent calculation checks the sign of the singular measure in the dual gap, the endpoint terms, the value of the action, and the power-profile extension. Conditional resampling bounds the fluctuation cost of the slowest rows. |
+| Local fluctuation theorem | Conditional clock heights in a moving rectangle are truncated exponentials. Thinning and insertion into a common iid proposal sequence bound the restricted LIS. Centering uses the exact expected occupancy of the rectangle. |
+
+OpenAI Codex generated the new proof and text. Independent AI-assisted readings checked the stated results. A complete independent human proof review is outstanding. The [verification script](../scripts/review/check_luce_lis_fluctuations.py) enumerates the two-block threshold identity for 5,912 permutations. An exact six-label Luce race gives a first-block equality probability of 133/144. Stable-branch integration and direct numerical integration of the original action agree on the ordinary first-order speed. These computations supplement the proofs.
+
+## Research implications
+
+For ordinary Sukhatme weights, a GUE law holds for the LIS confined to the specified growing clock rectangles. The coupling to iid permuton samples is smaller than the proposed global fluctuation scale. A full proof must still control the maximizing path jointly across rectangles. For smooth positive profiles the example with two maximizers also shows why a hypothesis on the shape of the optimizing paths matters. The global two-step law covers a discontinuous fixed profile and the near-constant theorem covers triangular arrays. These special cases do not close either of the two remaining global distributional questions in the five-statistic, two-regime research comparison.
+
+This version is a GitHub research manuscript. [Uniform fluctuation theorem](https://arxiv.org/abs/math/9810105) · [Borga–Dubach fluctuation discussion](https://arxiv.org/html/2610.30382v2#S1.SS6)
