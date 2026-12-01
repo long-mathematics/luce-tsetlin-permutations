@@ -2,8 +2,8 @@
   "title": "Mesoscopic cycles of comparable-rate Luce permutations",
   "service": "Hexagon",
   "identifier": "2612.00049v1",
-  "status": "processing",
-  "public_release_confirmed": false,
+  "status": "published",
+  "public_release_confirmed": true,
   "received_at_utc": "2026-12-01 04:17:38",
   "submitted_repository_commit": "d7ebdd8faba20b07778e60a120379b6788a8e78f",
   "source_files": [
@@ -20,5 +20,9 @@
     "server_preview": "succeeded",
     "pages": 29
   },
-  "note": "The submission receipt confirms processing, not publication. Update this record after checking the public record."
+  "note": "Submission and public release are confirmed; exact submitted source hashes are retained above.",
+  "published_at_utc": "2026-12-01 05:30:53",
+  "public_record_url": "https://hexagonmath.org/abs/2612.00049v1",
+  "public_pdf_url": "https://hexagonmath.org/pdf/2612.00049v1",
+  "public_status_checked_at_utc": "2026-12-01T05:34:48.565925+00:00"
 }
