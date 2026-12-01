@@ -1,0 +1,834 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={The total number of cycles of a Sukhatme permutation},pdfauthor={Christopher D. Long}}
+\title{The total number of cycles of a Sukhatme permutation}
+\author{Christopher D. Long}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Luce permutation with the standard Sukhatme weights
+$n,n-1,\ldots,1$, let $K_n$ count all cycles. We prove that its law is
+within vanishing total variation of the Poisson law of parameter
+$c\log n$, where $c=1.6408032948\ldots$.
+Both the mean and the variance are asymptotic to $c\log n$,
+and a uniform lattice local central limit theorem holds.
+The coefficient consists of one from a conditionally uniform permutation
+and the sum of the known fixed-length endpoint coefficients.
+The proof bounds long cycles avoiding that uniform permutation by marking
+the edge into the largest terminal label on each dyadic scale.
+A simultaneous insertion estimate then handles a growing number of specified
+clock ranks, including consecutive ranks. The same results hold for every
+fixed power of the Sukhatme weights, with an explicit power-dependent constant.
+\end{abstract}
+
+\section{The distribution of the total count}
+A Luce permutation orders independent exponential clocks, one per label,
+with prescribed positive rates. The standard Sukhatme rates on labels
+$1,\ldots,n$ are $n,n-1,\ldots,1$. Chatterjee, Diaconis and Kim
+\cite[p.~140]{CDK} asked for the distribution of the number of cycles;
+Borga, Chatterjee and Diaconis \cite[\S5.2]{BCD} singled out the
+Sukhatme weights in their discussion of fixed points and joint cycle
+counts. Write $K_n$ for the total number of cycles, including fixed points.
+For a density $p$, write $p^{*r}$ for its $r$-fold convolution. Define
+\begin{equation}\label{eq:constant}
+ p(x)=\exp(x-e^x),\qquad b_r=\frac{p^{*r}(0)}{r},\qquad
+ B=\sum_{r=1}^{\infty}b_r,\qquad c=1+B .
+\end{equation}
+Here $b_1=e^{-1}$. Section~\ref{sec:core} proves exponential summability.
+Let $\varphi(x)=e^{-x^2/2}/\sqrt{2\pi}$ and let $d_{\rm TV}$ denote
+total-variation distance.
+\begin{theorem}\label{thm:main}
+For the standard Sukhatme rates put $L=\log n$ and $\mu_n=cL$.
+Then
+\begin{align}
+ \mathbb E K_n&=\mu_n+O(\log L),&
+ \operatorname{Var}K_n&=\mu_n+O(\sqrt L\log L),\label{eq:meanvar}\\
+ \frac{K_n-\mu_n}{\sqrt{\mu_n}}&\ \Longrightarrow\ \mathcal N(0,1),&
+ \frac{K_n}{L}&\ \longrightarrow\ c \quad\text{in }L^2.\label{eq:normal}
+\end{align}
+In addition,
+\begin{align}
+ \sup_{j\in\mathbb Z}\left|
+ \sqrt{\mu_n}\,\mathbb P(K_n=j)
+ -\varphi\left(\frac{j-\mu_n}{\sqrt{\mu_n}}\right)\right|&\longrightarrow0 ,
+ \label{eq:local}\\
+ d_{\rm TV}\big(\mathcal L(K_n),\mathrm{Poisson}(\mu_n)\big)&\longrightarrow0 .
+ \label{eq:tv}
+\end{align}
+The Poisson approximation also holds with the exact mean $\mathbb E K_n$.
+All error bounds are as $n\to\infty$.
+\end{theorem}
+The coefficient $c$ belongs to the total count. For each fixed $r$, the
+mean number of cycles of length $r$ is asymptotic to $b_r\log n$.
+Sellke and Wang \cite[Corollary~1.9]{SW} obtain joint central limit laws
+for each fixed list of lengths. The endpoint trace and moving logarithmic
+window estimates in \cite{Short} also give the leading fixed-length
+factorial moments. Summing the fixed-length coefficients accounts for
+$B\log n$. Another $\log n$ comes from cycles meeting a set of marked
+labels. The uniform-component identity of \cite[\S6]{Marks} identifies
+that contribution. The comparable-rate estimates of \cite{Comparable}
+have a fixed bound on the rate ratio; here that ratio is $n$.
+
+We give the cycle-mass bounds in Section~\ref{sec:shells}. They reduce
+the unmarked count, in mean square on the fluctuation scale, to cycles
+with length at most $\lceil L^2\rceil$ in a specified range of labels.
+Section~\ref{sec:core} compares the factorial moments of this aggregate
+statistic to those of a Poisson variable. The gap-insertion argument
+builds on the exponential spacings and joint-insertion approach in
+\cite[\S6.2]{SW}; we keep explicit control when the number of prescribed
+ranks grows with $n$. Section~\ref{sec:finish} combines the two
+contributions and proves the local and total-variation assertions.
+Section~\ref{sec:powers} gives the fixed-power extension. All estimates needed for the ordinary and fixed-power theorems are proved here.
+\section{Marking on dyadic shells and trimming the red-free count}
+\label{sec:shells}
+
+We use terminal coordinates. Multiplication of all rates by a common
+constant allows us to take independent clocks $X_i$ of rates $i$,
+$1\le i\le n$, with permutation
+\[
+ \tau(i)=1+\#\{j:X_j>X_i\}.
+\]
+Conjugation by reversal preserves the total cycle count $K_n$.
+Conditional on the clocks, give label $i$ a red mark with probability
+$\tfrac13 e^{-(n-i)X_i}$, independently between labels. Write $D$ for
+the number of cycles of $\tau$ containing no red label. Denote cycles by
+$C$ and their physical lengths, in the original permutation, by $|C|$.
+We assume $n$ is sufficiently large and set
+\[
+ L=\log n,\quad A=\lceil e^{L^{1/4}}\rceil,\quad
+ T=\lfloor n/A\rfloor,\quad R=\lceil L^2\rceil .
+\]
+Let $J$ count all cycles of length at most $R$ whose labels all lie in
+$[A,T]$.
+
+\paragraph{A conditional uniform permutation.}
+Consider a marking experiment with eligible labels of rates $i\le b$,
+where $b$ is the common rate. Use conditional marking probability
+$c e^{-(b-i)X_i}$ for a constant $0<c\le1$. The joint subdensity of a
+mark and a clock value $x$ is $c i e^{-b x}\,dx$. Hence marks on different
+labels are independent Bernoulli variables of means $ci/b$, and conditional
+on the mark set the marked clocks are iid of rate $b$. The same argument
+allows several mutually exclusive colors with constants $c_j$ summing
+to at most one: conditional on the colored label sets, the clocks of
+their union are iid of rate $b$. Fix the colored label sets, the labeled
+clocks outside their union, and the ordered \emph{unlabeled} clocks
+inside it. The bijection assigning the marked labels to their marked
+target ranks is uniform under this conditioning.
+
+Delete the outgoing edge from every marked label. Apart from unmarked
+directed cycles, the resulting graph is a collection of disjoint paths
+from marked target ranks to marked labels, allowing a path consisting
+of one vertex. Every marked target rank starts exactly one path. The
+paths and their physical vertex sets are fixed by the conditioning just
+described. Restoring the deleted edges makes a uniform permutation of
+the paths, and each path cycle represents one original cycle meeting
+the marks. In particular, deleting just the outgoing edges from red
+labels gives $K_n=D+K(U_N)$, where $U_N$ is conditionally uniform on
+the $N$ paths and $N$ is the number of red labels. The convention for
+$N=0$ is the empty permutation.
+
+Here are two facts about the path permutation that we use repeatedly.
+Declare $F$ paths forbidden by a rule depending only on the fixed
+information. A given allowable path $i$ lies in a cycle avoiding all
+forbidden paths with probability $1/(F+1)$. More generally, $s$
+distinct allowable paths lie in \emph{distinct} such cycles with
+probability $F!/(F+s)!$: on deleting every item except those $s$
+paths and the forbidden ones, the induced permutation is uniform and
+all $s$ selected items must be singletons. For nonnegative weights
+$w_i$ on allowable paths, let $\mathcal I$ consist of the paths in
+cycles avoiding forbidden paths and let $\mathcal G$ denote the fixed
+information. Then
+\begin{align}
+ \mathbb E\!\left[\sum_{i\in\mathcal I}w_i
+                \,\middle|\,\mathcal G\right]
+   &=\frac{\sum_i w_i}{F+1},\label{eq:shell-weight-first}\\
+ \mathbb E[(Y)_s\mid\mathcal G]
+   &\le \frac{F!}{(F+s)!}
+          \left(\frac{\sum_i w_i}{b_0}\right)^s,\qquad b_0>0 .
+ \label{eq:shell-weight-factorial}
+\end{align}
+In the second line $Y$ counts any selection of cycles avoiding the
+forbidden paths, each of total weight at least $b_0$, and
+$(Y)_s=Y(Y-1)\cdots(Y-s+1)$. To prove the inequality, expand the
+product of the total weights over each ordered tuple of distinct
+selected cycles, taking one path from each cycle. The resulting ordered
+paths are distinct and lie in distinct cycles avoiding the forbidden
+paths. Removing the selection conditions gives the claimed bound.
+
+\begin{lemma}[Cycle mass and sparse events in a small shell]
+\label{lem:sukhatme-shell-mass}
+For an integer $1\le h\le n/2$, let $\mathcal C_h$ comprise all cycles satisfying
+$h/2<\max C\le h$. Then $\mathbb E\sum_{C\in\mathcal C_h}|C|=O(1)$
+uniformly in $h,n$. For $s=1,2$ the following bounds hold with absolute
+constants:
+\begin{align*}
+ \mathbb E\big(\#\{C\in\mathcal C_h: |C|>u\}\big)_s
+    &\le C_s u^{-s} &&(u\ge1),\\
+ \mathbb E\big(\#\{C\in\mathcal C_h: \min C<a\}\big)_s
+    &\le C_s(a/h)^s &&(1\le a\le h).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For this estimate alone, mark labels $i\le h$ with probability
+$e^{-(h-i)X_i}$, conditionally independently given the clocks. These
+local experiments can be taken independent of the red marks given the
+clocks. The number of clocks exceeding $8/h$ has mean at most
+$\sum_{i\ge1}e^{-8i/h}=1/(e^{8/h}-1)\le h/8$.
+Except on a clock event of probability $O(e^{-c_1h})$, this number
+is at most $h/2$. Under this bound, every clock assigned a target rank
+greater than $h/2$ has value at most $8/h$. In each cycle in
+$\mathcal C_h$ designate the source of the edge into $\max C$. This is
+an eligible label, and its conditional chance of a mark is at least
+$e^{-8}$. For $s$ distinct cycles the designated sources are distinct.
+Conditional on \emph{all} clocks, all $s$ are marked with probability
+at least $e^{-8s}$ on the good event.
+Consequently the expected sum of any nonnegative weights determined by the clocks
+over cycles, or ordered tuples of $s$ distinct cycles, is
+bounded on the good event by $e^{8s}$ times its expectation restricted
+to cycles meeting the marks. On the exceptional event the shell's
+physical mass is at most $h$, and its counts of ordered $s$-tuples
+are at most $h^s$.
+
+Next use the coarser conditioning for the uniform path permutation.
+Declare a path forbidden if it contains any label greater than $h$.
+The total physical length of allowable paths is at most $h$.
+We show $F\ge c_2 h$ except with probability $O(e^{-c_3h})$.
+Fix $\delta=1/10$. Each of the first $2h$ clocks exceeds $\delta/h$
+with probability at least $e^{-2\delta}>3/4$ (here $h$ is integer).
+With probability $1-O(e^{-c_4h})$ at least $h$ clocks exceed this
+threshold, by a Chernoff bound. All clocks of value at most
+$\delta/h$ then have target ranks strictly greater than $h$.
+Independently between labels, the events that $i\le h$ is marked
+\emph{and} has clock at most $\delta/h$ have probabilities
+$(i/h)(1-e^{-\delta})$. Their sum has mean at least
+$h(1-e^{-\delta})/2$ and is at least $c_2h$ except with exponentially
+small probability. A union bound for the two estimates suffices.
+Each of these marked target ranks starts a distinct forbidden path.
+Thus the claimed estimate on $F$ is a marginal bound, and $F$ itself
+is fixed under the coarser conditioning.
+
+Every shell cycle that meets the marks uses only allowable paths.
+Use \eqref{eq:shell-weight-first} with their physical lengths to
+obtain a conditional mass bound $h/(F+1)$. For long cycles use the
+same weights in \eqref{eq:shell-weight-factorial} with $b_0=u$.
+For cycles hitting $[1,a)$ give each allowable path weight equal to its
+number of vertices in $[1,a)$; the weights sum to at most $a$ and each
+selected cycle has weight at least one. Apply
+\eqref{eq:shell-weight-factorial} with $b_0=1$.
+The exceptional costs for both conditioning steps are
+$O(h e^{-c h})$ for physical mass and $O_s(h^s e^{-c h})$ for
+factorial moments. There are no long shell cycles for $h\le u$, and
+for $h>u$ the latter cost is $O_s(u^{-s})$. It is also
+$O_s((a/h)^s)$ when $a\ge1$. This proves the estimates.
+\end{proof}
+
+\begin{lemma}[Bulk cycles avoiding red]
+\label{lem:sukhatme-bulk-mass}
+For any integer $n/4\le h_*\le n/2$, the red-free cycles with
+$\max C>h_*$ have expected total physical length $O(1)$. For their
+number $Y_u$ of cycles of length greater than $u\ge1$,
+$\mathbb E(Y_u)_s=O_s(u^{-s})$ for $s=1,2$.
+Their total number has bounded second moment.
+\end{lemma}
+
+\begin{proof}
+Use two disjoint colors at common rate $n$: conditionally on $X_i$
+assign label $i$ red or blue, each with probability
+$p_i(X_i)=\tfrac13 e^{-(n-i)X_i}$, and otherwise leave it uncolored.
+This preserves the red law. If red marks have already been sampled,
+assign blue to each nonred label with conditional probability
+$p_i(X_i)/(1-p_i(X_i))$, independently given the clocks and red set.
+
+The count of clocks greater than $16/n$ has mean at most $n/16$.
+With probability $1-O(e^{-cn})$ it is at most $n/4$. On that clock
+event the source targeting the maximum of a bulk cycle has clock at
+most $16/n$. Given the clocks and that a specified tuple of distinct
+cycles avoids red, each designated source has probability at least
+$e^{-16}/3$ of being blue, independently between the specified
+cycles. The same holds after conditioning on the entire red set for
+cycles avoiding that set. Thus physical mass or ordered factorial
+counts for bulk red-free cycles can be bounded by a constant times
+the corresponding quantities for red-free cycles meeting blue, with
+exceptional costs $O_s(n^s e^{-cn})$ (take $s=1$ for mass).
+
+Now fix the colored label sets, the clocks outside their union, and
+the ordered unlabeled clocks inside their union. The path permutation
+on the union is uniform. A path is forbidden if its terminal marked
+source is red. Each marked vertex is the end of one path, so $F$ is
+exactly the number of red labels, a sum of independent Bernoulli
+variables of means $i/(3n)$. Its mean is $(n+1)/6$, and
+$\mathbb P(F<c n)=O(e^{-c'n})$ for a suitable $c>0$. The total
+allowable weight with physical length weights is at most $n$.
+Equations \eqref{eq:shell-weight-first} and
+\eqref{eq:shell-weight-factorial} give the asserted mass bound and
+the long-cycle factorial bounds, absorbing $n^s e^{-c'n}$ when
+$u<n$ and using $Y_u=0$ otherwise. Applying the factorial bound with
+physical weight threshold one to \emph{all} red-free cycles meeting
+blue, followed by the same detection estimate, gives a bounded
+second moment for the count including fixed points.
+\end{proof}
+
+\begin{proposition}[Trimming the cycles that avoid the uniform component]
+\label{prop:trim}
+For $D,J,L,A,T,R$ as above,
+\[
+ \|D-J\|_2=O\big(L^{1/4}+\log L+1\big).
+\]
+More generally, writing $D_{>u}$ for the red-free count of original
+length greater than $u\ge1$, one has
+$\mathbb E D_{>u}=O((1+L)/u)$ and
+$\|D_{>u}\|_2=O((1+L)/\sqrt u)$.
+\end{proposition}
+
+\begin{proof}
+Use shells with caps $h=1,2,4,\ldots,h_*$, where $h_*$ is the
+largest power of two at most $n/2$. Then $n/4<h_*\le n/2$, and
+the remaining cycles are in the bulk of
+Lemma~\ref{lem:sukhatme-bulk-mass}. In each small shell we may bound
+red-free counts by all counts. The identity $Y^2=(Y)_2+Y$ and the
+two lemmas give an $O(u^{-1/2})$ bound on the $L^2$ norm of each
+long-cycle count, and $O(u^{-1})$ on its expectation. Summation and
+Minkowski's inequality give the two bounds for $D_{>u}$. In
+particular $\|D_{>R}\|_2=O(1)$.
+
+Every small-shell cycle count, including fixed points, has bounded
+$L^2$ norm: use the crossing bound with $a=h$ and add at most one
+cycle (the fixed point $h$) that can be missed. For $\max C>T$,
+only $O(1+\log(n/T))$ small shells and the bulk can contribute,
+giving red-free count of $L^2$ norm $O(1+\log A)$. For $\min C<A$,
+the caps $h\le A$ contribute $O(1+\log A)$. On caps $h>A$ the
+crossing factorial bounds give an $O((A/h)^{1/2}+A/h)$ bound in
+$L^2$ per shell. This is summable over the remaining dyadic caps
+with an absolute total bound. The bulk red-free count is bounded in
+$L^2$ as well.
+
+Finally, the cycles counted by $J$ which contain red inject into the
+cycles of length at most $R$ of the uniform path permutation on the
+red labels alone: each cycle containing red contracts to one cycle
+of no greater length. For a uniform permutation on any number of
+items, the mean of its count of cycles of length at most $R$ is at
+most $H_R=\sum_{j=1}^R1/j$, and the second falling factorial moment is
+at most $H_R^2$, by counting disjoint ordered cycles. Its $L^2$ norm
+is therefore $O(1+\log R)$, also after mixing over the number of red
+labels. Bounding $|D-J|$ by this count together with $D_{>R}$ and
+the two red-free boundary counts gives
+$O(1+\log R+\log A)=O(1+\log L+L^{1/4})$ in $L^2$.
+\end{proof}
+\section{The cycle count in a growing range of lengths}\label{sec:core}
+
+In terminal coordinates let $X_a$, $1\le a\le n$, be independent
+exponentials of rates $a$. Write
+$\tau(a)=1+\#\{j:X_j>X_a\}$ for the rank counted from the largest clock.
+Conjugating the usual Sukhatme permutation by reversal, and if necessary
+inverting the permutation under the draw-order convention, preserves all
+cycle lengths. Set
+\[
+ \begin{gathered}
+ L=\log n,\quad A=\lceil\exp(L^{1/4})\rceil,\quad T=\lfloor n/A\rfloor,\\
+ I=\{A,\ldots,T\},\qquad R=\lceil L^2\rceil .
+ \end{gathered}
+\]
+Let $J$ count cycles of $\tau$ of length at most $R$ with all their
+vertices in $I$. Put $p(x)=e^x\exp(-e^x)$, $b_r=p^{*r}(0)/r$, and
+$B=\sum_{r\ge1}b_r$.
+
+\begin{proposition}\label{prop:core}
+The constant $B$ is positive and finite. One has
+\[
+ \begin{gathered}
+ \mathbb E J=B\log((T+1)/A)+O(1)=BL+O(L^{1/4}),\\
+ \operatorname{Var} J\sim BL,\qquad
+ \frac{J-BL}{\sqrt{BL}}\ \Longrightarrow\ \mathcal N(0,1).
+ \end{gathered}
+\]
+\end{proposition}
+
+\subsection*{Insertion of a growing number of prescribed edges}
+
+Let $\delta=A^{-1/8}$. For a sufficiently large absolute constant $C_0$
+write $\eta=C_0\delta$ and, for $a,b\in I$, define
+\[
+ K(a,b)=\frac{a}{b^2}e^{-a/b},\qquad
+ K_\pm(a,b)=(1\pm\eta)\frac{a}{b^2}\exp\{-(1\mp\eta)a/b\}.
+\]
+All matrices below are restricted to $I$ in both indices. Thus a path
+exiting this interval contributes zero.
+
+\begin{lemma}\label{lem:core-insertion}
+Fix a positive integer $k$. For all sufficiently large $n$ and any $s\le
+kR$ distinct sources $a_1,\ldots,a_s\in I$ and distinct targets
+$b_1,\ldots,b_s\in I$, let $P=\mathbb P(\tau(a_i)=b_i,\ 1\le i\le s)$.
+With $u_n=Cn\exp(-c\delta^2 A)$ one has
+\[
+ (1-2^s\sqrt{u_n})\prod_i K_-(a_i,b_i)
+ \ \le P\le\prod_i K_+(a_i,b_i)+u_n .
+\]
+Sources and targets may overlap each other, and consecutive targets are
+allowed.
+\end{lemma}
+
+\begin{proof}
+Remove the $s$ prescribed source clocks and sort the background clocks in
+increasing order. Denote its clock values by
+$0=t_0<t_1<\cdots<t_{n-s}$. Set
+$S(t)=\sum_{j\notin\{a_i\}}\mathbf 1_{\{X_j>t\}}$ and
+$W(t)=\sum_{j\notin\{a_i\}}j\mathbf 1_{\{X_j>t\}}$.
+For $b\in I$ use the two deterministic times $t_\pm=(1\pm4\delta)/b$.
+At either time the geometric sum and its derivative give, uniformly,
+\[
+ \begin{aligned}
+ \mathbb E S(t)&=t^{-1}\{1+O(t+e^{-nt})\}+O(s),\\
+ \mathbb E W(t)&=t^{-2}\{1+O(t+(1+nt)e^{-nt})\}+O(s/t).
+ \end{aligned}
+\]
+Indeed the deleted summands in the second formula are individually at
+most $(et)^{-1}$. Here $t=O(A^{-1})$, $nt\ge A/2$, and $s/b=o(\delta)$.
+A Bernoulli Chernoff bound shows that the survivor counts deviate from
+their expectations by more than $\delta b$ with probability at most
+$2e^{-c\delta^2 b}$. For the weighted sum and $|v|\le t/2$,
+\[
+ \log\mathbb E e^{v(W(t)-\mathbb EW(t))}
+ \le C v^2\sum_{j\ge1}j^2e^{-jt/2}\le C v^2t^{-3}.
+\]
+This follows from $\log(1+y)\le y$ and the second-order exponential
+remainder. Taking $v$ of either sign and size $c\delta/b$ gives the
+same probability bound for deviations larger than $\delta b^2$.
+Union over $b\in I$ and the two times. On the resulting good event of
+probability at least $1-u_n$, for every $b\in I$ the two counts at
+$t_-$ and $t_+$ bracket $[b-s-2,b+s+2]$, the larger count occurring
+at $t_-$. Both weighted sums are $(1+O(\delta))b^2$.
+
+In the full array the increasing-order position demanded by terminal
+rank $b_i$ is $n+1-b_i$. From the sorted list of prescribed positions
+one can read off the number $j$ of background clocks preceding each
+prescribed clock. It must fall in $(t_j,t_{j+1})$. The number of background
+clocks above either gap endpoint, with the endpoint excluded, differs
+from $b_i$ by at most $s+1$. For large $n$ these gaps are strictly
+interior. On the good event their two endpoints lie between
+$(1-4\delta)/b_i$ and $(1+4\delta)/b_i$, and $W(t_j)=(1+O(\delta))b_i^2$
+by monotonicity. These estimates hold for each demanded rank sharing
+a gap.
+
+Suppose $h_j$ prescribed clocks must enter gap $j$ in a specified order.
+Given the background, their joint probability is the integral of their
+exponential densities over the ordered simplex of volume
+$(t_{j+1}-t_j)^{h_j}/h_j!$. Different gaps impose conditions on disjoint
+source clocks. The normalized gaps $\xi_j=W(t_j)(t_{j+1}-t_j)$ are
+independent rate-one exponentials conditional on the entire sequence of
+background death labels. Indeed at each death the exponential waiting time
+is independent of the chosen label given the surviving set, and the
+remaining clocks restart. In particular, for the deterministic gap indices
+and multiplicities specified by the demands,
+\[
+ Y=\prod_{j:h_j>0}\frac{\xi_j^{h_j}}{h_j!},\qquad
+ \mathbb EY=1,\qquad \mathbb EY^2=\prod_j\binom{2h_j}{h_j}\le4^s.
+\]
+On the good event the conditional probability lies between
+$Y\prod_i K_-(a_i,b_i)$ and $Y\prod_i K_+(a_i,b_i)$, by the endpoint
+bounds on the densities and spacings. Its contribution on the complement
+to the upper bound is at most $u_n$. For the lower bound use
+$\mathbb E[Y;\mathrm{bad}]\le2^s\sqrt{u_n}$. No independence of the
+good event and the gaps is needed.
+\end{proof}
+
+\subsection*{Killed traces and intersections of loops}
+
+For a nonnegative matrix $F$ on $I$, put
+$\Lambda(F)=\sum_{r=1}^R\operatorname{tr}(F^r)/r$. A sequence of $r$
+vertices, including repetitions, contributes the product of its $r$
+cyclic edge weights divided by $r$. For a simple loop this division counts
+its cyclic rotations exactly once. Conjugating a matrix by the diagonal
+matrix with entries $a^{1/2}$ leaves every closed product invariant.
+For $K$ the conjugated matrix has entries
+\[
+ Q(a,b)=b^{-1}(a/b)^{3/2}e^{-a/b}.
+\]
+There are absolute constants $q<1$ and $C$ such that for all sufficiently
+large $n$ the conjugates of $K$ and $K_\pm$ have row sums at most $q$
+and entries at most $C/b$. To see this, extend the row sum to all
+positive integer $b$. For $a\ge A$, the function
+$x^{-1}(a/x)^{3/2}e^{-c a/x}$ on $x>0$ has integral
+$c^{-3/2}\Gamma(3/2)$ and is unimodal with maximum $O(1/a)$ uniformly
+for $c$ near one. The difference between its sum on the positive integers
+and its integral is at most its total variation, $O(1/a)$. The allowed
+prefactors tend to one and $\Gamma(3/2)=\sqrt\pi/2<1$.
+Pointwise the absolute difference between the conjugates of $K_\pm$ and
+$K$ is at most
+$C\eta b^{-1}(a/b)^{3/2}(1+a/b)e^{-(a/b)/2}\le C\eta/b$.
+
+For any such matrix $Q$ and $r\ge1$ the row bound and the final edge give
+$(Q^r)(a,a)\le Cq^{r-1}/a$. In particular $\Lambda(F)=O(L)$. By
+expanding the difference of two matrix powers and rotating each trace to
+put the difference on the final edge, we obtain
+\begin{equation}\label{eq:core-trace-stability}
+ |\Lambda(K_\pm)-\Lambda(K)|
+ \le C\eta\sum_{a\in I}a^{-1}\sum_{r\ge1}q^{r-1}=O(\eta L).
+\end{equation}
+The same estimate applies to the perturbations with parameter $O(1/A)$
+used below.
+
+In $\Lambda(F)$, the weight of walks visiting a given $a$ is at most
+\[
+ U(a)=\sum_{r\ge1}(Q^r)(a,a)\le C/a.
+\]
+In fact, marking one occurrence
+of $a$ and rotating there cancels the divisor $r$. The weight of walks
+with a repeated vertex is at most $\sum_a U(a)^2=O(A^{-1})$: mark two
+ordered occurrences of the repeated vertex, rotate to the first, and
+split into two nonempty rooted closed walks. Similarly the weight of a
+pair of walks sharing a vertex is at most $\sum_a U(a)^2$. Therefore the
+weight of ordered $k$-tuples of simple pairwise vertex-disjoint loops
+differs from $\Lambda(F)^k$ by $O_k((1+L)^{k-1}/A)$. This follows by a
+union bound over individual walks with a repetition and pairs with an
+intersection. These arguments apply to each of $F=K,K_-,K_+$.
+
+For fixed $k$, expand $(J)_k=J(J-1)\cdots(J-k+1)$ over ordered
+$k$-tuples of distinct cycles. Distinct cycles in a permutation are
+vertex-disjoint. Apply Lemma~\ref{lem:core-insertion} to their joint
+demands, with $s\le kR$. There are at most $R^k n^{kR}$ tuples before
+quotienting by rotations. Thus the total additive upper error from bad
+backgrounds is at most $R^kn^{kR}u_n$, which is smaller than $L^{-m}$
+for every fixed $m$: $kR\log n=O_k(L^3)$ whereas
+$\delta^2 A=A^{3/4}$. The lower multiplicative error $2^{kR}\sqrt{u_n}$
+is likewise negligible even after multiplication by $O_k((1+L)^k)$.
+Using the intersection bounds and \eqref{eq:core-trace-stability} gives,
+with $\lambda_n=\Lambda(K)$,
+\begin{equation}\label{eq:core-factorials}
+ \mathbb E(J)_k=\lambda_n^k+o(L^{-m})
+ \qquad\text{for every fixed $k\ge1$ and $m>0$.}
+\end{equation}
+
+\subsection*{Identification of the intensity}
+
+Let $H=[\log A,\log(T+1))$ and $V=|H|$. For the log increment
+$w=\log(b/a)$ the continuum edge density is
+$k_0(w)=e^{-w}\exp(-e^{-w})=p(-w)$. With $x_{r+1}=x_1$ set
+\[
+ I_r(V)=\int_{H^r}\prod_{j=1}^r k_0(x_{j+1}-x_j)\,dx_1\cdots dx_r.
+\]
+Partition $H$ into the cells $[\log a,\log(a+1))$, $a\in I$. For a cell
+transition $a\to b$, the quantity $e^{x-y}$ lies between
+$(a/b)(1-C/A)$ and $(a/b)(1+C/A)$. The width of the target cell is
+$\log(1+1/b)=b^{-1}(1+O(A^{-1}))$. Uniformly in the two coordinates,
+this width times $k_0(y-x)$ lies between the entries $K_-(a,b)$ and
+$K_+(a,b)$ formed with parameter $\eta'=C'/A$. Integrating each closed
+cell product with respect to the normalized uniform measure on each cell
+therefore sandwiches $I_r(V)$ between the corresponding two matrix
+traces, with the interval killing preserved at both ends. By
+\eqref{eq:core-trace-stability} at parameter $\eta'$,
+\[
+ \left|\lambda_n-\sum_{r=1}^R I_r(V)/r\right|\le CL/A.
+\]
+
+To estimate the endpoint loss, tilt the step density by $e^{-w/2}$.
+Writing $d=\Gamma(3/2)<1$ gives a bounded probability density
+$g(w)=d^{-1}e^{-w/2}k_0(w)$ with finite first absolute moment. This
+follows by substituting $u=e^{-w}$. The tilt cancels around a closed
+walk, so each closed product of $r$ factors of $k_0$ equals $d^r$ times
+the product for $g$. In particular
+$k_0^{*r}(0)=p^{*r}(0)=d^r g^{*r}(0)\le d^r\|g\|_\infty$.
+For $r\ge2$ integrate over the first $r-1$ increments, set the last to
+minus their sum, and translate the starting point. The allowed length of
+translations is $(V-\mathcal R)_+$, where $\mathcal R$ is the range
+of the partial sums. The deficit from $V$ is at most the sum of the
+absolute increments. For each of its $r$ terms the remaining convolution
+of $r-1$ copies of $g$ is bounded by $\|g\|_\infty$. Consequently
+\[
+ 0\le V p^{*r}(0)-I_r(V)
+ \le d^r r\|g\|_\infty\int |w|g(w)\,dw .
+\]
+For $r=1$ the deficit is zero. These estimates give $0<B<\infty$,
+$\sum_{r\le R} I_r(V)/r=VB+O(1+Vd^R)$, and hence
+\begin{equation}\label{eq:core-intensity}
+ \lambda_n=B\log((T+1)/A)+O(1)=BL+O(L^{1/4}).
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:core}]
+The factorial-moment estimate \eqref{eq:core-factorials} with $k=1,2$
+gives $\mathbb E J=\lambda_n+o(1)$ and
+$\operatorname{Var}J=\lambda_n+o(1)$. For any fixed integer $j$, expand
+$(J-\lambda_n)^j$ in falling factorials. Its coefficients are polynomials
+in $\lambda_n=O(L)$ of degree at most $j$. By
+\eqref{eq:core-factorials}, the centered moment differs by $o(1)$ from
+the corresponding centered moment of a Poisson variable with parameter
+$\lambda_n$. Since $\lambda_n\to\infty$, the moments of the normalized
+Poisson variables converge to the moments of the standard normal (by the
+cumulant formula, for example). The normal law is moment determinate, so
+$(J-\lambda_n)/\sqrt{\lambda_n}$ converges in distribution to that law.
+Equation~\eqref{eq:core-intensity} permits the claimed centering and
+scaling.
+\end{proof}
+\section{From the unmarked count to the total count}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the red marking in Section~\ref{sec:shells}, $N$ is a sum of independent
+Bernoulli variables with probabilities $i/(3n)$, hence
+$\mathbb EN=(n+1)/6$ and $\operatorname{Var}N\le n$.
+Conditional on the red labels, the labeled unmarked clocks and the ordered
+unlabeled red clocks, $D$ is measurable and the additional number of cycles
+has the uniform-permutation count law on $N$ items. That law is the law of
+$V_N=\sum_{j=1}^{N}Z_j$ for independent $Z_j$ of means
+$\mathbb P(Z_j=1)=1/j$, with $Z_j$ Bernoulli: when the largest item is
+inserted into a uniform permutation, exactly one of the $j$ equally likely
+choices starts a new cycle. We may therefore realize $(D,N,K_n)$
+in distribution as $(D,N,D+V_N)$ with the entire sequence $(Z_j)$
+independent of $(D,N)$.
+
+Put $m=\lfloor\mathbb EN\rfloor$ and $H_s=\sum_{j=1}^s 1/j$, including
+$H_0=0$. On $|N-m|\le m/2$ the mean of the conditional increment
+$|V_N-V_m|$ is $|H_N-H_m|\le 2|N-m|/m$. Its conditional second
+moment is bounded by $|H_N-H_m|+|H_N-H_m|^2$. The complementary event
+has exponentially small probability by Chernoff and the same second
+moment is $O((1+\log n)^2)$. Consequently
+\begin{equation}\label{eq:independent-core}
+ \mathbb E|V_N-V_m|=O(n^{-1/2}),\qquad
+ \mathbb E|V_N-V_m|^2=O(n^{-1/2}).
+\end{equation}
+This coupling is only for the count; no independence of $D$ and the
+original marked permutation is assumed.
+
+By Propositions~\ref{prop:trim} and~\ref{prop:core},
+$(D-BL)/\sqrt L$ converges to $\mathcal N(0,B)$.
+The uniform count $V_m$ has mean $H_m=L+O(1)$ and variance
+$H_m-\sum_{j\le m}j^{-2}=L+O(1)$. The bounded independent summands
+satisfy Lindeberg's condition. Independence of $D$ and $V_m$ on the
+new realization, followed by \eqref{eq:independent-core}, gives the
+central limit law in \eqref{eq:normal}.
+
+To sharpen the moment errors, use the same two estimates with
+$A=\lceil L^{64}\rceil$, $T=\lfloor n/A\rfloor$, and $R=\lceil L^2\rceil$.
+The shell proof gives $\|D-J\|_2=O(1+\log A+\log R)=O(\log L)$.
+Only the first two factorial moments are needed with this new cutoff.
+In Lemma~\ref{lem:core-insertion}, $s\le2R$, $\delta=A^{-1/8}$, and
+$\delta^2 A\ge L^{48}$ dominates $\log(R^2n^{2R})=O(L^3)$.
+The trace perturbation for $k=1,2$ costs $O(\delta(1+L)^k)$ and the
+intersection error is $O((1+L)^{k-1}/A)$. In particular the first
+factorial-moment error is $o(L^{-1})$ and the second is $o(1)$.
+The cell and boundary estimates still give
+$\lambda_n=B\log((T+1)/A)+O(1)=BL+O(\log L)$.
+It follows that $\mathbb EJ=\lambda_n+o(L^{-1})$ and
+$\operatorname{Var}J=\lambda_n+o(1)$. The triangle inequality for the
+$L^2$ norms of centered variables gives
+$|\sqrt{\operatorname{Var}D}-\sqrt{\operatorname{Var}J}|\le\|D-J\|_2$.
+Adding the independent $V_m$ and using \eqref{eq:independent-core}
+proves \eqref{eq:meanvar}, and also the $L^2$ convergence in
+\eqref{eq:normal}.
+
+It remains to control lattice probabilities. The conditional uniform
+count gives for $|u|\le\pi$
+\[
+ |\mathbb E e^{iuK_n}|
+ \le \mathbb E\prod_{j\le N}|1+(e^{iu}-1)/j|
+ \le C e^{-c_0 L\sin^2(u/2)}+e^{-c_1 n}
+\]
+for positive constants $c_0,c_1$. Indeed the squared modulus of a
+Bernoulli characteristic function with mean $v$ is
+$1-4v(1-v)\sin^2(u/2)$; on $N\ge n/12$ one has
+$\sum_{j\le N}(1/j)(1-1/j)=L+O(1)$. For $s_n=\sqrt{\mu_n}$, the
+characteristic functions of $(K_n-\mu_n)/s_n$ converge pointwise to
+$e^{-t^2/2}$. On $|t|\le\pi s_n$ the preceding bound, at $u=t/s_n$,
+is at most $C e^{-c_2 t^2}+e^{-c_1n}$. The integral of the last term
+on this interval vanishes. Lattice inversion and the Gaussian Fourier
+integral now give \eqref{eq:local}, uniformly in the integer $j$.
+
+The Poisson law of parameter $\mu_n$ satisfies the same local normal
+approximation by Stirling's formula on bounded standardized intervals.
+Summing the local discrepancies over $|j-\mu_n|\le M s_n$ gives $o(1)$
+for fixed $M$. Both tails tend to zero as $M\to\infty$ by the two
+central limit laws. This proves \eqref{eq:tv}. Replacing $\mu_n$ by
+$\mathbb EK_n=\mu_n+o(s_n)$ gives the same conclusion: the two Poisson
+laws have Hellinger affinity
+$\exp\{-(\sqrt{\mu_n}-\sqrt{\mathbb EK_n})^2/2\}\to1$.
+\end{proof}
+\section{Power rates and first-order extensions}\label{sec:powers}
+\begin{theorem}\label{thm:powers}
+Fix $\gamma>0$ and give label $i$ the rate $(n+1-i)^\gamma$.
+Define
+\[
+ d=\Gamma(1+1/\gamma),\quad c_*=d^\gamma,\quad
+ p_\gamma(x)=\gamma c_*e^{\gamma x}\exp\{-c_*e^{\gamma x}\},\quad
+ B_\gamma=\sum_{r\ge1}\frac{p_\gamma^{*r}(0)}r .
+\]
+All conclusions of Theorem~\ref{thm:main} hold with
+$\mu_n=(1+B_\gamma)\log n$. The constants may depend on $\gamma$.
+\end{theorem}
+\begin{proof}
+In terminal coordinates the rates are $i^\gamma$. We verify the
+changes to each of the two estimates used in the proof.
+
+\emph{Shells.}
+Use common rate $h^\gamma$ on $i\le h$ and $n^\gamma$ in the two-color
+bulk marking. For $t=Mh^{-\gamma}$ the expected number of survivors is
+at most $\int_0^\infty e^{-t x^\gamma}\,dx=d h M^{-1/\gamma}<h/8$
+when $M$ is sufficiently large. Thus the source targeting the maximum in
+a shell has conditional marking probability at least $e^{-M}$ on the
+good clock event. At $t=m_0 h^{-\gamma}$ choose $m_0>0$ small enough
+that $e^{-m_0 2^\gamma}>3/4$. At least $2h$ candidate clocks then
+have survival probabilities exceeding $3/4$ on small shells. Among
+$i\in[h/2,h]$, the chance of a mark and a clock below this $t$ is at
+least $2^{-\gamma}(1-e^{-m_0})$. These estimates give the same
+exponential exceptional probabilities for the forbidden-path bound.
+The bulk proof uses $h=n$ with the larger time threshold chosen to give
+fewer than $n/8$ expected survivors and with
+$\mathbb E N=\sum_{i\le n}(i/n)^\gamma/3=n/[3(1+\gamma)]+O(1)$.
+The same combinatorial path inequalities prove Proposition~\ref{prop:trim}.
+
+\emph{Insertion.}
+At terminal rank $b$ put $t_b=c_* b^{-\gamma}$. For $t$ in a fixed
+relative neighborhood of $t_b$, the infinite population integrals for
+the count and total rate are
+\[
+   \int_0^\infty e^{-t x^\gamma}dx=d t^{-1/\gamma},\qquad
+   \int_0^\infty x^\gamma e^{-t x^\gamma}dx
+      =(d/\gamma)t^{-1-1/\gamma}.
+\]
+Replacing the integrals by the sums on the positive integers incurs
+absolute errors $O(1)$ and $O_\gamma(1/t)$, respectively, by monotonicity
+or unimodality. The truncation at $n$ incurs relative errors bounded by
+$C_\gamma e^{-c_\gamma(n/b)^\gamma}$, by changing variable to
+$t x^\gamma$ and integrating the exponential tail. Removing $s$ labels
+costs at most $s$ and $s/(et)$. For $b\in I$ each error is
+$o(\delta)$ relative to the corresponding integral for both choices
+$A=\lceil e^{L^{1/4}}\rceil$ and $\lceil L^{64}\rceil$, and $s\le kR$.
+For the rate sum, its centered log-moment generating function at
+$|v|\le t/2$ is bounded above by
+\[
+ C v^2\sum_{j\ge1} j^{2\gamma} e^{-t j^\gamma/2}
+      \le C_\gamma v^2 b/t^2 ,
+\]
+again by the integral and the maximum of a unimodal function.
+Hence the count and the rate concentrate to relative accuracy $O(\delta)$
+with exceptional probability $O_\gamma(e^{-c_\gamma\delta^2 b})$.
+Use the brackets $(1\pm C_\gamma\delta)t_b$ with $C_\gamma$ chosen
+large enough for the count to straddle $b\pm(s+2)$ on the good event.
+On the insertion gaps $W=(1+O_\gamma(\delta))b/(\gamma t_b)$.
+The ordered-simplex calculation now sandwiches the same joint demands
+by multiplicative prefactor and exponent perturbations of
+\[
+ K(a,b)=\frac{\gamma c_*}{b}(a/b)^\gamma
+            \exp\{-c_*(a/b)^\gamma\}.
+\]
+The normalized gap moments, additive error summation and disjoint
+cycle enumeration are unchanged.
+
+\emph{Traces and smoothing.}
+Fix $0<v<1$ and conjugate the new kernel by the diagonal entries $a^v$.
+The integral of a conjugated row, extended to the whole positive axis,
+is
+\[
+ q_v=\frac{\Gamma(1+v/\gamma)}{\Gamma(1+1/\gamma)^v}<1.
+\]
+Strict log convexity of $\Gamma$ gives the inequality, using $\Gamma(1)=1$.
+Unimodality bounds the row quadrature error by $O_\gamma(1/a)$.
+The entries and their perturbation differences satisfy the same
+$C_\gamma/b$ and $C_\gamma\eta/b$ bounds, since any fixed power of
+$(a/b)$ is absorbed by the exponential at infinity. The continuum
+increment is $p_\gamma(-w)$. Its tilt by $e^{-vw}$, normalized by
+$q_v$, is bounded and has a finite first absolute moment. Coordinate
+variation within the logarithmic cells gives relative perturbations of
+order $O_\gamma(1/A)$ in the prefactor and the exponential argument.
+Thus the collision, interval-boundary, factorial-moment and normal
+estimates apply with $B_\gamma$. Finally $N$ again has a positive
+limiting linear density, so Section~\ref{sec:finish} applies with a
+Chernoff cutoff below half its limiting mean density.
+\end{proof}
+
+For ordinary Sukhatme weights the coefficient in \eqref{eq:constant}
+can be evaluated by a rapidly convergent real integral. In general let
+\[
+ M_\gamma(z)=\frac{\Gamma(1+z/\gamma)}{d^z},\qquad v=1/2.
+\]
+Fourier inversion of the tilted density gives
+\begin{equation}\label{eq:fourier-B}
+ B_\gamma=-\frac1\pi\int_0^\infty\log|1-M_\gamma(v+it)|\,dt .
+\end{equation}
+Indeed the transform has modulus at most $q_v<1$ and has an integrable
+exponential tail by Stirling's formula on a vertical line. Integrating
+the absolutely summable series of powers divided by $r$ therefore
+recovers the convolution series. Numerical quadrature yields
+$B_1\approx0.6408032948$; \eqref{eq:constant} is the definition used
+in the theorem.
+
+\begin{corollary}[A transfer for first-order laws]\label{cor:transfer}
+Suppose the terminal rates $\lambda_{n,i}$ are nondecreasing in $i$ and
+there exist fixed $C\ge1$ and $0<\alpha\le\beta$ such that
+\[
+ C^{-1}(j/i)^\alpha\le\lambda_{n,j}/\lambda_{n,i}
+       \le C(j/i)^\beta\qquad(1\le i\le j\le n).
+\]
+Suppose also that, for each fixed $r$, the number $C_{n,r}$ of
+$r$-cycles satisfies $C_{n,r}/\log n\to b_r'$ in $L^2$. Then
+$\sum_r b_r'<\infty$ and $K_n/\log n\to 1+\sum_r b_r'$ in $L^2$.
+In particular the uniformly endpoint-regular arrays of positive index
+$\gamma$ satisfying (ER1)--(ER3) of \cite{Short} have coefficient
+$1+B_\gamma$.
+\end{corollary}
+\begin{proof}
+Use $\lambda_{n,h}$ as the common rate on $i\le h$. For each fixed small
+$\varepsilon>0$, the first $\varepsilon h$ labels contribute at most
+$\varepsilon h$ expected survivors at time $M/\lambda_{n,h}$.
+For $\varepsilon h<i\le h$ their survival probabilities are at most
+$\exp(-M\varepsilon^\beta/C)$.
+For $i>h$ their sum is at most
+$h\int_1^\infty \exp(-M x^\alpha/C)\,dx$.
+Choose $\varepsilon$ small and then $M$ large to give at most $h/8$
+expected survivors altogether. At a sufficiently small fixed time
+$m_0/\lambda_{n,h}$ the first $2h$ labels have survival probability at
+least $3/4$. Labels $i\in[h/2,h]$ supply a positive fraction of short
+marked clocks and the global red count has mean comparable to $n$.
+Consequently the physical-mass and factorial inequalities of
+Section~\ref{sec:shells} give $\|D_{>u}\|_2\le C'(1+\log n)/\sqrt u$.
+In particular $D$ has $L^2$ norm $O(1+\log n)$, counting fixed points
+by the shell crossing and bulk bounds. At fixed $u$, cycles of length
+at most $u$ hitting red have $L^2$ norm $O(1+\log u)$ by contraction.
+The finite partial sums of the $b_r'$ are thus bounded by a common
+constant, and all terms are nonnegative. Add the uniform count, for
+which $V_N/\log n\to1$ in $L^2$, take $n\to\infty$, and then $u\to\infty$.
+For the final assertion, the full-array Potter bound and the joint
+fixed-length factorial moments in \cite{Short} supply the two hypotheses.
+The endpoint kernel there is reflected under reversal of the log
+increment, which preserves every convolution at zero.
+\end{proof}
+
+\paragraph{Scope and provenance.}
+These results address the total-cycle part of the questions in
+\cite{CDK,BCD}. The order of the permutation involves a further
+least-common-multiple statistic. A full fluctuation law for arrays
+with general slowly varying endpoint factors also remains open here.
+OpenAI Codex generated the new proof and manuscript draft and assisted
+its internal checks. The development used the previously documented
+Luce research program and the cited mathematical literature.
+
+\begin{thebibliography}{9}
+\bibitem{BCD} J.~Borga, S.~Chatterjee, and P.~Diaconis.
+Permuton and local limits for the Luce model.
+\href{https://arxiv.org/abs/2509.07729v3}{arXiv:2509.07729v3} (2026).
+\bibitem{CDK} S.~Chatterjee, P.~Diaconis, and G.~B.~Kim.
+Enumerative theory for the Tsetlin library.
+\emph{Journal of Algebra} \textbf{655} (2024), 139--162.
+\href{https://doi.org/10.1016/j.jalgebra.2023.08.009}{doi:10.1016/j.jalgebra.2023.08.009}.
+\bibitem{SW} M.~Sellke and J.~Wang.
+Fixed points and short cycles of Luce permutations: Poisson limits and
+power-law endpoint singularities. Research manuscript (2026).
+\href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}
+{Version 385ad1e}.
+\bibitem{Marks} C.~D.~Long.
+An exact uniform component and analytic mod-Poisson convergence for Luce permutations.
+\href{https://hexagonmath.org/abs/2612.00053v1}{Hexagon 2612.00053v1} (2026).
+\bibitem{Comparable} C.~D.~Long.
+Poisson approximation and lattice Edgeworth expansions for total Luce cycles.
+\href{https://hexagonmath.org/abs/2612.00054v1}{Hexagon 2612.00054v1} (2026).
+\bibitem{Short} C.~D.~Long.
+Short cycles in logarithmic windows of endpoint-regular Luce permutations.
+\href{https://hexagonmath.org/abs/2612.00083v1}{Hexagon 2612.00083v1} (2026).
+\end{thebibliography}
+\end{document}

@@ -33,10 +33,15 @@ The rows are in exactly the `papers.json` order.
 | `macroscopic-pd` | None |
 
 | `stratified-hammersley-lis` | None |
+| `sukhatme-total-cycles` | `endpoint-short-cycles` |
 
 The graph is acyclic. Repository tests reject unknown document IDs and dependency cycles.
 
 ## Module-level dependency register
+
+### Sukhatme total cycles
+
+The ordinary and fixed-power distribution theorems rederive every probabilistic input. The endpoint-regular corollary uses the full-array rate comparison and fixed-length joint factorial moments from the short-cycle paper. The exact common-rate marking argument is credited to the mod-Poisson paper and reproduced with its conditional permutation law. The comparable-rate cycle-count estimates are not used. [Proof and dependency audit](audits/sukhatme-total-cycles.md)
 
 ### `mesoscopic-switching`
 
