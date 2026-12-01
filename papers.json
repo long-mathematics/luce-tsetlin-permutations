@@ -21,7 +21,7 @@
       "title": "An Erdős–Turán Law for Comparable-Rate Luce Permutations",
       "source": "papers/erdos-turan-order/luce-erdos-turan.tex",
       "pdf": "output/pdf/luce-erdos-turan.pdf",
-      "status": "imported",
+      "status": "current-research",
       "dependencies": [
         "mesoscopic-switching"
       ]

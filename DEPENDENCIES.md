@@ -48,6 +48,8 @@ Downstream reviewed interfaces include `prop:master-switch` (exact marked switch
 
 The scalar logarithmic-order paper imports the marked switching and quantitative finite-endpoint interfaces from the switching manuscript. Its rate-oriented three-clock identity, pair domination, and product--LCM/von-Mangoldt arithmetic reduction are proved in the scalar paper.
 
+The full scalar proof was reviewed on 1 December. Its new mean/L1 corollary follows by evaluating the weighted differential equation at zero and using its internal product--LCM estimate. Its random-environment corollary uses deterministic uniformity over each fixed ratio class and tightness, and adds no proof dependency.
+
 The downstream module used by the functional order coordinate is the scalar paper's product--LCM comparison. The pair bound is also a permitted input to the first quantitative total-cycle transfer.
 
 ### `sharp-order-edgeworth` → `mesoscopic-switching`, `erdos-turan-order`

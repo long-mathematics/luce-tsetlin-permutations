@@ -25,7 +25,7 @@
 
 \title{An Erd\H{o}s--Tur\'an Law for Comparable-Rate Luce Permutations}
 \author{Christopher D. Long}
-\date{}
+\date{Revised 1 December 2026}
 
 \begin{document}
 \maketitle
@@ -72,14 +72,17 @@ clocks with prescribed rates.  It is the stationary distribution of the
 Tsetlin library and is typically nonexchangeable and spatially
 inhomogeneous~\cite{Luce1959,CDK2024}.  Recent work developed the permuton,
 local, and multiscale cycle theories of this model
-\cite{BCD2025,LongLuce2026,LongSwitch2026}.  The permutation order is a
+\cite{BCD2025,LongSwitch2026}.  The permutation order is a
 particularly sensitive remaining statistic: it depends on divisibility
 relations among cycle lengths across fixed, mesoscopic, and macroscopic
 scales, and is not determined by a permuton limit or by macroscopic
 Poisson--Dirichlet convergence alone.
 
-Our result shows that the classical order law is nevertheless universal
-throughout the comparable-rate class.
+Chatterjee, Diaconis and Kim explicitly ask for the distribution of
+permutation order in the introduction of \cite{CDK2024}.  Our theorem
+answers its asymptotic logarithmic form throughout the comparable-rate
+class.  It does not settle arbitrary positive arrays, including the
+unbounded-ratio Sukhatme regime.
 
 \begin{theorem}[Main theorem]\label{thm:main}
 Let $\sigma_n$ be a Luce permutation with positive rates
@@ -98,6 +101,11 @@ Then
 The theorem is stronger in hypothesis scope than a sampled-profile result:
 the rates may form an arbitrary triangular array, and neither convergence
 nor regularity of a macroscopic profile is assumed.
+
+The proof also identifies the first-order mean and an $L^1$ law of large
+numbers (Corollary~\ref{cor:mean-lln}).  Uniformity over each fixed rate-ratio
+class gives a conditional version for independent random environments
+whose rate ratios are tight (Corollary~\ref{cor:random-rates}).
 
 \subsection*{Proof architecture}
 
@@ -138,7 +146,7 @@ finite-endpoint interface in Input Theorem~\ref{input:endpoint}, both from
 the companion switching manuscript~\cite{LongSwitch2026}.  The weighted
 characteristic-function argument, the rate-oriented three-clock identity,
 and the arithmetic product--LCM comparison are proved here.  A separate
-quantitative supplement~\cite{LongBerry2026} proves the sharp
+quantitative supplement~\cite{LongBerry2026} studies the sharp
 $O_\kappa((\log n)^{-1/2})$ Kolmogorov rate under exact-mean centering and a
 first Edgeworth expansion.  That argument uses a stronger linear-depth form
 of the finite-endpoint comparison and fixed-order multi-clock estimates;
@@ -157,6 +165,10 @@ be independent, with
 Let $\sigma_n(i)$ be the rank of $X_{n,i}$ among the $n$ clocks.  Write
 $C_{n,r}$ for the number of $r$-cycles of $\sigma_n$ and $L_n(i)$ for the
 length of the cycle containing $i$.
+This rank permutation is the inverse of the list of labels in increasing
+clock order used in the usual Luce sampling convention.  Inversion
+preserves every cycle length and the permutation order, so the theorem
+applies to either convention.
 
 For distinct labels $i,j$, put
 \[
@@ -315,8 +327,9 @@ and
 \]
 
 The following is the complete interface from the finite-endpoint theory
-used in this paper.  It is the quantitative form of the one- and two-root
-endpoint comparison proved in Sections~6--8 of~\cite{LongSwitch2026}.
+used in this paper.  It is the square-root-depth specialization of the
+free-depth one- and two-root endpoint comparison and quantitative
+truncation corollary in the pinned source \cite{LongSwitch2026}.
 
 \begin{inputtheorem}[Quantitative finite-endpoint comparison]
 \label{input:endpoint}
@@ -1033,6 +1046,58 @@ in $L^1$, hence in probability.  Theorem~\ref{thm:B-clt} and Slutsky's
 theorem complete the proof.
 \end{proof}
 
+\begin{corollary}[Mean and $L^1$ first-order law]\label{cor:mean-lln}
+Under the hypotheses of Theorem~\ref{thm:main},
+\[
+ \Ee\log\ord(\sigma_n)=\frac12(\log n)^2+o((\log n)^{3/2}),
+ \qquad
+ \frac{\log\ord(\sigma_n)}{(\log n)^2}\longrightarrow\frac12
+ \quad\hbox{in }L^1.
+\]
+The central limit theorem therefore also holds centered by the exact mean.
+\end{corollary}
+
+\begin{proof}
+At $s=0$, Lemma~\ref{lem:weighted-ode} gives
+$\Ee B_n^\circ=\mu_n+o((\log n)^{3/2})$.
+Use Lemmas~\ref{lem:det-sums} and~\ref{lem:B-trunc}, and then
+Corollary~\ref{cor:product-lcm}, to obtain the mean formula.  Put
+$Y_n=\log\ord(\sigma_n)/(\log n)^2\ge0$.  The main theorem gives
+$Y_n\to1/2$ in probability, while $\Ee Y_n\to1/2$.  Since
+$Y_n\wedge(1/2)$ is bounded, its expectation converges to $1/2$, and
+\[
+ \Ee|Y_n-1/2|=\Ee Y_n+1/2-2\Ee(Y_n\wedge(1/2))\longrightarrow0.
+\]
+The mean shift is negligible on the central-limit scale.
+\end{proof}
+
+\begin{corollary}[Independent random rates]\label{cor:random-rates}
+Let the positive rates be random and independent of iid unit exponential
+variables $E_{n,i}$, and set $X_{n,i}=E_{n,i}/\theta_{n,i}$.  Suppose
+$\kappa_n=\max_i\theta_{n,i}/\min_i\theta_{n,i}$ is tight.  Conditional
+on the rates, the law of
+\[
+ \frac{\log\ord(\sigma_n)-\frac12(\log n)^2}
+      {\sqrt{\frac13(\log n)^3}}
+\]
+converges in probability, in bounded-Lipschitz distance, to $N(0,1)$.
+The same convergence holds unconditionally.
+\end{corollary}
+
+\begin{proof}
+For each fixed $K<\infty$, convergence in Theorem~\ref{thm:main} is
+uniform over all deterministic rate vectors with ratio at most $K$.
+Otherwise, a subsequence of vectors violating uniform convergence,
+completed by constant-rate vectors at the other indices, would contradict
+that theorem for one deterministic triangular array.  On
+$\{\kappa_n\le K\}$, the conditional bounded-Lipschitz distance is
+therefore bounded by a deterministic quantity tending to zero.  Tightness
+allows $K$ to be chosen with arbitrarily small exceptional probability.
+The distance is bounded, so its expectation tends to zero as well,
+which proves the unconditional assertion.  No unconditional moment
+conclusion is inferred from tightness alone.
+\end{proof}
+
 \begin{remark}[Quantitative refinement]
 The proof deliberately retains the explicit endpoint error, the growing
 truncation dependence, and the $L^1$ product--LCM discrepancy.  These
@@ -1090,24 +1155,21 @@ random permutation,
 G. H. Hardy and E. M. Wright,
 \newblock \emph{An Introduction to the Theory of Numbers}, sixth edition,
 \newblock Oxford University Press, Oxford, 2008.
+\newblock \href{https://doi.org/10.1093/oso/9780199219858.001.0001}
+{doi:10.1093/oso/9780199219858.001.0001}.
 
 \bibitem{LongBerry2026}
 C. D. Long,
 \newblock A sharp Berry--Esseen theorem and first Edgeworth expansion for the
 Erd\H{o}s--Tur\'an law of comparable-rate Luce permutations,
 \newblock research supplement, 2026.
-
-\bibitem{LongLuce2026}
-C. D. Long,
-\newblock Boundary, terminal, diagonal, and cycle limit laws for Luce
-permutations,
-\newblock manuscript under referee revision, 2026.
+\newblock \href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/4edcdfc55b6f4eacbe8b7b603bb84c40a1df37dc/papers/sharp-order-edgeworth/luce-edgeworth.tex}{Source at commit 4edcdfc}.
 
 \bibitem{LongSwitch2026}
 C. D. Long,
-\newblock Mesoscopic cycles of comparable-rate Luce permutations: a
-switching proof of Conjecture~13.1,
-\newblock manuscript, 2026.
+\newblock Mesoscopic cycles of comparable-rate Luce permutations,
+\newblock manuscript, revised 30 November 2026.
+\newblock \href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/d7ebdd8faba20b07778e60a120379b6788a8e78f/papers/mesoscopic-switching/mesoscopic-luce-cycles.tex}{Source at commit d7ebdd8}.
 
 \bibitem{Luce1959}
 R. D. Luce,
