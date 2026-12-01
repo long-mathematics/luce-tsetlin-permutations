@@ -28,10 +28,10 @@
     {
       "id": "functional-erdos-turan",
       "source": "papers/functional-erdos-turan/functional-luce-erdos-turan.tex",
-      "source_sha256": "b7715a0808e7e199e6fd032309cecc2b1f52c3cb502c7edc44812c77717e6a0d",
+      "source_sha256": "efe6b1f90c435799ff1f796ea48a82cace50b7a867babe0c290817b31d05c681",
       "pdf": "output/pdf/functional-luce-erdos-turan.pdf",
-      "pdf_sha256": "fcafcd133328839715bb1eef820a47434a6cc5ca34a3222fcc5951500c6ea0b3",
-      "pages": 20
+      "pdf_sha256": "7783c1bb79a51dd457f95450212bffb85017279e91540fb9e2178cbdf177ee88",
+      "pages": 22
     },
     {
       "id": "total-cycle-edgeworth",

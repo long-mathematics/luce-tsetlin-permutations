@@ -150,7 +150,9 @@ In particular it gives the total-cycle CLT and the joint endpoint Gaussian law, 
 
 The main intermediate theorem is a growing-dimensional product-Poisson approximation for all cycle counts in a logarithmically truncated window. It is obtained from the marked switching identity by an approximate Campbell formula and configuration-space Poisson Stein method, after which short and long cycles are restored.
 
-**Status:** current research manuscript. The total-cycle and functional-count proof chain has a scoped audit and explicit dependency record.
+The 1 December revision makes uniform exact-mean centering explicit, extends conditional process convergence to independent random rates with tight maximum-to-minimum ratios, and gives the empirical logarithmic cycle-length Brownian bridge. The classical uniform-permutation process and bridge results of DeLaurentis–Pittel are expressly credited.
+
+**Status:** complete internal proof and reference review, with exact upstream interfaces recorded. The joint limit partially answers the cycle/order questions of Chatterjee–Diaconis–Kim for comparable rates; it does not cover arbitrary positive arrays.
 
 ### Poisson approximation and lattice Edgeworth expansions for total Luce cycles
 
