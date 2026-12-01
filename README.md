@@ -36,7 +36,7 @@ The [30 November review](audits/submission-review-2026-11-30.md) records complet
 ## Current manuscripts
 
 - **Mesoscopic cycles of comparable-rate Luce permutations** — [PDF](output/pdf/mesoscopic-luce-cycles.pdf) · [Source](papers/mesoscopic-switching/mesoscopic-luce-cycles.tex) · *current-research; reviewed 30 November*
-- **An Erdős–Turán Law for Comparable-Rate Luce Permutations** — [PDF](output/pdf/luce-erdos-turan.pdf) · [Source](papers/erdos-turan-order/luce-erdos-turan.tex) · *imported*
+- **An Erdős–Turán Law for Comparable-Rate Luce Permutations** — [PDF](output/pdf/luce-erdos-turan.pdf) · [Source](papers/erdos-turan-order/luce-erdos-turan.tex) · *current-research*
 - **A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for Logarithmic Luce Order** — [PDF](output/pdf/luce-edgeworth.pdf) · [Source](papers/sharp-order-edgeworth/luce-edgeworth.tex) · *imported*
 - **Functional Erdős–Turán and Total-Cycle Laws for Luce Permutations** — [PDF](output/pdf/functional-luce-erdos-turan.pdf) · [Source](papers/functional-erdos-turan/functional-luce-erdos-turan.tex) · *current-research*
 - **Poisson Approximation and Lattice Edgeworth Expansions for Total Luce Cycles** — [PDF](output/pdf/total-cycle-edgeworth.pdf) · [Source](papers/total-cycle-edgeworth/total-cycle-edgeworth.tex) · *current-research*
@@ -89,7 +89,7 @@ $$
 
 The additive cycle-product statistic is handled by the marked switching theory, while an exact rate-oriented three-clock identity controls the arithmetic difference between the product and least common multiple of the cycle lengths through a uniform two-cycle factorial-moment estimate.
 
-**Status:** imported manuscript. Its switching dependencies are explicit; the source is unchanged by the later total-cycle integration.
+**Status:** the complete proof and its switching interfaces passed the 1 December internal review. New corollaries give exact-mean centering, an $L^1$ first-order law, and conditional Gaussian convergence for independent random rate environments with tight rate ratios. This answers the CDK permutation-order question for comparable arrays; unbounded deterministic rate ratios remain outside the theorem.
 
 ### A sharp Berry–Esseen theorem and first Edgeworth expansion for logarithmic Luce order
 

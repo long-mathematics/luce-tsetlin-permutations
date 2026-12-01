@@ -12,10 +12,10 @@
     {
       "id": "erdos-turan-order",
       "source": "papers/erdos-turan-order/luce-erdos-turan.tex",
-      "source_sha256": "0f272d73dc04687d35bed1fcc8d77d4052186e7b4c13cb50dfaa4fb70c46307f",
+      "source_sha256": "e0e2ee75c5dca9fe43fb80df4e34e7f924b7606dab283491f7309cb79f9baa59",
       "pdf": "output/pdf/luce-erdos-turan.pdf",
-      "pdf_sha256": "33ee1bc16b97ef84792aacfb0ec71f3522f9ccaafc337ef42bde73dd9485ff35",
-      "pages": 15
+      "pdf_sha256": "871ae2a13bcd9a58ed847ff0152e7991246d56634c66b38cdba55d2c1d90cb1e",
+      "pages": 16
     },
     {
       "id": "sharp-order-edgeworth",
