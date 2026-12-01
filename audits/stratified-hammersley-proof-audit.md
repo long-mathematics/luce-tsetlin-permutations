@@ -1,5 +1,7 @@
 # Stratified Hammersley / LIS proof and integration record
 
+Subsequent research on fluctuations is documented in the [ordinary Sukhatme audit](luce-lis-fluctuations.md) and the [positive-profile audit](regular-lis-fluctuations.md). The first-order assessment below records the scope of the shape manuscript at the time of this review.
+
 Status: internally audited and repaired 20 October 2026. This records an AI-assisted adversarial proof audit, not independent external refereeing or formal verification.
 
 ## Provenance and choice of version

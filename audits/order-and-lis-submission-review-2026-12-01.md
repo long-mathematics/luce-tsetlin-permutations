@@ -1,5 +1,7 @@
 # Proof and submission review, 1 December 2026
 
+Subsequent research on fluctuations is documented in the [ordinary Sukhatme audit](luce-lis-fluctuations.md) and the [positive-profile audit](regular-lis-fluctuations.md). The first-order assessment below records the scope of the shape manuscript at the time of this review.
+
 Both manuscripts below are suitable for submission in their revised forms. This is an AI-assisted internal review. The contributor reports mixed text origin, partial human understanding, and use of GPT, Claude and Codex. Page numbers refer to the two linked repository PDFs.
 
 ## Sharp Erdős–Turán and Edgeworth laws
