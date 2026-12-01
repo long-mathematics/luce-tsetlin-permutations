@@ -59,7 +59,14 @@
         "erdos-turan-order",
         "sharp-order-edgeworth",
         "mod-poisson"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00054v1",
+        "status": "processing",
+        "submitted_at_utc": "2026-12-01 04:44:31",
+        "record": "submissions/total-cycle-edgeworth-2612.00054v1.json"
+      }
     },
     {
       "id": "mod-poisson",
@@ -71,7 +78,14 @@
         "mesoscopic-switching",
         "regular-profile-cycles",
         "macroscopic-pd"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00053v1",
+        "status": "processing",
+        "submitted_at_utc": "2026-12-01 04:44:27",
+        "record": "submissions/mod-poisson-2612.00053v1.json"
+      }
     },
     {
       "id": "independence-peeling",
@@ -84,7 +98,14 @@
         "regular-profile-cycles",
         "macroscopic-pd",
         "sharp-order-edgeworth"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00055v1",
+        "status": "processing",
+        "submitted_at_utc": "2026-12-01 04:44:35",
+        "record": "submissions/independence-peeling-2612.00055v1.json"
+      }
     },
     {
       "id": "boundary-laws",
@@ -140,7 +161,14 @@
       "source": "papers/regular-profile-cycles/regular-profile-cycles.tex",
       "pdf": "output/pdf/regular-profile-cycles.pdf",
       "status": "current-research",
-      "dependencies": []
+      "dependencies": [],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00051v1",
+        "status": "processing",
+        "submitted_at_utc": "2026-12-01 04:43:14",
+        "record": "submissions/regular-profile-cycles-2612.00051v1.json"
+      }
     },
     {
       "id": "macroscopic-pd",
@@ -148,7 +176,14 @@
       "source": "papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex",
       "pdf": "output/pdf/spectral-poisson-dirichlet-luce.pdf",
       "status": "current-research",
-      "dependencies": []
+      "dependencies": [],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00052v1",
+        "status": "processing",
+        "submitted_at_utc": "2026-12-01 04:44:23",
+        "record": "submissions/macroscopic-pd-2612.00052v1.json"
+      }
     },
     {
       "id": "stratified-hammersley-lis",

@@ -1,0 +1,24 @@
+{
+  "title": "An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00053v1",
+  "status": "processing",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 04:44:27",
+  "submitted_repository_commit": "4edcdfc55b6f4eacbe8b7b603bb84c40a1df37dc",
+  "source_files": [
+    "papers/mod-poisson/luce_mod_poisson.tex"
+  ],
+  "source_zip_sha256": "1b35d5c3805f907ce922141e0ad1816d43bc04a0475865ae73f1ed433e536c6e",
+  "review_bundle_sha256": "97318c2eb549ba673883b951ffd7ea0b43a6cc1796bfcea9ecb365bfca545735",
+  "server_source_tree_sha256": "baf71e989c7e83fb5255ada6c204455114f2dd6ceffd8aea7679ba106530fa7a",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00053v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 21
+  },
+  "note": "The submission receipt confirms processing, not publication. Update this record after checking the public record."
+}

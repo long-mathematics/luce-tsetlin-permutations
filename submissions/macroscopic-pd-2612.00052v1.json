@@ -1,0 +1,24 @@
+{
+  "title": "Spectral Poisson\u2013Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements",
+  "service": "Hexagon",
+  "identifier": "2612.00052v1",
+  "status": "processing",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-01 04:44:23",
+  "submitted_repository_commit": "4edcdfc55b6f4eacbe8b7b603bb84c40a1df37dc",
+  "source_files": [
+    "papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex"
+  ],
+  "source_zip_sha256": "2b002a10ed81e1b66ac6956cd2f0897cd6486fe6a7f91ed287a94c0611771bf2",
+  "review_bundle_sha256": "b7782ba13b7396b07b1decd1fcfcf063a51cca24f0e803c225ea8d4527e54cf9",
+  "server_source_tree_sha256": "b5dd2f65670465765a2c5c02773f0e481c0e24e465fe029da4d03fc3e6d6bf87",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00052v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 26
+  },
+  "note": "The submission receipt confirms processing, not publication. Update this record after checking the public record."
+}
