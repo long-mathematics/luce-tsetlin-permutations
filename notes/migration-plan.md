@@ -1,6 +1,6 @@
 # Staged migration
 
-Status date: 20 October 2026.
+Status date: 30 November 2026.
 
 ## Initial reviewed stages
 
@@ -17,7 +17,7 @@ The original `nonuniform-random-permutations` repository points here as the cano
 
 | Paper | Extracted? | Completeness checked? | Audit verdict | Repairs required? | Promotion status | Active-paper dependencies | Remaining monolith-only theorem material? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Boundary Laws for Luce Rankings | Yes | Yes; selected blocks are byte-preserved, labels/references close, deterministic PDF and regression checks pass | Passed; no fatal gap | Yes; six localized clarifications recorded and deferred | Working mechanical extraction; audit passed, repairs pending | None | None |
+| Boundary Laws for Luce Rankings | Yes | Yes; selected blocks remain recoverable, labels/references close, deterministic PDF and regression checks pass | New full proof pass; attribution corrected and source counterexamples added | Six clarifications applied; separate correction section added | Repaired working manuscript; final prior-work assessment pending | None | None |
 | Sukhatme Fixed Points and the Terminal Poisson Process | Yes | Yes; complete saddle, localization, point-process, and factorial-moment package preserved | Passed; no fatal gap | Yes; six localized clarifications recorded and deferred | Working mechanical extraction; audit passed, repairs pending | None | None |
 | Endpoint-Regular Fixed-Point Universality | Yes | Yes; endpoint framework, fixed-point laws, tangent kernel, and microscopic limit preserved | Passed; no fatal gap | Yes; six localized clarifications recorded and deferred | Working mechanical extraction; audit passed, repairs pending | None | None |
 | Global Endpoint Poisson Approximation | Yes | Yes; endpoint framework, Palm/Stein coupling, swap law, quantitative saddle, and two-cycle package preserved | Passed; no fatal gap | Yes; six localized clarifications recorded and deferred | Working mechanical extraction; audit passed, repairs pending | None | None |
@@ -25,7 +25,7 @@ The original `nonuniform-random-permutations` repository points here as the cano
 | Microscopic Cycles and Sparse Entries for Regular Luce Profiles | Yes | Yes | Passed; no fatal gap | Six localized clarifications were applied and regression-checked | Audited current manuscript | None | None |
 | Poisson–Dirichlet Universality for Luce Permutations | Yes | Yes | Passed; no fatal gap | Six localized clarifications were applied and regression-checked | Audited predecessor; now preserved and superseded by the spectral manuscript | None | None |
 
-The five papers processed in the final decomposition stage deliberately remain below audited-current status because this orchestration prompt prohibited applying repairs. Their audit reports are the specifications for later focused repair PRs.
+At the October decomposition stage, five papers deliberately remained below audited-current status because that stage prohibited applying repairs. The 30 November review has applied the boundary clarifications and added a separately reviewed correction section; four endpoint repair packages remain outstanding. Their historical audit reports specify the pending clarifications.
 
 ## Remaining material in the frozen monolith
 
@@ -40,7 +40,7 @@ These sections may later be distilled into repository documentation or updated o
 
 ## Next controlled stage
 
-Any further mathematical editing of the five newly extracted papers should occur one paper at a time through a focused repair PR that implements exactly the localized clarifications in its audit report. Such repair PRs must preserve the archived theorem scope and must not introduce an unreviewed strengthening.
+The author authorized a full audit, repairs, strengthenings, literature comparisons and submission preparation on 30 November. Each change must retain an explicit review record and preserve the frozen source. New conclusions require their own proof review and must be distinguished from the archival extraction and its localized clarifications.
 
 ## Integration record
 

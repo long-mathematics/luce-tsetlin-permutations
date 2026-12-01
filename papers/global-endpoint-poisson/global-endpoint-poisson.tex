@@ -48,6 +48,20 @@ This source is a mechanical extraction from the frozen 139-page Luce manuscript 
 
 The extraction preserves every theorem hypothesis, identity, limiting statement, topology, quantifier, and proof step in the selected theorem package. It does not audit, repair, strengthen, weaken, or modernize the mathematics. Its status remains a working mechanical extraction until a separate adversarial audit is completed.
 
+\section{Relation to current work}
+Borga, Chatterjee, and Diaconis \cite[Section~5.2]{BCD2026} ask about
+Sukhatme fixed points in the divergent-mean regime. Sellke and Wang
+\cite[Theorem~1.6 and Corollary~1.9]{SellkeWang2026} prove Gaussian
+limits with explicit leading logarithmic centering for sampled power
+profiles and Sukhatme weights. Theorem~\ref{thm:global-endpoint-poisson}
+here instead proves a total-variation Poisson approximation with its
+\emph{exact} mean and an error bound, under the uniformly endpoint-regular
+triangular-array hypothesis. Its approximate-Palm rank-transposition
+argument supplies a different route and a stronger distributional
+approximation on the common class. Exact-mean centering must be retained:
+the asymptotic equivalence of the mean to $c_\gamma\log n$ alone does not
+justify centering a Gaussian limit by that leading term.
+
 \section{Exponential and Gumbel input}
 
 % BEGIN ARCHIVED BLOCK: exponential-race-input
@@ -4017,6 +4031,21 @@ global Poisson approximation.
 % END ARCHIVED BLOCK: global-endpoint-poisson
 
 \begin{thebibliography}{99}
+
+\bibitem{SellkeWang2026}
+M. Sellke and J. Wang.
+\newblock Fixed Points and Short Cycles of Luce Permutations:
+Poisson Limits and Power-Law Endpoint Singularities.
+\newblock Public manuscript, repository version 4 October 2026,
+commit \texttt{385ad1efa1f4}, inspected 30 November 2026.
+\newblock \href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Versioned source}.
+
+\bibitem{BCD2026}
+J. Borga, S. Chatterjee, and P. Diaconis.
+\newblock Permuton and local limits for the Luce model.
+\newblock arXiv:2509.07729v3, revised 29 September 2026.
+\newblock \url{https://arxiv.org/abs/2509.07729v3}.
+
 
 \bibitem{Petrov1975}
 V. V. Petrov.

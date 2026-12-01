@@ -50,7 +50,7 @@
 
 \title{Microscopic Cycles and Sparse Entries for Regular Luce Profiles}
 \author{Christopher D. Long}
-\date{Audited current manuscript --- localized clarifications only}
+\date{Audited current manuscript --- 30 November 2026}
 
 \begin{document}
 \maketitle
@@ -66,9 +66,11 @@ where \(f\) is continuous and bounded above and below by positive constants.
 This manuscript proves joint independent Poisson limits for every fixed vector
 of cycle counts, identifies their means as traces of the microscopic Luce
 kernel, and proves exponential convergence of those means to the uniform
-values \(1/r\).  The same local-entry theory yields fixed-width diagonal-band
+values \(1/r\), with an explicit rate in terms of the profile bounds.
+The same local-entry theory yields fixed-width diagonal-band
 laws, sparse-entry Poisson limits, thin-graph laws, and overlap limits with
-deterministic permutations.  The proof includes the separated bulk estimate
+deterministic permutations, and a spatial Poisson limit for sparse entries.
+The proof includes the separated bulk estimate
 and the endpoint, collision, and target-crowding envelopes needed to sum fixed
 factorial moments globally.
 \end{abstract}
@@ -92,6 +94,25 @@ clarifications.  The present source differs from the frozen mathematical
 blocks only by the marked clarification passages below; no hypothesis,
 conclusion, limiting constant, or mode of convergence has been strengthened.
 The audit and exact repair record are kept under \texttt{audits/}.
+
+The new corollaries in Section~\ref{sec:quantitative-spatial} are added
+outside the archived blocks. They make the trace estimate explicit and
+retain the spatial information in the sparse-entry theorem.
+
+\paragraph{Relation to the fixed-point conjecture and overlapping work.}
+Theorem~\ref{thm:regular-cycles} answers the finite-mean fixed-point
+conjecture of Borga, Chatterjee, and Diaconis
+\cite[Section~5.2]{BCD2025} for positive continuous profiles with uniformly
+vanishing perturbations, and gives the joint short-cycle limit in that class.
+Sellke and Wang~\cite[Theorems~1.3 and~1.4]{SellkeWang2026} prove the same
+Poisson conclusions under more general measurable-profile and endpoint-shell
+hypotheses. Their finite-mean hypotheses include the class considered here.
+The present approach derives uniform separated entry estimates by an
+integrated lattice saddle and global gap envelopes. Its further conclusions
+include spectral trace estimates and deterministic sparse-entry laws.
+The fixed-point conclusion alone should therefore be read together with
+their result, while the additional statements and this proof method provide
+separate reasons for presenting this manuscript.
 
 \section{Preliminaries}
 
@@ -1318,14 +1339,14 @@ For every fixed $R$,
 \end{corollary}
 
 \begin{proof}
-Let $p_n$ and $p$ be the probability mass functions of the two laws on the
-countable discrete space $\Zz_{\ge0}^R$.  Theorem \ref{thm:regular-cycles} implies
-
 % BEGIN AUDIT REPAIR 5B: discrete Scheffe reference
 The finite-set argument below is the counting-measure form of Scheff\'e's
 lemma; see \cite{Billingsley1995}.  No unbounded-moment passage is used in
 this total-variation step.
 % END AUDIT REPAIR 5B: discrete Scheffe reference
+
+Let $p_n$ and $p$ be the probability mass functions of the two laws on the
+countable discrete space $\Zz_{\ge0}^R$.  Theorem \ref{thm:regular-cycles} implies
 $p_n(z)\to p(z)$ for every $z\in\Zz_{\ge0}^R$.  Given $\varepsilon>0$, choose a
 finite set $A\subset\Zz_{\ge0}^R$ with $p(A)>1-\varepsilon$.  Then
 $\sum_{z\in A}|p_n(z)-p(z)|\to0$ and $p_n(A^c)\to p(A^c)$.  Hence
@@ -1853,13 +1874,114 @@ while $q_{n,i}/n\to g(i/n)$ uniformly.  Corollary
 
 % END ARCHIVED BLOCK: regular-positive-profile-theory
 
+\section{Quantitative traces and spatial sparse entries}
+\label{sec:quantitative-spatial}
+
+\begin{corollary}[Explicit trace bound]\label{cor:explicit-trace}
+Under the regular-profile hypotheses, if $m_f<M_f$, then for every $r\ge2$,
+\[
+ |r\lambda_r-1|
+ \le \left(\frac{M_f}{m_f}-1\right)
+       \left(1-\frac{m_f}{M_f}\right)^{r-2}.
+\]
+If $f$ is constant, then $\lambda_r=1/r$ for every $r\ge1$.
+This is a bound on the limiting trace means, with the limit in $n$ taken
+first; it does not extend the fixed-cycle theorem to growing cycle lengths.
+\end{corollary}
+
+\begin{proof}
+Write $m=m_f$, $M=M_f$, and $\epsilon=m/M$. The change of variables
+$y=A(t)$ gives the common minorization
+\[
+ \rho(x,y)\ge \frac{m e^{-M\tau(y)}}{B(\tau(y))}
+             =\epsilon v(y),
+ \qquad \int_0^1 v(y)\dd y=1.
+\]
+Thus $K=\epsilon V+(1-\epsilon)Q$, where $Vh=\int vh$ is constant
+and $Q$ is a Markov kernel. For a bounded complex function $h$, let
+$\operatorname{osc}(h)=\mathop{\rm ess\,sup}_{x,y}|h(x)-h(y)|$.
+Integrating $h(u)-h(v)$ against two probability measures shows that
+$\operatorname{osc}(Qh)\le\operatorname{osc}(h)$. Consequently
+\[
+ \operatorname{osc}(Kh)\le(1-\epsilon)\operatorname{osc}(h).
+\]
+Every eigenfunction of $K$ with nonzero eigenvalue is bounded. To check
+this without an endpoint regularity assumption, put $m_0=\min f>0$.
+Continuity supplies a set of positive measure $c_0$ on which
+$f\le3m_0/2$, so $B(t)\ge c_0m_0e^{-3m_0t/2}$. Therefore
+\[
+ \sup_x\int_0^1\rho(x,y)^2\dd y
+ =\sup_x\int_0^\infty
+       \frac{f(x)^2e^{-2f(x)t}}{B(t)}\dd t<\infty.
+\]
+Cauchy--Schwarz shows that $K$ maps $L^2$ to bounded functions. Applying
+the oscillation inequality to a nonconstant eigenfunction now bounds
+every nontrivial eigenvalue by $1-\epsilon$ in modulus.
+
+For $T=K-\Pi$, bistochasticity gives
+$\|T\|_{\mathrm{HS}}^2=\|K\|_{\mathrm{HS}}^2-1\le M/m-1$.
+The trace and eigenvalue-square estimates in the proof of
+Theorem~\ref{thm:long-trace} yield
+\[
+ |r\lambda_r-1|
+ \le (1-\epsilon)^{r-2}\|T\|_{\mathrm{HS}}^2,
+\]
+as asserted. For a constant profile, direct substitution gives $\rho=1$.
+\end{proof}
+
+\begin{corollary}[Spatial sparse-entry Poisson law]
+\label{cor:spatial-sparse-entry}
+Under all hypotheses of Theorem~\ref{thm:sparse-entry}, the random finite
+point measures
+\[
+ \Xi_n=\sum_{(i,j)\in E_n}\one_{\{\sigma_n(i)=j\}}
+              \delta_{(i/n,j/n)}
+\]
+converge in distribution, for the weak topology on finite measures on
+$[0,1]^2$, to a Poisson random measure of intensity
+$\rho(x,y)\nu(\dd x,\dd y)$.
+In particular, counts in any fixed collection of pairwise disjoint
+continuity sets of this intensity have independent Poisson limits.
+\end{corollary}
+
+\begin{proof}
+Let $D_1,\ldots,D_s$ be disjoint Borel sets whose boundaries have zero
+intensity. On the compact bulk strip, $\rho$ is bounded above and below
+by positive constants, so their boundaries also have zero $\nu$-measure.
+The deterministic measures restricted to each $D_b$ therefore converge
+weakly to $\nu|_{D_b}$. Expand any fixed mixed factorial moment of
+$(\Xi_n(D_1),\ldots,\Xi_n(D_s))$. The repeated-row and close-target
+estimates in Theorem~\ref{thm:sparse-entry} apply to the union $E_n$ and
+remove the same negligible tuples. On the remaining tuples, its uniform
+separated local estimate factors over all selected entries. Summing the
+deterministic products gives the limit
+\[
+ \prod_{b=1}^s\left(\int_{D_b}\rho\dd\nu\right)^{k_b}
+\]
+for mixed orders $k_1,\ldots,k_s$. The moment method proves independent
+Poisson count limits. The one-point bulk bound gives
+$\sup_n\Ee\Xi_n([0,1]^2)<\infty$ (enlarging the bound for finitely many
+initial $n$). Compactness of the underlying square gives tightness of the
+random finite measures. Finite partitions with intensity-null boundaries
+and mesh tending to zero identify every subsequential limit from the
+count limits, proving the assertion.
+\end{proof}
+
 \begin{thebibliography}{99}
+
+\bibitem{SellkeWang2026}
+M. Sellke and J. Wang.
+\newblock Fixed Points and Short Cycles of Luce Permutations:
+Poisson Limits and Power-Law Endpoint Singularities.
+\newblock Public manuscript, repository version 4 October 2026,
+commit \texttt{385ad1efa1f4}, inspected 30 November 2026.
+\newblock \href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Versioned source}.
 
 \bibitem{BCD2025}
 J. Borga, S. Chatterjee, and P. Diaconis.
 \newblock Permuton and local limits for the Luce model.
-\newblock Preprint, arXiv:2509.07729v2 [math.PR], 2025.
-\newblock \url{https://arxiv.org/abs/2509.07729}.
+\newblock Preprint, arXiv:2509.07729v3 [math.PR], revised 29 September 2026.
+\newblock \url{https://arxiv.org/abs/2509.07729v3}.
 \bibitem{Billingsley1995}
 P. Billingsley.
 \newblock \emph{Probability and Measure}, third edition.

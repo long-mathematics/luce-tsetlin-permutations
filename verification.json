@@ -1,6 +1,9 @@
 {
   "checks": [
     {
+      "script": "scripts/review/check_boundary_corrections.py"
+    },
+    {
       "script": "scripts/total-cycles/check_switching_identities.py"
     },
     {

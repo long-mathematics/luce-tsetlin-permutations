@@ -67,7 +67,7 @@ class RepositoryTests(unittest.TestCase):
         for audit in audits:
             self.assertTrue((ROOT/'audits'/audit).is_file())
         self.assertIn('No principal theorem-and-proof package now exists only', plan)
-        self.assertEqual(status.count('audit passed, repairs pending'), 5)
+        self.assertEqual(status.count('audit passed, repairs pending'), 4)
 
     def test_normalized_theorem_and_dependency_maps_match_catalog(self):
         docs = build.catalog()
@@ -91,7 +91,7 @@ class RepositoryTests(unittest.TestCase):
             self.assertIn(catalog_fragment, status)
             self.assertIn('| `'+d['status']+'` |', status)
 
-        self.assertEqual(status.count('audit passed, repairs pending'), 5)
+        self.assertEqual(status.count('audit passed, repairs pending'), 4)
 
     def test_historical_candidate_is_not_dependency(self):
         for d in build.catalog():

@@ -6,7 +6,7 @@
       "title": "Mesoscopic cycles of comparable-rate Luce permutations",
       "source": "papers/mesoscopic-switching/mesoscopic-luce-cycles.tex",
       "pdf": "output/pdf/mesoscopic-luce-cycles.pdf",
-      "status": "imported",
+      "status": "current-research",
       "dependencies": []
     },
     {
@@ -50,7 +50,8 @@
       "dependencies": [
         "mesoscopic-switching",
         "erdos-turan-order",
-        "sharp-order-edgeworth"
+        "sharp-order-edgeworth",
+        "mod-poisson"
       ]
     },
     {

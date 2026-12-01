@@ -48,6 +48,19 @@ This source is a mechanical extraction from the frozen 139-page Luce manuscript 
 
 The extraction preserves every theorem hypothesis, identity, limiting statement, topology, quantifier, and proof step in the selected theorem package. It does not audit, repair, strengthen, weaken, or modernize the mathematics. Its status remains a working mechanical extraction until a separate adversarial audit is completed.
 
+\section{Relation to current work}
+The Sukhatme fixed-point question appears in
+\cite[Section~5.2]{BCD2026}. Sellke and Wang
+\cite[Corollary~1.9]{SellkeWang2026} prove the same leading fixed-point
+mean and a stronger global fluctuation conclusion: a joint Gaussian limit
+for every fixed collection of cycle lengths, with explicit logarithmic
+centering. The present paper provides a detailed direct saddle proof for
+Sukhatme weights and the local Poisson process of
+Theorem~\ref{thm:suk-ppp}, on bounded intervals of $\log(a/b_n)$ for any
+$b_n\to\infty$, $b_n=o(n)$. This local scale differs from their Gaussian
+spatial limits on intervals of $\log a/\log n$. The leading mean and
+law of large numbers should not be presented as exclusive resolutions.
+
 \section{Exponential-race input}
 
 % BEGIN ARCHIVED BLOCK: exponential-race-input
@@ -2386,6 +2399,21 @@ Let \(\lambda_n=e^{-1}\log n\).  Since \(\Ee F_n/\lambda_n\to1\) and
 % END ARCHIVED BLOCK: sukhatme-fixed-point-theory
 
 \begin{thebibliography}{99}
+
+\bibitem{SellkeWang2026}
+M. Sellke and J. Wang.
+\newblock Fixed Points and Short Cycles of Luce Permutations:
+Poisson Limits and Power-Law Endpoint Singularities.
+\newblock Public manuscript, repository version 4 October 2026,
+commit \texttt{385ad1efa1f4}, inspected 30 November 2026.
+\newblock \href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Versioned source}.
+
+\bibitem{BCD2026}
+J. Borga, S. Chatterjee, and P. Diaconis.
+\newblock Permuton and local limits for the Luce model.
+\newblock arXiv:2509.07729v3, revised 29 September 2026.
+\newblock \url{https://arxiv.org/abs/2509.07729v3}.
+
 
 \bibitem{Petrov1975}
 V. V. Petrov.

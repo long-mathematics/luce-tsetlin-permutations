@@ -37,6 +37,7 @@ class IntegrationTests(unittest.TestCase):
         documents=json.loads((ROOT/'papers.json').read_text())['documents']
         self.assertIn('mod-poisson',[doc['id'] for doc in documents])
         previous=(ROOT/'papers/total-cycle-edgeworth/total-cycle-edgeworth.tex').read_text()
-        self.assertIn('Neither limit is proved here',previous)
+        self.assertIn('These profile limits are cited for context',previous)
+        self.assertIn('cor:log-free',previous)
 
 if __name__=='__main__': unittest.main()
