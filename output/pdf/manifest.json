@@ -20,9 +20,9 @@
     {
       "id": "sharp-order-edgeworth",
       "source": "papers/sharp-order-edgeworth/luce-edgeworth.tex",
-      "source_sha256": "85c5d7be0ade9109264c43306ac778546b7ebd918d89333cd7b12bb8355a087a",
+      "source_sha256": "763faa8a9ab28a9c5743c93ed29138b18b3a594de0f652847fb0ed01d5c79620",
       "pdf": "output/pdf/luce-edgeworth.pdf",
-      "pdf_sha256": "385251e56622f1e4af114bc561d76c9a405119556d7af33767151258a5fb4e4d",
+      "pdf_sha256": "edc6bf1c3ac40e2893a8c7b9e9bea2fb819b0a14953dad093a137cca49789c98",
       "pages": 39
     },
     {

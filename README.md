@@ -119,7 +119,7 @@ $$
 
 The proof combines polynomial endpoint control, prime-power linearization, compound-Poisson approximation, an extended Fourier window, and bounds for the nonlinear arithmetic remainder.
 
-The 1 December audit covered the full nonlinear arithmetic argument. Optimizing its prime-power cutoff gives the displayed error and the sharp Kolmogorov constant $\sqrt{3}/(8\sqrt{2\pi})$. The result uses the exact mean for each array and refines the comparable-rate answer to the order-distribution question of Chatterjee, Diaconis and Kim (p. 140). [Proof and literature audit](audits/order-and-lis-submission-review-2026-12-01.md).
+The 1 December audit covered the full nonlinear arithmetic argument. Optimizing its prime-power cutoff gives the displayed error and the sharp Kolmogorov constant $\sqrt{3}/(8\sqrt{2\pi})$. Zacharovas obtained the same first correction and a sharper remainder for the uniform permutation. The result here uses the exact mean for each comparable-rate array and refines the comparable-rate answer to the order-distribution question of Chatterjee, Diaconis and Kim (p. 140). [Proof and literature audit](audits/order-and-lis-submission-review-2026-12-01.md).
 
 ### Functional Erdős–Turán and total-cycle laws
 
