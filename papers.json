@@ -50,9 +50,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00085v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 08:24:03",
-        "record": "submissions/sharp-order-edgeworth-2612.00085v1.json"
+        "record": "submissions/sharp-order-edgeworth-2612.00085v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00085v1",
+        "published_at_utc": "2026-12-01 09:16:07"
       }
     },
     {
@@ -150,9 +152,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00078v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 08:20:44",
-        "record": "submissions/boundary-laws-2612.00078v1.json"
+        "record": "submissions/boundary-laws-2612.00078v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00078v1",
+        "published_at_utc": "2026-12-01 09:15:31"
       }
     },
     {
@@ -165,9 +169,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00079v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 08:20:49",
-        "record": "submissions/bottom-window-universality-2612.00079v1.json"
+        "record": "submissions/bottom-window-universality-2612.00079v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00079v1",
+        "published_at_utc": "2026-12-01 09:15:38"
       }
     },
     {
@@ -188,9 +194,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00081v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 08:20:59",
-        "record": "submissions/endpoint-regular-universality-2612.00081v1.json"
+        "record": "submissions/endpoint-regular-universality-2612.00081v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00081v1",
+        "published_at_utc": "2026-12-01 09:15:56"
       }
     },
     {
@@ -203,9 +211,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00082v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 08:21:04",
-        "record": "submissions/global-endpoint-poisson-2612.00082v1.json"
+        "record": "submissions/global-endpoint-poisson-2612.00082v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00082v1",
+        "published_at_utc": "2026-12-01 09:15:49"
       }
     },
     {
@@ -220,9 +230,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00083v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 08:21:09",
-        "record": "submissions/endpoint-short-cycles-2612.00083v1.json"
+        "record": "submissions/endpoint-short-cycles-2612.00083v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00083v1",
+        "published_at_utc": "2026-12-01 09:15:52"
       }
     },
     {
@@ -280,9 +292,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00080v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-01 08:20:54",
-        "record": "submissions/stratified-hammersley-lis-2612.00080v1.json"
+        "record": "submissions/stratified-hammersley-lis-2612.00080v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00080v1",
+        "published_at_utc": "2026-12-01 09:15:42"
       }
     }
   ]

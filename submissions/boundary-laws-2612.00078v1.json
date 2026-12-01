@@ -2,8 +2,8 @@
   "title": "Boundary Laws for Luce Rankings",
   "service": "Hexagon",
   "identifier": "2612.00078v1",
-  "status": "under_review",
-  "public_release_confirmed": false,
+  "status": "published",
+  "public_release_confirmed": true,
   "received_at_utc": "2026-12-01 08:20:44",
   "submitted_repository_commit": "c9cecab164ccbf863e189d3d30b575934290395b",
   "source_files": [
@@ -19,5 +19,9 @@
     "server_static_precheck_warnings": [],
     "server_preview": "succeeded",
     "pages": 10
-  }
+  },
+  "published_at_utc": "2026-12-01 09:15:31",
+  "public_record_url": "https://hexagonmath.org/abs/2612.00078v1",
+  "public_pdf_url": "https://hexagonmath.org/pdf/2612.00078v1",
+  "public_status_checked_at_utc": "2026-12-01T09:15:54.330333+00:00"
 }

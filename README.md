@@ -34,13 +34,13 @@ The table tracks each submitted version. Published identifiers link to the verif
 | Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations | [2612.00055v1](https://hexagonmath.org/abs/2612.00055v1) | Published | [Receipt](submissions/independence-peeling-2612.00055v1.json) |
 | An Erdős–Turán Law for Comparable-Rate Luce Permutations | [2612.00066v1](https://hexagonmath.org/abs/2612.00066v1) | Published | [Receipt](submissions/erdos-turan-order-2612.00066v1.json) |
 | Functional Erdős–Turán and Total-Cycle Laws for Luce Permutations | [2612.00067v1](https://hexagonmath.org/abs/2612.00067v1) | Published | [Receipt](submissions/functional-erdos-turan-2612.00067v1.json) |
-| Boundary Laws for Luce Rankings | `2612.00078v1` | Under review | [Receipt](submissions/boundary-laws-2612.00078v1.json) |
-| Bottom-Window Universality for Permuton-Sampled Luce Permutations | `2612.00079v1` | Under review | [Receipt](submissions/bottom-window-universality-2612.00079v1.json) |
-| Stratified Hammersley Laws for Luce Permutations | `2612.00080v1` | Under review | [Receipt](submissions/stratified-hammersley-lis-2612.00080v1.json) |
-| Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations | `2612.00081v1` | Under review | [Receipt](submissions/endpoint-regular-universality-2612.00081v1.json) |
-| Poisson Approximation for the Total Number of Fixed Points of Endpoint-Regular Luce Permutations | `2612.00082v1` | Under review | [Receipt](submissions/global-endpoint-poisson-2612.00082v1.json) |
-| Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations | `2612.00083v1` | Under review | [Receipt](submissions/endpoint-short-cycles-2612.00083v1.json) |
-| A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for the Erdős–Turán Law of Comparable-Rate Luce Permutations | `2612.00085v1` | Under review | [Receipt](submissions/sharp-order-edgeworth-2612.00085v1.json) |
+| Boundary Laws for Luce Rankings | [2612.00078v1](https://hexagonmath.org/abs/2612.00078v1) | Published | [Receipt](submissions/boundary-laws-2612.00078v1.json) |
+| Bottom-Window Universality for Permuton-Sampled Luce Permutations | [2612.00079v1](https://hexagonmath.org/abs/2612.00079v1) | Published | [Receipt](submissions/bottom-window-universality-2612.00079v1.json) |
+| Stratified Hammersley Laws for Luce Permutations | [2612.00080v1](https://hexagonmath.org/abs/2612.00080v1) | Published | [Receipt](submissions/stratified-hammersley-lis-2612.00080v1.json) |
+| Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations | [2612.00081v1](https://hexagonmath.org/abs/2612.00081v1) | Published | [Receipt](submissions/endpoint-regular-universality-2612.00081v1.json) |
+| Poisson Approximation for the Total Number of Fixed Points of Endpoint-Regular Luce Permutations | [2612.00082v1](https://hexagonmath.org/abs/2612.00082v1) | Published | [Receipt](submissions/global-endpoint-poisson-2612.00082v1.json) |
+| Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations | [2612.00083v1](https://hexagonmath.org/abs/2612.00083v1) | Published | [Receipt](submissions/endpoint-short-cycles-2612.00083v1.json) |
+| A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for the Erdős–Turán Law of Comparable-Rate Luce Permutations | [2612.00085v1](https://hexagonmath.org/abs/2612.00085v1) | Published | [Receipt](submissions/sharp-order-edgeworth-2612.00085v1.json) |
 
 ## Current manuscripts
 
