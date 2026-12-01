@@ -63,6 +63,10 @@
         "--output",
         ".build/verification/regular-lis-fluctuations.json"
       ]
+    },
+    {
+      "script": "scripts/review/check_high_lis_crossings.py",
+      "args": []
     }
   ]
 }

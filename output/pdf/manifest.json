@@ -156,10 +156,10 @@
     {
       "id": "regular-lis-fluctuations",
       "source": "papers/regular-lis-fluctuations/regular-lis-fluctuations.tex",
-      "source_sha256": "ff4b04e4e492b00c7cae7432348fe065e49dca17fd1288a1fbef7e899bf066a6",
+      "source_sha256": "d90f3409c0b8770d350824430a7a5ec6516451e051d9909dcdae41e84fe38385",
       "pdf": "output/pdf/regular-lis-fluctuations.pdf",
-      "pdf_sha256": "3048eeea65903bfdd7bbb964d7416e2c494cc55ee049cb3f920a1c98a623235e",
-      "pages": 30
+      "pdf_sha256": "d9bf825f01ff1e6459614ed92f41dd96f13ee41ced5ec9afa442ea69882f4073",
+      "pages": 62
     }
   ]
 }
