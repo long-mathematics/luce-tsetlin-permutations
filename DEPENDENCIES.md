@@ -56,7 +56,7 @@ The downstream module used by the functional order coordinate is the scalar pape
 
 The sharp logarithmic-order supplement imports the switching/free-depth endpoint machinery and scalar-order framework. It proves the stronger quantitative modules reused by the total-cycle paper: polynomial block/intensity control, passive-mark Campbell--Stein/product-Poisson approximation, the fixed-order rate-oriented multi-clock identity, and fixed-order factorial domination.
 
-The total-cycle paper does **not** import the sharp-order paper's prime-power linearization, high-frequency arithmetic analysis, nonlinear product--LCM remainder analysis, or final logarithmic-order Edgeworth conclusion.
+The [1 December audit](audits/order-and-lis-submission-review-2026-12-01.md) checks the logarithmic-order arithmetic and the optimized cutoff separately from those reused modules. The total-cycle paper does **not** import the sharp-order paper's prime-power linearization, high-frequency arithmetic analysis, nonlinear product--LCM remainder analysis, or final logarithmic-order Edgeworth conclusion.
 
 ### `functional-erdos-turan` → `mesoscopic-switching`, `erdos-turan-order`
 
@@ -163,7 +163,7 @@ External standard inputs are weak compactness/disintegration, maximal inequaliti
 
 ### `stratified-hammersley-lis`
 
-No active-paper dependency. The independent-clock representation reduces Luce LIS to a deterministic-fibre point cloud. The manuscript proves the row-stratified shape theorem through a common-core/residual decomposition, uniform-permutation LIS bounds, mesh-based random-exit control, and exact block variational equality. Conditional path localization and independent-score rank transfer are proved internally. The regular-profile Luce shape and robust sparse-error results use that theorem, while the endpoint-degenerate LIS/LDS argument instead adds a dyadic terminal-block exponential-moment estimate and prefix truncation. The self-similar Sukhatme estimate and certified decreasing-rate LIS lower bound are internal additions.
+No active-paper dependency. The independent-clock representation reduces Luce LIS to a deterministic-fibre point cloud. The manuscript proves the row-stratified shape theorem through a common-core/residual decomposition, uniform-permutation LIS bounds, mesh-based random-exit control, and exact block variational equality. Conditional path localization and independent-score rank transfer are proved internally. The regular-profile Luce shape and robust sparse-error results use that theorem, while the endpoint-degenerate LIS/LDS argument instead adds a dyadic terminal-block exponential-moment estimate and prefix truncation. The singular full-field theorem combines the dyadic estimate with a common population-clock coordinate on all prefixes and a full-sample empirical-rank bound. The geometric speed theorem uses subadditivity and bounded differences. The self-similar Sukhatme estimate and certified decreasing-rate LIS lower bound are internal additions.
 
 External standard inputs include Logan–Shepp/Vershik–Kerov and uniform-permutation fixed-deviation bounds (Deuschel–Zeitouni, or Talagrand plus first-order LIS); standard compactness, concentration, regular variation, and deterministic Hamilton–Jacobi comparison. Mallows-permutation LIS literature is background only. No theorem from `macroscopic-pd`, `regular-profile-cycles`, or `independence-peeling` is imported.
 

@@ -39,7 +39,7 @@ The [30 November review](audits/submission-review-2026-11-30.md) records complet
 
 - **Mesoscopic cycles of comparable-rate Luce permutations** — [PDF](output/pdf/mesoscopic-luce-cycles.pdf) · [Source](papers/mesoscopic-switching/mesoscopic-luce-cycles.tex) · *current-research; reviewed 30 November*
 - **An Erdős–Turán Law for Comparable-Rate Luce Permutations** — [PDF](output/pdf/luce-erdos-turan.pdf) · [Source](papers/erdos-turan-order/luce-erdos-turan.tex) · *current-research*
-- **A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for Logarithmic Luce Order** — [PDF](output/pdf/luce-edgeworth.pdf) · [Source](papers/sharp-order-edgeworth/luce-edgeworth.tex) · *imported*
+- **A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for the Erdős–Turán Law of Comparable-Rate Luce Permutations** — [PDF](output/pdf/luce-edgeworth.pdf) · [Source](papers/sharp-order-edgeworth/luce-edgeworth.tex) · *current-research; internally audited*
 - **Functional Erdős–Turán and Total-Cycle Laws for Luce Permutations** — [PDF](output/pdf/functional-luce-erdos-turan.pdf) · [Source](papers/functional-erdos-turan/functional-luce-erdos-turan.tex) · *current-research*
 - **Poisson Approximation and Lattice Edgeworth Expansions for Total Luce Cycles** — [PDF](output/pdf/total-cycle-edgeworth.pdf) · [Source](papers/total-cycle-edgeworth/total-cycle-edgeworth.tex) · *current-research*
 - **An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations** — [PDF](output/pdf/luce-mod-poisson.pdf) · [Source](papers/mod-poisson/luce_mod_poisson.tex) · *current-research; internally audited*
@@ -93,7 +93,7 @@ The additive cycle-product statistic is handled by the marked switching theory, 
 
 **Status:** the complete proof and its switching interfaces passed the 1 December internal review. New corollaries give exact-mean centering, an $L^1$ first-order law, and conditional Gaussian convergence for independent random rate environments with tight rate ratios. This answers the CDK permutation-order question for comparable arrays; unbounded deterministic rate ratios remain outside the theorem.
 
-### A sharp Berry–Esseen theorem and first Edgeworth expansion for logarithmic Luce order
+### A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for the Erdős–Turán Law of Comparable-Rate Luce Permutations
 
 [PDF](output/pdf/luce-edgeworth.pdf) · [LaTeX](papers/sharp-order-edgeworth/luce-edgeworth.tex)
 
@@ -114,13 +114,13 @@ $$
 \frac{\log O_n-m_n}{\sqrt{L^3/3}}\le x
 \right\rbrace
 = \Phi(x)-\frac{\sqrt3}{8}(x^2-1)\varphi(x)L^{-1/2}
-+o_\kappa(L^{-1/2}).
++O_\kappa\left(L^{-3/5}(\log L)^{1/5}\right).
 $$
 
 
 The proof combines polynomial endpoint control, prime-power linearization, compound-Poisson approximation, an extended Fourier window, and bounds for the nonlinear arithmetic remainder.
 
-**Status:** imported quantitative manuscript. The later repository integration reviewed the switching interfaces used elsewhere, but did not constitute a fresh audit of this paper's full nonlinear arithmetic argument.
+The 1 December audit covered the full nonlinear arithmetic argument. Optimizing its prime-power cutoff gives the displayed error and the sharp Kolmogorov constant $\sqrt{3}/(8\sqrt{2\pi})$. Zacharovas obtained the same first correction and a sharper remainder for the uniform permutation. The result here uses the exact mean for each comparable-rate array and refines the comparable-rate answer to the order-distribution question of Chatterjee, Diaconis and Kim (p. 140). [Proof and literature audit](audits/order-and-lis-submission-review-2026-12-01.md).
 
 ### Functional Erdős–Turán and total-cycle laws
 
@@ -293,9 +293,9 @@ The repository manuscript incorporates the 1 December gap removal. The Hexagon t
 
 A row-stratified Hammersley theorem gives the full longest-chain field for independent continuous points with exactly one point per deterministic vertical fibre, under uniform convergence to a continuous row density. The field converges uniformly with fixed-deviation exponential tails, all finite moments, and localization of near-maximal chains. Ranking independent scores transfers this result to regular Luce profiles and Gaussian Thurstone–Mosteller rankings. Under positive continuous Luce profiles and uniformly comparable sparse profile errors, the normalized LIS and LDS have deterministic variational limits.
 
-For endpoint-degenerate profiles satisfying interior profile convergence and dyadic terminal-block rate comparability, the paper proves first-order LIS **and** LDS limits, moment convergence, and fixed-deviation concentration. This includes both orientations of the Sukhatme rates: `n-i+1` and `i`. The constants for the two orientations exchange under label reversal, not by equating their LIS laws. A self-similar Sukhatme truncation inequality controls the effect of the final fraction of labels, and an explicit trial path gives the rigorous lower bound `L_Suk^downarrow > 3.0602`. No unsupported two-decimal endpoint constant is asserted.
+For endpoint-degenerate profiles with dyadically comparable terminal rates, the increasing and reflected decreasing shape fields converge uniformly on the closed square, with a truncation error of order $\sqrt{δ}$ when the last fraction $δ$ of labels is removed. This includes the decreasing-rate Sukhatme profile. Reversal gives both terminal constants for increasing Sukhatme rates. An explicit trial path gives the rigorous lower bound $\mathcal L_{\mathrm{Suk}}>3.0602$. For geometric weights $α^{n-i+1}$, $α>1$, the LIS divided by $n$ converges to a speed strictly between zero and one.
 
-**Status:** internally audited current-research manuscript, with localized repairs incorporated; not externally refereed or formally verified. The shape-field and localization results concern bounded-score regular profiles; the endpoint theorem concerns terminal LIS/LDS, not a complete singular shape field. Fluctuation distributions, KPZ scaling and a full RSK limit surface remain open. See the [focused proof and integration record](audits/stratified-hammersley-proof-audit.md) and [dependency map](DEPENDENCIES.md).
+These first-order laws partially answer the LIS questions of Chatterjee, Diaconis and Kim and of Borga, Chatterjee and Diaconis. Borga and Dubach independently obtained the ordinary Sukhatme LIS constant. Their logarithmic-block theorem covers arbitrary nonincreasing arrays. Fluctuations in the stated nonuniform profiles and the full RSK surface remain open. [Borga and Dubach](https://arxiv.org/abs/2610.30382v2) · [1 December proof and literature audit](audits/order-and-lis-submission-review-2026-12-01.md) · [October proof record](audits/stratified-hammersley-proof-audit.md).
 
 ## Preservation and review
 

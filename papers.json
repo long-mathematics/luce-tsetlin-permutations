@@ -39,10 +39,10 @@
     },
     {
       "id": "sharp-order-edgeworth",
-      "title": "A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for Logarithmic Luce Order",
+      "title": "A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for the Erdős–Turán Law of Comparable-Rate Luce Permutations",
       "source": "papers/sharp-order-edgeworth/luce-edgeworth.tex",
       "pdf": "output/pdf/luce-edgeworth.pdf",
-      "status": "imported",
+      "status": "current-research",
       "dependencies": [
         "mesoscopic-switching",
         "erdos-turan-order"
