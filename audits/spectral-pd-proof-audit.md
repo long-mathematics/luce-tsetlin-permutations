@@ -2,6 +2,8 @@
 
 ## Revision of 1 December 2026
 
+Hexagon received the revised manuscript at 2026-12-01 06:57:55 UTC and assigned `2612.00052v2`. The revision is in screening. [Source-bound receipt](../submissions/macroscopic-pd-2612.00052v2.json).
+
 Theorem 1.1 now requires only weak convergence of maximum-normalized rates to a law with no atom at zero. Corollary 9.3 answers both questions posed in [Hexagon v1](https://hexagonmath.org/abs/2612.00052v1). The broader theorem answers the longest-cycle part of the Chatterjee–Diaconis–Kim problem throughout this class. Questions 9.5, 9.7 and 9.8 and Conjecture 9.6 are open.
 
 - **Stability.** Gemini's weak compactness argument works because each kernel column belongs to $L^2$, the images of bounded occupations are bounded, and strict positivity forces a fixed point to be constant. The compactness step applies to the images under the adjoint. The identity minus that adjoint need only have a stability modulus on bounded centered functions. Orthogonal compression preserves the conclusion by the norm-defect identity. Lemma 2.4 gives a direct strengthening. On clock times at most one, the part of the row with rate at least $a$ gives a common density lower bound. The omitted row weight integrates to the marginal mass below $a$. The resulting modulus depends only on the rate marginal.
