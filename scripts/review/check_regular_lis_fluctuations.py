@@ -107,18 +107,24 @@ def check_cut(order, cut, best):
     assert max(score) == best
     records = [(t, left[t]) for t in range(1, len(score)) if left[t] > left[t-1]]
     counts = {}
+    level_four_starts = 0
     for threshold in range(1, len(order) + 2):
         crossings = sum(a < threshold <= b for a, b in zip(score, score[1:]))
         assert crossings == sum(right[t] == threshold - level for t, level in records)
         assert (best < threshold) == (right[0] < threshold and crossings == 0)
         counts[threshold] = crossings
-    return counts
+        if threshold == 4:
+            flags = [right[t] == threshold - level for t, level in records]
+            level_four_starts = sum(flag and (i == 0 or not flags[i-1])
+                                   for i, flag in enumerate(flags))
+    return counts, level_four_starts
 
 
 def check_exact_law():
     rates = (3, 1, 4, 2, 6, 5)
     direct = defaultdict(Fraction)
     crossing_law = defaultdict(Fraction)
+    cluster_law = defaultdict(Fraction)
     for order in permutations(range(len(rates))):
         remaining = sum(rates)
         mass = Fraction(1)
@@ -133,8 +139,9 @@ def check_exact_law():
             if all(a < b for a, b in zip(subset, subset[1:])):
                 best = max(best, len(subset))
         direct[best] += mass
-        counts = check_cut(order, 3, best)
+        counts, starts = check_cut(order, 3, best)
         crossing_law[counts[4]] += mass
+        cluster_law[starts] += mass
     law = exact_lis_law(rates)
     assert law == direct and sum(law.values()) == 1
     assert crossing_law[2] == Fraction(112893667, 14665931280)
@@ -144,6 +151,8 @@ def check_exact_law():
     assert sum((-1)**r * moment for r, moment in enumerate(moments)) == sum(
         mass for length, mass in law.items() if length < 4
     )
+    assert max(cluster_law) == 2 and cluster_law[0] == crossing_law[0]
+    assert cluster_law[2] == Fraction(83, 192780)
     return ({str(length): str(probability) for length, probability in law.items()},
             {str(count): str(mass) for count, mass in sorted(crossing_law.items())})
 

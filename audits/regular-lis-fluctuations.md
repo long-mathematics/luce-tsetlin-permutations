@@ -50,4 +50,14 @@ Truncating at one and two gives lower and upper bounds, respectively, for the lo
 
 The right-hand probability brings the caching result back into play. At one height $t$, right labels survive independently with probabilities $e^{-t\theta_i}$. Given the survivor set, subtracting $t$ leaves independent exponentials of the original rates. Thus $B(t)$ has the ordinary Luce LIS law on that random subset in its inherited label order. For two heights these subsets are nested and their orders share clocks. Estimating this joint probability at the extreme threshold is a concrete target for the unresolved distribution. The finite identity alone supplies no extreme-value limit.
 
+One bound controls several record jumps occurring in an unusually short clock interval. Condition on the left labels and suppose $H_j=t<H_{j+d}=s<\infty$. For both indices to be upcrossings, the right length must drop by exactly $d$. Among any longest right chain at $t$, at least $d$ of its labels must then have clocks in $(t,s]$, since all its remaining labels still give a chain at $s$. For any specified $d$ increasing right labels, the integral over increasing clocks in this interval is at most the simplex volume $(s-t)^d/d!$ times the product of their densities at $t$. Summing the products over label sets is bounded by the $d$th power of their sum divided by $d!$. Set $V(t)=\sum_{i>m}\theta_i e^{-t\theta_i}$. The resulting conditional bound is
+
+$$
+\mathbb P(I_jI_{j+d}=1\mid\text{left clocks})\le\min\left(1,\frac{[(s-t)V(t)]^d}{(d!)^2}\right).
+$$
+
+At spacings for which the right side equals one, stronger information about the high winning chains is needed.
+
 For rates $(3,1,4,2,6,5)$, the middle cut and threshold four, summing the exponential-race weights over all 720 orderings gives $\mathbb P(U=2)=112893667/14665931280$ and $\mathbb P(U=3)=1/5670$. For example, in clock order $(1,2,4,3,6,5)$, the successive scores are $2,3,4,3,4,4,3$. The numerical program verifies the threshold identity at every possible level on these six labels. Multiple crossings of one threshold already matter in this example.
+
+On this example the first two Bonferroni bounds with the original upcrossings are approximately $[0.866102,0.874329]$. Keeping only starts of consecutive runs gives $[0.873722,0.874152]$. With at most three left records there are at most two such starts, so the second upper bound is exact.
