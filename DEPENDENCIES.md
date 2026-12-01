@@ -36,10 +36,15 @@ The rows are in exactly the `papers.json` order.
 | `sukhatme-total-cycles` | `endpoint-short-cycles` |
 | `sukhatme-order` | `sukhatme-total-cycles` |
 | `luce-lis-fluctuations` | `stratified-hammersley-lis` |
+| `regular-lis-fluctuations` | `luce-lis-fluctuations` |
 
 The graph is acyclic. Repository tests reject unknown document IDs and dependency cycles.
 
 ## Module-level dependency register
+
+### Stable and degenerate subsequence fluctuations
+
+The general-profile manuscript imports the exact-row comparison, marked Poisson thinning coupling, bounded-window path approximation, dyadic terminal comparison, and two-block phase diagram from the [Sukhatme and monotone-profile paper](papers/luce-lis-fluctuations/luce-lis-fluctuations.tex). The action formula uses the [stratified Hammersley manuscript](papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex) through that companion. The finite shooting argument, contrast threshold, positive-profile excursion estimates, competing-branch independence and global degeneracy construction are proved in the new paper. The survival reweighting and cache residual-clock arguments share exponential memorylessness. [General-profile audit](audits/regular-lis-fluctuations.md).
 
 ### Increasing-subsequence fluctuations and maximizing curves
 

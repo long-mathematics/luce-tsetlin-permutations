@@ -328,6 +328,16 @@
       "dependencies": [
         "stratified-hammersley-lis"
       ]
+    },
+    {
+      "id": "regular-lis-fluctuations",
+      "title": "Stable and degenerate fluctuations of increasing subsequences in Luce permutations",
+      "source": "papers/regular-lis-fluctuations/regular-lis-fluctuations.tex",
+      "pdf": "output/pdf/regular-lis-fluctuations.pdf",
+      "status": "current-research",
+      "dependencies": [
+        "luce-lis-fluctuations"
+      ]
     }
   ]
 }
