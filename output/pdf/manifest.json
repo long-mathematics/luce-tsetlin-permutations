@@ -136,6 +136,14 @@
       "pdf": "output/pdf/sukhatme-total-cycles.pdf",
       "pdf_sha256": "5cea1b2abbbd1764429819c9d643d6a0401fd957ca78cff11df06f6a9ab1e226",
       "pages": 12
+    },
+    {
+      "id": "sukhatme-order",
+      "source": "papers/sukhatme-order/sukhatme-order.tex",
+      "source_sha256": "437159b394ec9f38d9cf3062b5bd58563f196e914358901a2fae7f9cba2d0032",
+      "pdf": "output/pdf/sukhatme-order.pdf",
+      "pdf_sha256": "b787661aa0e199c344a56a44032ec7f0e5b10ec41d54df55a55ad004d241ccac",
+      "pages": 9
     }
   ]
 }

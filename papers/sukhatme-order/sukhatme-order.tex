@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\title{The order of a Sukhatme permutation}
+\author{Christopher D. Long}
+\date{1 December 2026}
+\hypersetup{pdftitle={The order of a Sukhatme permutation},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Luce permutation with rates $n,n-1,\ldots,1$, the logarithm of
+its order obeys the classical Erd\H{o}s--Tur\'an central limit theorem
+with center $\tfrac12(\log n)^2$ and variance asymptotic to $(\log n)^3/3$.
+Truncating at original cycle length $n^t$ gives Brownian motion at time
+$t^3$. Both results hold for monotone terminal rates satisfying two-sided
+power bounds. The proof conditions on a uniform permutation of paths.
+The physical length of a cycle is the sum of the path lengths it contains.
+A prefix and a suffix of a random ordering of the paths bound the
+probability of repeated prime-power factors in distinct physical cycles.
+This gives a mean-square comparison with the uniform log product under
+a bound on average path length alone. For fixed power rates we also
+obtain the joint Gaussian limit of total cycle count and log order.
+\end{abstract}
+
+\section{Permutation order for ordinary Sukhatme weights}
+Give label $i$ an independent exponential clock of rate $n+1-i$. Listing
+the labels in increasing order of their clocks gives the ordinary
+Sukhatme permutation $\sigma_n$. Its inverse has the same cycle lengths.
+Write $O_n$ for the order of $\sigma_n$, the least common multiple of its
+cycle lengths, and let $L=\log n$. Chatterjee, Diaconis and Kim ask for
+the distribution of permutation order on p.~140 of \cite{CDK}. For a
+uniform permutation the classical answer for its logarithm is due to
+Erd\H{o}s and Tur\'an \cite{ET}. For Luce permutations with uniformly bounded
+rate ratios, scalar and functional extensions appear in \cite{Comparable,Functional}.
+The ordinary Sukhatme rate ratio equals $n$.
+
+\begin{theorem}\label{thm:main}
+For ordinary Sukhatme weights, as $n\to\infty$,
+\begin{align}
+ \mathbb E\log O_n&=\tfrac12 L^2+O(L\log L),&
+ \Var(\log O_n)&=\tfrac13 L^3+O(L^{5/2}\log L),\label{eq:moments}\\
+ \frac{\log O_n-\tfrac12 L^2}{\sqrt{L^3/3}}
+ &\ \Longrightarrow\ \mathcal N(0,1).&&\label{eq:main}
+\end{align}
+The same limit holds after centering by the exact mean of $\log O_n$.
+Let $Q_n(t)$ be the log least common multiple of original cycle lengths
+at most $n^t$, with empty least common multiple one. For a standard
+Brownian motion $B_0$,
+\[
+ \left(\frac{Q_n(t)-\tfrac12 t^2 L^2}{\sqrt{L^3/3}}\right)_{0\le t\le1}
+ \Longrightarrow (B_0(t^3))_{0\le t\le1}
+ \quad\text{in }D([0,1])\text{ with the }J_1\text{ topology}.
+\]
+All assertions also hold when the rate of label $n+1-a$ is
+$\lambda_a$ satisfying the monotonicity and two-sided power condition
+\eqref{eq:order-power-ratios}. In particular $\lambda_a=a^\gamma$ is
+allowed for every fixed $\gamma>0$.
+\end{theorem}
+
+For ordinary weights the expected cycle count is asymptotic to $1.6408032948\ldots\,L$ \cite{Total}. The additional
+short cycles near the slow end change the cycle count on its leading
+scale. Their contribution to log order is small even on the much finer
+fluctuation scale in \eqref{eq:main}. Section~\ref{sec:joint} gives the
+joint law of these two statistics.
+
+A marked-clock construction from \cite{Marks,Total} represents the
+cycles hitting the marks by a conditionally uniform permutation of paths.
+The order depends on the sums of their positive integer lengths. For
+example, two paths of lengths two and three in a contracted two-cycle
+make an original cycle of length five. The arithmetic estimates in
+Section~\ref{sec:weighted-order} apply to any deterministic path weights
+of bounded average. The remaining cycles are controlled by dyadic
+estimates from \cite{Total}. Cycle-weighted permutation laws \cite{Storm}
+and the Bernoulli sieve \cite{GIM} give other settings for order limit
+theorems, with different laws for the cycle sizes.
+
+\section{The contribution of cycles avoiding the marks}
+\label{sec:order-unmarked}
+
+Write $a=n+1-i$ for the terminal coordinate of label $i$. Let
+$\lambda_a>0$ be its rate and let $X_a$ be independent exponentials with
+these rates. Assume $\lambda_a$ is nondecreasing in $a$, and for some
+fixed $C\ge1$ and $0<\alpha\le\beta$ assume
+\begin{equation}\label{eq:order-power-ratios}
+ C^{-1}(j/i)^\alpha\le \lambda_j/\lambda_i\le C(j/i)^\beta,
+ \qquad 1\le i\le j\le n.
+\end{equation}
+All constants below may depend on $C,\alpha,\beta$. The rates may depend
+on $n$. In particular, the conclusions hold when $\lambda_a=a^\gamma$
+for any fixed $\gamma>0$, including ordinary Sukhatme rates $\gamma=1$.
+
+Given the clocks, mark each label red independently with probability
+$\tfrac13\exp[-(\lambda_n-\lambda_a)X_a]$. The terminal permutation maps $a$ to $1+\#\{b:X_b>X_a\}$. Reversal of labels and ranks, and inversion if needed, preserve every cycle length. The marked subdensity is
+$\tfrac13\lambda_a e^{-\lambda_n x}\,dx$. Thus the red indicators are
+independent, with probabilities $\lambda_a/(3\lambda_n)$, and the marked
+clocks have one common rate. Denote the number of red labels by $N$.
+For $a\ge n/2$, inequality \eqref{eq:order-power-ratios} gives
+$\lambda_a/\lambda_n\ge 2^{-\beta}/C$. Hence $\mathbb EN\ge c n$ and
+$\mathbb P(N<c' n)\le e^{-c''n}$ for suitable positive constants.
+Conditioning on the red labels, the labeled clocks outside them and the
+ordered unlabeled red clocks gives a uniform bijection from the red
+labels to their target ranks. Deleting their outgoing edges and contracting
+the resulting paths yields a uniform permutation of $N$ paths with fixed
+positive integer vertex counts. The sum of those counts is at most $n$.
+The cycle lengths obtained by adding the counts along its cycles are the
+\emph{physical} lengths of the original cycles meeting red.
+
+\begin{proposition}\label{prop:order-unmarked}
+Let $O$ be the permutation order, and let $O_{\rm red}$ be the least
+common multiple of the physical lengths of cycles meeting red, with empty
+least common multiple one. For $L=\log n$ and $\Delta=\log(O/O_{\rm red})$,
+\[
+ \mathbb E\Delta=O\big(((1+L)\log(2+L))^{1/2}\big),\qquad
+ \|\Delta\|_2=O\big(((1+L)\log(2+L))^{2/3}\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $D_{>t}$ count cycles of physical length greater than $t$ containing no
+red label. We use the following bounds for $t\ge1$:
+\begin{equation}\label{eq:order-unmarked-tail}
+ \mathbb E D_{>t}\le C_1(1+L)/t,\qquad
+ \|D_{>t}\|_2\le C_1(1+L)/\sqrt t .
+\end{equation}
+For the linear weights these are Proposition~2.3 of
+\cite{Total}. The shell and bulk estimates are Lemmas~2.1 and~2.2 there. The proofs of
+Theorem~5.1 and Corollary~5.2 there extend these estimates to power rates
+and to \eqref{eq:order-power-ratios}, respectively. The latter proof
+establishes the shell estimates before it uses any fixed-length limit.
+We give the applicability details since no fixed-length limit is assumed
+here.
+
+In the shell $h/2<\max C'\le h$ with integer $h\le n/2$, use auxiliary
+common-rate $\lambda_h$ marks on $a\le h$. At time $M/\lambda_h$, the
+expected number of surviving clocks is at most
+\[
+ h\left(\varepsilon+e^{-M\varepsilon^\beta/C}
+                +\int_1^\infty e^{-(M/C)x^\alpha}\,dx\right).
+\]
+Indeed split the labels at $\varepsilon h$ and $h$, and compare the final
+decreasing sum to its integral. Choosing $\varepsilon$ small and then
+$M$ large makes this at most $h/8$. Except with probability $O(e^{-ch})$
+there are at most $h/2$ surviving clocks, so the source targeting the
+maximum of each shell cycle has clock at most $M/\lambda_h$ and chance
+at least $e^{-M}$ of an auxiliary mark. Conversely, at time $m/\lambda_h$
+with $m>0$ small, each of the first $2h$ labels has survival probability
+at least $\exp(-m C2^\beta)>3/4$. A positive fraction of the labels
+in $[h/2,h]$ are both auxiliary marked and below that time except with
+probability $O(e^{-ch})$: each independent event has probability
+$(\lambda_a/\lambda_h)(1-e^{-m})\ge (2^{-\beta}/C)(1-e^{-m})$.
+Except with the same exponentially small probability, these labels have
+targets greater than $h$.
+
+In the conditional uniform permutation of auxiliary paths, this supplies
+at least $ch$ forbidden paths touching a label above $h$, and the total
+physical weight of allowable paths is at most $h$. For $s=1,2$, distinct
+specified allowable paths belong to different cycles avoiding all $F$
+forbidden paths with probability $F!/(F+s)!$, by restricting a uniform
+permutation to these $F+s$ items. Mark one weighted path in each selected
+cycle of length greater than $t$. Dividing by $t^s$ bounds the conditional
+falling factorial count by $[F!/(F+s)!](h/t)^s$. The conditional detection
+probability at the source targeting the maximum is at least $e^{-sM}$
+for $s$ distinct cycles. Consequently the unconditional factorial moments
+are $O_s(t^{-s})$: the exceptional costs $O_s(h^s e^{-ch})$ are absorbed
+when $h>t$, and when $h\le t$ the count is zero.
+
+For $\max C'>h_*$, with $h_*$ the largest dyadic integer at most $n/2$,
+use mutually exclusive red and blue marks at rate $\lambda_n$, giving each
+color the original conditional red probability. At time $M/\lambda_n$ the
+same survivor bound applies with $h=n$, and $h_*>n/4$ for large $n$.
+Off an exponentially rare event the predecessor of the maximum has clock
+at most $M/\lambda_n$. Given all clocks and the red set, on red-free
+cycles each such predecessor has conditional probability at least
+$e^{-M}/3$ of being blue, independently for distinct cycles. In the
+path permutation on both colors, forbid paths ending at red. There are
+$N\ge c'n$ forbidden paths except with exponentially small probability,
+and total allowable weight is at most $n$. The same argument gives
+$O_s(t^{-s})$ factorial bounds in the bulk for red-free cycles of length
+above $t$. The small-shell counts dominate their red-free subcounts.
+Since $Y^2=(Y)_2+Y$, each of the $O(1+L)$ dyadic shells and the bulk
+has expected count $O(1/t)$ and $L^2$ norm $O(t^{-1/2})$. Summing and
+using the triangle inequality proves \eqref{eq:order-unmarked-tail}.
+
+Let $\psi(u)=\log\operatorname{lcm}(1,\ldots,\lfloor u\rfloor)$.
+Chebyshev's bound gives $\psi(u)=O(u)$. For $2\le u\le n$, every
+prime-power factor newly contributed by lengths at most $u$ is covered
+by this least common multiple. A pointwise upper bound for the remaining
+contribution is the sum of the logs of the individual long lengths. Thus
+\[
+ 0\le\Delta\le\psi(u)+(\log u)D_{>u}+\int_u^n D_{>t}\,\frac{dt}{t}.
+\]
+By \eqref{eq:order-unmarked-tail}, this gives for $p=1,2$
+\[
+ \|\Delta\|_p\le C_p\{u+(1+L)(1+\log u)u^{-1/p}\}.
+\]
+Choose $u=((1+L)\log(2+L))^{p/(p+1)}$, enlarged to two if necessary.
+\end{proof}
+
+
+\section{The order of the permutation after path contraction}
+\label{sec:weighted-order}
+
+An original cycle meeting the red labels has physical length equal to
+the sum of the lengths of its paths. Divisibility of this sum need
+not agree with divisibility of the number of paths. The next bound
+controls the resulting arithmetic discrepancy under a uniform
+permutation of paths of arbitrary positive integer lengths.
+
+\begin{lemma}[Cycles with prescribed physical masses]
+\label{lem:weighted-cycle-masses}
+Give the $N\ge1$ items of a uniform permutation $U$ positive integer
+weights $w_1,\ldots,w_N$ with sum $W$ and average $\bar w=W/N$.
+Write $w(C)=\sum_{i\in C}w_i$ for the mass of a cycle, and $C_k$
+for the number of cycles of mass $k$. For all $k,l\ge1$,
+\[
+ \mathbb E C_k\le\frac{\bar w}{k},\qquad
+ \mathbb E\!\sum_{C\ne C'}
+       \mathbf 1_{\{w(C)=k,\ w(C')=l\}}
+ \le\frac{\bar w^2}{kl},
+\]
+where the sum is over ordered pairs of distinct cycles. In particular,
+the second inequality bounds $\mathbb E[C_k(C_k-1)]$ when $k=l$.
+\end{lemma}
+
+\begin{proof}
+Arrange the weights in an independent uniform random order
+$Y_1,\ldots,Y_N$, permuting their labels even when some weights agree.
+Set $S_r=\sum_{i=1}^rY_i$ and $T_s=\sum_{i=N-s+1}^N Y_i$.
+A prescribed set of $r$ labels forms a cycle with probability
+$(r-1)!(N-r)!/N!$. Counting sets gives
+\[
+ \mathbb E C_k=\sum_{r=1}^N\frac{\mathbb P(S_r=k)}r .
+\]
+Exchangeability within the first $r$ positions gives
+$k\,\mathbb P(S_r=k)/r=\mathbb E[Y_1\mathbf 1_{\{S_r=k\}}]$.
+The positive partial sums hit $k$ at most once. Summing over $r$
+therefore gives $k\mathbb E C_k\le\mathbb E Y_1=\bar w$.
+
+For $N\ge2$, two specified disjoint sets of sizes $r,s$ both form
+cycles with probability $(r-1)!(s-1)!(N-r-s)!/N!$. Thus the expected
+ordered-pair count is
+\[
+ \sum_{\substack{r,s\ge1\\r+s\le N}}
+       \frac{\mathbb P(S_r=k,T_s=l)}{rs}.
+\]
+Given the two disjoint label sets occupying the first $r$ and last
+$s$ positions, the two orders within them are independently uniform.
+Consequently
+\[
+ \frac{kl}{rs}\mathbb P(S_r=k,T_s=l)
+   =\mathbb E[Y_1Y_N\mathbf 1_{\{S_r=k,\ T_s=l\}}].
+\]
+The prefix and suffix sums can each hit their target at most once,
+including when $r+s=N$. The resulting bound on the sum, multiplied
+by $kl$, is
+\[
+ \mathbb E[Y_1Y_N]
+   =\frac{W^2-\sum_i w_i^2}{N(N-1)}\le\bar w^2,
+\]
+by Cauchy--Schwarz. When $N=1$ the ordered-pair count vanishes.
+\end{proof}
+
+Write $P_w=\prod_C w(C)$ and $O_w=\operatorname{lcm}_C w(C)$.
+If $\bar w\le\kappa$, then with $H=1+\log W$,
+\begin{equation}\label{eq:weighted-lcm-loss}
+ \mathbb E\log(P_w/O_w)=O_\kappa\big(H\log(eH)\big).
+\end{equation}
+Indeed, put $M_d=\sum_{j\le W/d} C_{jd}$ and
+$h_m=\sum_{j=1}^m j^{-1}$. For $2\le d\le W$,
+Lemma~\ref{lem:weighted-cycle-masses} gives
+\[
+ \mathbb E M_d\le\frac{\bar w}{d}h_{\lfloor W/d\rfloor},
+ \qquad
+ \mathbb E[M_d(M_d-1)]
+       \le\frac{\bar w^2}{d^2}h_{\lfloor W/d\rfloor}^2 .
+\]
+For the von Mangoldt function $\Lambda$, prime factorization gives
+$\log(P_w/O_w)=\sum_{d=2}^W\Lambda(d)(M_d-1)_+$.
+Bound $(M_d-1)_+$ by $M_d$ for $d\le H$ and by $M_d(M_d-1)/2$ for
+$d>H$. Since $h_{\lfloor W/d\rfloor}\le H$, the expected loss is at
+most
+\[
+ \bar w H\sum_{2\le d\le H}\frac{\Lambda(d)}d
+   +\tfrac12\bar w^2 H^2\sum_{d>H}\frac{\Lambda(d)}{d^2}.
+\]
+The elementary Chebyshev estimate $\sum_{d\le x}\Lambda(d)=O(x)$
+and partial summation bound the two sums by $O(\log(eH))$ and
+$O(1/H)$, respectively. This proves \eqref{eq:weighted-lcm-loss}.
+
+Let $P_0=\prod_C |C|$ be the product of the cycle cardinalities of
+$U$, so $O_0=\operatorname{ord}U$. Exchangeability and Jensen's
+inequality also give
+\begin{equation}\label{eq:physical-log-inflation}
+ 0\le\mathbb E\log(P_w/P_0)
+   =\sum_{r=1}^N\frac1r\mathbb E\log(S_r/r)
+   \le h_N\log\bar w .
+\end{equation}
+
+
+
+\begin{proposition}[A comparison in mean square]\label{prop:comparison}
+For deterministic path weights with $W/N\le\kappa$, a uniform permutation
+of the $N$ paths satisfies, with $H=1+\log W$,
+\[
+ \|\log(P_w/O_w)\|_2=O_\kappa(H\log(eH)),\qquad
+ \|\log(P_w/P_0)\|_2=O_\kappa(H).
+\]
+In particular $\|\log O_w-\log P_0\|_2=O_\kappa(H\log(eH))$.
+\end{proposition}
+\begin{proof}
+Put $D=H^{10}$ and let $E$ be the event that two distinct
+cycles have masses divisible by some prime power $d>D$.
+The ordered-pair bound of Lemma~\ref{lem:weighted-cycle-masses} gives
+$\mathbb P(E)\le C_\kappa H^2\sum_{d>D}d^{-2}=O_\kappa(H^2/D)$.
+The log product is at most $H K(U)$, where $K(U)$ counts all cycles
+of the uniform permutation. Its factorial moments satisfy
+$\mathbb E(K(U))_s\le h_N^s$ by counting ordered disjoint cycles.
+Thus $\|\log P_w\|_4=O(H^2)$, and the $L^2$ norm of
+$\mathbf1_E\log P_w$ is $O_\kappa(H^2(H^2/D)^{1/4})=O_\kappa(1)$.
+
+Off $E$, all duplicated prime factors, counted at each prime-power level,
+are bounded by the additive statistic $Z=\sum_{k\le W} f(k) C_k$ with
+$f(k)=\sum_{d\mid k,\,d\le D}\Lambda(d)$. Since $f(k)\le\log k\le H$,
+\[
+ A_1=\sum_{k\le W}\frac{f(k)}k
+ \le H\sum_{d\le D}\frac{\Lambda(d)}d=O(H\log(eH)),\qquad
+ \mathbb E Z^2\le\kappa H A_1+\kappa^2 A_1^2 .
+\]
+The last inequality separates one cycle from two distinct cycles via
+Lemma~\ref{lem:weighted-cycle-masses}. This proves the first assertion.
+
+For the second, write $R_C=w(C)/|C|\ge1$. For cycles of cardinality
+$r$ the diagonal sum in $\mathbb E(\sum_C\log R_C)^2$ contributes at
+most $c\sum_{r\le N}r^{-1}\mathbb E(S_r/r)=O_\kappa(H)$, since
+$(\log x)^2\le c x$ for $x\ge1$. For two distinct cycles of
+cardinalities $r,s$, bound the product of logs by the product of ratios.
+The cycle-index formula in Lemma~\ref{lem:weighted-cycle-masses} gives
+the upper bound
+\[
+ \sum_{r+s\le N}\frac1{rs}\mathbb E\frac{S_r T_s}{rs}
+ \le \kappa^2 h_N^2,
+\]
+because distinct entries of the random weight order have product
+expectation at most $\bar w^2$. This proves the result.
+\end{proof}
+
+\section{The scalar limit and its moments}\label{sec:scalar}
+Set $P_0=1$ when $N=0$. On $N\ge\eta n$ for a fixed sufficiently small
+$\eta>0$, the marked paths have average length at most $1/\eta$.
+Propositions~\ref{prop:order-unmarked} and~\ref{prop:comparison} therefore
+give, on the common marked-clock construction,
+\begin{equation}\label{eq:coupling}
+ \|\log O_n-\log P_0\|_2=O(L\log L).
+\end{equation}
+Indeed the marked bound applies conditionally on the path information,
+and the red-free increment bound applies unconditionally. On the event
+$N<\eta n$ each log product or log order is at most $n$ and this
+event has exponentially small probability. Applying the mean-square
+bound with unit weights also allows $\log P_0$ in \eqref{eq:coupling}
+to be replaced by the log order of the same contracted permutation.
+
+For a uniform permutation on $m$ items let $Y_m$ be the log product
+of its cycle cardinalities. Standard cycle enumeration gives
+\[
+ \begin{aligned}\mathbb E Y_m&=\sum_{j\le m}\frac{\log j}{j}
+   =\tfrac12(\log m)^2+O(1),\\
+ \Var Y_m&=\sum_{j\le m}\frac{(\log j)^2}j
+ -\sum_{\substack{i,j\le m\\i+j>m}}\frac{\log i\log j}{ij}
+ \\&=\tfrac13(\log m)^3+O((1+\log m)^2).\end{aligned}
+\]
+For the last estimate the sum of $1/(ij)$ over $i+j>m$ is bounded:
+if $i\le m/2$ its inner harmonic sum is $O(i/m)$, the range $j\le m/2$
+is symmetric, and the two larger indices give a bounded sum. The
+one-dimensional estimates follow by integral comparison with the
+eventually decreasing summands.
+
+Conditional on the path information, $\log P_0$ has the law of $Y_N$.
+Uniformly over $\eta n\le m\le n$, its mean differs from $L^2/2$ by
+$O(L)$ and its variance differs from $L^3/3$ by $O(L^2)$. Mixing
+adds $O(L^2)$ to the variance from the conditional mean, with an
+exponentially small tail. Together with \eqref{eq:coupling} and the
+triangle inequality for the standard deviations, this proves
+\eqref{eq:moments}. The classical uniform log-order central limit law
+\cite{ET} applies conditionally along any such sequence of sizes
+$m$, and thus uniformly in this range at each continuity point.
+The change from $\log m$ to $L$ costs $O(L)$ in the center and a
+relative $O(1/L)$ in the scale. The comparison to the contracted
+log order now proves \eqref{eq:main} by Slutsky's theorem. The mean
+estimate permits exact-mean centering.
+
+\section{Order truncated at the original cycle length}
+\label{sec:physical-functional-order}
+For $0\le t\le1$ define
+\[
+ Q_n(t)=\log\operatorname{lcm}\{|C|: C\text{ an original cycle},\
+                                     |C|\le n^t\},
+ \qquad \operatorname{lcm}(\varnothing)=1 .
+\]
+Here $|C|$ is the physical length before contraction.
+Under the assumptions of the preceding order comparison, including
+the ordinary and fixed-power Sukhatme rates, in $D([0,1])$ with its
+usual $J_1$ topology one has
+\begin{equation}
+ \label{eq:physical-functional-order}
+ \left(\frac{Q_n(t)-\tfrac12t^2(\log n)^2}
+              {\sqrt{(\log n)^3/3}}\right)_{0\le t\le1}
+       \ \Longrightarrow\ (B_0(t^3))_{0\le t\le1},
+\end{equation}
+where $B_0$ is standard Brownian motion.
+
+\begin{proof}
+Write $L=\log n$ and work first conditionally on the path information,
+on $N\ge\eta n$. The average path weight is at most $1/\eta$.
+In the uniform permutation $U_N$, write $j(C)$ for a cycle's number
+of paths and $w(C)$ for their total physical weight; hence
+$w(C)\ge j(C)$. Compare $Q_n(t)$ with
+$Y_N(t)=\sum_{j(C)\le n^t}\log j(C)$. Raising the summand on a
+retained cycle from $\log j(C)$ to $\log w(C)$ costs, uniformly in $t$,
+at most the full log inflation. Its conditional $L^2$ norm is $O(L)$
+by Proposition~\ref{prop:comparison}. Passing from any partial weighted
+product to its least common multiple costs at most the full additive
+discrepancy, of conditional $L^2$ norm $O(L\log L)$ by the same proposition:
+each prime-power duplicate count is monotone in the retained set.
+Adding the red-free cycles costs at most their full sum of log lengths
+$\int_1^n D_{>u}\,du/u$, whose unconditional $L^2$ norm is $O(L)$
+by \eqref{eq:order-unmarked-tail} and Minkowski's inequality.
+
+It remains to account for cycles with $j(C)\le n^t<w(C)$.
+By exchangeability
+$\mathbb E[\sum_C w(C)/j(C)\mid\text{path information}]=
+\bar w h_N=O(L)$.
+On an event of conditional probability $1-O(L^{-8})$,
+all ratios $w(C)/j(C)$ are at most $L^9$. On this good event the lost
+cardinalities belong to $(n^t/L^9,n^t]$ for each $t$.
+For a check uniform over $t$, cover these intervals in logarithmic
+coordinates by intervals $[b,b+\lceil9\log L\rceil+2]$ with integer
+left endpoints $0\le b\le\lceil L\rceil$, ignoring negative log
+cardinalities. Each such interval has harmonic mass
+$\sum_{j:\log j\text{ in the interval}}1/j\le9\log L+O(1)$.
+If $Z$ is its uniform-permutation cycle count and $H$ its harmonic
+mass, counting ordered disjoint cycles gives
+$\mathbb E(Z)_p\le H^p$ for all $p$, hence $\mathbb E e^Z\le
+\exp((e-1)H)$. If $Z_*$ is the maximum of these $O(L)$ counts,
+then $\mathbb P(Z_*>x)\le\min(1,\exp(C\log L-x))$ by summation
+and Markov's inequality. In particular $\|Z_*\|_2=O(\log L)$.
+The lost log sum on the good event is at most $LZ_*$ uniformly.
+On its complement, H\"older's inequality gives a conditional $L^2$
+cost at most $L\|K(U_N)\|_4\,O(L^{-8})^{1/4}=O(1)$:
+the uniform cycle count has $\|K(U_N)\|_4=O(L)$ by its first four
+factorial moments. All these bounds are uniform for
+$\eta n\le N\le n$. On $N<\eta n$ the deterministic bound $2n$
+on $|Q_n(t)-Y_N(t)|$ suffices, since the exceptional probability is
+exponentially small. Consequently
+\[
+ \left\|\sup_{0\le t\le1}|Q_n(t)-Y_N(t)|\right\|_2=O(L\log L).
+\]
+
+For completeness, take the classical uniform-permutation theorem of
+DeLaurentis and Pittel \cite{DeLaurentisPittel}: the number of cycles
+with cardinality at most $m^s$, centered by $s\log m$ and scaled by
+$\sqrt{\log m}$, converges to a standard Brownian motion $W(s)$ in
+$D([0,1])$. Stieltjes integration by parts shows that the centered
+partial log product at these cardinalities, scaled by
+$(\log m)^{3/2}$, converges to
+$sW(s)-\int_0^s W(u)\,du=\int_0^s u\,dW(u)$.
+The map is continuous at continuous paths. Given $N=m\in[\eta n,n]$
+the upper time corresponding to $n^t$ is
+$s=\min(1,tL/\log m)$, with $\sup_t|s-t|=O(1/L)$ and
+$\log m/L=1+O(1/L)$. The deterministic partial-product centers
+$\tfrac12s^2(\log m)^2$ and $\tfrac12 t^2 L^2$ differ uniformly by
+$O(L)$, including beyond the last contracted cardinality. Thus the
+conditional weak convergence holds along every such sequence of $m$,
+and hence also after mixing over $N$. The centered physical process
+has the same continuous limit by the supremum bound above.
+With the factor $\sqrt3$, the Gaussian integral has covariance
+$\min(s,t)^3$, as asserted in \eqref{eq:physical-functional-order}.
+In addition,
+\[
+ \sup_{s,t\in[0,1]}\left|
+ \operatorname{Cov}(Q_n(s),Q_n(t))-\tfrac13\min(s,t)^3 L^3
+ \right|=O(L^{5/2}\log L).
+\]
+Indeed, conditional on $N=m\ge\eta n$, put
+$x_u=\min(m,\lfloor n^u\rfloor)$.
+The covariance of the two additive log sums is the diagonal
+sum $\sum_{j\le x_{s\wedge t}}(\log j)^2/j$ up to an error at most
+$L^2\sum_{i,j\le m,\,i+j>m}1/(ij)=O(L^2)$, while their conditional
+means $\sum_{j\le x_u}(\log j)/j$ differ from $\tfrac12u^2L^2$ by
+$O(L)$ uniformly. The total covariance identity, exponentially small
+exceptional probability, and Cauchy--Schwarz with the $L^2$ comparison
+give the display.
+\end{proof}
+
+\section{Joint fluctuations with the total cycle count}\label{sec:joint}
+Let $K_n$ be the total number of original cycles, including fixed points.
+For fixed $\gamma>0$ set $d=\Gamma(1+1/\gamma)$ and
+\[
+ p_\gamma(x)=\gamma d^\gamma e^{\gamma x}\exp(-d^\gamma e^{\gamma x}),
+ \qquad B_\gamma=\sum_{r\ge1}\frac{p_\gamma^{*r}(0)}{r}.
+\]
+Here $p^{*r}$ denotes $r$-fold convolution.
+The series converges by \cite[Theorems~1.1 and~5.1]{Total}.
+\begin{theorem}\label{thm:joint}
+For $\lambda_a=a^\gamma$ one has
+\[
+ \left(\frac{K_n-(1+B_\gamma)L}{\sqrt L},\,
+       \frac{\log O_n-L^2/2}{L^{3/2}}\right)
+ \Longrightarrow \mathcal N_2\!\left(0,
+   \begin{pmatrix}1+B_\gamma&1/2\\1/2&1/3\end{pmatrix}\right).
+\]
+In particular $\Cov(K_n,\log O_n)\sim L^2/2$ and the correlation tends
+to $\sqrt{3}/(2\sqrt{1+B_\gamma})$.
+\end{theorem}
+\begin{proof}
+Let $D$ be the number of red-free cycles. It is determined by the path
+information. The total count is exactly $D+K(U_N)$. For a uniform
+permutation the count process in \cite{DeLaurentisPittel} and the
+integration by parts above imply joint convergence of the normalized
+count and log product to $(W(1),\int_0^1 u\,dW(u))$ for a single
+Brownian motion $W$. Its covariance entries are $1,1/2,1/3$.
+Conditional on the path information this applies with $m=N$, the center
+$L$ for the count, and $L^2/2$ for the log product. The conditional
+characteristic functions converge to deterministic Gaussian values
+uniformly for $\eta n\le m\le n$ by the deterministic-sequence
+criterion above.
+
+By \cite[Theorems~1.1 and~5.1]{Total},
+$(K_n-(1+B_\gamma)L)/\sqrt L$ converges to $\mathcal N(0,1+B_\gamma)$.
+At each fixed $z$, condition the characteristic function on the path
+information. Up to $o(1)$ it equals the characteristic function of
+$(D-B_\gamma L)/\sqrt L$ times $e^{-z^2/2}$. Division by that nonzero
+factor gives the residual limit $\mathcal N(0,B_\gamma)$. The same
+conditioning with the two-dimensional characteristic function of the
+uniform pair gives joint convergence of the residual and that pair to
+independent limits. Adding the residual to the count, and using
+\eqref{eq:coupling} for the order, proves the stated bivariate law.
+
+The centered and normalized count has second moment tending to
+$1+B_\gamma$ by the same companion theorems. Equations \eqref{eq:moments}
+give the corresponding convergence to $1/3$ for the normalized log order.
+The squares are uniformly integrable by convergence in distribution
+and convergence of these moments. Since $2|xy|\le x^2+y^2$, the products
+are uniformly integrable as well. This gives the claimed covariance and
+correlation limits.
+\end{proof}
+
+\paragraph{Scope and provenance.}
+The results concern the typical logarithm of the permutation order.
+Determining a second-order centering term or the asymptotics of the
+arithmetic mean of the order itself requires additional estimates.
+OpenAI Codex generated the new proof and manuscript and assisted its
+internal checks. The finite checks and earlier Luce manuscripts are
+documented in the accompanying repository audit.
+
+\begin{thebibliography}{9}
+\bibitem{CDK} S. Chatterjee, P. Diaconis and G. B. Kim.
+Enumerative theory for the Tsetlin library.
+\emph{Journal of Algebra} \textbf{655} (2024), 139--162.
+\href{https://doi.org/10.1016/j.jalgebra.2023.08.009}{Publisher record}.
+\bibitem{ET} P. Erd\H{o}s and P. Tur\'an.
+On some problems of a statistical group-theory. III.
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{18} (1967), 309--320.
+\href{https://users.renyi.hu/~p_erdos/1967-15.pdf}{Author's paper}.
+\bibitem{DeLaurentisPittel} J. M. DeLaurentis and B. G. Pittel.
+Random permutations and Brownian motion. \emph{Pacific J. Math.}
+\textbf{119} (1985), 287--301.
+\href{https://doi.org/10.2140/pjm.1985.119.287}{Publisher record}.
+\bibitem{GIM} A. Gnedin, A. Iksanov and A. Marynych.
+A generalization of the Erd\H{o}s--Tur\'an law for the order of random
+permutation. \emph{Combin. Probab. Comput.} \textbf{21} (2012), 715--733.
+\href{https://arxiv.org/abs/1104.4953}{arXiv:1104.4953}.
+\bibitem{Storm} J. Storm and D. Zeindler.
+The order of large random permutations with cycle weights.
+\href{https://arxiv.org/abs/1505.04547}{arXiv:1505.04547} (2015).
+\bibitem{Marks} C. D. Long. An exact uniform component and analytic
+mod-Poisson convergence for Luce permutations.
+\href{https://hexagonmath.org/abs/2612.00053v1}{Hexagon 2612.00053v1} (2026).
+\bibitem{Comparable} C. D. Long. An Erd\H{o}s--Tur\'an law for
+comparable-rate Luce permutations.
+\href{https://hexagonmath.org/abs/2612.00066v1}{Hexagon 2612.00066v1} (2026).
+\bibitem{Functional} C. D. Long. Functional Erd\H{o}s--Tur\'an and
+total-cycle laws for comparable-rate Luce permutations.
+\href{https://hexagonmath.org/abs/2612.00067v1}{Hexagon 2612.00067v1} (2026).
+\bibitem{Total} C. D. Long. The total number of cycles of a Sukhatme permutation.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/40310e252009fe27ecf994576c683d169ef6e82c/papers/sukhatme-total-cycles/sukhatme-total-cycles.tex}{Version 40310e2} (2026).
+\end{thebibliography}
+\end{document}
