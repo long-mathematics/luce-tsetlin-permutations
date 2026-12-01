@@ -1,9 +1,11 @@
-"""Check the explicit action-time family and the curvature of its paths."""
+"""Check the action-time examples, six-row LIS distribution and cut upcrossings."""
 
 import argparse
+from bisect import bisect_left
 from collections import defaultdict
 from fractions import Fraction
 from itertools import permutations
+from math import comb
 import json
 from pathlib import Path
 
@@ -84,9 +86,39 @@ def exact_lis_law(rates):
     return dict(sorted(probabilities.items()))
 
 
+def lis_length(labels):
+    tops = []
+    for label in labels:
+        i = bisect_left(tops, label)
+        if i == len(tops):
+            tops.append(label)
+        else:
+            tops[i] = label
+    return len(tops)
+
+
+def check_cut(order, cut, best):
+    # Time is the rank of a clock, so the walks change at one row at a time.
+    left, right = [], []
+    for time in range(len(order) + 1):
+        left.append(lis_length(i for i in order[:time] if i < cut))
+        right.append(lis_length(i for i in order[time:] if i >= cut))
+    score = [a + b for a, b in zip(left, right)]
+    assert max(score) == best
+    records = [(t, left[t]) for t in range(1, len(score)) if left[t] > left[t-1]]
+    counts = {}
+    for threshold in range(1, len(order) + 2):
+        crossings = sum(a < threshold <= b for a, b in zip(score, score[1:]))
+        assert crossings == sum(right[t] == threshold - level for t, level in records)
+        assert (best < threshold) == (right[0] < threshold and crossings == 0)
+        counts[threshold] = crossings
+    return counts
+
+
 def check_exact_law():
     rates = (3, 1, 4, 2, 6, 5)
     direct = defaultdict(Fraction)
+    crossing_law = defaultdict(Fraction)
     for order in permutations(range(len(rates))):
         remaining = sum(rates)
         mass = Fraction(1)
@@ -101,17 +133,29 @@ def check_exact_law():
             if all(a < b for a, b in zip(subset, subset[1:])):
                 best = max(best, len(subset))
         direct[best] += mass
+        counts = check_cut(order, 3, best)
+        crossing_law[counts[4]] += mass
     law = exact_lis_law(rates)
     assert law == direct and sum(law.values()) == 1
-    return {str(length): str(probability) for length, probability in law.items()}
+    assert crossing_law[2] == Fraction(112893667, 14665931280)
+    assert crossing_law[3] == Fraction(1, 5670)
+    # At level four the right block alone has too few rows to reach the level.
+    moments = [sum(comb(u, r)*mass for u, mass in crossing_law.items()) for r in range(4)]
+    assert sum((-1)**r * moment for r, moment in enumerate(moments)) == sum(
+        mass for length, mass in law.items() if length < 4
+    )
+    return ({str(length): str(probability) for length, probability in law.items()},
+            {str(count): str(mass) for count, mass in sorted(crossing_law.items())})
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = dict(scope="Finite numerical consistency checks of the normalization and second variation.",
-                  exact_six_row_lis_distribution=check_exact_law(),
+    law, crossings = check_exact_law()
+    report = dict(scope="Finite checks of the normalization, second variation, exact LIS distribution and upcrossing counts.",
+                  exact_six_row_lis_distribution=law,
+                  middle_cut_level_four_upcrossings=crossings,
                   examples=[action_example(b) for b in (-0.5, 0.0, 0.6, 1.0)])
     text = json.dumps(report, indent=2) + "\n"
     print(text, end="")
