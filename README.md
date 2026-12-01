@@ -19,16 +19,20 @@ Manuscript author: **Christopher D. Long**.
 
 These are asymptotic results for specified classes of Luce arrays. The LIS manuscript establishes first-order limits in the stated profile classes; Tracy–Widom fluctuations, finer endpoint universality, and general positive-weight arrays remain outside its scope.
 
+## Submission review in progress
+
+The [30 November review](audits/submission-review-2026-11-30.md) records completed checks, remaining audits, and submission decisions separately. No paper has been submitted during this review. The report compares Borga–Dubach’s LIS results and Sellke–Wang’s fixed-point/short-cycle results, records the documented development chronology, and distinguishes common conclusions from different hypotheses and methods. Overlap does not automatically exclude an independently developed paper from release.
+
 ## Current manuscripts
 
-- **Mesoscopic cycles of comparable-rate Luce permutations** — [PDF](output/pdf/mesoscopic-luce-cycles.pdf) · [Source](papers/mesoscopic-switching/mesoscopic-luce-cycles.tex) · *imported*
+- **Mesoscopic cycles of comparable-rate Luce permutations** — [PDF](output/pdf/mesoscopic-luce-cycles.pdf) · [Source](papers/mesoscopic-switching/mesoscopic-luce-cycles.tex) · *current-research; reviewed 30 November*
 - **An Erdős–Turán Law for Comparable-Rate Luce Permutations** — [PDF](output/pdf/luce-erdos-turan.pdf) · [Source](papers/erdos-turan-order/luce-erdos-turan.tex) · *imported*
 - **A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for Logarithmic Luce Order** — [PDF](output/pdf/luce-edgeworth.pdf) · [Source](papers/sharp-order-edgeworth/luce-edgeworth.tex) · *imported*
 - **Functional Erdős–Turán and Total-Cycle Laws for Luce Permutations** — [PDF](output/pdf/functional-luce-erdos-turan.pdf) · [Source](papers/functional-erdos-turan/functional-luce-erdos-turan.tex) · *current-research*
 - **Poisson Approximation and Lattice Edgeworth Expansions for Total Luce Cycles** — [PDF](output/pdf/total-cycle-edgeworth.pdf) · [Source](papers/total-cycle-edgeworth/total-cycle-edgeworth.tex) · *current-research*
 - **An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations** — [PDF](output/pdf/luce-mod-poisson.pdf) · [Source](papers/mod-poisson/luce_mod_poisson.tex) · *current-research; internally audited*
 - **Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations** — [PDF](output/pdf/luce-independence-peeling.pdf) · [Source](papers/independence-peeling/luce_independence_peeling.tex) · *current-research; internally audited*
-- **Boundary Laws for Luce Rankings** — [PDF](output/pdf/boundary-laws.pdf) · [Source](papers/boundary-laws/boundary-laws.tex) · *mechanical extraction; audit passed; repairs pending*
+- **Boundary Laws for Luce Rankings** — [PDF](output/pdf/boundary-laws.pdf) · [Source](papers/boundary-laws/boundary-laws.tex) · *repaired working manuscript; prior-work comparison in progress*
 - **Bottom-Window Universality for Permuton-Sampled Luce Permutations** — [PDF](output/pdf/bottom_window_luce.pdf) · [Source](papers/bottom-window-universality/bottom_window_luce.tex) · *current-research; internally audited*
 - **Sukhatme Fixed Points and the Terminal Poisson Process** — [PDF](output/pdf/sukhatme-fixed-points.pdf) · [Source](papers/sukhatme-fixed-points/sukhatme-fixed-points.tex) · *mechanical extraction; audit passed; repairs pending*
 - **Endpoint-Regular Fixed-Point Universality** — [PDF](output/pdf/endpoint-regular-universality.pdf) · [Source](papers/endpoint-regular-universality/endpoint-regular-universality.tex) · *mechanical extraction; audit passed; repairs pending*
@@ -39,7 +43,7 @@ These are asymptotic results for specified classes of Luce arrays. The LIS manus
 
 - **Stratified Hammersley Laws for Luce Permutations** — [PDF](output/pdf/stratified-hammersley-laws-luce.pdf) · [Source](papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex) · *current-research; internally audited*
 
-The **139-page original research draft** is preserved as [PDF](archive/6178a99/output/pdf/luce-boundary-cycle-laws.pdf) and [LaTeX](archive/6178a99/papers/01-luce-boundary-cycle-laws/luce-boundary-cycle-laws.tex). It is an immutable provenance source, not an active monolithic editing target. Every principal theorem-and-proof package has now been assigned to a standalone paper. The regular-profile paper and the comparable-rate PD/GEM predecessor completed extraction, internal proof audit, and localized repair. The spectral PD/GEM manuscript now supersedes that predecessor, reproduces its proof framework, and extends its scope through a channel criterion; the earlier source and PDF remain [preserved](archive/macroscopic-pd-comparable/README.md). The independently developed stratified-Hammersley/LIS paper has also been registered, audited, and locally repaired; it is not an extraction from the archived monolith. The five remaining thematic papers have standalone extractions and internal audits, with manuscript-specific clarifications still pending. Their detailed review records remain linked below. See the [consolidated migration table](notes/migration-plan.md), theorem-specific audit files under [`audits/`](audits/), and old-label/new-label maps under the corresponding paper directories. No principal theorem remains only in the monolith.
+The **139-page original research draft** is preserved as [PDF](archive/6178a99/output/pdf/luce-boundary-cycle-laws.pdf) and [LaTeX](archive/6178a99/papers/01-luce-boundary-cycle-laws/luce-boundary-cycle-laws.tex). It is an immutable provenance source, not an active monolithic editing target. Every principal theorem-and-proof package has now been assigned to a standalone paper. The regular-profile paper and the comparable-rate PD/GEM predecessor completed extraction, internal proof audit, and localized repair. The spectral PD/GEM manuscript now supersedes that predecessor, reproduces its proof framework, and extends its scope through a channel criterion; the earlier source and PDF remain [preserved](archive/macroscopic-pd-comparable/README.md). The independently developed stratified-Hammersley/LIS paper has also been registered, audited, and locally repaired; it is not an extraction from the archived monolith. The five thematic papers have standalone extractions and internal audits. The boundary paper has received its clarifications and an additional correction section; four endpoint papers still await their recorded repairs. Their detailed review records remain linked below. See the [consolidated migration table](notes/migration-plan.md), theorem-specific audit files under [`audits/`](audits/), and old-label/new-label maps under the corresponding paper directories. No principal theorem remains only in the monolith.
 
 ## Paper summaries
 
@@ -58,7 +62,7 @@ uniformly whenever the cycle length tends to infinity but remains $o(n)$. More g
 
 The proof develops the switching calculus used throughout the later series: a marked involutive clock-swap identity, selected-factor moment bounds, and a finite-endpoint mixing theorem in mean conditional total variation. It proves the short-root estimate internally and therefore does not depend on the macroscopic Poisson–Dirichlet theorem.
 
-**Status:** imported manuscript. The named endpoint modules have scoped review records; this README does not promote the paper to a separately re-audited status.
+**Status:** full internal proof review completed on 30 November 2026. A new corollary proves joint independence at any fixed number of separated mesoscopic scales. Submission preparation remains in progress.
 
 ### An Erdős–Turán law for comparable-rate Luce permutations
 
@@ -146,13 +150,13 @@ Let $K_n$ be the total number of cycles and $\mu_n=\mathbb E K_n$. For comparabl
 
 $$
 d_{\mathrm{TV}}\left(\mathcal L(K_n),\mathrm{Pois}(\mu_n)\right)
-= O_\kappa\left(\frac{(\log\log n)^2}{\log n}\right),
+= O_\kappa\left(\frac{1}{\log n}\right),
 $$
 
 
 which yields the sharp Berry–Esseen order $(\log n)^{-1/2}$. Its first lattice Edgeworth expansion determines the exact leading Kolmogorov constant $2/(3\sqrt{2\pi})$.
 
-The paper also gives the variance asymptotic, a continuity-corrected second-order lattice expansion retaining the exact coefficient $\mathrm{Var}K_n-\mu_n$, and signed Poisson--Charlier approximations at every fixed order. The proof uses a passive-mark Poisson core from the switching theory and discrete Poisson smoothing; it does not use the nonlinear arithmetic analysis required for logarithmic permutation order.
+The paper also gives bounded mean and variance-minus-mean corrections, a continuity-corrected second-order lattice expansion with error $O_\kappa((\log n)^{-3/2})$ retaining the exact coefficient $\mathrm{Var}K_n-\mu_n$, and signed Poisson–Charlier approximations at every fixed order. The new final corollary combines the switching expansion with the independently proved uniform analytic theorem to remove every fixed-order log-log loss. The proof uses a passive-mark Poisson core from the switching theory and discrete Poisson smoothing; it does not use the nonlinear arithmetic analysis required for logarithmic permutation order.
 
 **Status:** current research manuscript. Exact-mean centering and the lattice phase are essential for its quantitative expansions. The later [analytic mod-Poisson paper](output/pdf/luce-mod-poisson.pdf) establishes the profile-dependent mean and limiting higher factorial cumulants under regular positive profiles.
 
@@ -187,7 +191,7 @@ For arbitrary comparable-rate arrays, a quantitative two-annulus Poisson compari
 
 This paper isolates the finite top-window identities and infinite bottom-window leakage theory from the archived monolith. It proves that the exact top-window total-variation distance equals the collision probability of the corresponding product sample, gives the exact one-sided relative defect, and identifies the total mass lost by a limiting bottom-window law. A vanishing-block construction records why permuton convergence alone cannot control microscopic statistics.
 
-**Status:** working mechanical extraction, with internal review completed and clarifications pending. See the [proof audit](audits/boundary-laws-proof-audit.md).
+**Status:** repaired working manuscript. Known CDK formulas are now attributed; two counterexamples to hypotheses in the explicitly cited arXiv version and sufficient corrected conditions are supplied. The journal-version comparison remains open. See the [current review](audits/submission-review-2026-11-30.md).
 
 ### Bottom-window universality for permuton-sampled Luce permutations
 
@@ -283,7 +287,7 @@ For endpoint-degenerate profiles satisfying interior profile convergence and dya
 
 The initial import pins the original collection at commit `6178a99a8f2ee7b6416edd026e7780b9b8fa9fa0`. Original sources, PDFs, licenses, and historical audits are immutable hash-checked archival records. The invalid historical total-cycle candidate remains separate from the later functional and quantitative proofs.
 
-The regular-profile paper adds an active standalone copy without changing any archived byte. Its audit covers the separated local estimate, endpoint/collision envelopes, improper integrability, factorial moments, total variation, long traces, sparse entries, and deterministic overlaps; its localized repairs are recorded and regression-checked. The comparable-rate PD/GEM extraction and its six localized repairs remain hash-checked historical records. The spectral replacement retains that framework and adds the channel factorization, late-row contraction, regularly varying gap, and proved dyadic and slowly varying boundary results. Its five mathematical repairs and downstream interface migration are documented separately. The historical extraction checks continue to run against the preserved predecessor, while the active spectral source has its own scope and reference checks. This remains an internal review, not formal verification or independent external refereeing.
+The regular-profile paper preserves the archived blocks and earlier clarifications. Its 30 November review adds an explicit trace bound and a spatial sparse-entry Poisson theorem outside those blocks, and compares the overlapping Sellke–Wang results. Its audit covers the separated local estimate, endpoint/collision envelopes, improper integrability, factorial moments, total variation, long traces, sparse entries, and deterministic overlaps; its localized repairs are recorded and regression-checked. The comparable-rate PD/GEM extraction and its six localized repairs remain hash-checked historical records. The spectral replacement retains that framework and adds the channel factorization, late-row contraction, regularly varying gap, and proved dyadic and slowly varying boundary results. Its five mathematical repairs and downstream interface migration are documented separately. The historical extraction checks continue to run against the preserved predecessor, while the active spectral source has its own scope and reference checks. This remains an internal review, not formal verification or independent external refereeing.
 
 [Preservation manifest](archive/manifest.json) · [Import mapping](notes/import-record.json) · [Source proof notes](archive/total-cycle-source-notes/README.md) · [Total-cycle integration audit](audits/total-cycle-integration.md) · [PD/GEM extraction record](audits/macroscopic-pd-extraction.md) · [PD/GEM proof audit](audits/macroscopic-pd-proof-audit.md) · [PD/GEM repair record](audits/macroscopic-pd-repair-record.md) · [Spectral PD/GEM audit](audits/spectral-pd-proof-audit.md) · [Theorem migration map](papers/macroscopic-pd/THEOREM_MIGRATION.md) · [Migration plan](notes/migration-plan.md)
 

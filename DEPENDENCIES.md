@@ -20,7 +20,7 @@ The rows are in exactly the `papers.json` order.
 | `erdos-turan-order` | `mesoscopic-switching` |
 | `sharp-order-edgeworth` | `mesoscopic-switching`, `erdos-turan-order` |
 | `functional-erdos-turan` | `mesoscopic-switching`, `erdos-turan-order` |
-| `total-cycle-edgeworth` | `mesoscopic-switching`, `erdos-turan-order`, `sharp-order-edgeworth` |
+| `total-cycle-edgeworth` | `mesoscopic-switching`, `erdos-turan-order`, `sharp-order-edgeworth`, `mod-poisson` |
 | `mod-poisson` | `mesoscopic-switching`, `regular-profile-cycles`, `macroscopic-pd` |
 | `independence-peeling` | `mesoscopic-switching`, `regular-profile-cycles`, `macroscopic-pd`, `sharp-order-edgeworth` |
 | `boundary-laws` | None |
@@ -42,7 +42,7 @@ The graph is acyclic. Repository tests reject unknown document IDs and dependenc
 
 No active-paper dependency. The paper proves internally the exact marked swap, selected-factor moment/tail bounds, the short-root estimate, and the free-depth finite-endpoint comparison used later.
 
-Downstream reviewed interfaces include `prop:master-switch` (exact marked switch), `cor:selected-moments` (selected p>1 factor control), `cor:root-crude` (short-root bound), `prop:endpoint-mixing` (fixed one-/two-root endpoint mixing in mean conditional total variation), and `cor:quantitative-truncation-interface` (truncation-uniform consequences). These named modules have scoped review coverage; this does not constitute a full-paper audit.
+Downstream reviewed interfaces include `prop:master-switch` (exact marked switch), `cor:selected-moments` (selected p>1 factor control), `cor:root-crude` (short-root bound), `prop:endpoint-mixing` (fixed one-/two-root endpoint mixing in mean conditional total variation), and `cor:quantitative-truncation-interface` (truncation-uniform consequences). The complete switching manuscript received an end-to-end internal review on 30 November 2026; see the current audit record. The separated-scale corollary is proved internally and adds no dependency.
 
 ### `erdos-turan-order` → `mesoscopic-switching`
 
@@ -62,7 +62,7 @@ The count-only functional branch uses switching/free-depth endpoint control, Cam
 
 The joint logarithmic-order coordinate additionally imports the scalar paper's product--LCM comparison. The total-count mean estimate comes from the exact mean-switch identity rather than from total-variation moment transfer.
 
-### `total-cycle-edgeworth` → `mesoscopic-switching`, `erdos-turan-order`, `sharp-order-edgeworth`
+### `total-cycle-edgeworth` → `mesoscopic-switching`, `erdos-turan-order`, `sharp-order-edgeworth`, `mod-poisson`
 
 The precise active inputs are:
 
@@ -76,9 +76,10 @@ The precise active inputs are:
 | Polynomial intensity | `sharp-order-edgeworth`: polynomial block proposition | Linear logarithmic terminal depth; arbitrary fixed logarithmic accuracy. |
 | Passive-mark Campbell--Stein | `sharp-order-edgeworth`: passive Stein / polynomial product-Poisson modules | Entire growing core plus an unchanged permutation-measurable mark; no quenched conditioning on that mark. The omitted-count specialization is re-derived in the total-cycle paper. |
 | Fixed-order domination | `sharp-order-edgeworth`: multi-clock theorem and factorial-domination corollary | Fixed order q only, total prescribed length at most n/2; used for higher moments and fixed-order expansions. |
+| Uniform analytic control | `mod-poisson`: `thm:uniform` | Bounded exact-mean Taylor coefficients at every fixed order; removes log-log losses by applying the existing expansion two orders higher. No profile convergence is needed. |
 | Discrete smoothing | internal to `total-cycle-edgeworth` | Taylor, Charlier, and smoothing lemmas are proved in the total-cycle paper and are not a Luce-model dependency. |
 
-The total-cycle proof does not use the active macroscopic PD/GEM paper, regular-profile paper, or any endpoint-singular extraction.
+At theorem level the total-cycle proof does not use macroscopic PD/GEM or regular-profile asymptotics, or any endpoint-singular extraction. Its added mod-Poisson input is the independently proved uniform theorem, not that paper’s profile theorem. The document-level catalog conservatively includes the mod-Poisson document and its broader dependencies.
 
 ### `mod-poisson` → `mesoscopic-switching`, `regular-profile-cycles`, `macroscopic-pd`
 
@@ -108,7 +109,7 @@ The PD(1) cutoff appendix uses only the standard size-biased representation and 
 
 No active-paper dependency. The standalone extraction includes the exponential-race identity, vanishing-block implantation, exact top-window likelihood comparison, finite-volume bottom-window convergence, infinite-product criterion, Borel--Cantelli leakage argument, and phase diagram.
 
-Its adversarial audit found no fatal gap and records six localized clarifications. Until those are applied, the paper remains `working`.
+Its six localized boundary clarifications were applied on 30 November 2026. The paper now attributes the known CDK identities and adds two counterexamples to hypotheses in the explicitly cited arXiv version, with sufficient corrected conditions. It remains `working` pending completion of the publication-version and novelty comparison.
 
 ### `bottom-window-universality`
 
@@ -144,7 +145,7 @@ Its adversarial audit found no fatal gap and records six localized clarification
 
 No active-paper dependency. Its internal proof chain is: exponential-race/Gumbel identities; Bernoulli concentration and tilted lattice LLT; sampled-profile approximation and regular saddle geometry; cumulative-count LLT, off-saddle exclusion, and integrated saddle; separated bulk multipoint estimate; endpoint/collision/gap/crowding envelopes; fixed and mixed factorial moments with total-variation upgrade; Hilbert--Schmidt kernel and cyclic traces; and diagonal-band, sparse-entry, thin-graph, deterministic-overlap, and transverse-curve applications.
 
-External standard inputs include the identified Luce permuton density, Bernoulli/local-limit background, trace-ideal results, the multivariate method of moments, Scheffé's lemma, and a converging-together criterion. The manuscript supplies references. Its adversarial audit found no fatal gap and all six localized repairs have been applied and regression-checked.
+External standard inputs include the identified Luce permuton density, Bernoulli/local-limit background, trace-ideal results, the multivariate method of moments, Scheffé's lemma, and a converging-together criterion. The manuscript supplies references. Its adversarial audit found no fatal gap and all six localized repairs have been applied and regression-checked. A fresh full proof review on 30 November adds `cor:explicit-trace` via a common kernel minorization and bounded eigenfunctions, and `cor:spatial-sparse-entry` via colored factorial moments and tightness. These use only internal results. Sellke–Wang is cited for overlapping results, not as a proof input.
 
 ### `macroscopic-pd`
 
@@ -176,4 +177,4 @@ No growing-number-of-roots theorem, arbitrary-deletion quenched theorem, profile
 
 The active `mod-poisson` manuscript establishes the sampled positive continuous-profile mean constant, universal fixed higher factorial-cumulant limits, and locally uniform analytic mod-Poisson convergence near z = 1. For arbitrary comparable-rate arrays, it gives a uniform mean-shift bound and local analytic bound without identifying a limiting residue. Open extensions include more general rate-array limits, endpoint-singular profiles, and larger complex domains or full-axis convergence. The new theorem is not an imported premise of its own proof; its actual upstream inputs are recorded above.
 
-The next controlled edits to the five audit-passed working extractions are their focused audit-repair PRs. Those repairs must not create new active-paper dependency edges unless such an edge is explicitly justified, documented here, and added to `papers.json`.
+The boundary extraction received its recorded clarifications during the 30 November review. The four endpoint extractions still require their recorded repairs and fresh proof checks. Those repairs must not create new active-paper dependency edges unless such an edge is explicitly justified, documented here, and added to `papers.json`.
