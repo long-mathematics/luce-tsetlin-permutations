@@ -116,10 +116,10 @@
     {
       "id": "macroscopic-pd",
       "source": "papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex",
-      "source_sha256": "7123231effc7721dac9240f240b88a0fdbfaace7d2450808ade5a072fdc5d1ae",
+      "source_sha256": "c8084400a8da12ec06d80228cf33ce27506e580b360fb80e84bbafb6c4119cc4",
       "pdf": "output/pdf/spectral-poisson-dirichlet-luce.pdf",
-      "pdf_sha256": "828aa469a32bcc91cca39cf5731b65333ef84542c62fd1234fff4a7ee53bff84",
-      "pages": 26
+      "pdf_sha256": "ed817212abbac2487ec7a1da2e8219582edcf0fad5ef39118e5856f919b20d19",
+      "pages": 27
     },
     {
       "id": "stratified-hammersley-lis",

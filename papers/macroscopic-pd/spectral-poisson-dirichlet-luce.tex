@@ -15,7 +15,7 @@
   citecolor=blue,
   urlcolor=blue,
   hypertexnames=false,
-  pdftitle={Spectral Poisson--Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements},
+  pdftitle={Poisson-Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero},
   pdfauthor={Christopher D. Long}
 }
 
@@ -53,40 +53,34 @@
 \newcommand{\norm}[1]{\left\lVert#1\right\rVert}
 \newcommand{\abs}[1]{\left\lvert#1\right\rvert}
 
-\title{Spectral Poisson--Dirichlet Universality for Luce Permutations\\
-       under Arbitrary Rate Arrangements}
+\title{Poisson--Dirichlet Universality for Luce Permutations\\
+       with No Limiting Rate Mass at Zero}
 \author{Christopher D. Long\thanks{Email: \texttt{galizur@gmail.com}}}
-\date{20 October 2026}
+\date{1 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A Luce permutation is obtained by ranking independent exponential clocks with
-prescribed positive rates.  We prove an arrangement-free criterion for its
-macroscopic cycles: if the empirical normalized rate law converges to a law
-whose exponential observation channel has a strict mean-zero $L^2$ spectral
-gap, then the size-biased cycle lengths converge in $\ell^1$ to $\GEM(1)$ and
-the ranked cycle lengths converge in $\ell^1$ to $\PD(1)$.  Only the
-asymptotic rate spectrum matters; the rates may be assigned to the labels in
-an arbitrary deterministic order.
+A Luce permutation ranks independent exponential clocks with prescribed
+positive rates. Normalize the rates by their maximum. If their empirical
+distribution converges weakly to a law with no atom at zero, then for every
+deterministic assignment of rates to labels the cycle lengths, divided by
+the number of labels, converge in size-biased order in $\ell^1$ to $\GEM(1)$, the ranked lengths converge in $\ell^1$
+to $\PD(1)$, and the cycle fraction of a uniform label converges to the
+uniform law. This gives the longest-cycle distribution and all its positive
+moments for this class, including every rearrangement of the Sukhatme weights
+singled out by Chatterjee, Diaconis, and Kim.
 
-The proof identifies two mechanisms.  A factorization through the marginal
-rate channel shows that label--rate coupling cannot worsen its spectral gap,
-and an exact finite-state Markov contraction controls all late clock rows by
-their total mass, without a Hilbert--Schmidt assumption.  A dyadic
-Poincar\'e inequality combined with Karamata theory establishes the channel
-gap for every rate law with a regularly varying lower tail of positive index.
-Consequently the theorem covers all uniformly comparable arrays, every
-rearrangement of the Sukhatme rates $1,2,\ldots,n$, every rearrangement of
-$1^\gamma,2^\gamma,\ldots,n^\gamma$ for $\gamma>0$, and general positive
-regularly varying spectra.  In particular, it resolves the macroscopic- and
-longest-cycle problem for the Sukhatme model.  We also give a subsequential
-criterion and a quenched extension to random rate environments.  Two further
-spectral results identify a broader sufficient condition and a boundary of the
-criterion: successive dyadic shell-mass ratios bounded away from zero and one
-imply a strict channel gap, whereas a slowly varying lower tail has channel
-norm one.
+An injective orbit visits each label at most once. Its cell occupation
+relative to cell size is therefore bounded, and the exponential observation
+kernel gives a stability estimate on these bounded densities, uniform over
+label arrangements and finite partitions. This allows regeneration even for
+slowly varying lower tails, where the channel has mean-zero norm one.
+A separated two-block array exhibits failure of the single $\PD(1)$ limit
+when the limiting rate distribution has an atom at zero. We also prove a
+subsequential criterion, a random-environment extension, and spectral-gap
+estimates for positive-index regularly varying and dyadic rate laws.
 \end{abstract}
 
 \medskip
@@ -136,7 +130,7 @@ random standardized permutations studied by Guerder~\cite{Guerder2026}.  In
 that model one standardizes an i.i.d. word, and a uniform upper bound on the
 largest letter probability yields a $\PD(1)$ limit for large cycles.  The
 present model instead starts from independent continuous clocks with a
-deterministic triangular array of rates.  Our criterion is spectral, permits
+deterministic triangular array of rates.  Our criterion permits
 rates arbitrarily close to zero, and is invariant under every deterministic
 assignment of a prescribed asymptotic rate spectrum to the labels.
 
@@ -150,12 +144,12 @@ This paper extends the author's earlier comparable-rate theorem
 empirical rate law, is recovered in Corollary~\ref{cor:comparable}.  We retain
 its clock-slab and residual permanental framework, adaptive relative-prefix
 estimates, rooted exploration, and deletion-regeneration argument, reproducing
-the necessary proofs here.  The new ingredients are domination by the
-rate-observation channel, a late-row contraction estimate that avoids
-Hilbert--Schmidt assumptions, and spectral-gap criteria for endpoint-singular
-rate laws.  These extend the macroscopic cycle limits to Sukhatme and
-positive-index regularly varying spectra under arbitrary deterministic
-arrangements.
+the necessary proofs here. The first version of the present paper
+\cite{LongSpectralV1} used a strict spectral gap to control orbit occupation.
+Theorem~\ref{thm:main-spectral} removes that hypothesis. The bounded-density
+estimate in Lemma~\ref{lem:bounded-stability} and the cutoff choices in
+Proposition~\ref{prop:residual-uniforms} extend the argument to every
+limiting rate law on $(0,1]$.
 
 \subsection*{The exponential channel}
 
@@ -193,7 +187,7 @@ and is an $L^2$ contraction.  Its mean-zero norm
   \label{eq:qnu}
 \end{equation}
 is the maximal $L^2$ correlation between the latent rate and its observed
-clock time.  It is the only global mixing parameter needed below.
+clock time. A strict bound gives a linear estimate for orbit balance.
 
 Let $U_1,U_2,\ldots$ be independent $\Unif(0,1)$ variables.  We write
 $\GEM(1)$ for
@@ -213,13 +207,12 @@ $\widetilde L_{n,1},\widetilde L_{n,2},\ldots$ be their size-biased deletion
 order: at each stage choose a vertex uniformly from the residual set, record
 its cycle length, delete that cycle, and repeat.
 
-\begin{theorem}[Spectral Poisson--Dirichlet criterion]
+\begin{theorem}[Poisson--Dirichlet universality]
 \label{thm:main-spectral}
 Assume that
 \[
   \nu_n\Rightarrow\nu,
-  \qquad \nu(\{0\})=0,
-  \qquad q(\nu)<1.
+  \qquad \nu(\{0\})=0.
 \]
 Then
 \begin{equation}
@@ -247,13 +240,16 @@ The conclusion depends only on the limiting rate marginal $\nu$; no
 regularity assumption is imposed on the assignment of rates to labels.
 \end{theorem}
 
+For a prescribed rate multiset at each $n$, convergence in bounded-Lipschitz
+distance is uniform over its deterministic arrangements. Otherwise choosing
+an offending arrangement along a subsequence would contradict the theorem.
 The convergence of the empirical spectrum can be weakened to a condition on
 all of its limit points.
 
-\begin{corollary}[Subsequential spectral criterion]
+\begin{corollary}[Subsequential criterion]
 \label{cor:subsequential-spectral}
 Suppose that every weak subsequential limit $\nu$ of $(\nu_n)$ satisfies
-$\nu(\{0\})=0$ and $q(\nu)<1$.  Then
+$\nu(\{0\})=0$.  Then
 \eqref{eq:gem-main}--\eqref{eq:uniform-root-main} hold.
 \end{corollary}
 
@@ -272,7 +268,7 @@ $\boldsymbol\theta_n=(\theta_{n,1},\ldots,\theta_{n,n})$ be random and
 independent of the exponential variables used to generate the ranking.
 Suppose their empirical normalized laws $\nu_n$ converge in probability, in
 the weak topology, to a deterministic law $\nu$ satisfying
-$\nu(\{0\})=0$ and $q(\nu)<1$.  Conditional on
+$\nu(\{0\})=0$.  Conditional on
 $\boldsymbol\theta_n$, the laws in \eqref{eq:gem-main} and
 \eqref{eq:pd-main} converge in probability, in bounded-Lipschitz distance, to
 $\GEM(1)$ and $\PD(1)$, respectively.  In particular, the corresponding
@@ -308,9 +304,8 @@ In particular,
 \]
 where $\lambda_{\rm GD}=\Ee P_1$ is the Golomb--Dickman constant.  These
 conclusions answer the longest-cycle question of
-Chatterjee--Diaconis--Kim~\cite{CDK2024} for the Sukhatme weights, which they
-singled out as a natural example, and for every deterministic rearrangement
-of $1,\ldots,n$.
+Chatterjee--Diaconis--Kim~\cite{CDK2024} throughout the class of Theorem~\ref{thm:main-spectral}, including every
+rearrangement of the Sukhatme weights they singled out.
 \end{corollary}
 
 \begin{proof}
@@ -324,7 +319,7 @@ see Shepp and Lloyd~\cite{SheppLloyd1966}.
 The theorem includes the uniformly comparable regime: support in $[c,1]$
 gives a common exponential component and hence
 $q(\nu)\le\sqrt{1-c}<1$.  The new phenomenon is that support may reach zero.
-Our principal sufficient condition is regular variation.
+Regular variation gives a class for which the stronger linear orbit estimate holds.
 
 \begin{theorem}[Regularly varying channel gap]
 \label{thm:rv-gap}
@@ -370,16 +365,15 @@ inequalities, and weak-convergence facts are taken from
 Kallenberg~\cite{Kallenberg2002}, Durrett~\cite{Durrett2019},
 Billingsley~\cite{Billingsley1999}, and Dudley~\cite{Dudley2002}.
 
-Two structural points drive the proof.  First, a marked subsequential limit
-remembers the arrangement of rates along the labels, but its channel factors
-through $C_\nu$ and therefore cannot have a worse mean-zero norm.  Second, late
+Two estimates drive the proof. The channel controls the deviation of a bounded
+orbit occupation from stationarity, uniformly over finite partitions. Late
 clock rows are controlled by the exact finite-state inequality
 \[
   \sum_b\frac{(\sum_{a\in D}p_aP_{ab})^2}{p_b}\le p(D)
 \]
 for every stochastic matrix $P$ with positive stationary law $p$.  This replaces the
 global Hilbert--Schmidt estimate that would fail for the Sukhatme kernel.
-Sections~\ref{sec:channel}--\ref{sec:regeneration} develop the spectral and
+Sections~\ref{sec:channel}--\ref{sec:regeneration} develop the orbit and
 regeneration argument, Section~\ref{sec:rv-gap} proves the regularly varying
 gap, Section~\ref{sec:applications} gives the principal applications, and
 Section~\ref{sec:boundary} proves the dyadic-doubling criterion and the slowly
@@ -484,6 +478,45 @@ $R$ and its exponential observation $T$.  We use only the operator definition
 \eqref{eq:qnu}; no compactness of the channel is assumed.
 \end{remark}
 
+\begin{lemma}[Stability of bounded occupations]
+\label{lem:bounded-stability}
+Let $\Pi$ be the orthogonal averaging projection onto a finite measurable
+partition of $[0,1]$ with positive cell masses, or the identity. For a real
+$w=\Pi w$ of mean zero with $\norm{w}_\infty\le2$, put
+$\epsilon=\norm{w-\Pi K_\eta^*w}_2$. Then
+\[
+ \norm{w}_2\le\Omega_\nu(\epsilon),\qquad
+ \Omega_\nu(t)=\inf_{0<a\le1}
+ \left(16\nu((0,a))+\frac{4e\,t}{a A(1)}\right)^{1/2}.
+\]
+The modulus is nondecreasing and tends to zero at zero for every
+$\nu$ in Theorem~\ref{thm:main-spectral}.
+\end{lemma}
+
+\begin{proof}
+Write $g=K_\eta^*w$. Bistochasticity gives $|g|\le2$ and the identity
+\[
+ D:=\iint\rho(x,y)(w(x)-g(y))^2\dd x\dd y
+   =\norm{w}_2^2-\norm{g}_2^2.
+\]
+Since $\norm{\Pi g}_2\le\norm{g}_2\le\norm{w}_2\le2$, the triangle
+inequality gives $D\le(\norm{w}_2+\norm{\Pi g}_2)\epsilon\le4\epsilon$.
+
+For $0<y\le A(1)$, clock time is at most one and $B(\tau(y))\le1$.
+Consequently $\rho(x,y)\ge ae^{-1}h_a(x)$ with
+$h_a(x)=\eta_x([a,1])$. Its missing mass is
+$\int(1-h_a(x))\dd x=\nu((0,a))$. For each such $y$, centering gives
+$\int(w(x)-g(y))^2\dd x=\norm{w}_2^2+g(y)^2$. Removing the weight
+$1-h_a$ costs at most $16\nu((0,a))$ since $|w-g|\le4$. Integrating
+over this interval in $y$ gives
+\[
+ D\ge ae^{-1}A(1)\bigl(\norm{w}_2^2-16\nu((0,a))\bigr).
+\]
+Take the infimum in $a$. For convergence of the modulus, first fix $a$, let
+$t$ tend to zero, then let $a$ decrease to zero. Here $A(1)>0$. All
+quantities on the right depend only on the rate marginal.
+\end{proof}
+
 \section{Clock slabs and residual permanental matchings}
 \label{sec:slabs}
 
@@ -559,7 +592,7 @@ events $\cG_n$ with $\Pp(\cG_n)\to1$ such that, on $\cG_n$:
 \item all these convergences have error at most $\eps_n$, and every
       $m_{n,a}$ and $N_{n,ab}$ is bounded below by a positive constant times
       $n$;
-\item for every fixed $q_0\in(q(\nu),1)$ and all sufficiently large $n$,
+\item if $q(\nu)<1$, then for every fixed $q_0\in(q(\nu),1)$ and all sufficiently large $n$,
 \begin{equation}
  \norm{P_n}_{L^2_0(p_n)\to L^2_0(p_n)}\le q_0;
  \label{eq:finite-gap}
@@ -937,15 +970,23 @@ Define
  =\delta+\beta+\chi_n+\sqrt{p_n(D(U))}.
  \label{eq:Delta}
 \end{equation}
-Then, for every inner state $b$ with $J_b\subset[0,A(S)]$,
+There is a nondecreasing function $M_\nu(t)$ tending to zero at zero and
+a deterministic $\kappa_n=\kappa_n(\cJ)\to0$ for the fixed partition.
+Write
+\[
+ \mathcal E_n(U,\delta,h)=M_\nu\bigl(\Delta_n(U,\delta,h)+\kappa_n\bigr).
+\]
+The function is independent of the marked arrangement, the cutoffs and the
+partition. When $q(\nu)<1$ one may take $M_\nu(t)=t$ and $\kappa_n=0$,
+with constants depending on $q(\nu)$. For every inner state $b$ with $J_b\subset[0,A(S)]$,
 \begin{equation}
  \left|\frac{R_b(\ell)}{\ell p_{n,b}}-1\right|
- \le C_{S,\xi}\frac n\ell\Delta_n(U,\delta,h)
+ \le C_{S,\xi}\frac n\ell\mathcal E_n(U,\delta,h)
       +\frac{C_{\cJ}}\ell.
  \label{eq:scale-sensitive-balance}
 \end{equation}
 In particular, for every fixed $\lambda>0$, the right-hand side is
-$C_{S,\xi,\lambda}\Delta_n+o(1)$ uniformly for $\ell\ge\lambda n$.
+$C_{S,\xi,\lambda}\mathcal E_n+o(1)$ uniformly for $\ell\ge\lambda n$.
 \end{lemma}
 
 \begin{proof}
@@ -960,7 +1001,7 @@ histories and explorations.
 Suppress $\ell$ and put
 \[
  P=P_n,
- \qquad q_a=R_a/\ell,
+ \qquad v_a=R_a/(np_{n,a})-\ell/n,
  \qquad E_{ab}=R_{ab}-R_aP_{ab}.
 \]
 For $a\notin D(U)$, regularity and \eqref{eq:row-prefix} give
@@ -982,8 +1023,8 @@ Let
 \]
 Since $\sum_aN_{n,ab}=np_{n,b}$,
 \begin{equation}
- \norm{G/(\ell p_n)}_{L^2(p_n)}
- \le C\frac n\ell(\delta+\beta+\chi_n).
+ \norm{G/(n p_n)}_{L^2(p_n)}
+ \le C(\delta+\beta+\chi_n).
  \label{eq:good-L2}
 \end{equation}
 For the bad rows, \eqref{eq:bad-row-error} and
@@ -997,49 +1038,59 @@ Lemma~\ref{lem:row-block-contraction} give
 \end{align}
 Consequently
 \begin{equation}
- \norm{H/(\ell p_n)}_{L^2(p_n)}
- \le\frac n\ell\sqrt{p_n(D(U))}.
+ \norm{H/(n p_n)}_{L^2(p_n)}
+ \le\sqrt{p_n(D(U))}.
  \label{eq:bad-L2}
 \end{equation}
 
 Let $d_b$ be the right-hand side of \eqref{eq:flow-identity}; it has at most
-two nonzero coordinates of absolute value at most one.  Dividing the flow
-identity by $\ell$ gives
-\[
- q-qP=e,
- \qquad e_b=(d_b+G_b+H_b)/\ell.
-\]
-Put $u_a=q_a/p_{n,a}-1$.  Since $p_nP=p_n$ and
-$\sum_ap_{n,a}u_a=0$,
+two nonzero coordinates of absolute value at most one. Injectivity gives
+$0\le R_a\le np_{n,a}$, so $\norm v_\infty\le1$, even for a short prefix,
+and $\sum_a p_{n,a}v_a=0$. Dividing the flow identity by $np_{n,b}$ and
+using stationarity gives, with $e_b=(d_b+G_b+H_b)/n$,
 \begin{equation}
- u-P^*u=e/p_n.
+ v-P_n^*v=e/p_n,\qquad
+ \norm{e/p_n}_{L^2(p_n)}\le C\Delta_n+C_{\cJ}/n.
  \label{eq:resolvent}
 \end{equation}
-By \eqref{eq:finite-gap},
+Here $C$ is absolute. For the fixed partition, on $\cG_n$ the ratios
+$p_{n,a}/p_a$ tend uniformly to one and the entries of $P_n^*$ tend uniformly
+to $(P^*)_{ba}=q_{ab}/p_b$. These errors admit deterministic bounds tending
+to zero by Lemma~\ref{lem:slab-law}. Center $w=v-\sum_a p_av_a$ in $L^2(p)$.
+The subtracted constant is bounded by $\sum_a|p_{n,a}-p_a|$, so that
+$\norm w_\infty\le2$ for large $n$. Under identification with cellwise
+constant functions on the $J_a$, $P^*w=\Pi K_\eta^*w$, since both have
+value $\sum_a q_{ab}w_a/p_b$ on cell $b$. Both adjoint matrices preserve
+constants. Applying \eqref{eq:resolvent}, comparing the two norms by a factor
+at most two, and using $\norm v_\infty\le1$ to compare the matrices, we obtain
+\[
+ \norm{w-P^*w}_{L^2(p)}\le C_0(\Delta_n+\kappa_n).
+\]
+Here $C_0$ is absolute. One can take $\kappa_n$ to dominate $C_{\cJ}/n$,
+$\sum_a|p_{n,a}-p_a|$, and
+$\max_b\sum_a|(P_n^*-P^*)_{ba}|$ on $\cG_n$. Thus Lemma~\ref{lem:bounded-stability}
+and comparison back to $L^2(p_n)$ give
 \begin{equation}
- \norm{u}_{L^2(p_n)}
- \le(1-q_0)^{-1}\norm{e/p_n}_{L^2(p_n)}
- \le C\frac n\ell\Delta_n+\frac{C_{\cJ}}\ell.
+ \norm v_{L^2(p_n)}
+ \le 2\Omega_\nu(C_0(\Delta_n+\kappa_n))+2\kappa_n.
  \label{eq:u-L2}
 \end{equation}
+We may take $M_\nu(t)=t+\Omega_\nu(C_0t)$. If $q(\nu)<1$, apply
+\eqref{eq:finite-gap} directly to the centered $v$ in \eqref{eq:resolvent}.
+This gives $\norm v_{L^2(p_n)}\le(1-q_0)^{-1}(C\Delta_n+C_{\cJ}/n)$
+and proves the claimed linear choice.
 
-For an inner state $b$, \eqref{eq:inner-column} and stationarity imply
+For $b$ below $S$, stationarity and \eqref{eq:inner-column} give
+$\sum_a p_{n,a}(P_{n,ab}/p_{n,b})^2\le2M_S$. Thus
+$|(P_n^*v)_b|\le\sqrt{2M_S}\norm v_{L^2(p_n)}$. The good rows contribute
+at most $C(\delta+\beta+\chi_n)$ to $|e_b|/p_{n,b}$ by
+\eqref{eq:good-row-error}. The late rows contribute at most
+$2M_Sp_n(D(U))$ by \eqref{eq:bad-row-error} and \eqref{eq:inner-column}.
+The two path endpoints cost at most $C_{\cJ}/n$. Adding these estimates yields
 \[
- \sum_ap_{n,a}\left(\frac{P_{n,ab}}{p_{n,b}}\right)^2
- \le 2M_S.
+ |v_b|\le C_{S,\xi}\mathcal E_n(U,\delta,h)+C_{\cJ}/n.
 \]
-Thus $|(P^*u)_b|\le\sqrt{2M_S}\norm{u}_{L^2(p_n)}$.  Directly from
-\eqref{eq:good-row-error}, \eqref{eq:bad-row-error}, and
-\eqref{eq:inner-column},
-\[
- \left|\frac{e_b}{p_{n,b}}\right|
- \le C_S\frac n\ell
- \bigl(\delta+\beta+\chi_n+p_n(D(U))\bigr)
- +\frac{C_{\cJ}}\ell.
-\]
-Now use $u_b=(e/p_n)_b+(P^*u)_b$ and
-$p_n(D(U))\le\sqrt{p_n(D(U))}$ to obtain
-\eqref{eq:scale-sensitive-balance}.
+Multiplying by $n/\ell$ gives \eqref{eq:scale-sensitive-balance}.
 \end{proof}
 
 \section{Rooted cycles and regeneration}
@@ -1143,8 +1194,8 @@ the root-cycle length.  Uniformly over all such histories,
  \left|\Pp\left(\left.\frac LN\le x\right|\cH\right)-x\right|
  \notag\\
  &\qquad\le
- C_{S,\xi,\zeta}\Delta_n(U,\delta,h)
- +C_\xi p_n(D(S))+\pi_n+\frac{C_{\cJ,\xi,\zeta}}n.
+ C_{S,\xi,\zeta}\mathcal E_n(U,\delta,h)
+ +\xi^{-1}p_n(D(S))+\pi_n+\frac{C_{\cJ,\xi,\zeta}}n.
  \label{eq:root-cdf}
 \end{align}
 \end{proposition}
@@ -1176,15 +1227,17 @@ $R_C(r)=m-1$.  On the simultaneous event of
 Lemma~\ref{lem:orbit-balance},
 \[
  \left|\frac{m-1}{rp_C}-1\right|
- \le C_S\frac nr\Delta_n+\frac{C_{\cJ}}r.
+ \le C_S\frac nr\mathcal E_n+\frac{C_{\cJ}}r.
 \]
 Multiplying by $r/N$ and using \eqref{eq:closure-size} gives
 \begin{equation}
- |1-r/N|\le C_{S,\xi}\Delta_n+O_{\cJ,\xi}(n^{-1}).
+ |1-r/N|\le C_{S,\xi}\mathcal E_n+O_{\cJ,\xi}(n^{-1}).
  \label{eq:no-premature}
 \end{equation}
-Unless the desired bound is already trivial, this excludes termination before
-$(1-\zeta)N$ edges.
+If the right-hand side is at least $\zeta/2$, a larger constant depending
+on $\zeta$ makes \eqref{eq:root-cdf} trivial. Otherwise this excludes
+termination before $(1-\zeta)N$ edges. For large $n$, $m\ge2$, so termination
+at zero edges cannot occur.
 
 Fix $x\in[\zeta,1-\zeta]$ and $k=\lfloor xN\rfloor$.  On the simultaneous
 event above, $S(k)=R_C(k)$.  Lemma~\ref{lem:orbit-balance} and
@@ -1192,10 +1245,20 @@ event above, $S(k)=R_C(k)$.  Lemma~\ref{lem:orbit-balance} and
 \begin{equation}
  \sup_{x\in[\zeta,1-\zeta]}
  \left|\frac{S(\lfloor xN\rfloor)}m-x\right|
- \le C_{S,\xi,\zeta}\Delta_n+O_{\cJ,\xi,\zeta}(n^{-1})
+ \le C_{S,\xi,\zeta}\mathcal E_n+O_{\cJ,\xi,\zeta}(n^{-1})
  \label{eq:closure-opportunities}
 \end{equation}
 except on conditional probability at most $\pi_n$.
+
+Indeed, writing $m=Np_C(1+\theta)$ with $|\theta|\le\delta$ and
+$v_C(k)=R_C(k)/(np_C)-k/n$, one has
+\[
+ \left|\frac{S(k)}m-x\right|
+ \le\frac{4}{3}\bigl(\delta+\xi^{-1}|v_C(k)|\bigr)+\frac1N.
+\]
+Here $m/(np_C)\ge3\xi/4$ and $|k/N-x|\le1/N$. When the resulting
+uniform bound exceeds
+$\zeta/2$, the same trivial bound applies. Otherwise $S(k)\le(1-\zeta/2)m$.
 
 On this event, the weight $W_k$ in Lemma~\ref{lem:root-avoiding} is squeezed between the
 two harmonic products with $c=e^\beta$ and $c=e^{-\beta}$.  Since the mesh is
@@ -1225,7 +1288,7 @@ constant $C=C(V,\xi,\zeta)$ such that
 \end{align}
 where
 \begin{equation}
- \delta'=C\Delta_n(U,\delta,h)+\frac{C_{\cJ,\xi,\zeta}}n.
+ \delta'=C\mathcal E_n(U,\delta,h)+\frac{C_{\cJ,\xi,\zeta}}n.
  \label{eq:deletion-error}
 \end{equation}
 The assertion is used only when $\delta'<1/4$.
@@ -1240,15 +1303,19 @@ $L$.  On $\zeta N\le L\le(1-\zeta)N$, apply
 \eqref{eq:scale-sensitive-balance} with inner cutoff $V$ and $\ell=L$ to get
 \[
  \frac{d_a}{Lp_{n,a}}
- =1+O_{V,\xi,\zeta}(\Delta_n)+O_{\cJ,\xi,\zeta}(n^{-1})
+ =1+O_{V,\xi,\zeta}(\mathcal E_n)+O_{\cJ,\xi,\zeta}(n^{-1})
 \]
 for every row below $V$.  Since
 $m_a^R=Np_{n,a}(1+O(\delta))$,
 \begin{equation}
  \frac{d_a}{m_a^R}
- =\frac LN+O_{V,\xi,\zeta}(\Delta_n)+O_{\cJ,\xi,\zeta}(n^{-1}).
+ =\frac LN+O_{V,\xi,\zeta}(\mathcal E_n)+O_{\cJ,\xi,\zeta}(n^{-1}).
  \label{eq:deleted-row-fraction}
 \end{equation}
+Explicitly, the occupation bound is
+$|d_a/(np_{n,a})-L/n|\le C_{V,\xi}\mathcal E_n+C_{\cJ}/n$.
+Dividing by $m_a^R/(np_{n,a})\ge3\xi/4$ incurs a factor at most
+$4/(3\xi)$, and centering at $L/N$ costs at most $4\delta/3$.
 The row-prefix estimate at the same closing time gives
 \[
  d_{ab}=\frac{d_a}{m_a^R}N_{ab}^R
@@ -1257,11 +1324,14 @@ The row-prefix estimate at the same closing time gives
 so
 \begin{equation}
  d_{ab}=\frac LN N_{ab}^R
- +\bigl\{O_{V,\xi,\zeta}(\Delta_n)
+ +\bigl\{O_{V,\xi,\zeta}(\mathcal E_n)
           +O_{\cJ,\xi,\zeta}(n^{-1})\bigr\}N_{ab}^R.
  \label{eq:deleted-cell-fraction}
 \end{equation}
-The quantity $d_{ab}$ is exactly the number of targets removed from
+Writing either deleted fraction as $L/N+e$ and its pre-deletion
+regularity factor as $1+\theta$, the post-deletion factor is
+$(1+\theta)(1-e/(1-L/N))$. Its error is bounded by
+$\delta+5|e|/(4\zeta)$. The quantity $d_{ab}$ is exactly the number of targets removed from
 $Q_{n,a}\cap H_{n,b}$.  Equations
 \eqref{eq:deleted-row-fraction}--\eqref{eq:deleted-cell-fraction}, together
 with $1-L/N\ge\zeta$, prove regularity of the residual history with error
@@ -1321,56 +1391,35 @@ Fix $k$, an interior parameter $\zeta\in(0,1/4)$, and a target error
 $\eta\in(0,1/16)$.  Put $\xi_*=\zeta^{k-1}$.  We describe the order of
 choices, which is essential.
 
-Choose an inner cutoff $T_0$ so large that
-$\xi_*^{-1}\overline\nu(T_0)\le\eta/4$.  Once $T_j$ is fixed, choose
-constants $R_j,D_j\ge1$ bounding the principal-error coefficients in,
-respectively, Proposition~\ref{prop:uniform-root-fraction} and
-Lemma~\ref{lem:deletion-stability}, with inner cutoff $T_j$, residual fraction
-at least $\xi_*$, and truncation parameter $\zeta$.  These constants are
-independent of the outer cutoff and of the subsequent partition.  Set
+Choose $T_0$ with $\xi_*^{-1}\overline\nu(T_0)<\eta/8$ and put
+$b_0=\eta/4$. With $T_j$ fixed, choose $C_j\ge1$ dominating the principal
+coefficients of $\mathcal E_n$ in \eqref{eq:root-cdf} and
+\eqref{eq:deletion-error} at inner cutoff $T_j$, residual lower bound
+$\xi_*$, and parameter $\zeta$. These coefficients are independent of
+the outer cutoff and partition. Choose $0<b_{j+1}<b_j$ such that
 \[
- A_j=\prod_{i=0}^{j}(1+R_i+D_i),
+ C_j M_\nu(4b_{j+1})<b_j/2,
 \]
-and choose $T_{j+1}>T_j$ so large that
-\[
- A_j\sqrt{\overline\nu(T_{j+1})}\le2^{-j-3}\eta.
-\]
-Continue through $T_k$.  This is possible because
-$\overline\nu(U)\downarrow0$.
+then choose $T_{j+1}>T_j$ with
+$\sqrt{\overline\nu(T_{j+1})}<b_{j+1}/2$. This constructs all $k+1$
+cutoffs. Choose $2h\le\min(\beta_0,b_k)$ and fix a single partition of
+mesh at most $h$ through all cutoffs, with its tail cell. Finally take $n$
+large enough on $\cG_n$ that $\chi_n+\kappa_n\le b_k$,
+$\sqrt{p_n(D(T_i))}\le b_i$ for $1\le i\le k$, and
+$\xi_*^{-1}p_n(D(T_0))\le\eta/4$. Use the explicit coefficient $\xi_*^{-1}$
+from \eqref{eq:closure-tail} for the root tail. The finitely many additive
+fixed-partition errors in each stage, including $\pi_n$, can now be made
+less than $b_k/2$.
 
-Write $\epsilon_{j+1}=\sqrt{\overline\nu(T_{j+1})}$.  An error introduced at
-level $j$ contributes to a later regularity error at level $i\le j$ with
-coefficient $\prod_{\ell=i}^jD_\ell$, and to the root-law error at level $i$
-with coefficient $R_i\prod_{\ell=i+1}^jD_\ell$, with empty products equal to
-one.  Both coefficients are at most $A_j$.  Thus the total tail contribution
-to any regularity or root-law error is at most
-\[
- \sum_{j=0}^{k-1}A_j\epsilon_{j+1}\le\eta/4.
-\]
-
-After all cutoffs and constants are fixed, choose $h>0$ such that
-\[
- 2h\le\beta_0,
- \qquad
- 2h\sum_{j=0}^{k-1}A_j\le\eta/4.
-\]
-Choose one finite partition of $[0,T_k]$ containing $T_0,\ldots,T_k$ and
-having mesh at most $h$, and append its tail cell.  The same propagation
-calculation bounds every mesh contribution by $\eta/4$.  Finally take $n$
-large enough that the fixed-partition errors, the empirical tail-mass errors,
-and the exceptional-event probabilities, after these finitely many
-amplifications, contribute at most another prescribed fraction of $\eta$.
-Every required regularity error is then below $1/4$, and every stagewise
-conditional CDF error is $O_k(\eta)$ without a cutoff-dependent factor
-multiplying $\eta$.  For reference, at deletion stage $1\le r\le k$ we use
-\[
-\begin{array}{c|c|c|c}
-\text{stage}&\text{current outer cutoff}&\text{root-law inner cutoff}
-&\text{post-deletion cutoff}\\ \hline
-r&T_{k-r+1}&T_{k-r}&T_{k-r}.
-\end{array}
-\]
-Thus every inner cutoff is fixed before its corresponding outer cutoff.
+Explore from outer level $j+1$ to inner level $j$, in the order
+$j=k-1,\ldots,0$. Initially the regularity error is zero. If the current
+error satisfies $\delta\le b_{j+1}$, then
+$\Delta_n+\kappa_n\le4b_{j+1}$. The conditional CDF error is bounded by
+$b_j/2+\eta/4+b_k/2\le\eta$, since all root tails lie inside $D(T_0)$.
+On an interior deletion the next regularity error is at most
+$b_j/2+b_k/2\le b_j<1/4$, apart from the joint exceptional event in
+\eqref{eq:deletion-joint}. This proves the induction with a modulus that
+may approach zero arbitrarily slowly.
 
 On the event
 \begin{equation}
@@ -1456,9 +1505,8 @@ and then by truncation.  The continuous mapping theorem proves
 uniform root divided by $n$, proving \eqref{eq:uniform-root-main}.
 
 The argument was carried out along an arbitrary subsequence after extracting a
-marked limit.  Lemma~\ref{lem:channel-domination} gives the same strict bound
-$q(\nu)$ for every such marked limit, and the resulting law is always universal.
-The subsequence principle therefore yields convergence along the full sequence.
+marked limit. The limit law is the same for every such refinement.
+The subsequence principle therefore gives all three limits on the full sequence.
 \end{proof}
 
 \begin{corollary}[Power sums]
@@ -1776,12 +1824,9 @@ endpoint leakage scale.
 \section{Spectral boundary and further questions}
 \label{sec:boundary}
 
-The spectral formulation separates three inputs: vanishing late-clock mass,
-local flatness within finite clock slabs, and a global mean-zero contraction.
-We first establish a broader sufficient condition for the channel gap and
-identify its slowly varying boundary.  The necessity of a gap for
-Poisson--Dirichlet universality and the behavior of multiple rate scales remain
-separate questions.
+The following theorems distinguish rate laws with a linear orbit-balance
+estimate from laws with channel norm one. Theorem~\ref{thm:main-spectral}
+applies in both cases.
 
 \begin{theorem}[Dyadic-doubling criterion]
 \label{thm:dyadic-doubling}
@@ -1881,21 +1926,45 @@ The channel norm $q(\nu)$ dominates each of these correlations and is at most
 one, proving the claim.
 \end{proof}
 
-Theorem~\ref{thm:slow-boundary} identifies a boundary of the strict spectral-gap
-hypothesis.  It does not assert failure of the $\PD(1)$ conclusion in that
-regime; necessity of the gap remains the following question.
-
-\begin{question}[Necessity of the spectral gap]
+\begin{corollary}[Answer to Question 9.3 of the first version]
 \label{q:sharpness}
-Is $q(\nu)<1$ necessary for $\PD(1)$ universality uniformly over all
-deterministic arrangements with empirical rate law $\nu$?  If $q(\nu)=1$,
-can one construct an arrangement whose macroscopic cycle partition is not
-$\PD(1)$?
-\end{question}
+For every limiting rate law with $\nu(\{0\})=0$, including those with
+$q(\nu)=1$, every deterministic arrangement satisfies
+\eqref{eq:gem-main}--\eqref{eq:uniform-root-main}.
+\end{corollary}
 
-The present proof genuinely loses regeneration when the mean-zero resolvent is
-unbounded.  It is unknown whether that reflects a transition of the model or
-only a limitation of the method.
+\begin{proof}
+Apply Theorem~\ref{thm:main-spectral}. The norm-one case occurs, for
+example, for the law with distribution function
+$F(r)=1/(1+\log(1/r))$ on $(0,1]$, by Theorem~\ref{thm:slow-boundary}.
+Its quantiles $F^{-1}(i/n)$ give normalized arrays with this limiting law.
+This answers both questions in \cite[Question~9.3]{LongSpectralV1} in the negative.
+\end{proof}
+
+\paragraph{Sharpness for arbitrary arrangements.}
+Take $n=2m$, with rate one on labels $1,\ldots,m$ and rate $n^{-10}$ on
+labels $m+1,\ldots,n$. The limiting rate law is
+$(\delta_1+\delta_0)/2$. The probability that some fast clock exceeds $n$
+or some slow clock is at most $n$ is at most
+$m e^{-n}+m(1-e^{-n^{-9}})=o(1)$. Off this event the two label intervals
+are also the two rank intervals. The within-block orders are independent
+uniform permutations and independent of the ordered clock values in the two
+blocks, by exchangeability and independence. Thus the ranked limit in
+$\ell^1$ is the decreasing rearrangement of
+$(P_1/2,P_2/2,\ldots,Q_1/2,Q_2/2,\ldots)$, where $P,Q$ are independent
+$\PD(1)$ partitions (use interleaving of the two sequences and continuity
+of sorting). Its largest part is at most $1/2$, whereas the first
+size-biased $\GEM(1)$ stick alone exceeds $1/2$ with probability $1/2$.
+
+For the same rate multiset, put the fast labels in the second half instead.
+On the same separation event the permutation exchanges the two halves by
+independent uniform bijections. Its square restricted to the first half is
+a uniform permutation of $m$ labels: conditional on either bijection, their
+composition is uniform. Each of its $k$-cycles lifts to one $2k$-cycle of
+the original permutation. Consequently the ranked lengths divided by $2m$
+have the single $\PD(1)$ limit in this arrangement. Together the two
+arrangements show exactly how an atom at zero can destroy a conclusion
+based solely on the empirical rate law.
 
 A useful continuum-of-scales test family is explicit.  For $\beta>0$, let
 \begin{equation}
@@ -1954,8 +2023,7 @@ macroscopic and submacroscopic cycles?
 After normalization the empirical spectrum collapses to an atom at zero, so
 this problem is outside Theorem~\ref{thm:main-spectral}.  Unlike a finite
 hierarchy of separated scales, it has a continuum of logarithmic rate scales.
-It is therefore a natural test of whether one-scale spectral universality can
-survive a slowly degenerating gap.
+It is therefore a natural test of how the placement of a continuum of rate scales affects long cycles.
 
 \begin{conjecture}[Multiscale endpoint phase]
 \label{conj:multiscale}
@@ -1969,9 +2037,9 @@ finitely many levels.
 \end{conjecture}
 
 An atom at zero is excluded from Theorem~\ref{thm:main-spectral} because a
-positive fraction of clocks escapes every fixed time cutoff.  The conjecture
-asks for the correct replacement rather than a direct extension of the
-one-scale theorem.
+positive fraction of clocks escapes every fixed time cutoff.  The two arrangements after Corollary~\ref{q:sharpness} show that any
+multiscale description must retain how each sector is placed among the
+rank intervals.
 
 \begin{question}[Quantitative convergence]
 \label{q:quantitative}
@@ -1992,7 +2060,22 @@ $\alpha\to\infty$, of $q(\nu_\alpha)$.  Is there a Mellin transform that
 diagonalizes an appropriate scale-invariant comparison channel?
 \end{question}
 
+\paragraph{Acknowledgment of AI assistance.}
+GPT and Claude were used in the development of the manuscript. Gemini proposed
+using the bounded occupation of an injective orbit to remove the channel-gap
+hypothesis. Claude reviewed that argument and supplied the separated-block
+example. Codex assisted with the marginal stability inequality, the
+regeneration estimates, and manuscript revision.
+
 \begin{thebibliography}{99}
+
+\bibitem{LongSpectralV1}
+C. D. Long.
+\newblock Spectral Poisson--Dirichlet universality for Luce permutations
+under arbitrary rate arrangements.
+\newblock \href{https://hexagonmath.org/abs/2612.00052v1}{Hexagon:2612.00052v1}
+(2026).
+
 
 \bibitem{BCD2026}
 J. Borga, S. Chatterjee, and P. Diaconis.

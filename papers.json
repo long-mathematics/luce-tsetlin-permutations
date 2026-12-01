@@ -196,7 +196,7 @@
     },
     {
       "id": "macroscopic-pd",
-      "title": "Spectral Poisson–Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements",
+      "title": "Poisson–Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero",
       "source": "papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex",
       "pdf": "output/pdf/spectral-poisson-dirichlet-luce.pdf",
       "status": "current-research",
