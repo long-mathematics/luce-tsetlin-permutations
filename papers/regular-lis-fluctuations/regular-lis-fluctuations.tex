@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For a Luce permutation sampled from a fixed positive $C^1$ rate profile, we study the longest increasing subsequence $L_n$. If every maximizing curve is stable, the limit about the first-order shape on the $n^{1/6}$ scale is the maximum of independent directed-landscape variational values. A largest-to-smallest rate ratio at most two ensures a unique stable maximizer. At a degenerate maximizing curve, the optimized action at an interior crossing has a finite even order of contact $2p\ge4$. We determine the exact leading correction on the $n^{1/6}(\log n)^{2/3}$ scale from the largest such order. We construct a smooth profile with a unique quartic maximum. Single high crossings have logarithmic cost $4/3$ in the natural edge units. For two prescribed crossings in the original permutation we compute how their joint logarithmic cost varies with separation. In the continuum we also obtain the sharp single-height tail equivalent and the conditional probability of a second high crossing at microscopic separation. Grouping crossing heights into disjoint blocks reduces the fine-scale problem to their exceedance probabilities across the maximizing branches of largest contact order. The centered nonconstant limiting law in this case remains open.
+The longest increasing subsequence of a Luce permutation has two fluctuation regimes when its rates sample a fixed positive $C^1$ profile. If all maximizing curves are stable, the limit on the $n^{1/6}$ scale is the maximum of independent directed-landscape variational values. If any global maximizer is degenerate, the limit is Gumbel on the $n^{1/6}(\log n)^{-1/3}$ scale about a deterministic center defined by finite crossing probabilities. Centering by the median gives the median-zero Gumbel law. The largest even order of contact of the constrained action determines the leading correction to the shape, of order $n^{1/6}(\log n)^{2/3}$. We construct a smooth profile with a unique quartic maximum. The proof estimates single and joint high crossings, compares a short initial interval to homogeneous Plancherel growth, and controls the change in the exceedance probabilities when the first row of its Young diagram is shifted. The conclusions hold for the deterministic row rates and for independent samples from the corresponding permuton.
 \end{abstract}
 
 \section{Fluctuations about the variational shape}
@@ -69,7 +69,17 @@ Fix an interior label. Let $2p$ be the largest order of contact of the constrain
  \ \longrightarrow\ \left(\frac{p-1}{8p}\right)^{2/3}
 \]
 in probability and in every fixed $L^r$, $r>0$. A smooth example with a unique quartic maximum has coefficient $16^{-2/3}$.
-Both conclusions hold for iid points sampled from the corresponding
+For $p\ge2$ set $N=nd^2$, $E=N^{1/6}$ and
+$b=[(p-1)\log N/(8p)]^{2/3}$. There is a deterministic integer
+$k_n=2\sqrt N+E[b+O(\log b/\sqrt b)]$, defined by full crossing probabilities in
+Theorem~\ref{thm:general-hook-gumbel}, for which
+\[
+ \Pr\{L_n\le k_n+yE/(2\sqrt b)\}\longrightarrow e^{-e^{-y}}
+ \qquad(y\in\mathbb R).
+\]
+With the least median of $L_n$ as center, the limiting distribution function is
+$\exp[-(\log 2)e^{-y}]$ on the same scale.
+These conclusions hold for iid points sampled from the corresponding
 Luce permuton as well as for the deterministic grid.
 \end{theorem}
 
@@ -84,7 +94,7 @@ global optimum. Section~\ref{sec:tenth-logarithmic} proves the second
 assertion. Thus genuinely different fluctuation behavior is possible
 even when the clock rates are smooth and bounded away from zero.
 
-We estimate the probability that a long increasing subsequence can cross a fixed label at a prescribed clock height, or that two such heights both admit long subsequences in the same permutation. Sections~\ref{sec:native-pin} and \ref{sec:native-pair} give the logarithmic rates. Section~\ref{sec:residual-high-crossings} gives exact finite crossing probabilities by following the two residual clock races. In the corresponding continuum field Section~\ref{sec:smooth-microscopic} gives an explicit conditional probability at spacings much smaller than those in the logarithmic two-height estimate. Section~\ref{sec:cut-blocks} identifies the remaining estimate for the centered length in the permutation.
+We estimate the probability that a long increasing subsequence can cross a fixed label at a prescribed clock height, or that two such heights both admit long subsequences in the same permutation. Sections~\ref{sec:native-pin} and \ref{sec:native-pair} give the logarithmic rates. Section~\ref{sec:residual-high-crossings} gives exact finite crossing probabilities by following the two residual clock races. In the corresponding continuum field Section~\ref{sec:smooth-microscopic} gives an explicit conditional probability at spacings much smaller than those in the logarithmic two-height estimate. Section~\ref{sec:cut-blocks} reduces the global problem to disjoint groups of crossing heights. Sections~\ref{sec:flat-prefix-gumbel}--\ref{sec:general-hook-gumbel} determine how their exceedance probabilities change over the fine fluctuation scale.
 
 \paragraph{Poisson and row models.}
 For a stationary graph put
@@ -107,8 +117,7 @@ with $O_{f,p}(1)$ error in every fixed $L^p$ norm \cite[\S6.1]{Comp}.
 One obtains the fixed-size law from the Poissonized law by bracketing
 a common iid point stream at Poisson means $n\pm\sqrt n\log n$.
 The centers differ by $O(\log n)$, and the exceptional Poisson
-probabilities decay faster than any power. These facts give both
-transfers in Theorem~\ref{thm:main}.
+probabilities decay faster than any power. These comparisons give the shape-centered transfers. For the finer center, the direct coupling at mean $n$ in Section~\ref{sec:cut-blocks} has $O_{\mathbb P}(1)$ length error and preserves the same centering.
 
 \section{Maximizing curves for arbitrary positive profiles}
 \label{sec:lis-contrast-threshold}
@@ -2002,8 +2011,7 @@ For deterministic rows, iid samples and the Poisson clock process,
 \]
 The convergence also holds in every fixed positive moment norm: the polynomial-confidence upper bounds of Section~\ref{sec:tenth-logarithmic} give uniform integrability to every fixed power, and the negative part there is bounded in each fixed norm on the smaller edge scale. In particular the same coefficient gives the correction to the mean.
 If $\gamma_*=0$, the finer stable fluctuation law is given in
-Section~\ref{sec:all-branches}. A finer centering and a nonconstant
-limit about that centering remain open in the degenerate case.
+Section~\ref{sec:all-branches}. Theorem~\ref{thm:general-hook-gumbel} gives the finer centered law for $\gamma_*>0$.
 \end{theorem}
 
 \begin{proposition}[One pin]\label{prop:native-pin}
@@ -4077,9 +4085,7 @@ Writing $p_{n,i}(u)=\mathbb P(Z_{n,i}>u)$, the proposition
 approximates the full lower-tail probability by
 $\prod_i(1-p_{n,i})$ with a threshold displacement $o(n^{1/6}
 (\log n)^{-1/3})$ and an additive $o(1)$ probability error. Its
-proof requires no value for a local cluster intensity. Identifying
-that intensity and its variation with the threshold remains necessary
-for a centered limiting distribution.
+proof requires no value for a local cluster intensity. Theorem~\ref{thm:general-hook-gumbel} obtains the required change with threshold from the full crossing probabilities and transfers it to the independent cores.
 
 \paragraph{A prefactor-free criterion at the implicit quantile.}
 For the independent retained blocks of Proposition~\ref{prop:cut-independent-blocks},
@@ -4131,8 +4137,7 @@ and $\max_i p_i\to0$ give
 \]
 The independent-block comparison and the $O_{\mathbb P}(1)$
 scalar couplings apply since the physical denominator diverges.
-The additional one-sided curvature condition for the native block
-intensities remains unproved.
+Theorem~\ref{thm:general-hook-gumbel} derives the required ratio by a two-sided shift of a homogeneous initial recording row. This leaves open the curvature condition above for the individual core construction.
 
 \paragraph{An exact deletion identity for the block probabilities.}
 An alternative sufficient condition involves the effect of deleting a point.
@@ -4173,7 +4178,7 @@ has total variation distance at most $\sum_i p_i^2$ from a Poisson
 variable of mean $\sum_i p_i$: couple each indicator to a Poisson
 variable of the same mean, at distance $p_i(1-e^{-p_i})\le p_i^2$,
 and add them. This proves the Gumbel conclusion under the stated
-estimate. Establishing its uniform relative accuracy remains open.
+estimate. The one-unit pivotal quotient remains an open refinement of the mesoscopic ratio proved in Theorem~\ref{thm:general-hook-gumbel}.
 
 \paragraph{Homogeneous calibration.}
 Let $L$ be the longest increasing chain of a homogeneous Poisson
@@ -4317,18 +4322,1423 @@ The discarded curves enter only through the probability of winning,
 so this conclusion needs no estimate of their rare-event contributions
 to an expected block count.
 
-\paragraph{Literature and open problem.}
-The generic limit uses a signed potential in a planar Poisson model.
-Quadratic spatial potentials also arise in time-inhomogeneous
-finite-temperature KPZ models \cite{BLR}. Edge limits in the
-geometric model of Byun, Jung and Simm use a different sampling law
-\cite{BJS}. At degeneracy the shape-centered statistic escapes to
-the right. A distributional theorem after a refined deterministic
-centering, or after centering by the true mean, would require control
-of large values over a growing family of nearby paths. Basu and
-Bhattacharjee obtain a leading extreme-value growth rate for stationary
-Airy processes \cite{BB}. A one-parameter stationary Airy process
-has not been identified with this constrained Luce passage field. Chen and Pu prove Gumbel convergence for the maximum of the Airy$_1$ process by analyzing local and joint exceedances \cite{ChenPu}. The high-crossing bounds above identify logarithmic costs for individual and joint scores. The response of the finite Luce block exceedance probabilities to a level shift of order $(\log n)^{-1/3}$ in edge units is still needed for the finer law.
+\section{The finite-model law with a homogeneous initial interval}
+\label{sec:flat-prefix-gumbel}
+Let a fixed positive $C^1$ profile be constant up to an interior
+label $x_0>0$, including its left limit at that label. Use $x_0$ as
+the variational cut. Assume at least one global maximizer is degenerate.
+Write $E=N_*^{1/6}$, $\mu=2\sqrt{N_*}$,
+$\kappa=4/3$, and $b=(\gamma_*\log N_*/\kappa)^{2/3}$
+with the largest contact exponent at that cut.
+The following centering uses actual finite probabilities. Keep the
+outer intervals of Proposition~\ref{prop:cut-independent-blocks} on
+the branches of largest contact order, with a phase for which a
+selected winning pin is retained with probability $1-o(1)$. In an
+interval $I$ let $M_I$ be the \emph{unrestricted} full passage
+with cut clock in $I$, in the original Poisson cloud, and let
+$\Lambda_n(h)=\sum_I\mathbb P(M_I>\mu+Eh)$. Tiny outer intervals
+may be closed at their endpoints. For each $n$ take the first
+integer $k_n$ with $\Lambda_n((k_n-\mu)/E)\le1$, and put
+$b_n=(k_n-\mu)/E$.
+\begin{theorem}\label{thm:flat-prefix-gumbel}
+We have $b_n/b\to1$ and for every real $y$,
+\[
+ \mathbb P\{L_n\le k_n+Ey/(2\sqrt{b_n})\}
+       \longrightarrow \exp(-e^{-y}).
+\]
+This holds for the Poisson sample, the fixed-size independent sample
+and the deterministic rows. In particular the flat initial plateau
+of the smooth quartic example may be used up to its original cut.
+\end{theorem}
+
+\paragraph{Local native estimates.}
+Fix a compact interval of positive values of $h/b$ containing one in
+its interior. All statements of uniformity below are for this interval.
+Take a sufficiently large fixed $D$. The raw-clock comparison with
+failure $O(N_*^{-D})$ allows us to discard, in the expected sum, blocks
+outside the $C_D N_*^{-1/(6p_*)}(\log N_*)^{1/(3p_*)}$ neighborhoods:
+the negative deterministic action gap there exceeds the comparison's
+error and the threshold excess. Enlarge the active neighborhoods by
+one outer-block width at their edges so whole blocks can be retained.
+This enlargement is $o(N_*^{-1/(6p_*)})$. The error remains negligible
+relative to the sums below after multiplication by the polynomial
+number of blocks; $D$ can be increased for any fixed compact range.
+The number of active blocks, or of polynomially many in $\log N_*$
+subwindows per block, is $N_*^{\gamma_*+o(1)}$. Throughout this
+region write $S(z)=J_L(z)+J_R(z)$ for the optimized action through
+the cut at clock $z$, using its two fitted stationary halves.
+The active-center deficit $d_z=(\mu-\sqrt n S(z))/E$ is nonnegative
+and $O_D(b)$. Its change over any outer block is $o(1)$, by
+$S'(z)=O(|z-z_*|^{2p_*-1})$ and the polylogarithmic edge width.
+
+For a gate interval $W$ of width at most $C\sqrt b/E$ centered at
+$z$ in this region put $g=h+d_z$ and let $u=\mu+Eh$. The
+scores of the two halves to a gate $t$ are $A(t),B(t)$, independent
+as processes. Center them separately by their true deterministic
+half-actions $m_L(t),m_R(t)$, already multiplied by $\sqrt n$.
+Their sum is $\mu-Ed_z+o(E)$ throughout $W$. If
+$d_j=J_j(z)/(J_L(z)+J_R(z))$, $j=L,R$, either half has the bound
+\[
+ \mathbb P\{\sup_{t\in W}(H_j(t)-m_j(t))\ge vEg\}
+ \le \exp\{-[\kappa v^{3/2}/\sqrt{d_j}+o(1)]g^{3/2}\},
+ \qquad v>0.
+ \tag{F1}
+\]
+The constants $d_j$ stay in a compact subset of $(0,1)$.
+For a one-edge-wide gate interval this is the independent-extension
+proof of the native window estimate applied to a single half:
+extend its fitted stationary shoot a short fixed distance past the
+regular endpoint. The extra connector's derivative with respect to
+the gate is the negative of the old center derivative. Their summed
+centers thus differ from the fixed extended center by $O(E)$,
+uniformly on that interval. The independent connector to a measurably
+chosen witness reaches its own center minus $o(Eg)$ with conditional
+probability at least $1/2$. The one-half sharp upper, followed by
+shrinking the extension, gives (F1). Cover $W$ by $O(1+\sqrt b)$
+such intervals. Positive parts outside a fixed bounded set of $v$
+can be discarded at any fixed prescribed rate by increasing $v$.
+All these bounds hold along deterministic sequences of fitted centers,
+and hence uniformly by subsequences. The native fixed-pin lower,
+at any clock in the window, gives
+$P_W:=\mathbb P(M_W>u)\ge\exp[-(\kappa+o(1))g^{3/2}]$.
+
+Fix a sufficiently small $\rho>0$. Except for probability $o(P_W)$
+a winning witness at level $u$ has, at its actual gate, both half
+excesses at least $(1-\rho)d_j E g$. Indeed bin their excesses
+divided by $Eg$ on a fine fixed mesh, use the independence in (F1),
+and note that the minimum of
+$x_L^{3/2}/\sqrt{d_L}+x_R^{3/2}/\sqrt{d_R}$ on
+$x_L+x_R\ge1$, $x_j\ge0$, is one, attained only at $x_j=d_j$.
+A negative half excess can be replaced by zero in this upper bound.
+Excluding a fixed neighborhood of the unique minimizer makes the
+cost strictly larger; take the mesh fine enough to preserve the gap.
+This argument bounds the probability that \emph{any} high gate
+has anomalous allocation. It permits the same cost allocation for
+fixed positive $h/b$ smaller or greater than one.
+
+\paragraph{Keeping the first Plancherel row separated.}
+By applying the exponential clock CDF on the flat prefix, its cloud
+is homogeneous in a rectangle. As $t$ increases, $A(t)$ is the first row
+of Poissonized Plancherel growth~\cite{BO} with parameter $\theta(t)$ and
+$m_L(t)=2\sqrt{\theta(t)}$. Here $\theta\asymp n$ near all the selected
+cuts and the transformed clock derivative is bounded above and below.
+Take $W$ of width at most $\delta\sqrt b/E$, where $\delta$ is a
+sufficiently small fixed constant. On a high event with the indicated
+typical allocation, the first row at \emph{every} $t'\in W$ is at
+least $m_L(t')+(1-2\rho)d_L E g$, outside an exception
+$O(N_*^{-D})$. To verify this, split a maximizing prefix to its high
+gate $t$ at label $x_0-s$, $s$ small and fixed. The polynomial-confidence
+rough confinement on the fitted half puts its entry height within
+$C_D\sqrt b/E$ of the straight homogeneous chord at $x_0-s$.
+One can require this simultaneously for all admissible high gates:
+grid clocks at mesh $N_*^{-D'}$ with $D'$ fixed large. Outside
+probability $O(N_*^{2-D'})$ all consecutive clocks and the fixed
+window endpoints are more than twice this mesh apart, except that
+a truncated interval of length smaller than the mesh can be enlarged
+to contain a grid endpoint. Monotonicity and continuity of the
+stationary centers, with $O(\sqrt n N_*^{-D'})$ cost, also permit
+grid comparison in each half separately. For probabilities one may
+instead adjoin the two deterministic window endpoints to the grid,
+and approximate the optimal half polygon by extending its last
+segment to a neighboring mesh clock. The fixed-width macroscopic
+exclusion is quantitative at this confidence by the native pin proof.
+
+Within this homogeneous label collar the two-sided all-rectangle
+estimate costs at most $C_Ds^{1/6}bE+O_D((\log n)^3)$ at every
+entry and exit gate, by the collar comparison (or by direct inward
+and outward rounding of homogeneous rectangles). For an entry at
+transformed clock $v_0$ and an exit at $v$, the collar's deterministic
+center is proportional to $\sqrt{ns(v-v_0)}$. At the straight chord
+its $v$ derivative equals $m_L'(v)$ in transformed coordinates.
+The actual $v_0$ differs by $O_D(\sqrt b/E)$, and $v-v_0\asymp s$.
+The error in the center change after moving the exit to $t'$ and
+subtracting $m_L(t')-m_L(t)$ is at most
+$C_D(\delta+\delta^2)bE/s$ by Taylor expansion. Reuse the original
+path up to the entry and a lower rectangle path to the new gate.
+Take $s$ small first, then $\delta$ small, to obtain the stated
+lower bound throughout $W$.
+
+With probability $1-o(1)$ relative to $P_W$, the second row at
+every $t\in W$ is at most $m_L(t)+(1-3\rho)d_L E g$ on the same high
+event. Indeed Greene's identity~\cite{Greene} for the first two rows implies that
+if the second row crosses a barrier, two disjoint chains each cross
+that barrier: the optimal two-chain total is $\lambda_1+\lambda_2$,
+and neither chain can exceed $\lambda_1$. Disjoint occurrence of the
+increasing event of some crossing in $W$ has probability bounded by the
+square of its probability by the Poisson BK inequality (alternatively
+apply the product inequality~\cite{BK} on an increasingly fine Bernoulli grid
+and pass to the Poisson limit). Use (F1) and multiply by the
+independent requirement that the right half reaches its typical
+allocation somewhere on $W$. The resulting cost in units of
+$\kappa g^{3/2}$ is at least
+$2(1-3\rho)^{3/2}d_L+(1-\rho)^{3/2}d_R>1$, choosing $\rho$
+uniformly small since $\inf d_L>0$.
+In particular the top gap is at least $c b E$ throughout $W$.
+
+\paragraph{The hook comparison.}
+Write $d(\lambda)=\dim(\lambda)/|\lambda|!$. On a parameter interval
+$[\theta_0,\theta_1]$ the density of a complete Plancherel growth
+trajectory starting at $\lambda$, ending at $\nu$, and with prescribed
+added boxes and jump times is
+\[
+ e^{-\theta_1}\theta_0^{|\lambda|}d(\lambda)d(\nu)\prod_j d\theta_j .
+\]
+This follows from the initial Poissonized Plancherel law and the
+branching probabilities
+$d(\lambda+\square)/d(\lambda)$ at each rate-one jump.
+Addition of an integer $a$ to the first row throughout the interval
+preserves all jump row indices and times. It is injective, is
+also valid with $-a$ when the gap is greater than $a$, and
+moves the maximum over the entire independent right-hand barrier by
+exactly $a$. Its density ratio is
+\[
+ R_a=\theta_0^a
+ \frac{d(\lambda+a e_1)d(\nu+a e_1)}{d(\lambda)d(\nu)} .
+\]
+For particles $x_i=\lambda_i-i$ and a continuous top position
+$r=x_1$ the hook formula, with any number $m$ of padded rows, gives
+$\log d=\mathrm{const}+\sum_{i=2}^m\log(r-x_i)
+-\log\Gamma(r+m+1)$. Its negative curvature is
+$\sum_{i\ge2}(r-x_i)^{-2}$, since the trigamma term is the
+sum over the vacuum particles $x_i=-i$ beyond $m$.
+
+At each of the two deterministic endpoint diagrams, outside
+probability $O(N_*^{-D})$, the number of particles above
+$2T-R$, $T=\sqrt\theta\asymp\sqrt n$, is at most
+$C_D(1+R^{3/2}/\sqrt T)$ simultaneously at dyadic
+$R\ge bT^{1/3}$ up to $R\asymp T$. To see this first bound its
+mean by the same expression with an absolute constant. The discrete Bessel~\cite{BOO}
+kernel trace is $\sum_{j\ge0}(j+1)J_{\lfloor2T-R\rfloor+j+O(1)}
+(2T)^2$. For $T^{1/3}\le w\le T$,
+$|J_{2T-w}(2T)|\le C(Tw)^{-1/4}$, and in the turning zone of width
+$T^{1/3}$ it is at most $CT^{-1/3}$ (see \cite[Theorems~1--2 and the Landau bound therein]{Krasikov}). On the positive side use the
+decaying Bessel estimate from the exponential contour (geometric
+decay beyond order $3T$). Summing the squared bounds gives the
+claim; the turning-zone contribution is $O(1+RT^{-1/3})$.
+A determinantal count is a sum of independent Bernoullis, so its
+Chernoff bound with a sufficiently large $C_D$ gives failure
+$O(N_*^{-D})$ since $b^{3/2}\asymp\log N_*$. Sum the dyadic
+bounds, increasing the exponent initially. At a high good first
+row, the top--second gap remains $\ge cbE/2$ even when the top
+position is decreased by $|a|\le\eta_0 bE$, for small fixed $\eta_0$.
+The first edge band thus contributes $O(1/(E^2\sqrt b))$ to the
+reciprocal-square sum. The farther dyadic bands contribute at most
+this bound times $C2^{-j/2}$; below depth $T$ the unit particle
+spacing gives a remaining $O(1/T)$. These estimates and the top-row
+separation hold on the high event up to relative error $o(1)$,
+uniformly over active intervals and thresholds in the chosen range.
+No condition is imposed on any of the suffix observations by the lift.
+
+At an integer threshold $k$ denote the unrestricted interval
+probability by $p_W(k)$. On the good part of the event,
+$R_aR_{-a}\ge\exp[-C a^2/(E^2\sqrt b)]$. Integrating there,
+Cauchy--Schwarz and both injections give
+\[
+ (1-o(1))p_W(k)^2\le
+ e^{C a^2/(E^2\sqrt b)}p_W(k-a)p_W(k+a),
+                         \qquad |a|\le\eta_0 Eb.             \tag{F2}
+\]
+The constants can be chosen independently of sufficiently small
+$\delta$: all the propagation and good-gap estimates only improve
+when $W$ is narrower. The confidence can initially be made large
+relative to all lower bounds on the active region.
+
+\paragraph{Removing multiplicities of nearby crossings.}
+Inside each active outer $I$, partition into kept local intervals of
+width $\delta\sqrt b/E$ alternating with gaps of width
+$\delta^2\sqrt b/E$. Truncate the end intervals at the edges of
+$I$. Average over uniform translations of this inner partition,
+independently of all clocks. For each threshold and a measurably
+chosen winning pin in $I$, the fraction discarded by averaging is
+at most $\delta$. Put
+\[
+ P_n(k)=\sum_I\mathbb P(M_I>k),\qquad
+ U_{n,\delta}(k)=\mathbb E_{\rm phase}\!
+              \sum_{I}\sum_{W\subset I}^{\rm kept}p_W(k).
+\]
+For every fixed sufficiently small $\delta$ one has, at integer
+$k=\mu+Eh$ in the chosen compact relative range,
+\[
+ (1-\delta-o(1))P_n(k)\le U_{n,\delta}(k)
+                   \le(1+o(1))P_n(k).                         \tag{F3}
+\]
+The lower bound uses only the winning pin. For the upper bound use
+the second Bonferroni inequality in each outer block and the angular
+estimate: for each fixed gap $c\sqrt h/E$ the joint probability of
+exceedances on two compact angular intervals in the same active block,
+with mutual gap at least $c\sqrt h/E$, is bounded by
+$\exp[-(\kappa+c')h^{3/2}]$ for some $c'>0$. The constants in $c'$
+can depend on $c$ and the fixed compact relative range. One may use
+the separated-slab proof of this estimate; the essential bookkeeping
+is given below. There are at most $N_*^{\gamma_*+o(1)}$ such pairs:
+each outer block has only a fixed power of $\log N_*$ inner
+intervals. On the other hand
+$P_n(k)\ge N_*^{\gamma_*+o(1)}\exp[-(\kappa+o(1))h^{3/2}]$,
+since that many disjoint outer intervals have deterministic test
+pins at action deficit $O(E)$ near one retained branch. These
+bounds and the arbitrarily small polynomial error of inactive blocks
+make the sum of pair corrections $o(P_n(k))$ for fixed $\delta$.
+No configurations of the same outer block were treated as independent.
+
+Here are details of the strict angular upper for varying centers. Subdivide each window into finitely many bins of radius
+$\nu\sqrt h/E$, with representatives in the original intervals.
+Continue the two half-shoots from each representative outwards a small
+fixed label distance $e$ across the cut. Use independent synthetic
+data for each of the four added intervals, even when their projections
+overlap the original label domain. Conditional on two chosen successful
+witnesses, all four added connectors reach their stationary actions
+minus $o(Eh)$ with conditional probability at least $1/2$. The first
+variations of the two added deterministic actions, summed at each
+representative, are $-S'$. Taylor's formula and $S\le J_*$ then
+require both extended score pairs to have excess at least
+$(1-C_e\nu^2-o(1))Eh$ beyond their respective extended actions.
+The action duration of each extended pair in the common $N_*$ units
+is at most $1+Ce$. For these upper bounds one can restrict all paths
+to fixed narrow extended branch tubes: macroscopic localization of
+the original high paths is quantitative, and a short connector
+can be chosen inside the corresponding tube in the diagonal lower
+comparison. Thus only coercivity of the extended halves is required.
+It persists uniformly for small $e$ by the compact shooting and
+Dirichlet-gap argument.
+
+Use the same rough estimate and normalized path modulus as in the
+native-pair upper, with the respective fitted extended charts. The
+constants can be taken uniform as $e$ decreases since these four
+whole extended halves have positive limiting lengths and uniform
+coercivity. Fix a short label slice $[x_0-2\tau,x_0-\tau]$ in the
+original left domain. The two shoots on that slice differ by at least
+$c_0\delta^2\sqrt h/E$: the derivative of their raw clocks with respect
+to their pin value tends to one at the cut, uniformly in the nearby
+fitted parameters. Any qualifying extended path on that slice is
+within $C\sqrt{\tau+e}\sqrt h/E$ of its shoot, by the rough modulus
+at the extended endpoint and the regularity of the chart there.
+Choose $\tau$ sufficiently small for separation, then $e\ll\tau$.
+This comparison is uniform even when the angular separation divided
+by $\sqrt h/E$ tends to infinity.
+
+Apply the finite-itinerary upper proof to both extended pairs on
+a common fixed raw-label partition including the separated slice.
+For the two candidates each slab has effective duration $l_{ij}$
+in its own chart; at corresponding raw cuts these differ by $o(1)$
+since both representatives tend to the same maximizing pin. The
+stochastic fillers across a raw-label boundary are independent of
+the sampled slab: in each chart this boundary is vertical, and
+the interiors of the two ordered connector rectangles lie outside
+the slab. At a fixed horizontal coordinate $u$ an actual gate has
+symmetric time $u-\alpha w$ where $\alpha=\sqrt h/E$; using the
+actual times makes their linear contributions telescope exactly.
+Their $O(\alpha)$ variation does not affect the quadratic energy
+of a fixed positive-duration cell. The same observation applies
+at the cut at the start of the rectified terminal collar.
+Consequently each pair requires net positive slab rewards, in units
+$Eh$, totalling at least $1-C_e\nu^2-\epsilon$ after charging
+its nonnegative fixed-endpoint forms and the mesh errors. Use the
+larger of the two extended slab durations, including the usual short
+fillers of time $\zeta$, to bound the homogeneous rates from below.
+The sum of these durations is at most $1+Ce+2m\zeta+o(1)$ for
+$m$ cells. As in the native-pair proof the two scalar masters use
+independent Poisson restrictions on the separated slice, of action
+duration at least $c_1\tau$; on all other cells the smaller of the two
+marginal probabilities gives a valid upper bound. Synthetic layers
+remain independent. H\"older's inequality with the two separate
+rewards or the shared maximum therefore bounds the cost in units
+$\kappa h^{3/2}$ below by
+\[
+ \frac{(1-C_e\nu^2-\epsilon)^{3/2}}
+ {\sqrt{1+Ce+2m\zeta-3c_1\tau/4+o(1)}} .
+\]
+After fixing $\tau$, choose $e$ so $Ce\ll\tau$, then $\nu$, the
+mesh tolerances and the filler lengths so the remaining losses are
+smaller than the gain. The resulting lower bound on cost exceeds
+one uniformly. The rough exceptional confidence can be prescribed
+larger and the union over all fixed bins and itineraries does not
+alter the exponential rate.
+
+\paragraph{The implicit quantile and the fine-scale ratio.}
+Apply Cauchy--Schwarz to (F2) over all inner intervals and phases.
+By (F3), after increasing $C$, for fixed small $\delta$ the function
+$F_n(k)=-\log P_n(k)$ obeys
+\[
+ F_n(k+a)+F_n(k-a)-2F_n(k)
+     \le C a^2/(E^2\sqrt b)+O(\delta)+o_\delta(1)
+                                                   \tag{F4}
+\]
+whenever all thresholds stay in the relative range and
+$1\le |a|\le\eta_0 E b$.
+The $C$ can be chosen independent of $\delta$. The expected intensity
+calculation is directly for $P_n$:
+\[
+ b^{-3/2}\log P_n(\lfloor\mu+tEb\rfloor)
+            \longrightarrow \kappa(1-t^{3/2}),\qquad t>0 .
+\]
+Its lower bound was used in (F3); the upper covers the active
+neighborhoods by $N_*^{\gamma_*+o(1)}$ one-edge windows and
+uses the native sharp upper. Thus $b_n/b\to1$.
+
+Here is a discrete secant argument allowing the additive defect
+in (F4). Subtract the quadratic
+$C(k-k_n)^2/(2E^2\sqrt b)$ from $F_n(k)$, calling the result
+$G_n(k)$. Its midpoint second difference is bounded above by
+$\omega_n=O(\delta)+o_\delta(1)$. For a positive integer step $d$
+and any admissible dyadic multiple $2^m d$ one obtains
+\[
+ \frac{G_n(k+2^m d)-G_n(k)}{2^m}-2\omega_n
+ \le G_n(k+d)-G_n(k)
+ \le \frac{G_n(k)-G_n(k-2^m d)}{2^m}+2\omega_n .
+\]
+Indeed double the rightward chord repeatedly, and use the middle
+inequality once at $k$ for the leftward counterpart. For
+$k=k_n+O(E/\sqrt b)$ and $d$ comparable to $E/\sqrt b$ choose
+$2^md/(Eb)\in[\eta/2,\eta]$ for a small fixed $\eta$.
+The macroscopic rate formula on that range gives each bounding
+chord for $F_n$ as
+$(d\sqrt b/E)(2+O(\eta)+o_\eta(1))$: its centered profile has
+derivative $3\kappa/2=2$ at one. This statement is uniform over
+the dyadic choice by monotonicity and continuity of the limiting
+profile, or by passing to a convergent subsequence of its relative
+lengths. Restoring the subtracted quadratic costs at most
+$O(\eta d\sqrt b/E)+o(1)$. The same argument for $d=1$ yields
+$F_n(k_n)-F_n(k_n-1)\le o(1)+O(\delta)$, so $F_n(k_n)\to0$ after
+letting $\delta\downarrow0$. For fixed signed $y$, taking
+$d=\lfloor |y|E/(2\sqrt{b_n})\rfloor$, base $k_n$ or $k_n-d$,
+then sending $n\to\infty$, $\eta\downarrow0$ and $\delta\downarrow0$,
+gives
+\[
+ P_n(\lfloor k_n+Ey/(2\sqrt{b_n})\rfloor)\longrightarrow e^{-y}.
+\]
+
+Finally compare the unrestricted $M_I$ to the independent
+deterministic-cap core scores $Z_{n,I}$. At the threshold and its
+fixed bounded fine shifts, a high true-window path in an active
+$I$ is confined to its fitted core strip except with probability
+$O(N_*^{-D})$. For this confidence take the core width
+$C_D E^{-1}\log n$, union the native polynomial-confidence path
+bounds over the clock mesh, and use the raw spacing estimate
+(or include the two interval boundaries). The calibrated
+stationary centers on the active region add to at most $\mu$.
+The uniform cap error $r_n=o(E/\sqrt b)$ holds with the same
+confidence. Thus, after summation, the independent mean exceedance
+count at any such threshold is squeezed between $P_n$ evaluated at
+threshold shifts $\pm 2r_n$ with an $o(1)$ additive error. This
+squeeze uses actual completion for the reverse inequality, so it
+does not require the proxy to come from a conditioned Plancherel
+growth trajectory. Monotonicity and the proved ratio show that
+both sides tend to $e^{-y}$. The greatest individual exceedance
+probability tends to zero by the native window upper and the
+polylogarithmic width of $I$. Multiplication of the independent
+avoidance probabilities and the high-probability scalar block
+approximation give the stated Gumbel limit. The $O_{\mathbb P}(1)$
+scalar comparisons with fixed-count iid and with deterministic rows
+preserve it because the physical normalization diverges.
+
+\section{Quantitative upper tails of coercively pinned passages}
+\label{sec:quantitative-pinned}
+
+In the action charts of Section~\ref{sec:native-pin}, consider a
+fixed finite list of independent point-to-point pieces with positive
+limiting durations $d_i$, strictly coercive pinned index forms, and
+unique stationary maximizers. A common normalization makes the
+diagonal density $N$, the piece domains squares of sides $d_i$, and
+$\sum_i d_i=1$. Here the $d_i$ can vary with $N$. Put $E=N^{1/6}$,
+$h\asymp(\log N)^{2/3}$, and $\kappa=4/3$. Write $L$ for the
+sum of the passages. In each square write $s=(u+v)/2$ and
+$z=E(u-v)/2$, translating the time at the start of a new piece.
+Let $W$ be the maximum of $|z|$ over the regular pieces and of
+$|z|/(d_i-s)^{1/4}$ over the piece with singular terminal end,
+using local time there. Fixed factors in these norms are immaterial.
+
+\begin{proposition}\label{prop:quantitative-native-pin}
+There is a finite $C$ such that
+\[
+ h^{-C}e^{-\kappa h^{3/2}}\le
+ \mathbb P\{L\ge2\sqrt N+hE\}\le h^C e^{-\kappa h^{3/2}} .
+\]
+Fix $D>0$ and $1/4<\beta<1/2$. Up to an exceptional probability
+$h^{-D}e^{-\kappa h^{3/2}}$, every trajectory attaining this threshold
+satisfies $W\le r_0=A h^{-1/4}\sqrt{\log h}$. Its initial displacement
+on a fixed regular initial interval also satisfies
+$|z(s)|\le C r_0 s^\beta$. The constants can be chosen uniformly
+on a compact regular family of the preceding pieces with uniformly
+positive durations, unique fitted optima, and a uniform pinned
+gradient gap.
+\end{proposition}
+
+\paragraph{A single homogeneous exponential moment.}
+For the length $L_t$ in a homogeneous Poisson rectangle of mean
+$t^2$, for an absolute $C$, all $t\ge0$ and $0<q\le q_0$,
+\begin{equation}\label{eq:quantitative-clock-mgf}
+ \mathbb E e^{q(L_t-2t)}
+    \le C\exp\{t[4\sinh(q/2)-2q]\}.
+\end{equation}
+Indeed the discrete Bessel kernel \cite{JohanssonBessel} of the Poissonized Plancherel particles $x_i=\lambda_i-i$, whose
+largest site is $L_t-1$, has diagonal
+$\sum_{j\ge1}J_{x+j}(2t)^2$. Bounding the exponential maximum by
+the sum over all particles gives
+\[
+ \mathbb E e^{qL_t}\le (1-e^{-q})^{-1}
+        \sum_{m\in\mathbb Z} e^{qm}J_m(2t)^2
+   =(1-e^{-q})^{-1} I_0(4t\sinh(q/2)).
+\]
+The last equality follows by the generating functions of the two
+Bessel factors and taking their constant Fourier coefficient. The
+integral for $I_0(v)$ is bounded by $Ce^v/\sqrt{1+v}$. When
+$tq^3\ge1$ this proves \eqref{eq:quantitative-clock-mgf}. If $t\ge1$
+and $q\le t^{-1/3}$ the homogeneous right deviation bound gives
+$\mathbb E\exp[(L_t-2t)/t^{1/3}]\le C$. Explicitly its upper tail
+is $Ce^{-c y^{3/2}}$ up to $y=c_1t^{2/3}$ in edge units; the
+macroscopic right-tail bound gives $e^{-c't}$ between this range
+and $L_t=C_1 t$, and the elementary chain count gives
+$(et/k)^{2k}$ at $k\ge C_1t$ for sufficiently large $C_1$.
+Tail integration proves the stated bound (adjust the constant over
+bounded $t$). For $t<1$ use domination by a Poisson count.
+This proves the remaining cases of \eqref{eq:quantitative-clock-mgf}.
+
+\paragraph{Probing a fixed number of gates.}
+Use $q=2\sqrt h/E$. Given a prescribed itinerary on a bounded
+number $m$ of consecutive slabs, dominate each portion on its
+necessary deterministic strip by a homogeneous master (vertically
+rectified on an envelope slab). The masters can be completed
+independently across slabs. On a fixed time boundary round the
+transverse variable in edge units to within $\xi=c h^{-1}$, and
+extend the rectangle on either end in the diagonal direction by
+$\eta=h^{-3/2}$. For two neighboring gates at distance $l$ in
+\emph{rectified} symmetric time set
+\[
+  \eta=\min(h^{-3/2},l/8),\qquad
+  \xi=c\min(h^{-1/4}\sqrt\eta,E\eta).
+\]
+Use these smaller choices also on the adjoining exterior rectangles;
+they still have at most $m$ fillers. Coincident test gates at an
+endpoint are omitted. If using fixed original antichains for the
+terminal rectification, extend from the transformed representative;
+its position and time errors relative to the transformed actual
+site are $O(\xi/E)$ at a fixed regular gate and zero at the fixed
+terminal endpoint. The rectifying derivative is uniformly bounded at the regular gate. The terminal endpoint stays fixed. Because the original antichain remains decreasing, the open
+coordinate rectangles from a chosen extended corner to its actual
+gate are outside the transformed slab. All fillers thus use noise
+independent of the original trajectory chosen to witness the event.
+A common small constant $c$ ensures positive filler sides, even
+when $l$ is tiny.
+
+The exact deficit of a filler below its diagonal tangent is at most
+$C E\xi^2/\eta\le C E/\sqrt h$. Its score is at least its square-root
+center minus $C_m(1+E\eta^{1/3})$ except with probability at most
+$1/(4m)$: large homogeneous rectangles have tight lower tails in
+their own edge units, and bounded sizes use nonnegativity. This
+holds uniformly at the already selected actual endpoints. Thus
+all required connections succeed with conditional probability at
+least $1/2$, a multiplicative cost in the upper bound. The linear
+tangents involving the actual sites cancel exactly against the
+subtracted filler tangents, also when a rectification changes
+symmetric time. At fixed $m$ the cost in length is $O_m(E/\sqrt h)$.
+The sum of the extended square-root areas $t_j$ is at most
+$\sqrt N(1+O_m(h^{-3/2})+O(r^2/E^2))$ at radius $r=O(\sqrt h)$;
+use tangents, and the integral envelope estimate below. Consequently
+\eqref{eq:quantitative-clock-mgf} gives
+\[
+ \sum_j t_j[4\sinh(q/2)-2q]\le \tfrac23 h^{3/2}+O_m(1)
+\]
+by Taylor expansion, uniformly over the durations, even if some
+shrink to zero. If the total extended centers after subtracting
+fillers are bounded by $2\sqrt N-E D_0$, the itinerary therefore
+has probability at most
+\begin{equation}\label{eq:quantitative-pin-test}
+ C_m\exp[-\kappa h^{3/2}-2\sqrt h D_0+O_m(1)] .
+\end{equation}
+Here $D_0$ can have either sign. For a fully homogeneous square
+with no rate increase the cubic estimate is valid at every radius:
+its extended square-root areas are bounded by the diagonal tangents
+irrespective of the chosen transverse gates.
+
+\paragraph{A modulus at the relative probability scale.}
+The known pinned confinement first removes paths with $W>C\sqrt h$
+at cost $e^{-D_1 h^{3/2}}$ for arbitrarily large fixed $D_1$.
+On the dyadic shell $r\le W\le2r$, dominate the pieces by their
+respective vertical envelopes with $a=r/E$. Normalize the
+rectification by the side length, so its endpoints form a diagonal
+square again. The tangent gains sum to $O(E r^2)$ and the transformed
+ordinates are $O(r)$; these are the total integral estimates of
+\eqref{eq:tenth-envelope}, also valid for any fixed bounded profile
+slope as $a\to0$. Regular pieces simply use $|R-1|\le C|u-v|^2$
+in their necessary strip. Test each adjacent dyadic increment in a
+single rectified piece, taking only its two gates, all fixed pieces
+and endpoints as above. Test lengths here are comparable to
+$l=2^{-j}$. An increment larger than $A_1r l^\beta$ survives the
+rounding with at least half its size: $\xi\le c h^{-1/4}\sqrt l$
+and $r\ge r_0$. The middle square-root-area estimate
+$\sqrt{(l')^2-d^2}\le l'-d^2/(2l')$ for half-separation $d$,
+$l'=l+2\eta\le 5l/4$, pays at least
+$c E A_1^2 r^2 l^{2\beta-1}$. Rectangles which cannot contain the
+actual monotone segment contribute no event. Use tangents elsewhere.
+The two rounded heights and $O(2^j)$ test locations give at most
+$h^{C_1}2^{C_2j}$ choices, by the explicit $\xi$ above and the
+bound $r=O(\sqrt h)$. Their total tail from
+\eqref{eq:quantitative-pin-test} is at most
+\[
+ C h^{C_1}2^{C_2j} e^{-\kappa h^{3/2}}
+  \exp\{-\sqrt h r^2[c A_1^2 2^{j(1-2\beta)}-C]\}.
+\]
+Choose $A_1$ large for the profile, then $A$ in the definition of
+$r_0$ large for the desired polynomial confidence. The sum over all
+$j$ and dyadic shells is at most $h^{-D-1}e^{-\kappa h^{3/2}}$.
+Use $r=r_0$ also for $W\le r_0$. Dyadic chaining and continuity of
+the monotone interpolations give a simultaneous rectified
+$\beta$-H\"older seminorm at most $CA_1 r$ in edge units.
+
+\paragraph{Charging the signed potential.}
+On a compact interval away from the singular end the normalized
+vertical derivative of the envelope rectification differs from one
+by $O_\delta(a^2)$. Thus original and transformed ordinates divided
+by $r$ differ by $O(a)$ at corresponding sites; their symmetric
+times differ by $O(a^2)$. On the initial interval the error in
+vertical position is at most $C a^2 v\le 2 C a^2s$, and the two
+times are comparable also at $s\downarrow0$. This yields the
+claimed original initial displacement whenever $W\le r_0$.
+
+An excursion on the shell is visible on a fixed compact portion.
+For the singular piece write $H$ for the time remaining at a point
+attaining weighted radius $r$. Such a site requires $H\ge c a^{4/3}$
+since half-separation is bounded by $H$ and is at least $aH^{1/4}$
+up to fixed scales. Its vertical distance $v_*$ to the upper edge
+is at most $2H$. The excess or deficit of the envelope integral over
+the final interval of width $v_*$ is $O(a^2\sqrt{v_*})$ above width
+$a^{4/3}$ and $O(a^{8/3})$ below it, by
+\eqref{eq:tenth-envelope}. Normalizing the square adds $O(a^2v_*)$.
+It follows that the absolute vertical error is $O(a^2\sqrt H)$.
+The rectified time remaining is comparable to $H$; the transformed
+half-separation is at least $c' aH^{1/4}$. The rectified modulus
+bounds it by $C A_1 a H^\beta$, impossible for $H<\delta_0$ with
+fixed sufficiently small $\delta_0$. Thus on a fixed compact the
+normalized path has excursion bounded below, and on all other
+terminal sites the original upper-shell bound gives
+$|z|\le2rH^{1/4}$.
+
+Choose a fixed final collar of duration $\delta\ll\delta_0$. On a
+small fixed mesh outside it, snapshot the ordinates with
+$\xi=c h^{-1}$. For each itinerary, on its necessary corridor the
+density expansion is
+$R=1-E^{-2}k(s)z^2+o_\delta(r^2/E^2)$, uniformly for
+$r_0\le r\le C\sqrt h$. Use the upper scalar intensity on each
+slab from the snapshot and the just proved compact modulus, as in
+the one-pin upper bound. The total signed potential error in units
+$Er^2$ tends to zero by refining this fixed mesh and then taking
+$N\to\infty$. The square-root center on each extended slab subtracts
+the Dirichlet energy of the linearly interpolated snapshot heights,
+with relative error $o(1)$ due to $\eta\to0$ at fixed mesh and
+additive error $o(Er^2)$ since $\xi/r_0\to0$. All filler
+tolerances remain $O_m(E/\sqrt h)$. On the last slab use the
+vertical envelope; its integrated tangent gain is at most
+$CEr^2\sqrt{2\delta}$. At the initial gate of this fixed slab
+the transformed ordinate changes by $o(r)$; its quadratic kinetic
+cost is preserved. The terminal interpolant reaches zero linearly
+from an ordinate $O(r\delta^{1/4})$, so its signed potential has
+absolute value at most $C r^2\sqrt\delta$ in the index form
+($|k|\le C/H$). The actual upper shell bound gives the same
+allowance if its integral is used. These comparisons justify using
+the full pinned index form on the fixed interpolants.
+
+Uniform pinned coercivity bounds that form below by a positive
+multiple of the squared derivative norm. The compact excursion and
+modulus ensure this norm is at least $c r^2$ for the interpolants
+on every sufficiently fine fixed mesh. Choose the terminal collar
+and the other fixed tolerances in that order to retain a deficit
+$c' E r^2$. Each of the finitely many snapshot heights requires
+only polynomially many choices in $h$. Equation~\eqref{eq:quantitative-pin-test}
+now excludes these shells at total cost
+$h^{-D-1}e^{-\kappa h^{3/2}}$ on enlarging $A$. Inside the smallest
+tube the global upper envelopes gain only $O(E r_0^2)$ in total.
+Using \eqref{eq:quantitative-pin-test} on the full independent
+squares with no extra gates proves the polynomial-factor upper,
+because $\sqrt h r_0^2=A^2\log h$.
+
+\paragraph{Lower tail comparison.}
+On a tube of radius $A_3 h^{-1/4}\sqrt{\log h}$ take the reciprocal
+vertical envelopes and complete the independent lower masters to
+homogeneous squares after rectification. Their total shape loss is
+at most $C E A_3^2 h^{-1/2}\log h$. In each square request excess
+$d_i E h'$ above its own true center, where
+$h'=h+C' A_3^2 h^{-1/2}\log h$ and $C'$ is large enough to offset
+the loss. The one-point Bessel saddle estimate at its actual size
+gives probability at least $h^{-C''}\exp[-\kappa d_i(h')^{3/2}]$:
+the change in square-root-area fraction is $O(r_0^2/E^2)$, whose
+effect on this exponent is $o(1)$. The same homogeneous upper and
+lower estimates hold uniformly for $d_i$ bounded away from zero.
+
+Apply the homogeneous dyadic increment test at this \emph{raised}
+threshold to a single square, using the radius
+$A_2 h^{-1/4}\sqrt{\log h}$ in its weighted norm and its own
+optimal tilt. There is no envelope gain. One can sum directly over
+all dyadic shells up to the deterministic $W\le C E$; the logarithm
+of the number of bins at level $j$ is now only
+$O(\log h+j+\log(1+r))$, absorbed by
+$c\sqrt h r^2 2^{j(1-2\beta)}$. A path reaching weighted radius
+$r$ either has a dyadic increment violating the bound with a small
+fixed coefficient times $r l^\beta$, or its global
+$\beta$-H\"older bound from the zero endpoints forces
+$W<r$. Thus at the raised threshold the probability of an escaping
+high chain is smaller than the one-point probability by any prescribed
+inverse power of $h$ on choosing $A_2$ large. All these constants
+may be chosen uniformly for $h'/h\to1$: both the base estimate and
+the comparison probability use exactly the same $h'$ and actual
+square size. This proves the required bound for weighted excursions
+even for shells beyond $C\sqrt h$. Choose $A_3$ greater than a
+suitable fixed multiple of $A_2$. At a first crossing of the original
+tube boundary the preceding terminal integral estimate would still
+give transformed half-separation at least $c A_3
+h^{-1/4}\sqrt{\log h}\,H^{1/4}/E$. Hence confined trajectories in
+the lower masters are native trajectories in the larger tube.
+Multiply the independent square probabilities. Since
+$(h')^{3/2}-h^{3/2}=O(\log h)$, this proves the lower estimate and
+finishes Proposition~\ref{prop:quantitative-native-pin}.
+
+\begin{corollary}[Moving interior gates and fixed positive action fractions]
+\label{cor:quantitative-pin-gates}
+At finitely many fixed raw labels allow the regular clock endpoints
+of the preceding pieces to range over windows of widths at most
+$h^M/E$, for fixed $M$. The windows tend to their reference endpoints.
+Assume the deterministic admissible family is nonempty. For an admissible gate vector $v$ write $L_i(v)$ for the score and
+$m_i(v)$ for $\sqrt n$ times its own fitted action. Normalize at a
+representative so $m_i=2\sqrt N d_i$, $\sum_i d_i=1$. If
+$c h\le g\le C_0h$, then for some fixed $C_1$
+\[
+ h^{-C_1}e^{-\kappa g^{3/2}}\le
+ \Pr\{\exists v:\ \textstyle\sum_i[L_i(v)-m_i(v)]\ge Eg\}
+ \le h^{C_1}e^{-\kappa g^{3/2}} .
+\]
+For every $D$ there is $A_D$ such that, except on an event of
+probability at most $h^{-D}e^{-\kappa g^{3/2}}$, every such gate
+has all its component excesses within
+$A_D E h^{1/4}\sqrt{\log h}$ of $d_i E g$, provided one also
+discards the event that the total excess exceeds
+$E(g+A_D h^{1/4}\sqrt{\log h})$. The latter event has the same
+negligible bound. The fractions can be evaluated at the actual
+gate: their uniform variation is $O(h^M/E)$.
+\end{corollary}
+
+\begin{proof}
+Split the gate windows into bins of raw radius $c/(Eh)$, so the
+number of bin vectors is polynomial in $h$. Around each bin
+representative continue the appropriate stationary shoots at the
+moving finite ends for an additional action length
+$\eta=h^{-3/2}$, using independent copies of the original Poisson
+noise beyond the original fixed raw label boundary. At a single
+moving gate this means one independent outward extension for the
+left piece and another for the right piece. Coincident projections
+of these added strips do not identify their noises. The fixed
+extensions are the stationary extremizers for their extended data
+for all sufficiently large $N$: compact uniqueness and the
+nonconjugate shooting inverse persist under the parameter change.
+Their durations and regular endpoint calibrations converge to the
+original ones.
+
+Consider one actual endpoint within its assigned bin, in the
+calibrated coordinates of the continued shoot. The true horizontal
+coordinate at the original cut is fixed, and the vertical coordinate
+differs by $\Delta v=O((Eh)^{-1})$ from the representative. The
+connector to the extended diagonal point has side lengths $\eta$
+and $\eta\pm\Delta v$, positive with ratio tending uniformly to
+one. Its tangent, in units of $\sqrt N$, is precisely
+$2\eta\pm\Delta v$. Its square-root-area center differs from this
+tangent by at most $C\sqrt N(\Delta v)^2/\eta=O(E/\sqrt h)$.
+The old fitted action in the same coordinates changes at first order
+by the opposite tangent term: the Euler endpoint momentum of the
+diagonal with unit normalized density is one. The old positive-length
+piece has bounded endpoint second derivatives in these coordinates by
+regular shooting. Its remaining Taylor term is
+$O(\sqrt N(\Delta v)^2)=O(E/h^2)$; the same bound holds for mixed
+errors when both endpoints move. Thus, adding the actual connector
+tangents to any moving fitted center reproduces the extended center
+up to $O(E/\sqrt h)$ after square-root-area errors.
+
+A native connector can reach its homogeneous center to this accuracy
+with probability bounded below uniformly, even though the filler
+duration now shrinks. On a tube of width $C_m E^{-1}\eta^{2/3}$
+about its chord, the distance from the continued diagonal is
+$O_m((Eh)^{-1})$, since $\eta^{2/3}=h^{-1}$. The density ratio is
+at least $1-C_m/(Eh)^2$ there by the bounded mixed derivative in
+the regular interior. The resulting center loss is
+$O_m(E\eta/h^2)=o(E/\sqrt h)$. A homogeneous minorant in the tube
+has its entire extreme geodesic there with probability at least
+$1-1/(8m)$ by the homogeneous transversal estimate \cite[Theorem~2.6]{HS} after the
+area-preserving axial stretch, on choosing $C_m$ large. Its passage
+is at least its center minus $C'_m E\eta^{1/3}=C'_mE/\sqrt h$
+with the same probability by one-point lower tightness: its size
+$t\asymp\sqrt N\eta$ tends to infinity. The physical tube in this
+argument is intersected with the connector rectangle, all of which
+lies in the synthetic label strip. Select the actual event witnesses
+first. Conditional on their data, a union bound gives probability
+at least $1/2$ of all required native filler successes. In particular
+this is a relative comparison for an existential gate event; simply
+subtracting the probability of a failed synthetic connector would
+not suffice.
+
+Combining the resulting fixed, independent extended pieces and using
+Proposition~\ref{prop:quantitative-native-pin} gives the upper
+bound at each gate bin. Its total duration is
+$1+O(\eta+h^M/E)$ in the reference units. Rescaling a duration
+$T_0$ multiplies the cubic rate by $T_0^{-1/2}$, so this changes
+the exponent by $O(h^{3/2}\eta+h^{3/2+M}/E)=O(1)$. The corner
+shift $O(E/\sqrt h)$ also costs only $O(1)$ in that exponent.
+A fixed admissible gate supplies the lower bound. These comparisons
+also imply the same weighted confinement at all high gates,
+with arbitrarily large polynomial relative confidence. Indeed append
+the independently successful fillers to any offending witness and
+apply the exceptional part of Proposition~\ref{prop:quantitative-native-pin}
+to the entire extended high path at threshold $g-O(1/\sqrt h)$.
+Sum the polynomially many bins, increasing the input confidence.
+Changing the fitted representative within a bin moves the diagonal
+by $O((Eh)^{-1})$ on regular compact sets, by
+$O((Eh)^{-1}s)$ at a common fixed initial end and by
+$O((Eh)^{-1}(1-s))$ at a common singular terminal end. The two
+endpoint bounds follow from smooth regular shooting at the initial
+end and the terminal clock and momentum estimates used in
+Section~\ref{sec:native-pair}, respectively. Thus these changes
+are absorbed by $O(r_0)$ and preserve the corresponding weights.
+The initial $Cr_0s^\beta$ assertion applies about the common
+fixed starting point. At a synthetically extended moving starting
+point it yields $Cr_0(s+O(\eta))^\beta+O(h^{-1})$ with $s$ measured
+from the original cut. These parenthetical offsets are unnecessary
+at a physical endpoint shared by the original family.
+
+For the allocation, the same single-piece argument on the full window
+gives, uniformly for $c_1 h\le x\le C_2h$,
+\[
+ \Pr\{\exists v:\ L_i(v)-m_i(v)\ge Ex\}
+   \le h^{C_3}\exp[-\kappa x^{3/2}/\sqrt{d_i}].
+\]
+The $O(\eta+h^M/E)$ variation in the corresponding extended
+fraction again costs only $O(1)$ in the exponent. Distinct original
+pieces are independent as processes on their gates, since their
+raw-label intervals are disjoint. First exclude cases outside a
+compact fractional neighborhood of all $d_i g$ at cost
+$e^{-(\kappa+c_4)g^{3/2}}$. To see this, cap each positive excess
+at a sufficiently large constant times $g$ (the cap exceedance
+already has this cost), round the rest down in a sufficiently fine
+fixed mesh in units of $g$, and use independence. Negative
+components cost zero. At normalized sum at least one,
+$\sum_i y_i^{3/2}/\sqrt{d_i}$ on nonnegative components has its
+unique minimizer $y_i=d_i$; continuity on the compact truncated
+range supplies a strict gap. Replacing a negative component by
+zero only enlarges the upper event; a missing positive allocation
+then stays away from the unique minimizer. Mesh values zero
+require no individual probability estimate. The single-piece bound
+is used only at positive fixed fractions in this argument.
+
+Within the retained fractional range bin each excess $x_i$ in
+edge units at width $h^{-1/2}$. There are polynomially many choices,
+and lowering to bin endpoints changes the total exponent by $O(1)$.
+Taylor's formula uniformly on this range gives
+\[
+ \sum_i\frac{x_i^{3/2}}{\sqrt{d_i}}
+ \ge g^{3/2}+\tfrac32\sqrt g\,(\textstyle\sum_i x_i-g)
+          +\frac{c_5}{\sqrt h}\sum_i(x_i-d_i g)^2 .
+\]
+The total in the constraint exceeds $g-O(h^{-1/2})$. Consequently
+a single allocation deviation of $A_D h^{1/4}\sqrt{\log h}$ pays
+any prescribed multiple of $\log h$ by enlarging $A_D$. Summing
+the bins proves the asserted exceptional bound. The upper bound
+already proved at the higher total threshold controls the stated
+overshoot exception; the Taylor argument in fact covers the joint
+event with a component deviation directly.
+\end{proof}
+
+\paragraph{An initial trim with positive-length remaining pieces.}
+All constants above remain uniform when an initial cut approaches
+the original finite initial endpoint and the nearby fitted remaining
+piece converges regularly to its reference connector. More
+explicitly, let the cut raw label tend to zero, its prescribed clock
+tend to the finite original initial clock, and let the other moving
+clock values tend to the regular reference pins. Require every
+remaining piece to have positive limiting action, unique limiting
+maximizer, and no pinned zero mode. At a finite end the smooth
+positive clock density and the regular shooting inverse keep the
+calibration derivatives and the finite-end action Hessians bounded
+uniformly, after local translation of that endpoint. Nonconjugacy
+follows from the limiting pinned gradient gap, by the implicit
+function theorem in the shooting parameter. Compactness excludes
+distant competing extrema along any such sequence, since otherwise
+a different limiting maximizer would result. On compact portions
+the pinned coefficients converge; at a singular end the uniform
+bound $|k(s)|\le C/(d_i-s)$ makes the form error of a terminal
+collar bounded by $C\delta\|z'\|_2^2$. The gradient gap and
+weighted-envelope constants are therefore uniform, and the rough
+polynomial-confidence confinement used above has the same constants.
+The synthetic closures of a moving regular gate have regular
+interior data in a neighborhood of that finite endpoint. When the
+trimmed initial cut is itself a moving gate and outward extension
+would cross the original physical boundary, continue $f$ a fixed
+short distance as a positive $C^1$ function and generate the added
+strip independently there (finite clock densities extend smoothly
+also through time zero). This is solely a law for the independent
+comparison noise and preserves the original half. If the available
+physical collar has size much greater than $h^{-3/2}$, no extension
+of $f$ is necessary. These statements concern the positive-length
+remaining pieces; the vanishing removed prefix has its own
+normalization and cannot be treated as a positive limiting fraction
+in this corollary.
+
+\section{Comparison with homogeneous growth near the initial point}
+\paragraph{Replacing a shrinking initial slab of a fixed regular chart.}
+Use a stationary action chart with density $NR$ near the initial corner,
+$R(s,s)=1$ and bounded mixed log derivative there, hence
+$|R(u,v)-1|\le C_f|u-v|^2$ near that corner. Suppose the rough
+confinement comparison at the high crossings under consideration
+is available as in Proposition~\ref{prop:native-pin}: outside a set
+of probability $\exp(-D h^{3/2})$ all paths of interest satisfy a
+bounded weighted excursion at radius $\alpha=N^{-1/6}\sqrt h$,
+their total allowed deficit below tangent is $O(hN^{1/6})$, and
+their rectified vertical envelope has
+$\|G-\mathrm{id}\|_\infty\le C\alpha^2$.
+One may prescribe $D$ first, at the cost of changing the constants.
+Here $h\ge A(\log N)^{2/3}$ and $h=N^{o(1)}$. The rough conclusions
+apply on any individual coercive pinned half if the other half has
+the usual rough upper excess. For two specified nearby pins the same
+assumptions hold in the common full chart as in the native pair theorem.
+Take $\ell=h^{-1}$, or a fixed comparable length $\ell=b^{-1}$ when testing a range of thresholds $h\asymp b$, and use the fixed initial slab $0\le s\le\ell$ with
+$s=(u+v)/2$.
+
+Uniformly at every $s\le\ell$ on these paths, one has
+$|u-v|\le C\alpha\sqrt\ell$. Indeed split the rectified path at the
+specified site, bound the remaining center by its tangent, and use
+the exact initial shape inequality
+$2\sqrt{xy}\le x+y-(x-y)^2/[2(x+y)]$ on the initial rectangle.
+The all-rectangles moderate comparison contributes
+$O_D(hN^{1/6})$ in total. Therefore at a point with
+$w=(u-v)/(2\alpha)$,
+\[
+  (\alpha|w|-C\alpha^2)_+^2\le C\alpha^2(s+C\alpha^2).
+\]
+This is uniform in shrinking times: the errors came from the
+same physical full-domain grid and the global bound on $G-v$, with
+no lower time separation. Since $\alpha^2=o(\ell)$ it gives the
+claim throughout the prefix.
+
+Choose fixed large gate tolerance $B$, depending on the desired
+rough confidence. All the gates at $s=\ell$ with
+$|u-v|\le B\alpha\sqrt\ell$ can use one homogeneous prefix field.
+More precisely couple $NR$ on a fixed enlarged strip
+$|u-v|\le B'\alpha\sqrt\ell$ to homogeneous densities $N(1-\rho)$,
+$N$ and $N(1+\rho)$ there by a common marked Poisson process, with
+$\rho=C_{f,B'}\alpha^2\ell$. Complete the two homogeneous clouds
+outside the strip to the full short slab. They may be coupled on
+the whole slab in the same nested order, independent of the native
+noise on later time slabs. For all gates in the stated set,
+the homogeneous upper and lower passages (and the unit-intensity
+reference between them) differ by $o(N^{1/6}/\sqrt h)$, apart from
+an event of probability $o(\exp(-D h^{3/2}))$. The native score
+\emph{restricted to the enlarged strip} is sandwiched too. A global
+high witness uses only this restricted score by the preceding
+confinement bound. Conversely every constructed lower prefix can
+be used in the native process with the same gate.
+
+Here is a direct uniform choice of the marked path comparison.
+In the homogeneous upper master the two extreme gate sites determine
+extreme geodesics. Every intermediate gate admits a geodesic between
+the leftmost one to the left gate and the rightmost one to the right
+gate. This is the planar ordered geodesic property, or follows by
+splicing any path with the two extreme geodesics at their crossings.
+By Hammond--Sarkar, Theorem 2.6, after the area-preserving axial
+stretch taking each endpoint rectangle to a square, these two extremal
+paths lie within the enlarged strip except with probability
+\[
+ C\exp[-c(\sqrt h\,\ell^{-1/6})^3].
+\]
+Indeed the side scales are comparable to $\ell$, since
+$\alpha/\sqrt\ell=o(1)$, the natural transverse scale is
+$N^{-1/6}\ell^{2/3}$, and the additional strip margin is a fixed
+multiple of $\alpha\sqrt\ell$. The axial stretch has bounded factors
+tending to one. The bound is $o(\exp(-D h^{3/2}))$ at $\ell=h^{-1}$.
+The restriction to the parameter slab causes no boundary issue:
+the whole rectangle below a gate at $s=\ell$ belongs to that slab.
+
+For each gate the strip-restricted feasible \emph{point set}
+is determined by which upper-clock point coordinates are below its two
+coordinates. There are at most $(P+1)^2$ such sets when $P$ is the
+total upper count in $[0,2\ell]^2$. Choose a measurable optimal chain
+for each set before revealing its thinning marks. The strip is convex,
+so connecting its vertices to the gate by straight segments stays
+in the strip. The preceding planar event ensures the selected
+restricted chain attains the unrestricted upper score. Uniformly
+the lengths are at most $C\sqrt N\ell$, apart from probability
+$\exp(-c\sqrt N\ell)$, by domination by the single homogeneous larger
+square and its one-point tail (a first-moment count also suffices).
+Also $P\le N^2$ except with superpolynomially small exponential error.
+Conditionally on the upper cloud each selected chain loses
+a binomial number of vertices between the upper and lower intensities.
+Its mean is at most $C\rho\sqrt N\ell=C N^{1/6}h\ell^2$.
+At $\ell=h^{-1}$ the threshold $N^{1/6}h^{-3/4}$ is larger by a
+factor of order $h^{1/4}$, yet is $o(N^{1/6}/\sqrt h)$.
+Chernoff's bound and a union over those polynomially many chains
+give failure $\exp(-N^{1/6-o(1)})$. The same surviving chain works
+for each gate giving that point set. This proof establishes
+samplewise comparison across the allowed gates and does not condition
+the thinning marks on the globally selected witness.
+
+The same construction works on the vertical cut $u=\ell$, for
+which the entire homogeneous prefix along the gate coordinate $v$
+is ordinary Poissonized Plancherel growth and is independent of
+the noise at $u>\ell$. At a crossing of that cut, put $d=|u-v|$.
+The initial two-piece inequality above applies at arbitrary $s$
+and gives $d\le C\alpha^2+C\alpha\sqrt{s}$; here
+$s\le\ell+d/2$. Completing the square gives
+$d\le C'(\alpha^2+\alpha\sqrt\ell)$. Every earlier point has
+$s\le2\ell$ and the same fixed strip bound. Use the lowest and
+highest gates on the vertical line as the extreme endpoints in
+the planar argument: at each horizontal coordinate the intermediate
+geodesic can be chosen between the lower and upper extremal
+geodesics, by the same splicing at crossings. Their endpoint
+rectangles have side lengths $\ell$ and
+$\ell+O(\alpha\sqrt\ell)$, so their fluctuation estimates and all
+mark and chain bounds above are unchanged. The common Poisson
+construction may now be completed on the whole prefix $u\le\ell$
+independently of the remaining cloud. Relative to the unit-rate
+reference in the proof, the original rate is $N$ in chart area,
+so the Plancherel parameter at the gate is $N\ell v$.
+
+More generally the same prefix approximation holds whenever
+$\ell=h^{-3/4}/w_h$ with $w_h\to\infty$ and
+$w_h=h^{O(1)}$. The largest expected number of lost points is then
+$O(N^{1/6}/(\sqrt h\,w_h^2))$; use the error threshold
+$N^{1/6}/(\sqrt h\,w_h)$ and the same polynomial union. The two
+geodesic failure exponent is of order $h^{3/2}/\sqrt\ell$,
+and $\alpha^2=o(\ell)$, as before. This allows the action fraction
+$\ell$ to be closer to $h^{-3/4}$ if a subsequent argument needs
+the prefix moderate-deviation speed $\ell h^{3/2}$ to be larger.
+
+\section{Separation of the top recording row on a shrinking prefix}
+Use the homogeneous replacement at the vertical action cut $u=\ell=h^{-1}$ in the chart fitted to the reference original pin. Write $E=N^{1/6}$, $H=\ell h$, $v_*=\ell$, and $\kappa=4/3$. The observation gates lie in a deterministic interval $V$ of width at most $C\delta\ell\sqrt h/E$ containing or lying this same distance from $v_*$. The initial homogeneous cloud is independent of all the later points. Its top row at the cut gate $v$ is $A(v)$, with center $m(v)=2\sqrt{N\ell v}$. The effective moderate-deviation speed of this row is $q^{3/2}=\ell h^{3/2}$, where $q=\ell^{2/3}h$ in the prefix's own edge units. In particular $q^{3/2}\gg\log h$.
+
+The argument below uses the following allocation estimate for the original local pin window in the hybrid comparison. On its high event, outside negligible relative probability, \emph{every} successful gate has prefix excess in $[(1-\rho)HE,(1+\rho)HE]$, for an arbitrarily small fixed $\rho>0$. The independent remaining cloud, if it succeeds in combination with such a gate, satisfies a window event with probability at most
+\[
+ h^C\exp\{-\kappa h^{3/2}[1-(1+\rho)\ell]^{3/2}/\sqrt{1-\ell}+o(\ell h^{3/2})\}.                 \tag{S1}
+\]
+Here and below $h$ denotes the local excess including the deterministic center deficit; the choice $\ell$ can equivalently be made at the global reference excess provided the two are comparable. The benchmark full probability is at least $h^{-C}e^{-\kappa h^{3/2}}$. The two-gate estimate is proved below by extending the two positive-duration pieces. It suffices that its centers plus $m(v)$ do not exceed the benchmark center by $o(E\ell h)$, that its action fraction equals $1-\ell+o(\ell)$ (use the actual fractions if necessary), and that the ordinary pinned upper bound there holds up to polynomial factors, uniformly with the two gates discretized at polynomial cost in $h$. The two-sided allocation then follows by binning prefix excess at spacing $o(\ell h)$, using independence and the strictly positive quadratic increment of
+\[
+ x^{3/2}/\sqrt\ell+(1-x)^{3/2}/\sqrt{1-\ell}
+\]
+above its minimum at $x=\ell$. When $|x-\ell|\ge\rho\ell$, the cost increment is $c_\rho\ell$; use $x_+,(1-x)_+$ at the two ends. The hybrid coupling must permit the local event and the restricted gate set $V$ before applying this calculation. A coarse relative $o(h^{3/2})$ upper probability for the suffix alone is insufficient.
+
+\paragraph{Moving the prefix gate.}
+For any fixed $D$ and small $\rho>0$, first choose a small fixed $s>0$, then a small fixed $\delta>0$. Except for a prefix-only event of probability $h^{C_s}e^{-D\ell h^{3/2}}$, if $A(v)\ge m(v)+(1-\rho)EH$ for some $v\in V$, then
+\[
+ A(v')\ge m(v')+(1-2\rho)EH\quad\hbox{for all }v'\in V.       \tag{S2}
+\]
+We prove the estimate at the exponential speed of the prefix. Split a successful chain at the vertical label $u_0=(1-s)\ell$ and call the entry ordinate $w$. Apart from the indicated exception it satisfies $|w-(1-s)v|\le B\ell\sqrt h/E$ for a fixed $B=B_D$ (which can also depend on $s$). To check this, use the two polynomial-grid upper probes of the quantitative pinned estimate at the raw labels $u_0,\ell$. The exact sum of the two homogeneous centers through $(u_0,w)$ is at most
+\[
+ m(v)-c\sqrt N\,[w-(1-s)v]^2/\ell .
+\]
+Indeed, putting $J=w/v$, the relative center is $\sqrt{(1-s)J}+\sqrt{s(1-J)}$; the Hellinger square distance of these two Bernoulli probability vectors is at least a constant times $[J-(1-s)]^2$. In an annulus with $|w-(1-s)v|$ of order $2^jB\ell\sqrt h/E$ the deficit is at least $c4^jB^2EH$. Use the common exponential moment tilt $2\sqrt h/E$. The full cubic term costs $O(\ell h^{3/2})$, and the negative deficit costs $c4^j B^2\ell h^{3/2}$. For the fixed small interface rounding below the relative decrease of this deficit is $o(1)$ uniformly in $j$: after attaching diagonal duration $\eta$ each side, the two extended positive rectangles still incur, relative to their tangents, a loss at least $c\sqrt N [w-(1-s)v]^2/\ell-O(E\delta^2 H)-O(E\xi^2/\eta)$ by the exact square-root/parabola bound. This reasoning also covers sites very near an axis. There are at most $2^{Cj}h^{C_s}$ itineraries at that radius. Summing gives the claimed exception with arbitrarily large $D$.
+
+For precision in these probes, take the added/removed label lengths $\eta=h^{-12}$ and transverse bin widths $\xi=h^{-8}$ in global edge units. Both are only auxiliary. On each admissible bin at a vertical cut the physical height error is $\le\xi/E=o(\eta)$. Upper-bound probes extend toward the two actual random endpoints using independent outside filler clouds, with conditional success probability bounded below (the witness must be chosen first). Their centered fluctuation error is $O(1+E\eta^{1/3})$, and the tangent loss is $O(E\xi^2/\eta)$. The affine vertical endpoint increments are retained and cancel on removing the filler centers. For example if $t$ is a true corner and $\bar t$ its representative, the connector from $(u,t)$ to $(u+\eta,\bar t+\eta)$ has center $\sqrt N[2\eta+\bar t-t+O((\bar t-t)^2/\eta)]$. The all-duration homogeneous exponential moment applies to the enlarged deterministic rectangles. Rounding endpoints does not change the raw noise in the disjoint original label slabs.
+
+Uniformly over the reduced range of $w$ and over $v\in V$, the last collar score differs from $2\sqrt{Ns\ell(v-w)}$ by at most $\rho HE/4$, outside another prefix-only exception of the stated size. To see the upper bound, apply the just-described two-endpoint probes in the homogeneous collar and take the optimizing moderate tilt for excess $\rho HE/5$ and duration comparable to $s\ell$. The polynomial number of bins changes only $O(\log h)$ in the exponent. The cost is at least $c\rho^{3/2}\ell h^{3/2}/\sqrt s$; choose $s$ small after $D,\rho$. The propagation can be performed with $B$ chosen \emph{after} $s$: for each fixed $B$ and all sufficiently large $N$, $v-w=(1+o(1))s\ell$ in the relevant range.
+
+For the matching lower bound, shorten each collar rectangle to the deterministic labels $u_0+\eta$ and $\ell-\eta$ and the rounded gate ordinates moved by the diagonal amounts $+\eta,-\eta$. The resulting central rectangles are deterministic, polynomially many in $h$, and have action length $(1+o(1))s\ell$ in global units. Each loses less than $\rho HE/5$ relative to its own center except with probability $\exp[-c_{\rho,s}(\ell h^{3/2})^2]$, by the homogeneous moderate lower tail. The local lower-tail parameter has size $\asymp \ell^{2/3}h/s^{1/3}\to\infty$ and is subpower in its mean. To attach \emph{all} actual endpoints, use the uniform two-sided raw-rectangle estimate on the two tiny collar ends of width $\eta$. Its physical error is $O_D(E\eta^{1/6}h+(\log N)^3)=o(EH)$, with failure $O_D(N^{-D})$. The sum of the three exact centers loses at most $O(E\xi^2/\eta)+o(EH)$ relative to the original center: subtract the affine tangent along the original collar slope, which is $1+O(B\sqrt h/(sE))$. The two connectors' slope mismatches and the corresponding change of slope of the central rectangle cost $O(\sqrt N\eta B^2 h/(s^2 E^2)+E\xi^2/\eta)=o(EH)$. This argument retains the large \emph{linear} dependence on the true height; simple monotone rounding on a vertical cut would lose too much. Thus both collar estimates hold simultaneously as asserted.
+
+Reuse the initial path through its entry $w$ and the lower collar chain to $v'$. The derivative of the collar center with respect to its terminal height agrees with $m'(v)$ at $w=(1-s)v$. Its error elsewhere in the reduced range is at most $C_s B\sqrt N\sqrt h/E$. Integration over $|v-v'|\le C\delta\ell\sqrt h/E$ (including the $O_s(\delta)$ change along the integration interval) costs $C_s(B\delta+\delta^2)EH$. Choose $\delta$ after $s,B$ to obtain (S2). Multiplying its prefix-only exceptional probability by (S1), on the allocated high event, makes the error negligible relative to the full benchmark. The bad-allocation contribution is already negligible.
+
+\paragraph{Bulk particles and interlacing.}
+At an endpoint of $V$ put $T=\sqrt{N\ell v}\sim\ell\sqrt N$ and $q_v\asymp\ell^{2/3}h$. The dyadic Bessel count bounds of the fixed-prefix proof hold outside $h^C e^{-Dq_v^{3/2}}$ at the two endpoints, for any prescribed fixed $D$. Multiply this error by (S1), using independence. The homogeneous prefix window itself has
+\[
+ \mathbb P\{\exists v\in V:\ A(v)>m(v)+x EH\}
+ \le h^C\exp[-(\kappa x^{3/2}+o(1))\ell h^{3/2}],\qquad x>0\ \hbox{fixed}.
+\]
+Use the same upper probes at the final gate, the exact scalar exponential moment and the saddle tilt $2\sqrt{xh}/E$. The ratio $\sqrt{N\ell v}/\sqrt N=\ell(1+o(1))$ uniformly here. The fillers' tangents cancel the linear variation of $m$ to error $o(EH)$ for the polynomial binning, or substitute the true $m'(v)$ at each representative. Greene and Poisson BK now bound the probability that the second row exceeds $m(v)+(1-3\rho)EH$ somewhere by the square of this window probability. After multiplying by (S1) the cost coefficient, in units of $\kappa h^{3/2}$, is at least
+\[
+ 2(1-3\rho)^{3/2}\ell+
+  [1-(1+\rho)\ell]^{3/2}/\sqrt{1-\ell}+o(\ell)
+ =1+\ell[2(1-3\rho)^{3/2}-1-3\rho/2]+o(\ell).
+\]
+Choose $\rho$ fixed and sufficiently small. The margin $c\ell h^{3/2}\gg\log h$ dominates every polynomial prefactor. Replacing (S1) by a loss proportional to $\rho$ times the full suffix height would destroy this margin. Equations (S1)--(S2) thus imply a gap $\ge c E\ell h$ on \emph{all} of $V$ relatively on the high event and the endpoint bulk bounds there. As in the fixed-prefix proof, the resulting negative hook curvature at both endpoint diagrams, after lifting by any integer $|j|\le c' E\ell h$, is bounded by $C/[T^{2/3}\sqrt{q_v}]=C/(E^2\ell\sqrt h)$. All uses of independence concern a prefix-only exceptional event and a separately defined suffix-only event.
+
+\paragraph{Independent suffix-window estimate in regular action charts.}
+Here is a direct verification of the window input used in (S1) from the quantitative positive-duration pinned estimate. Use the common chart fitted to the reference original cut $b_0$, with fixed early raw label $x_c=x(\ell)$ and original label $x_0$. The dimensions of the two raw gate windows are constant multiples of $\ell\sqrt h/E$ and $\sqrt h/E$. The raw gate derivative is bounded above and below on these regular collars, including the start as $x_c\to0$. Partition both into bins of diameter at most $\xi/E$; there are polynomially many bin pairs in $h$. Let $J(w,b)$ denote the sum of native deterministic actions for $(x_c,w)$ to $(x_0,b)$ and $(x_0,b)$ to the terminal endpoint; in the next Taylor formula the ordinate letters denote raw clock values. Both pieces have positive limiting action fractions and coercive fixed-endpoint forms. Their shooting inverses, velocities, and finite-gate derivatives are uniformly regular as $x_c\downarrow0$. This follows from compactness and the regular fixed-endpoint family at the limiting cut of each half. A different global optimizer for a shrinking pair of nearby boundary values would produce a different optimizer in that limiting family, contrary to the established uniqueness and local shooting inverse.
+
+At the representative $(\bar w,\bar b)$ continue the respective stationary shoots by raw label length $\eta$ at their finite gates. Use one backwards synthetic strip at $x_c$, and distinct independent forward/backward strips at $x_0$ for the two pieces. The resulting deterministic connector endpoints stay in the clock domain, since $x_c\asymp\ell\gg\eta$ and $w\asymp\ell$. The extended two pieces retain the same uniform coercivity and have the law of two independent native clock passages: each synthetic strip uses the original smooth intensity independently of the original data in either half. For a true pair $(w,b)$ in the bin, let $F(w,b)$ be the sum of the three deterministic connector actions to the synthetic fixed endpoints. First variation along the stationary shoots at $(\bar w,\bar b)$ gives $\nabla F=-\nabla J$ there. Throughout the bin $\|D^2F\|\le C/\eta$. One way to see the connector bound is to use the horizontal coordinate rescaled by $\eta$, vertical displacement divided by $\eta$, and the fixed positive local slope as the dimensionless shooting variable. The rescaled clock ODE is a uniformly smooth perturbation of the constant-density straight connector with nonzero endpoint derivative in the shooting parameter. The action is $\eta$ times a dimensionless function with bounded second derivative in slope; the raw ordinate Hessian gains two factors $\eta^{-1}$. For $C^1$ native rates, the original finite-endpoint shot gives the same bound by differentiating the endpoint momentum once; on the regular collar the coefficient and its first derivatives are bounded. Equivalently use the inverse-clock equations, whose first state derivatives depend only on the first profile derivative. Thus if $J^+$ is the extended fixed pair's action,
+\[
+ \sqrt n\,|J(w,b)+F(w,b)-J^+|\le C E\xi^2/\eta=o(E\ell h).
+\]
+The fixed representative's continuations remain maximizing by compactness and the uniformly nondegenerate fixed-endpoint shooting inverse. After selecting a true successful pair independently of all synthetic noises, the raw-rectangle lower estimate on these short bounded-clock strips places the three fillers simultaneously above their own centers minus $O_D(E\eta^{1/6}h+(\log N)^3)=o(E\ell h)$ except with arbitrarily high polynomial confidence. The argument upper-bounds a suffix-window event by twice the corresponding sum of deterministic extended-pair upper probabilities; synthetic noises for different bin pairs need not be coupled.
+
+In global units $d^+=J^+/J_*\le1-\ell+o(\ell)$ (normalize at the local fitted center if desired). To check the required center upper bound before extension, in the fitted early chart use the straight segment to its allowed gate $v=\ell+O(\ell\sqrt h/E)$. It stays within $O(\ell\sqrt h/E)$ of the diagonal and $|R-1|\le C(u-v)^2$ there. Thus the native early deterministic score is at least $m(v)-O(E\ell^3h)$. Its concatenation with the two optimal suffix halves cannot exceed the optimal action through $b$. Throughout the active original small window that action differs from the reference action by $o(E\ell h)$ in score units: indeed at contact order $2p\ge4$ its first derivative is $O(|b-b_*|^{2p-1})$ and the entire active neighborhood is bounded by $N^{-1/(6p)}$ times a fixed power of $\log N$. Hence $m(v)+\sqrt n J(w,b)$ is at most the benchmark full center plus $o(E\ell h)$, uniformly. Since $m(v)/(2\sqrt N)=\ell(1+o(1))$ and the added durations are $O(\eta)=o(\ell)$, this also proves the asserted bound on $d^+$. Apply the positive-duration two-piece quantitative upper estimate with reference duration $d^+$ to each extended pair. An excess $xEh$ with $x$ bounded near one costs at least $\kappa h^{3/2}x^{3/2}/\sqrt{1-\ell}+o(\ell h^{3/2})$ in the usual upper-probability sense. The Taylor and filler errors above change the logarithm by $o(\ell h^{3/2})$ and the polynomial bins cost $O(\log h)=o(\ell h^{3/2})$. This proves (S1), and proves the same upper for thresholds in the binning used in the allocation argument.
+
+\paragraph{Uniform prefix upper estimate and the two tails of the allocation.}
+Fix $c>0$. The preceding moving-gate prefix probe gives, simultaneously in deterministic $c\le\alpha\le1/(2\ell)$,
+\[
+ \log\mathbb P\{\sup_{v\in V}(A(v)-m(v))\ge E\alpha\ell h\}
+ \le-\kappa\ell(\alpha h)^{3/2}+O(\log h)+o(\ell h^{3/2}).        \tag{S3}
+\]
+For details, grid $v$ at mesh $\xi/E$ and continue the representative's straight chord at label $\ell+\eta$. The connector center has the opposite gate derivative to $m(v)$ at the representative and its second derivative is $O(\sqrt N/\eta)$. Its loss after subtracting the endpoint-dependent centers is $O(E\xi^2/\eta)$. The raw-rectangle lower error is $O(E\eta^{1/6}h+(\log N)^3)$ with arbitrarily high polynomial confidence; for the probe one only needs conditional probability $\ge1/2$ in the independent filler given a successful gate, even when the target probability is smaller than every power of $n$. Thus the old event is bounded by twice the extended rectangle probability at its new center plus $E\alpha\ell h-O(E/h+(\log N)^3)$. Its square-root-area duration in global units is $\ell+O(\ell\sqrt h/E+\eta)$. Use the all-duration tilt at $z=2\sqrt{\alpha h}/E$. Multiplying the physical filler error by this $z$ costs $O(1)$ uniformly (as $\ell=h^{-1}$), the duration error in the cubic term is $O((\ell\sqrt h/E+\eta)(\alpha h)^{3/2})=o(1)$, and the error from $Tz^5$ is $o(1)$ even at $\alpha=1/(2\ell)$. The optimized cubic and linear terms give $-\kappa\ell(\alpha h)^{3/2}$; the polynomial number of gate bins contributes $O(\log h)$. The same proof works when $\ell=b^{-1}$ and $h/b$ stays between fixed positive constants. Equivalently one can use the scalar relative Bessel moderate tail at the deterministic shifted threshold.
+
+For the saddle exclusion use $c=1/8$. If the prefix excess at a successful gate is $\le cE\ell h$, including every negative value, discard the prefix event. The necessary positive suffix level $1-c\ell-o(\ell)$ alone costs coefficient $1+(1-3c)\ell/2+o(\ell)>1+c'\ell$. At the other extreme a prefix above $Eh/2$ has, by (S3) at $\alpha=1/(2\ell)$, cost of order $h^{3/2}/\sqrt\ell$, and the suffix may be ignored. On the intervening range bin $\alpha$ at spacing $h^{-1}$, retaining the lower endpoint for the prefix and the upper endpoint for the independent suffix. The latter's normalized threshold belongs to $[1/2-o(1),1]$, where (S1)'s proof is uniform. This binning changes the cost coefficient by at most $C\ell/h$ through the suffix term. The convex coefficient $\ell\alpha^{3/2}+(1-\ell\alpha)^{3/2}/\sqrt{1-\ell}$ has its unique minimum one at $\alpha=1$, decreases to this point and increases afterwards. Its minimum outside $(1-\rho,1+\rho)$ thus exceeds one by $c_\rho\ell$, via its expansions at the two fixed boundary points. Summation over $O(h^2)$ bins costs $O(\log h)$. Together with (S1), (S3), and the polynomial full-event lower benchmark this proves the full two-sided saddle used above.
+
+\section{The finite-model law at a degenerate maximizing curve}
+\label{sec:general-hook-gumbel}
+
+Let $f$ be a fixed positive $C^1$ function on $[0,1]$. Use the
+cut, action and contact exponents of the preceding sections.
+Write $2p$ for the largest contact order among all global maximizers,
+and assume $p\ge2$. Put
+\[
+ \begin{gathered}
+ \gamma=(p-1)/(6p),\qquad N=N_*=n(J_*/2)^2,\qquad E=N^{1/6},\\
+ \mu=2\sqrt N,\qquad \kappa=4/3,\qquad
+ b=(\gamma\log N/\kappa)^{2/3}.
+ \end{gathered}
+\]
+In the neighborhoods with contact order $2p$, take the retained
+intervals $I$ and a deterministic choice of phases from
+Proposition~\ref{prop:cut-independent-blocks} and its
+several-maximizer extension. Let $M_I$ be the unrestricted original
+Poisson passage with cut clock in $I$. Define the nonincreasing function
+and its first integer crossing by
+\[
+ P(k)=\sum_I\Pr(M_I>k),\qquad
+ k_n=\min\{k\in\mathbb Z:P(k)\le1\},\qquad b_n=(k_n-\mu)/E.
+\]
+These probabilities refer to the actual full cloud. This definition
+also covers different largest-order branches with different contact
+coefficients.
+
+\begin{theorem}\label{thm:general-hook-gumbel}
+We have $b_n=b+O((\log b)/\sqrt b)$ and, for each $y\in\mathbb R$,
+\[
+ \lim_{n\to\infty}\Pr\{L_n\le k_n+yE/(2\sqrt{b_n})\}
+       =\exp\{-e^{-y}\}.
+\]
+The conclusion holds for the Poisson clock sample, the fixed-size iid
+sample, and the Luce permutation with deterministic row rates
+$f((i-1)/n)$, $1\le i\le n$. The right-endpoint convention $f(i/n)$
+gives the same conclusion.
+\end{theorem}
+
+\begin{proof}
+All the estimates below are uniform for $h=(k-\mu)/E$ with $h/b$
+in a fixed compact neighborhood of one. The auxiliary length
+$\ell=b^{-1}$, retained sets, charts, and gate apertures are held
+fixed across these thresholds. Use the same diagonal intensity
+$N=N_*$ in every fitted chart. Explicitly, for each half $i$ of the
+shoot fitted through the center of a window $W$, write $J_i(W)$
+for its action. Its unit-square chart has diagonal intensity
+$n(J_i(W)/2)^2$. Multiplying both coordinates by
+$d_i(W)=J_i(W)/J_*$ gives a square of side $d_i(W)$ with
+diagonal intensity exactly $N$ and raw diagonal score
+$2\sqrt N\,d_i(W)=\sqrt n J_i(W)$. Each side stays bounded away
+from zero. The sum of the sides is $S(t_0)/J_*$ at the reference
+clock $t_0$ of $W$ and differs from one by $O(b/E^2)$ in the active
+region. Using the exact sides in moderate-deviation bounds changes
+the logarithmic rate relative to total duration one by
+$O(b^{3/2}b/E^2)=o(1)$. We use the exact common $N$ in score
+centers throughout.
+
+\paragraph{Accuracy of the block intensity.}
+In the active neighborhoods let $S(t)$ denote the action through
+the cut at clock $t$. Their radii may be taken to be
+$C N^{-1/(6p)}(\log N)^{1/(3p)}$.
+The raw comparison in Section~\ref{sec:flat-prefix-gumbel} discards
+all other retained intervals with arbitrarily small polynomial
+error, even after summation. It uses neither a homogeneous prefix nor
+a bound on an individual discarded maximizing branch's rare tail.
+There are at most $N^\gamma b^C$ active intervals, including after
+subdivision into raw bins of width $(Eb)^{-1}$. At a reference pin
+$t$ put $d_t=(\mu-\sqrt n S(t))/E$. We have $0\le d_t\le Cb$.
+By the contact derivative bound
+$|S'(t)|\le C|t-t_*|^{2p-1}$, the change of $d_t$ throughout a
+polylogarithmic-edge outer interval is $o(b^{-D})$ for each fixed
+$D$. Proposition~\ref{prop:quantitative-native-pin} and
+Corollary~\ref{cor:quantitative-pin-gates} give the upper probability
+$b^C\exp[-\kappa(h+d_t)^{3/2}]$ per bin.
+For a lower bound take one test pin in each retained block wholly
+inside $|t-t_*|\le cN^{-1/(6p)}b^{-1/(4p)}$, on any one retained
+branch. This interval contains at least $N^\gamma b^{-C}$ such
+blocks irrespective of the phase. Their deficits are $O(b^{-1/2})$,
+so the fixed-pin probability is at least
+$b^{-C}\exp[-\kappa h^{3/2}]$. Consequently
+\begin{equation}\label{eq:general-quant-log}
+ \log P(k)=\gamma\log N-\kappa h^{3/2}+O(\log b).
+\end{equation}
+In particular the claimed estimate on $b_n$ follows by evaluating
+this bound on either side of the level-one crossing.
+
+\paragraph{A common, short recording process.}
+Inside each active $I$ take the local retained intervals $W$ of
+width $\delta\sqrt b/E$, separated by gaps of width
+$\delta^2\sqrt b/E$, averaging their translations as in
+Section~\ref{sec:flat-prefix-gumbel}. End intervals may be truncated.
+Fix one $W$ centered at $t_0$, and write $g=h+d_{t_0}\asymp b$.
+In the fitted chart of its initial stationary half take the fixed
+vertical cut $u=\ell$. The fitted ordinate of any pin in $W$
+there differs from $\ell$ by at most $C\delta\ell\sqrt b/E$:
+the common initial point and the uniform shooting derivative give
+an additional factor $O(\ell)$ at that label. At a high actual
+gate the relative-confidence initial modulus in
+Corollary~\ref{cor:quantitative-pin-gates} gives additional error
+$O(b^{-1/4}\sqrt{\log b}\,\ell^\beta/E)$, for any
+$1/4<\beta<1/2$. In passing from symmetric time to the vertical cut
+use $s=\ell+O(|u-v|)$: if
+$|u-v|\le C r_0s^\beta/E$, either $s\le2\ell$ or
+$s\le C(r_0/E)^{1/(1-\beta)}=o(\ell)$. The relative error in
+$g$ from the negligible variation of $d_t$ on $W$ costs $o(1)$
+in the logarithm. Thus, except on a set of probability at most
+$b^{-D}e^{-\kappa g^{3/2}}$ for any prescribed $D$, a high
+crossing admits its initial cutoff gate in the fixed interval
+\[
+ V=[\ell-C_0\delta\ell\sqrt b/E,\;
+         \ell+C_0\delta\ell\sqrt b/E].
+\]
+Here $C_0$ is fixed and $n$ is taken sufficiently large after
+$\delta$. Indeed the modulus term divided by $\ell\sqrt b/E$
+is $O(b^{1/4-\beta}\sqrt{\log b})=o(1)$.
+
+Apply the preceding marked comparison on the initial vertical slab.
+It gives one homogeneous prefix $A(v)$, $v\in V$, independent of
+the later native cloud; it is a first Plancherel row at parameter
+$N\ell v$, so its raw square-root-area center is exactly
+$2\sqrt{N\ell v}$ before any comparison with a native action. Let $B_W(v)$ be the optimum in the
+later cloud starting at this gate and crossing the original cut in
+$W$. Define $\widetilde M_W=\sup_{v\in V}(A(v)+B_W(v))$ and
+$\widetilde p_W(k)=\Pr(\widetilde M_W>k)$. The fitted chart and
+both constraints in this definition are independent of $k$.
+There is an integer $a_n=o(E/\sqrt b)$, uniform over $W$, such
+that the original high-window probability lies between
+$\widetilde p_W(k+a_n)$ and $\widetilde p_W(k-a_n)$ up to additive
+error $o(b^{-D_0}e^{-\kappa g^{3/2}})$, for arbitrary $D_0$.
+For the upper comparison choose an original witnessing path before
+revealing any synthetic filler. Its typical early portion is in
+the rough permitted strip and its gate is in $V$ by the preceding
+modulus. For the reverse comparison the lower homogeneous chain
+which survives the marks yields a feasible native path at each
+gate simultaneously and uses the same suffix as the hybrid.
+The rough failures have probability $O(N^{-D})$ for arbitrarily
+large $D$. The marked perturbation in score may be taken
+$C E b^{-3/4}+O(1)$. A deterministic test pin and the polynomial
+lower bound now give
+$\widetilde p_W(k)\ge b^{-C}\exp[-\kappa g^{3/2}]$.
+This argument compares thresholds with a displacement; it has not
+assumed continuity of the survival probability.
+
+\paragraph{The two rows and the complement.}
+We record the scales needed from the preceding shrinking-prefix
+separation argument. At $v\in V$ subtract the homogeneous prefix
+center $m(v)=2\sqrt{N\ell v}$. Its local edge threshold is
+$q=g\ell^{2/3}$, hence $q^{3/2}=\ell g^{3/2}\asymp\sqrt b$.
+At all original and short gates the sum of $m(v)$ and the native
+complementary action is at most $\mu-E d_{t_0}+o(E\ell g)$.
+Indeed the straight early chord has native action at least
+$m(v)-O(E\ell^3 b)$ by $|R(u,v)-1|\le C(u-v)^2$ in the regular
+corner; concatenate it with the complementary maximizers and use
+the contact estimate on $W$. The complementary action fraction is
+at most $1-\ell+o(\ell)$. Its two pieces retain positive lengths
+and uniform fixed-endpoint coercivity as the initial label tends
+to zero. The trimmed-gate application of
+Corollary~\ref{cor:quantitative-pin-gates} therefore bounds a
+complementary excess $yEg$, for $y$ in a compact subset of $(0,\infty)$,
+by $b^C\exp[-\kappa g^{3/2}y^{3/2}/\sqrt{1-\ell}
++o(\ell g^{3/2})]$. The bound describes a suffix-only event.
+Its simultaneous use at both variable gates follows by the
+independent extensions in that corollary: the microscopic bins
+for both regular end clocks cost a power of $b$ even at the near-initial
+cut, where $\ell\gg b^{-3/2}$. Conditional filler successes for the
+selected witness cost a fixed factor.
+
+For completeness the convex allocation at the short cut uses the
+coefficient
+\[
+ \ell\alpha^{3/2}+
+   \frac{(1-\ell\alpha)^{3/2}}{\sqrt{1-\ell}},
+ \qquad
+ \alpha=\frac{A(v)-m(v)}{E\ell g}.
+\]
+Its minimizer is $1$, with value $1$, and exclusion of
+$|\alpha-1|<\rho$ costs at least $c_\rho\ell$.
+The uniform homogeneous prefix bound and the complementary estimate
+apply on $1/8\le\alpha\le1/(2\ell)$ by binning $\alpha$ at
+mesh $b^{-1}$. For $\alpha<1/8$ the complement alone has this
+strict gain, and for $\alpha>1/(2\ell)$ the prefix alone does.
+Thus an atypical successful split is negligible relative to
+$\widetilde p_W(k)$, since $\ell g^{3/2}\gg\log b$. On a typical
+split the suffix pays at least the cost with $y=1-(1+\rho)\ell$.
+The simultaneous one-row propagation estimate on $V$, with failure
+$e^{-D\ell g^{3/2}}b^C$, puts the top row at least
+$m(v)+(1-2\rho)E\ell g$ at every gate. Multiply this failure and
+the two endpoint Bessel-count exceptions by the preceding independent
+suffix probability. For a second-row breach use Greene's identity
+and the Poisson disjoint-occurrence bound on the prefix window.
+Adding the suffix cost to twice the one-row crossing cost gives,
+in units of $\kappa g^{3/2}$, at least
+\[
+ 2(1-3\rho)^{3/2}\ell+
+       \frac{[1-(1+\rho)\ell]^{3/2}}{\sqrt{1-\ell}}+o(\ell)
+       \ge 1+c\ell
+\]
+for fixed sufficiently small $\rho$. The full high event therefore
+has gap $cE\ell b$ on all of $V$ and the required endpoint particle
+counts outside a relatively negligible exceptional set.
+For $T=\sqrt{N\ell v}\asymp\sqrt N\ell$ the resulting top-coordinate
+curvature at the two endpoints is bounded by
+$C/(T^{2/3}\sqrt q)=C/(E^2\ell\sqrt b)$, even after a small
+fixed fraction of this gap is removed. These are precisely the
+two-row estimates proved above; the confidence required for the short
+prefix is at speed $\ell g^{3/2}$ and is used only after the
+complement has paid its share.
+
+\paragraph{Fine-scale differences.}
+The two injective hook lifts of Section~\ref{sec:flat-prefix-gumbel}
+translate the whole hybrid barrier event by $j$ points. This is
+where the independence of the entire process $B_W(\cdot)$ from the
+prefix matters. Integrating the lifts over the good set and applying
+Cauchy--Schwarz gives, uniformly for $|j|\le c E\ell b$,
+\[
+ \widetilde p_W(k)^2\le
+ (1+o(1))\exp\{Cj^2/(E^2\ell\sqrt b)\}
+       \widetilde p_W(k-j)\widetilde p_W(k+j).
+\]
+Let $U_\delta(k)$ be the translation-averaged sum of these hybrid
+probabilities over all local kept windows of the active outer
+intervals, and $F(k)=-\log U_\delta(k)$. A second Cauchy--Schwarz
+applies over windows and translations, without coupling their
+different hybrid charts. Thus, for fixed sufficiently small $\delta$,
+\begin{equation}\label{eq:general-semi}
+ F(k+j)+F(k-j)-2F(k)
+       \le K j^2+o_\delta(1),\qquad K=C_\delta/(E^2\ell\sqrt b).
+\end{equation}
+On the original full windows the angular joint bound of
+Section~\ref{sec:flat-prefix-gumbel} gives negligible pair
+corrections in each retained outer block. It uses the separation
+on a fixed raw-label slice before the original cut, independently
+of any homogeneous early construction. Its strict gap in the
+exponent dominates the polylogarithmically many neighbors per
+block. Conversely a chosen winning pin is retained, on translation
+averaging, with probability at least $1-O(\delta)$. Combining this
+with the two shifted probability comparisons, including their
+summably small relative errors, gives
+\begin{equation}\label{eq:general-shift}
+ (1-C\delta-o(1))P(k+a_n)
+       \le U_\delta(k) \le(1+o(1))P(k-a_n).
+\end{equation}
+Inactive outer intervals have already been discarded at a negligible
+relative error. In particular \eqref{eq:general-quant-log} also
+holds for $\log U_\delta(k)$, since
+$\sqrt b\,a_n/E=o(1)$.
+
+Fix any integer $k$ with $(k-\mu)/(Eb)\to1$ and any fixed
+$x>0$. Set $d=\lfloor xE/(2\sqrt b)\rfloor$ and
+$w=b^{-1/4}$. Double $d$ to $D=2^m d$ so $D/E\in[w/2,w]$.
+This is admissible because $w\ll\ell b$ but $w\sqrt b\to\infty$.
+Subtract $K(t-k)^2/2$ from $F(t)$ in \eqref{eq:general-semi}.
+Repeated doubling traps the resulting increment at $d$ between the
+right and left chords of length $D$, divided by $2^m$, with error
+at most twice the uniform midpoint defect. Restoring $F$ costs
+$O(KdD)=O_\delta(w/(\ell b))=o(1)$. The $O(\log b)$ error in
+\eqref{eq:general-quant-log} costs only
+$O(\log b/(w\sqrt b))=o(1)$ after division by $2^m$.
+The leading chords give $(3\kappa/2)d\sqrt b/E+o(1)=x+o(1)$.
+Applying the result also at $k-d$ handles negative increments.
+Monotonicity and arbitrarily small fixed $x$ absorb
+$o(E/\sqrt b)$ shifts, including a unit lattice step.
+
+In particular \eqref{eq:general-shift} bounds $P(k)$ between
+$U_\delta(k+a_n)/(1+o(1))$ and
+$U_\delta(k-a_n)/(1-C\delta-o(1))$.
+At the true first crossing $P(k_n)\le1<P(k_n-1)$ the unit and
+$a_n$ controls imply $1-C\delta-o(1)\le U_\delta(k_n)\le1+o(1)$.
+Apply the signed increment limit at this same $k_n$ and use
+\eqref{eq:general-shift} again, then let $\delta\downarrow0$.
+It follows that
+\[
+ P(\lfloor k_n+yE/(2\sqrt{b_n})\rfloor)\longrightarrow e^{-y}.
+\]
+
+Finally the actual and independent-core mean exceedance sums squeeze
+one another at offsets $o(E/\sqrt b)$ with additive $o(1)$ error at
+these levels. This is the high-confidence collar and simultaneous
+core-confinement comparison of Section~\ref{sec:cut-blocks}, applied
+at the following adjustable confidence. Given $D$, choose a clock
+mesh of spacing $m=n^{-D'}$ with $D'>D+3$, adjoining both endpoints
+of every retained outer interval, including truncated intervals.
+For a fixed local-window partition its endpoints may be adjoined as
+well; the estimates are uniform in its phase. Almost surely no raw
+clock equals a fixed endpoint. The Poisson second factorial moment
+bound and the bounded marginal clock density give probability
+$O(n^2m)$ that two sampled clocks differ by at most $2m$. If
+needed the chance of a clock within $2m$ of the clock origin is
+$O(nm)$. Each chain permits every crossing between its last left
+and first right clock, with the empty sides extended to $0$ and
+$\infty$. On the spacing event any such interval meeting a retained
+block contains a mesh pin in that block: use a block endpoint if
+the admissible interval is clipped, and an interior mesh point if
+it is contained in the block. This also handles a truncated block
+shorter than $m$. Each mesh has polynomial cardinality, even with
+the adjoined endpoints. The stationary half scores at its high pins
+are bounded below by the uniform tile estimate. At a fixed pin
+each half can be chosen maximizing; distant competing trajectories
+are excluded by the compact action gap and the simultaneous
+high-confidence tile bound. The remaining annular failures summed
+over the mesh are $n^{O(D')}\exp[-c(\log n)^2]$. The simultaneous
+collar error is $r_n=o(E/\sqrt b)$ at any prescribed polynomial
+confidence. Thus the forward comparison holds simultaneously in the
+active blocks, and every core witness admits both original cap
+completions for the reverse inequality. Choose $D$ larger than the degree of a polynomial bounding the
+number of blocks before summing their exceptional probabilities in
+the mean comparison. The maximal individual exceedance
+probability tends to zero by the single-window upper bound and the
+polylogarithmic width of a block. The product of the independent
+avoidance probabilities therefore tends to $\exp(-e^{-y})$.
+The scalar block approximation excludes smaller-order and stable
+branches in probability, and the fixed-size and deterministic-row
+scalar comparisons have $O_{\mathbb P}(1)$ error. For the alternative
+right-endpoint grid the same quantile coupling uses
+$|U_{(i)}-i/n|\le |U_{(i)}-(i-1)/n|+1/n$ and the Lipschitz bound
+on $\log f$. Since
+$E/\sqrt{b_n}\to\infty$, these comparisons preserve the law.
+\end{proof}
+
+\begin{corollary}[Centering at the median of the actual length]
+\label{cor:general-hook-median}
+In any one of the sampling models of
+Theorem~\ref{thm:general-hook-gumbel} let $m_n$ be a median of its
+own $L_n$, and put $s_n=E/(2\sqrt b)$. Then
+\[
+ \begin{gathered}
+ \frac{m_n-k_n}{s_n}\longrightarrow -\log(\log 2),\\
+ \Pr\{L_n\le m_n+y s_n\}\longrightarrow
+          \exp[-(\log 2)e^{-y}],\qquad y\in\mathbb R.
+ \end{gathered}
+\]
+In particular the second formula uses only the model's own median,
+the optimal action, and the maximal contact order.
+\end{corollary}
+
+\begin{proof}
+Since $b_n/b\to1$, the theorem gives convergence with the fixed
+scale $s_n$ to the strictly increasing continuous distribution
+$G(y)=\exp(-e^{-y})$. Write $a=-\log(\log 2)$. For each
+$\epsilon>0$, the limiting distribution values at $a-\epsilon$
+and $a+\epsilon$ lie strictly on opposite sides of $1/2$.
+The median inequalities therefore place every median of $L_n$
+between the corresponding two physical thresholds for all large
+$n$ (enlarging the thresholds by one point, if desired).
+Here $s_n\to\infty$. This proves the quantile displacement, and
+$G(a+y)=\exp[-(\log 2)e^{-y}]$ gives the median-centered law.
+The distributional convergence used in this argument holds for
+each deterministic endpoint convention by the grid coupling in the
+theorem; the medians can be taken separately in those two models.
+\end{proof}
+
+\paragraph{Related laws and the remaining centering question.}
+The stable limit uses a signed potential in a planar Poisson model.
+Quadratic spatial potentials also occur in time-inhomogeneous
+finite-temperature KPZ models~\cite{BLR}. Byun, Jung and Simm study
+edge limits in a geometric model~\cite{BJS}. Basu and Bhattacharjee
+obtain leading growth rates for the extrema of stationary Airy
+processes~\cite{BB}. Chen and Pu prove a Gumbel law for the maximum of
+the Airy$_1$ process~\cite{ChenPu}. Here both the finite crossing
+process and its constrained action depend on the Luce profile. The
+center in Theorem~\ref{thm:general-hook-gumbel} is determined by
+finite exceedance probabilities. An explicit expansion of that
+center through $o(E/\sqrt b)$, including a possible logarithmic
+correction on the fine scale, remains open. Convergence of the fine-scale
+moments would also require control of tails beyond fixed levels.
 
 \paragraph{Provenance.} OpenAI Codex generated the proof and text and
 assisted with independent proof checks. A complete human proof review
@@ -4350,6 +5760,11 @@ has not been recorded.
 \bibitem{BB} R. Basu and S. Bhattacharjee. Limit theorems for extrema of Airy processes. \href{https://arxiv.org/abs/2406.11826}{Author manuscript}.
 \bibitem{LM} M. L\"owe and F. Merkl. Moderate deviations for longest increasing subsequences: the upper tail. \emph{Commun. Pure Appl. Math.} \textbf{54} (2001), 1488--1520. \href{https://pure.tue.nl/ws/files/3380521/553767.pdf}{Author manuscript}.
 \bibitem{ChenPu} L. Chen and F. Pu. Gumbel fluctuations of the maximum of the Airy$_1$ process. \href{https://arxiv.org/abs/2611.23658}{arXiv:2611.23658} (November 2026).
+\bibitem{BO} A. Borodin and G. Olshanski. Stochastic dynamics related to Plancherel measure on partitions. \href{https://arxiv.org/abs/math-ph/0402064}{Author manuscript}.
+\bibitem{BOO} A. Borodin, A. Okounkov and G. Olshanski. Asymptotics of Plancherel measures for symmetric groups. \emph{J. Amer. Math. Soc.} \textbf{13} (2000), 481--515. \href{https://doi.org/10.1090/S0894-0347-00-00337-4}{Published version}.
+\bibitem{Greene} C. Greene. An extension of Schensted's theorem. \emph{Adv. Math.} \textbf{14} (1974), 254--265. \href{https://scholarship.haverford.edu/mathematics_facpubs/172/}{Author record}.
+\bibitem{BK} J. van den Berg and H. Kesten. Inequalities with applications to percolation and reliability. \emph{J. Appl. Probab.} \textbf{22} (1985), 556--569. \href{https://doi.org/10.2307/3213860}{Published version}.
+\bibitem{Krasikov} I. Krasikov. Uniform bounds for Bessel functions. \emph{J. Appl. Anal.} \textbf{12} (2006), 83--91. \href{https://www.heldermann-verlag.de/jaa/jaa12/jaa12006.pdf}{Published version}.
 \bibitem{JohanssonBessel} K. Johansson. Discrete orthogonal polynomial ensembles and the Plancherel measure. \emph{Ann. of Math.} \textbf{153} (2001), 259--296. \href{https://annals.math.princeton.edu/2001/153-1/p05}{Published version}.
 \bibitem{DDV} S. Das, D. Dauvergne and B. Vir\'ag. Upper tail large deviations of the directed landscape. \href{https://arxiv.org/abs/2405.14924}{Author manuscript}.
 \bibitem{DT} S. Das and L.-C. Tsai. Solving marginals of the LDP for the directed landscape. \href{https://arxiv.org/abs/2405.17041}{Author manuscript}.
