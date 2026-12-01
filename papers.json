@@ -159,27 +159,29 @@
     },
     {
       "id": "endpoint-regular-universality",
-      "title": "Endpoint-Regular Fixed-Point Universality",
+      "title": "Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations",
       "source": "papers/endpoint-regular-universality/endpoint-regular-universality.tex",
       "pdf": "output/pdf/endpoint-regular-universality.pdf",
-      "status": "working",
+      "status": "current-research",
       "dependencies": []
     },
     {
       "id": "global-endpoint-poisson",
-      "title": "Global Endpoint Poisson Approximation",
+      "title": "Poisson Approximation for the Total Number of Fixed Points of Endpoint-Regular Luce Permutations",
       "source": "papers/global-endpoint-poisson/global-endpoint-poisson.tex",
       "pdf": "output/pdf/global-endpoint-poisson.pdf",
-      "status": "working",
+      "status": "current-research",
       "dependencies": []
     },
     {
       "id": "endpoint-short-cycles",
-      "title": "Endpoint Short Cycles",
+      "title": "Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations",
       "source": "papers/endpoint-short-cycles/endpoint-short-cycles.tex",
       "pdf": "output/pdf/endpoint-short-cycles.pdf",
-      "status": "working",
-      "dependencies": []
+      "status": "current-research",
+      "dependencies": [
+        "endpoint-regular-universality"
+      ]
     },
     {
       "id": "regular-profile-cycles",

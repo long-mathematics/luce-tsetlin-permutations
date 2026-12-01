@@ -6,7 +6,7 @@ This is the canonical dependency map for the active Luce/Tsetlin manuscript seri
 
 A document-level edge A → B means that active manuscript A imports a named mathematical result or interface from active manuscript B. Citations for historical context, standard external literature, later applications, or duplicated self-contained preliminaries are **not** document dependency edges.
 
-The five newly extracted endpoint/boundary papers intentionally have no active-paper edges: each standalone source contains the complete archived framework it needs. This duplicates some preliminary machinery across papers, but avoids making a mechanical extraction silently depend on another edited active copy.
+The endpoint short-cycle paper imports nine numbered results from the endpoint-regular manuscript. The other endpoint and boundary papers contain their own proof inputs.
 
 The frozen monolith and historical rejected candidates are provenance, never active dependencies.
 
@@ -28,7 +28,7 @@ The rows are in exactly the `papers.json` order.
 | `sukhatme-fixed-points` | None |
 | `endpoint-regular-universality` | None |
 | `global-endpoint-poisson` | None |
-| `endpoint-short-cycles` | None |
+| `endpoint-short-cycles` | `endpoint-regular-universality` |
 | `regular-profile-cycles` | None |
 | `macroscopic-pd` | None |
 
@@ -123,27 +123,19 @@ Its external inputs are the Borga--Chatterjee--Diaconis permuton-sampling repres
 
 ### `sukhatme-fixed-points`
 
-No active-paper dependency. The standalone extraction contains the exponential/Gumbel representation, fixed-dimensional tilted lattice LLT, death-process product envelope, terminal saddle geometry, anisotropic Fourier/tilting package, separated terminal joint estimate, local terminal Poisson process, and fixed-factorial-moment summation.
-
-Its adversarial audit found no fatal gap and records six localized clarifications. Until those are applied, the paper remains `working`.
+The direct linear-rate derivation is self-contained. Each headline conclusion also follows by specializing the endpoint-regular fixed-point paper to index one. The manuscript is retained as a companion in the repository.
 
 ### `endpoint-regular-universality`
 
-No active-paper dependency. The standalone extraction includes the exponential/Gumbel and tilted-LLT preliminaries, shared anisotropic Fourier/tilting toolkit, endpoint regular-variation hypotheses and weighted sum asymptotics, endpoint saddle/localization, fixed-point factorial moments, displacement and tangent limits, multiplicative semigroup/kernel traces, and microscopic endpoint permutation.
-
-Its adversarial audit found no fatal gap and records six localized clarifications. Until those are applied, the paper remains `working`.
+The endpoint fixed-point saddle, weighted rate sums, interval-block and covariance estimates, tangent measure, and direct/inverse microscopic stabilization are proved internally. The full-row rate comparison uses Bingham, Goldie and Teugels, Theorem 1.5.6.
 
 ### `global-endpoint-poisson`
 
-No active-paper dependency. The standalone extraction deliberately contains the complete endpoint-regular framework it needs, followed by the approximate-Palm Stein bound, terminal-rank transposition, exact likelihood ratio, quantitative one-dimensional saddle, swap--Palm comparison, two-cycle transition bound, weighted two-cycle summability, and the final global Poisson/normal theorem.
-
-Its adversarial audit found no fatal gap and records six localized clarifications. Until those are applied, the paper remains `working`.
+The scalar rate sums and partial-sum bound are proved in the paper. They feed the one-dimensional saddle, the approximate-Palm likelihood bound and the weighted two-cycle estimate. The stronger total-variation theorem uses the full-row rate comparison. There is no active-manuscript import.
 
 ### `endpoint-short-cycles`
 
-No active-paper dependency. The standalone extraction deliberately contains the endpoint-regular framework and the source-to-target saddle/LLT/localization package, scheduled/forced-deletion envelope, endpoint survival tail, continuum and discrete multiplicative traces, negligible-configuration estimates, and mixed factorial-moment summation.
-
-Its adversarial audit found no fatal gap and records six localized clarifications. Until those are applied, the paper remains `working`.
+The source-to-target saddle and localization import Lemmas 4.1, 4.4, 4.6, 4.9, 4.11, 5.2, 5.3, 5.6 and Proposition 5.18 from [the versioned endpoint-regular paper](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/698ec947be17f38aacd2ee2e4ec3e62fd9948c08/papers/endpoint-regular-universality/endpoint-regular-universality.tex). The scheduled-deletion bound, logarithmic trace, cycle asymptotics, crossing estimate and moving-window theorem are proved in the short-cycle paper.
 
 ### `regular-profile-cycles`
 

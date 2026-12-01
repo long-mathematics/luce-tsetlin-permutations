@@ -6,7 +6,7 @@
 \usepackage{microtype}
 \usepackage{booktabs}
 \usepackage{mathrsfs}
-\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false,pdftitle={Endpoint-Regular Fixed-Point Universality},pdfauthor={Christopher D. Long}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false,pdftitle={Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations},pdfauthor={Christopher D. Long}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -35,20 +35,26 @@
 \newcommand{\calC}{\mathcal C}
 \newcommand{\calE}{\mathcal E}
 \newcommand{\calG}{\mathcal G}
-\title{Endpoint-Regular Fixed-Point Universality}
+\title{Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations}
 \author{Christopher D. Long}
-\date{Mechanical extraction --- proof audit pending}
-\begin{document}\maketitle
+\date{1 December 2026}
+\begin{document}
+\maketitle
 \begin{abstract}
-For uniformly endpoint-regularly varying terminal rate arrays, this paper proves a logarithmic Poisson point process for fixed points, identifies the fixed-point factorial moments and mean constant, and derives endpoint displacement, mesoscopic tangent-measure, multiplicative-kernel, and microscopic endpoint-permutation limits. The proof develops endpoint-specific saddle geometry, anisotropic local limits, mixed localization, and covariance stability.
+For a Luce permutation whose terminal rates vary regularly with index $\gamma>0$, fixed points in bounded windows of the logarithmic terminal coordinate converge to a homogeneous Poisson process. Its intensity $c_\gamma$ also gives the leading $c_\gamma\log n$ global mean. We identify the endpoint displacement, the mesoscopic tangent measure, and a limiting permutation of the positive integers. A common exponential-clock coupling gives almost-sure eventual agreement of every finite collection of ranks and inverse ranks. The results apply to globally monotone triangular arrays and allow slowly varying factors.
 \end{abstract}
 \tableofcontents
-\section{Status and provenance}
-This source is a mechanical extraction from the frozen 139-page Luce manuscript at repository commit \texttt{6178a99a8f2ee7b6416edd026e7780b9b8fa9fa0}. The mathematical blocks between the archival sentinels below are copied byte-for-byte from the frozen source. Only the standalone preamble, abstract, section wrappers, provenance notice, and cited bibliography entries have been added.
-
-The extraction preserves every theorem hypothesis, identity, limiting statement, topology, quantifier, and proof step in the selected theorem package. It does not audit, repair, strengthen, weaken, or modernize the mathematics. Its status remains a working mechanical extraction until a separate adversarial audit is completed.
+\section{Provenance}
+The source of the original arguments is the Luce boundary-cycle manuscript
+preserved in the repository at archive \texttt{6178a99}. The paper uses
+mixed human- and AI-written text. Human understanding covers part of the
+contribution. GPT and Claude were used during development, and Codex assisted
+with the proof audit and revision.
 
 \section{Relation to current work}
+Chatterjee, Diaconis, and Kim \cite[Section~1, p.~140]{CDK2024} ask for
+the laws of fixed points and cycles of Luce permutations. The endpoint
+results below give asymptotic answers for the stated rate class.
 The fixed-point question of \cite[Section~5.2]{BCD2026} motivates this
 endpoint analysis. Sellke and Wang
 \cite[Theorems~1.6 and~1.7]{SellkeWang2026} prove joint cycle Gaussian
@@ -2944,20 +2950,111 @@ Sukhatme value \(e^{-1}\).
 
 % END ARCHIVED BLOCK: endpoint-regular-universality
 
+\section{Uniform rate comparison and microscopic coupling}
+\begin{lemma}[Rate comparison on the entire array]\label{lem:full-array-potter}
+Assume \textup{(ER1)} and \textup{(ER2)} of Definition~\ref{def:endpoint-rv}.
+For each $0<\beta<\gamma$ there are $c,C>0$ such that, for all sufficiently
+large $n$ and $1\le a\le b\le n$,
+\[
+ c(b/a)^{\gamma-\beta}\le\lambda_{n,b}/\lambda_{n,a}
+                         \le C(b/a)^{\gamma+\beta}.
+\]
+\end{lemma}
+\begin{proof}
+Write $R_{n,a}$ for the ratio in \textup{(ER1)}. There is a fixed
+$\delta>0$ such that $1/2\le R_{n,a}\le 2$ for every $a\le\delta n$ and
+all large $n$. Otherwise, choosing successively $n_k\ge k^2$ and
+$a_k\le n_k/k$ where the bound fails contradicts \textup{(ER1)}:
+take $A_{n_k}=\max(a_k,\lfloor\sqrt{n_k}\rfloor)$ and
+$A_n=\lfloor\sqrt n\rfloor$ elsewhere. Shrink $\delta$ so that
+$1/\delta$ exceeds the threshold in Potter's bound
+\cite[Theorem~1.5.6]{BGT1987}. With $d_n=\lfloor\delta n\rfloor$,
+that bound gives the two inequalities for $a\le b\le d_n$.
+For $d_n\le a\le b\le n$, \textup{(ER2)} bounds both rate ratios and
+$b/a\le2/\delta$. A pair straddling $d_n$ is handled by multiplying
+the two comparisons at $d_n$.
+\end{proof}
+
+\begin{corollary}[Simultaneous microscopic stabilization]\label{cor:inverse-clock-coupling}
+Use the same independent unit exponentials $E_b$ in every row as in
+Theorem~\ref{thm:microscopic-endpoint-permutation}. Almost surely, for every
+$m$, eventually both $\bar\tau_n$ and $\bar\tau_n^{-1}$ agree on $[m]$
+with $\tau^{(\gamma)}$ and its inverse, respectively. The joint laws of
+these two finite restrictions converge in total variation.
+\end{corollary}
+\begin{proof}
+Set $Q_{n,b}=0$ for $b>n$. The lemma gives a deterministic bound
+$Q_{n,b}\le C E_b b^{-\gamma/2}$ for all large $n$.
+For each $t>0$ the sum $\sum_b\exp(-t b^{\gamma/2})$ is finite.
+Borel--Cantelli at rational $t>0$ gives $E_b b^{-\gamma/2}\to0$ almost
+surely. Thus the clock tails are uniformly small on this coupling. The
+finitely many clock ratios at the beginning converge almost surely, so
+$Q_{n,\cdot}\to(E_b/b^\gamma)_{b\ge1}$ in supremum norm. A fixed limiting
+clock is positive. Only finitely many clocks exceed half its value, and
+among them all comparisons are strict. Its rank eventually stabilizes.
+Take the countable intersection over labels. Every fixed limiting rank has
+a preimage by Theorem~\ref{thm:microscopic-endpoint-permutation}, so its
+inverse image stabilizes too. The probability of any discrepancy on $[m]$
+therefore tends to zero, bounding the total-variation distance.
+\end{proof}
+
+\paragraph{Localization at the saddle.}
+In the majorant following \eqref{eq:endpoint-saddle-integrand} the domain is
+the transformed compact chamber. There $|u_j|\le B\sqrt{a_j}$ for a fixed
+$B$, so $\min(u_j^2,a_j)\ge u_j^2/\max(1,B^2)$. Extending the restricted
+integrand by zero gives a Gaussian majorant on all of $\mathbb R^r$. The
+noncompact error was already estimated in
+Lemma~\ref{lem:endpoint-gumbel-localization}. Separation puts the saddle
+inside the chamber, tilted interval blocks give the anisotropic local
+bound, and covariance stability permits the Gaussian integration on fixed
+balls before the ball radius tends to infinity.
+
+\paragraph{Logarithmic diagonals and vague convergence.}
+In $a\ge A$ the harmonic mass within log-distance $\eta\le1$ of any
+given $a$ is at most $C(\eta+1/A)$ when the sum is restricted to $b\ge A$.
+This follows by integral comparison on $[ae^{-\eta},ae^\eta]$.
+For a window of harmonic mass $H$, the product mass of the excluded
+$r$-tuples is at most $C_r H^{r-1}(\eta+1/A)$. Take the endpoint
+limit first and then $\eta\downarrow0$ for bounded windows. For the
+tangent measure one may take continuous piecewise affine functions with
+rational vertices and values on rational boxes compactly contained in
+$(0,\infty)^2$, extended by zero. These are countably dense on compact
+supports and include cutoff functions equal to one on an exhausting family
+of compact boxes. Testing that class metrizes vague convergence; convergence
+in probability for each member gives convergence in this metric.
+
+On bounded logarithmic windows, higher factorial moments bound the tails of
+each lower moment uniformly, so subsequential limits have the computed
+Poisson factorial moments. The Poisson law is determined by these moments.
+For the point-process characterization by factorial moments and by Laplace
+functionals see \cite[Proposition~4.12 and Theorem~3.9]{LastPenrose2017}.
+
 \begin{thebibliography}{99}
+
+
+\bibitem{LastPenrose2017}
+G. Last and M. Penrose. \emph{Lectures on the Poisson Process}.
+Cambridge University Press, 2017.
+\newblock \href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Authors' text}.
 
 \bibitem{SellkeWang2026}
 M. Sellke and J. Wang.
 \newblock Fixed Points and Short Cycles of Luce Permutations:
 Poisson Limits and Power-Law Endpoint Singularities.
 \newblock Public manuscript, repository version 4 October 2026,
-commit \texttt{385ad1efa1f4}, inspected 30 November 2026.
+commit \texttt{385ad1efa1f4}, inspected 1 December 2026.
 \newblock \href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Versioned source}.
+
+\bibitem{CDK2024}
+S. Chatterjee, P. Diaconis, and G. B. Kim.
+\newblock Enumerative theory for the Tsetlin library.
+\newblock \emph{Journal of Algebra} 655 (2024), 139--162.
+\newblock \href{https://doi.org/10.1016/j.jalgebra.2023.08.009}{Publisher edition}.
 
 \bibitem{BCD2026}
 J. Borga, S. Chatterjee, and P. Diaconis.
 \newblock Permuton and local limits for the Luce model.
-\newblock arXiv:2509.07729v3, revised 29 September 2026.
+\newblock arXiv:2509.07729v3, revised 29 September 2026. Accepted for publication in the \emph{Annals of Applied Probability}.
 \newblock \url{https://arxiv.org/abs/2509.07729v3}.
 
 
@@ -2966,12 +3063,14 @@ V. V. Petrov.
 \newblock \emph{Sums of Independent Random Variables}.
 \newblock Ergebnisse der Mathematik und ihrer Grenzgebiete, Band 82.
 \newblock Springer-Verlag, Berlin--Heidelberg, 1975.
+\newblock \href{https://doi.org/10.1007/978-3-642-65809-9}{Publisher edition}.
 
 \bibitem{BGT1987}
 N. H. Bingham, C. M. Goldie, and J. L. Teugels.
 \newblock \emph{Regular Variation}.
 \newblock Encyclopedia of Mathematics and its Applications, vol. 27.
 \newblock Cambridge University Press, Cambridge, 1987.
+\newblock \href{https://doi.org/10.1017/CBO9780511721434}{Publisher edition}.
 
 \end{thebibliography}
 

@@ -37,18 +37,24 @@
 \newcommand{\calG}{\mathcal G}
 \title{Sukhatme Fixed Points and the Terminal Poisson Process}
 \author{Christopher D. Long}
-\date{Mechanical extraction --- proof audit pending}
-\begin{document}\maketitle
+\date{1 December 2026}
+\begin{document}
+\maketitle
 \begin{abstract}
 For the singular Luce profile with rates \(n,n-1,\ldots,1\), this paper proves that the expected number of fixed points is asymptotic to \(e^{-1}\log n\), establishes a local Poisson point process for fixed points on logarithmic terminal coordinates, and proves all fixed factorial-moment asymptotics. The proof develops an anisotropic terminal saddle, tilted lattice local estimates, product-scale localization, and a death-process domination for non-separated configurations.
 \end{abstract}
 \tableofcontents
-\section{Status and provenance}
-This source is a mechanical extraction from the frozen 139-page Luce manuscript at repository commit \texttt{6178a99a8f2ee7b6416edd026e7780b9b8fa9fa0}. The mathematical blocks between the archival sentinels below are copied byte-for-byte from the frozen source. Only the standalone preamble, abstract, section wrappers, provenance notice, and cited bibliography entries have been added.
-
-The extraction preserves every theorem hypothesis, identity, limiting statement, topology, quantifier, and proof step in the selected theorem package. It does not audit, repair, strengthen, weaken, or modernize the mathematics. Its status remains a working mechanical extraction until a separate adversarial audit is completed.
+\section{Provenance}
+The source of the original arguments is the Luce boundary-cycle manuscript
+preserved in the repository at archive \texttt{6178a99}. The paper uses
+mixed human- and AI-written text. Human understanding covers part of the
+contribution. GPT and Claude were used during development, and Codex assisted
+with the proof audit and revision.
 
 \section{Relation to current work}
+Chatterjee, Diaconis, and Kim \cite[Section~1, p.~140]{CDK2024} ask for
+the laws of fixed points and cycles of Luce permutations. The endpoint
+results below give asymptotic answers for the stated rate class.
 The Sukhatme fixed-point question appears in
 \cite[Section~5.2]{BCD2026}. Sellke and Wang
 \cite[Corollary~1.9]{SellkeWang2026} prove the same leading fixed-point
@@ -60,6 +66,10 @@ Theorem~\ref{thm:suk-ppp}, on bounded intervals of $\log(a/b_n)$ for any
 $b_n\to\infty$, $b_n=o(n)$. This local scale differs from their Gaussian
 spatial limits on intervals of $\log a/\log n$. The leading mean and
 law of large numbers should not be presented as exclusive resolutions.
+
+All the displayed Sukhatme limits also follow by taking $\gamma=1$ in
+the endpoint-regular triangular-array theorem of \cite{EndpointLong}.
+The direct proof here records the exact linear-rate specialization.
 
 \section{Exponential-race input}
 
@@ -2398,20 +2408,59 @@ Let \(\lambda_n=e^{-1}\log n\).  Since \(\Ee F_n/\lambda_n\to1\) and
 
 % END ARCHIVED BLOCK: sukhatme-fixed-point-theory
 
+\section{Details of the local limit argument}
+On any moving range with lower endpoint tending to infinity and upper
+endpoint $o(n)$, the one-point estimate is $\Pp(I_{n,a}=1)\sim e^{-1}/a$
+uniformly. At a forced death level use the history just before that draw.
+Condition on this history, bound the probability of the specified deletion,
+and iterate backwards over all prescribed levels. Unrestricted intervening
+transition kernels have mass one. For $a\ge A$, the harmonic mass of
+other $b\ge A$ with $|\log(b/a)|\le\eta\le1$ is at most $C(\eta+1/A)$.
+On a window of harmonic mass $H$, the excluded $r$-tuple mass is thus
+$O_r(H^{r-1}(\eta+1/A))$. Take $n\to\infty$ before $\eta\downarrow0$.
+Multiplicative separation gives a fixed positive gap between adjacent
+saddle thresholds, so a sufficiently small product neighborhood lies
+inside the ordered chamber. Bounded tilts preserve the two interval-block
+probabilities used in the local limit estimate, and the quadratic form
+bounds after scaling justify the integrated Gaussian determinant.
+
+On bounded logarithmic windows, higher factorial moments bound the tails of
+each lower moment uniformly, so subsequential limits have the computed
+Poisson factorial moments. The Poisson law is determined by these moments.
+For the point-process characterization by factorial moments and by Laplace
+functionals see \cite[Proposition~4.12 and Theorem~3.9]{LastPenrose2017}.
+
 \begin{thebibliography}{99}
+
+
+\bibitem{EndpointLong}
+C. D. Long. \emph{Endpoint-Regular Fixed-Point Universality}.
+\newblock \href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/698ec947be17f38aacd2ee2e4ec3e62fd9948c08/papers/endpoint-regular-universality/endpoint-regular-universality.tex}{Versioned manuscript, sections 4 and 5}.
+
+
+\bibitem{LastPenrose2017}
+G. Last and M. Penrose. \emph{Lectures on the Poisson Process}.
+Cambridge University Press, 2017.
+\newblock \href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{Authors' text}.
 
 \bibitem{SellkeWang2026}
 M. Sellke and J. Wang.
 \newblock Fixed Points and Short Cycles of Luce Permutations:
 Poisson Limits and Power-Law Endpoint Singularities.
 \newblock Public manuscript, repository version 4 October 2026,
-commit \texttt{385ad1efa1f4}, inspected 30 November 2026.
+commit \texttt{385ad1efa1f4}, inspected 1 December 2026.
 \newblock \href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Versioned source}.
+
+\bibitem{CDK2024}
+S. Chatterjee, P. Diaconis, and G. B. Kim.
+\newblock Enumerative theory for the Tsetlin library.
+\newblock \emph{Journal of Algebra} 655 (2024), 139--162.
+\newblock \href{https://doi.org/10.1016/j.jalgebra.2023.08.009}{Publisher edition}.
 
 \bibitem{BCD2026}
 J. Borga, S. Chatterjee, and P. Diaconis.
 \newblock Permuton and local limits for the Luce model.
-\newblock arXiv:2509.07729v3, revised 29 September 2026.
+\newblock arXiv:2509.07729v3, revised 29 September 2026. Accepted for publication in the \emph{Annals of Applied Probability}.
 \newblock \url{https://arxiv.org/abs/2509.07729v3}.
 
 
@@ -2420,6 +2469,7 @@ V. V. Petrov.
 \newblock \emph{Sums of Independent Random Variables}.
 \newblock Ergebnisse der Mathematik und ihrer Grenzgebiete, Band 82.
 \newblock Springer-Verlag, Berlin--Heidelberg, 1975.
+\newblock \href{https://doi.org/10.1007/978-3-642-65809-9}{Publisher edition}.
 
 \bibitem{Sukhatme1937}
 P. V. Sukhatme.
