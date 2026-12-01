@@ -98,8 +98,16 @@ def time_and_clock_action(epsilon):
     require(np.max(np.abs(np.diag(log_ratio))) < 1e-11, "envelope missed the maximizing curve")
     require(np.max(log_ratio[~np.eye(len(labels), dtype=bool)]) < 0,
             "off-curve density did not decrease for ordinary weights")
+    # The backward value is twice the undiscounted remaining action.
+    # Multiplying k by the squared remaining action time cancels d and the depth.
+    sample_time = horizon * 0.2
+    v_near_end, _, future = sol.sol(sample_time)
+    scaled_potential = 0.5 * math.exp(v_near_end) * future ** 2
+    require(abs(scaled_potential - 12) < 2e-3,
+            "terminal quadratic penalty coefficient did not approach twelve")
     return {"z_at_zero_time_ode": float(z_zero), "truncated_log_time": horizon,
             "tangent_product_comparisons": int(log_ratio.size),
+            "terminal_scaled_penalty": float(scaled_potential),
             "action_from_discounted_payoff_ode": float(integrated_action),
             "physical_clock_action_before_cutoff": finite_action,
             "equilibrium_tail_approximation": tail, "physical_action_with_tail": clock_action}
