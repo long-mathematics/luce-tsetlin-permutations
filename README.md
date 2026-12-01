@@ -40,6 +40,7 @@ The table tracks each submitted version. Published identifiers link to the verif
 | Local Poisson Limits for Fixed Points of Endpoint-Regular Luce Permutations | `2612.00081v1` | Under review | [Receipt](submissions/endpoint-regular-universality-2612.00081v1.json) |
 | Poisson Approximation for the Total Number of Fixed Points of Endpoint-Regular Luce Permutations | `2612.00082v1` | Under review | [Receipt](submissions/global-endpoint-poisson-2612.00082v1.json) |
 | Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations | `2612.00083v1` | Under review | [Receipt](submissions/endpoint-short-cycles-2612.00083v1.json) |
+| A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for the Erdős–Turán Law of Comparable-Rate Luce Permutations | `2612.00085v1` | Under review | [Receipt](submissions/sharp-order-edgeworth-2612.00085v1.json) |
 
 ## Current manuscripts
 
