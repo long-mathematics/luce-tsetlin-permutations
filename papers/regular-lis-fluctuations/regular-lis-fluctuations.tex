@@ -1,0 +1,2075 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={Stable and degenerate fluctuations of increasing subsequences in Luce permutations},pdfauthor={Christopher D. Long}}
+\title{Stable and degenerate fluctuations of increasing subsequences in Luce permutations}
+\author{Christopher D. Long}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Luce permutation with rates sampled from any fixed positive $C^1$ profile, we classify the fluctuation behavior of the longest increasing subsequence at its deterministic shape center on the $n^{1/6}$ scale. There are finitely many stationary curves. If every maximizing curve has strictly positive second variation of the action deficit, the limit is the maximum of independent directed-landscape variational values, one per maximizing curve. All fixed absolute moments converge. If one maximizing curve has a null direction, the excess length above the shape is between positive constants times $n^{1/6}(\log n)^{2/3}$ with probability tending to one. Both cases occur for smooth positive profiles. When the ratio of the largest to the smallest rate is at most two the maximizing curve is unique and its second variation is strictly positive. This threshold is sharp. A survival reweighting of any profile produces a unique stable optimum except at locally finitely many parameter values. The distribution after recentering in the degenerate case remains open.
+\end{abstract}
+
+\section{Fluctuations about the variational shape}
+A Luce permutation records the order of independent exponential clocks.
+Let $f>0$ be $C^1$ on $[0,1]$, with row $i$ assigned rate
+$f((i-1)/n)$. Write $L_n$ for the length of its longest increasing
+subsequence. Equivalently this is the longest chain of increasing
+clock values read in label order. Chatterjee, Diaconis and Kim ask
+for its distribution \cite[p.~140]{CDK}. First-order laws for Luce
+permutations are given in \cite{Shape,BD}, building on the
+planar-sample variational theory of Deuschel and Zeitouni \cite{DZ}.
+Borga and Dubach discuss the fluctuation question in \cite[\S1.6]{BD}.
+The ordinary Sukhatme limiting law and the nonincreasing smooth
+case were identified in \cite[Theorem~17.1]{Comp}. They use a
+pointwise comparison to homogeneous Poisson passage that need not
+hold when rates increase on an interval.
+
+Here $\rho(x,t)=f(x)e^{-f(x)t}$ is the raw clock density. Let $2d$ denote the maximum action over increasing curves. The action is the integral of $2\sqrt{\rho(x,T)T'}$ in label time, with the singular-part convention below.
+For a maximizing graph $T_j$ use normalized action time
+$s=d^{-1}\int_0^x\sqrt{\rho(y,T_j(y))T_j'(y)}\,dy$ and write
+$x_j(s)$ for its inverse. Define the deterministic signed coefficient
+\[
+ k_j(s)=\frac{-2d^2 f'(x_j(s))}{\rho(x_j(s),T_j(x_j(s)))}.
+\]
+For the standard directed landscape $\mathcal L$, the length
+$|\pi|_{\mathcal L}$ is the infimum over all finite time partitions of
+the sum of landscape increments between the successive sites of a
+continuous path $\pi$. It can equal $-\infty$.
+Set $Q_j(g)=\int_0^1(g'^2+k_jg^2)\,ds$ on $H^1_0(0,1)$.
+A maximizing graph is called stable when $Q_j(g)\ge c_j\int g'^2$
+for some $c_j>0$. A degenerate maximizing graph has a nontrivial
+Dirichlet null vector. Section~\ref{sec:shots} proves these alternatives
+exhaust all maximizers.
+
+\begin{theorem}\label{thm:main}
+If all maximizing graphs are stable then, for independent standard
+directed landscapes $\mathcal L_j$,
+\[
+ \frac{L_n-2d\sqrt n}{(nd^2)^{1/6}}
+ \ \Longrightarrow\
+ \max_j\ \sup_{\substack{\pi(0)=\pi(1)=0\\|\pi|_{\mathcal L_j}>-\infty}}
+     \left(|\pi|_{\mathcal L_j}-\int_0^1 k_j(s)\pi(s)^2\,ds\right).
+\]
+All fixed absolute moments converge. If a global maximizer is
+degenerate, there are constants $0<c_f<C_f<\infty$ for which
+\[
+ \mathbb P\big\{c_f n^{1/6}(\log n)^{2/3}\le L_n-2d\sqrt n\le C_f n^{1/6}(\log n)^{2/3}\big\}\longrightarrow1 .
+\]
+The mean excess has the same order.
+Both conclusions hold for iid points sampled from the corresponding
+Luce permuton as well as for the deterministic grid.
+\end{theorem}
+
+The number of terms in the maximum is finite. Sections
+\ref{sec:lis-contrast-threshold} and \ref{sec:shots} identify
+the extremals, give a sharp ratio-two uniqueness criterion, and show
+generic uniqueness and stability along an explicit one-parameter
+perturbation. Sections \ref{sec:signed-competing}--\ref{sec:all-branches}
+prove the stable assertion, including endpoint control and independence.
+Section~\ref{sec:lis-global-degeneracy} constructs a genuinely degenerate
+global optimum. Section~\ref{sec:tenth-logarithmic} proves the second
+assertion. Thus genuinely different fluctuation behavior is possible
+even when the clock rates are smooth and bounded away from zero.
+
+\paragraph{Poisson and row models.}
+For a stationary graph put
+$A(x)=\sqrt{\rho(x,T(x))T'(x)}$ and
+$B(T(x))=\sqrt{\rho(x,T(x))/T'(x)}$. Their integrals in $x$ and $t$
+both equal $d$ at a maximizing graph.
+In the coordinates $u=d^{-1}\int_0^x A$, $v=d^{-1}\int_0^t B$,
+the graph is the diagonal of a unit square. The iid density after
+this change is $d^2 R$, with $R=\rho/(AB)$. The Euler equation gives
+$(\log B)'(t)=-f(x(t))$ along the graph in raw clock time; both first
+derivatives of $\log R$ vanish on the diagonal. In particular
+$\partial_u\partial_v\log R=-f'(x(u))x'(u)t'(v)$.
+Poissonization at mean $m$ gives intensity $N R$ with $N=md^2$.
+The earlier paper supplies the compact directed-landscape coupling of
+marked Poisson thinnings, the lower approximation along a finite-length
+path, and the dyadic square loss bound \cite[\S\S11,14--16]{Comp}.
+The homogeneous inputs are \cite{DV,DOV,HS,BDJ}. For a positive
+$C^1$ profile the exact-row and fixed-size iid lengths can be coupled
+with $O_{f,p}(1)$ error in every fixed $L^p$ norm \cite[\S6.1]{Comp}.
+One obtains the fixed-size law from the Poissonized law by bracketing
+a common iid point stream at Poisson means $n\pm\sqrt n\log n$.
+The centers differ by $O(\log n)$, and the exceptional Poisson
+probabilities decay faster than any power. These facts give both
+transfers in Theorem~\ref{thm:main}.
+
+\section{Maximizing curves for arbitrary positive profiles}
+\label{sec:lis-contrast-threshold}
+
+Here $f$ is continuous and strictly positive on $[0,1]$. We maximize
+the raw-clock action $J(T)=2\int_0^1\sqrt{f(x)e^{-f(x)T(x)}T'_{\rm ac}(x)}\,dx$
+over completed increasing graphs, admitting initial and terminal
+vertical segments. Write $m=\min f$, $M=\max f$.
+
+\begin{theorem}[Interior regularity and ordering]\label{thm:lis-positive-geometry}
+There is a maximizing graph. Every maximizing graph is a strictly
+increasing $C^1$ raw-clock function $T$ on $[0,1)$, with $T(0)=0$,
+$T'>0$, and $T(1-)=\infty$. Their inverses $x(t)$ solve
+\[
+ b'(t)=-f(x(t))b(t),\qquad
+ x'(t)=b(t)^2e^{f(x(t))t}/f(x(t)),
+\]
+with $x(0)=0$, $x(\infty)=1$, and $b(0)>0$.
+Distinct maximizing graphs are strictly ordered on $(0,1)$.
+If $f\in C^1$, each maximizer satisfies, for some $C>0$,
+$1-x(t)\sim C e^{-f(1)t}$ and $T'(x)\sim[f(1)(1-x)]^{-1}$.
+\end{theorem}
+
+\begin{proof}
+In the common survival coordinate $w=e^{-cT}$, for $c>0$, write
+$v=-w'_{\rm ac}$ and $dw=-v\,dx-d\nu$, where $\nu\ge0$ is singular.
+Use $w(0-)=1$, $w(1)=0$, including downward endpoint jumps in $\nu$.
+Set
+\[
+ g_x(w,v)=2\sqrt{f(x)/c}\,w^{\alpha(x)}v^{1/2},
+ \qquad \alpha(x)=\tfrac12(f(x)/c-1).
+\]
+For $c\le m$ this is a nonnegative integrand and
+$J=\int g_x(w,v)\,dx$. The absolutely continuous change of variables
+establishes the identity where $w>0$ and $T<\infty$; the singular
+parts of the completed graph have zero mixed action. Where $w=0$
+the graph stays at zero and has zero action.
+
+For existence fix $0<c<m$. In compact height $y=1-w$ the density
+$(f(x)/c)(1-y)^{f(x)/c-1}$ is continuous on the closed square,
+including its zero value on the top edge. Completed monotone curves
+parametrized by $x+y$ form a compact family. The action is upper
+semicontinuous: on each time interval it is bounded by twice the
+maximum of the square-root density on the curve segment times
+$\sqrt{\Delta x\Delta y}$; the dyadic sums of these upper bounds
+converge to the action by continuity, absolute continuity of the
+parametrization, and differentiation. This gives an optimizer.
+
+On each sufficiently short label interval choose a local constant
+$c$ strictly between half the local maximum and the local minimum
+of $f$. Then $0<\alpha(x)<1/2$ uniformly there. The integrand is
+increasing in both variables and jointly concave, by the weighted
+geometric mean with weights $\alpha,1/2,1/2-\alpha$ applied to
+$w,v,1$. A global maximizer is locally maximizing for its two fixed
+boundary heights. No singular decrease before the final endpoint
+can occur. Indeed, take any positive mass of $\nu$ on an initial
+closed piece of a short interval (a mass at $0$ is allowed), remove
+it and redistribute it uniformly on a nonempty interval strictly
+to its right within the short interval. The new state is at least
+the old state throughout; during the redistribution it is strictly
+positive, exceeds the old state, and its decrease rate is larger.
+The action increases strictly, and both boundary data are preserved.
+Every nonzero interior singular measure is detected by some such
+short interval. These statements transfer between positive survival
+coordinates on the finite-clock part; jumps to zero are also included.
+
+If the terminal left survival were positive, on a short
+$[1-h,1]$ the old action would be $o(\sqrt h)$ by Cauchy--Schwarz
+and $\int_{1-h}^1v\to0$, using one local coordinate there.
+Linear exhaustion of the available survival instead has action
+at least a fixed multiple of $\sqrt h$ on the first half of that
+interval. Hence $T(1-)=\infty$. Suppose survival first reaches zero
+at $x_0<1$. The zero-action graph cannot maximize, so choose a short
+interval $[a,b]$ with $a<x_0<b$ and positive survival at $a$.
+Mix the graph in the local survival coordinate with the linear graph
+joining its same two ends, assigning weight $\theta$ to the latter.
+Concavity bounds the loss on the pre-zero part by $O(\theta)$.
+On a fixed subinterval of $(x_0,b)$ the gain is at least
+$C\theta^{1/2+\max\alpha}$, a contradiction for small $\theta$.
+Thus survival is positive at all interior times.
+
+An interval of constant survival is also impossible. Take the right
+end of a maximal such interval. It lies before $1$, since survival
+cannot vanish early or have a positive left limit at $1$. In a short
+neighborhood crossing that end the linear interpolant has strictly
+positive decrease rate. The same mixture gives a gain of order
+$\sqrt\theta$ on a fixed piece of the flat interval, where survival
+is bounded below, against a loss of at most $O(\theta)$ elsewhere.
+This excludes all flat intervals. In any short interior interval
+the linear interpolant therefore has positive decrease rate. If
+$v=0$ on a set of positive measure, choose a short such interval
+away from the terminal time intersecting this set in positive measure.
+The same $\sqrt\theta$ improvement shows $v>0$ almost everywhere.
+
+For local differentiability, vary $v$ on a compact subinterval
+$[a,b]$ by bounded mean-zero perturbations supported where
+$1/k\le v\le k$. The constraints remain valid for small parameters
+of both signs. The state is bounded below there, so $\partial_w g$
+is integrable and differentiation and Fubini give that
+\[
+ \partial_vg_x(w,v)-\int_x^b\partial_wg_z(w(z),v(z))\,dz
+\]
+is constant almost everywhere on this set. The sets increase to full
+measure, so these constants agree wherever the sets have positive
+measure. Consequently $q=\partial_vg_x(w,v)$ has a continuous
+representative with $q'=-\partial_wg_x(w,v)$ in the integral sense.
+In the local coordinate chosen above $q$ is nonincreasing and
+positive almost everywhere, hence strictly positive in the interior.
+Solving $q=\sqrt{f/c}\,w^\alpha/\sqrt v$ gives continuous positive
+$v$ and $T'$. The same argument reaches $x=0$: $w(0)=1$ and
+$\partial_wg=O(\sqrt v)$ on the initial interval, so $q(0)$ is
+finite and positive.
+
+With $\rho(x,t)=f(x)e^{-f(x)t}$ the raw Euler--Lagrange equation is
+\[
+ \frac d{dx}\sqrt{\rho(x,T)/T'}=-f(x)\sqrt{\rho(x,T)T'} .
+\]
+This follows by compactly supported
+smooth variations because $T'>0$ there. Taking
+$b(t)=\sqrt{\rho(x,T)/T'}$ at $x=T^{-1}(t)$ yields the shooting
+system. If two maximizing graphs met at an interior point, their
+prefix and suffix actions at that point would each be optimal.
+Splicing opposite pieces therefore gives another maximizer, which
+must be $C^1$ there. The slopes of the original graphs agree. In
+label time the equations are $T'=\rho/B^2$ and $B'=-f\rho/B$,
+where $B(x)=b(T(x))$. They are locally Lipschitz in $(T,B)$
+for $B>0$, even for continuous $f$, proving the graphs coincide.
+Finally $b(t)=b(0)\exp(-\int_0^t f(x(s))ds)$
+and $x(t)\to1$ give $x'(t)=\exp[-(f(1)+o(1))t]$. In the $C^1$
+case this implies $|f(x(t))-f(1)|=O(e^{-f(1)t/2})$; substitution
+back into the shooting system gives $x'(t)\sim C f(1)e^{-f(1)t}$
+with $0<C<\infty$, giving both terminal equivalents.
+\end{proof}
+
+\begin{theorem}[A sharp rate-contrast threshold]\label{thm:lis-ratio-two}
+If $M/m\le2$ the maximizing clock graph is unique, without any
+monotonicity assumption on $f$. The bound $2$ cannot be enlarged
+uniformly, even among strictly increasing smooth profiles. For $M/m<2$
+the maximizer has a strictly coercive second variation and the
+global deficit estimate below.
+\end{theorem}
+
+\begin{proof}
+For $M/m\le2$ use the global coordinate $c=m$, or any $M/2<c<m$
+if the inequality is strict. Write $w_*,v_*$ for the maximizer in this
+coordinate and $g_*=g_x(w_*,v_*)$. The local regularity just proved
+justifies compact first variations, so $q=\partial_vg_x(w_*,v_*)>0$
+obeys $q'=-\partial_wg_x(w_*,v_*)\le0$ and has a finite limit at $1$.
+For a competitor set $U=w/w_*$, $V=v/v_*$, $\beta=1/2$ and
+$\delta=1-\alpha-\beta$. Weighted AM--GM applied to the square
+roots of $1,U,V$ gives
+\[
+ \delta+\alpha U+\beta V-U^\alpha V^\beta
+ \ge\delta\alpha(1-\sqrt U)^2+\delta\beta(1-\sqrt V)^2
+                +\alpha\beta(\sqrt U-\sqrt V)^2.
+\]
+At a zero weight the corresponding factor in the geometric mean is
+omitted. The left side times $g_*$ is the concave tangent deficit.
+Integrating by parts up to $S<1$ using common initial left states
+adds $q(S)(w(S)-w_*(S))+\int_{[0,S]}q\,d\nu$ to the integrated
+tangent deficit in the candidate-minus-competitor action. The terminal
+limit of the first term is $q(1-)w(1-)\ge0$. Consequently
+write $H_x(U,V)$ for the right side of the preceding AM--GM bound.
+Then
+\[
+ J_*-J(w)\ge\int_0^1g_*H_x(U,V)\,dx
+       +\int_{[0,1)}q\,d\nu+q(1-)w(1-).
+\]
+All terms on the right are nonnegative, including for $M/m=2$.
+In equality, $\nu$ vanishes in the interior and at zero. On $0<\alpha<1/2$
+one has $U=V=1$ almost everywhere; on $\alpha=0$ one has $V=1$;
+on $\alpha=1/2$ one has $U=V$. Thus the state difference satisfies
+\[
+ (w-w_*)'=-{\bf1}_{\{\alpha=1/2\}}(v_*/w_*)(w-w_*)
+\]
+almost everywhere, with zero initial value and coefficient bounded on
+each compact subinterval of $[0,1)$. This gives full uniqueness even
+when either extreme level occupies disconnected sets. Sharpness follows
+from the smooth coexistence construction of
+\cite[Proposition~5.1]{Comp}: start with a two-step ratio
+$r>2$ arbitrarily close to two, smooth its interface and choose the
+added positive slope arbitrarily small.
+
+For strict contrast choose, for example, $c=(m+M/2)/2$. Both $\alpha$
+and $\delta$ are then bounded below by a positive constant determined
+by $M/m$. On every $[0,S]$ with $S<1$, the deficit bounds
+$\int_0^S(\sqrt v-\sqrt{v_*})^2 dx$ and the singular variation there
+up to constants depending on $f,S$. Cauchy--Schwarz and
+$\int v,\int v_*\le1$ give
+$\sup_{[0,S]}|w-w_*|\le C_{f,S}\sqrt{J_*-J(w)}$; the boundedness of
+all deficits absorbs the corresponding linear singular-variation term.
+
+For the second variation in normalized action coordinates, use the
+positive functions $A(x)=\sqrt{\rho(x,T)T'}$,
+$B(T(x))=\sqrt{\rho(x,T)/T'}$, their common integral $d$, and
+$u=d^{-1}\int_0^x A$, $v_0=d^{-1}\int_0^t B$. Here $v_0$ denotes
+the vertical action coordinate, distinct from the survival decrease
+rate $v$. Assume $f\in C^1$ and put
+$k(s)=-2d^2 f'(x(s))/\rho(x(s),T(x(s)))$ along the diagonal.
+For a smooth compactly supported $\psi$ take
+$u=s+e\psi(s),v_0=s-e\psi(s)$. The raw action expansion is
+\[
+ J_*-J(e)=d e^2\int_0^1(\psi'(s)^2+k(s)\psi(s)^2)ds+o(e^2).
+\]
+Indeed the mixed log derivative of the transformed density on the
+diagonal is $K(s,s)=k(s)/2$, both first derivatives vanish there,
+and the square-root factor from
+the velocity is $\sqrt{1-e^2\psi'^2}$. This expansion does not
+require a sign for $K$. Write $t(s)$ for the inverse vertical action
+coordinate. At fixed horizontal coordinate the first derivative of
+the survival state with respect to $e$ is
+$\eta=2cw_* t'\psi$. Direct differentiation gives
+\[
+ \eta/w_*=2ct'\psi,\qquad
+ \eta'/v_*=2[\psi'+(f-c)t'\psi],
+\]
+the prime on $\eta$ here being horizontal label differentiation;
+we used $(\log t')'=ft'$ in action time. Apply the global deficit
+estimate at strict contrast, divide by $e^2$ and let $e\to0$.
+Since $g_*dx=2d\,ds$, $|f-c|\le c$, and both positive weights
+are bounded below, it follows for some $\kappa>0$ depending only
+on $M/m$ that
+\[
+ \int_0^1(\psi'^2+k\psi^2)\,ds
+          \ge \kappa\int_0^1\psi'^2\,ds .
+\]
+This estimate supplies the second-variation hypothesis in Theorem~\ref{thm:main} for every such profile.
+
+At $M/m=2$ there is still a positive coercivity constant for each
+fixed $C^1$ profile. Indeed the terminal equivalents above give
+$A(x)\asymp1$, $1-s\asymp1-x$ and
+$|k(s)|=O_f((1-s)^{-1})$. The potential form is compact relative
+to $\int\psi'^2$ on $H_0^1(0,1)$: use uniform compact convergence
+away from $1$ and
+$\int_{1-h}^1|k|\psi^2\le C_fh\int_0^1\psi'^2$ at the remaining
+end. Its sum with the Dirichlet form is nonnegative. A vector with
+zero form would have to satisfy the linearized equality conditions of
+the global deficit bound. Indeed, first differentiate that bound on
+compact smooth tests and then approximate any $H_0^1$ vector by
+those tests, retaining the nonnegative squares on arbitrary compact
+initial intervals. Writing $\eta=2cw_*t'\psi$, these conditions are
+$\eta=\eta'=0$ on $0<\alpha<1/2$, $\eta'=0$ on $\alpha=0$,
+and $\eta'=-(v_*/w_*)\eta$ on $\alpha=1/2$, almost everywhere.
+Since $\eta(0)=0$, the same linear equation as above gives
+$\psi=0$. A nonnegative compact perturbation of the identity with
+trivial kernel is bounded below by a strictly positive multiple of
+the identity. This proves coercivity, with a profile-dependent constant
+at the threshold.
+\end{proof}
+
+\section{Finitely many stationary curves and generic uniqueness}\label{sec:shots}
+Suppose $f\in C^1[0,1]$ is positive. Put $m=\min f$, $M=\max f$,
+$f_1=f(1)$ and $a=-f'/f$. A connecting stationary curve runs from
+$(0,h)$ to $(1,+\infty)$ in raw clock coordinates. We allow $h$ to
+range over any bounded real interval. Its action is the integral of
+$2\sqrt{f(x)e^{-f(x)T(x)}T'(x)}$. Write $w=e^{-fT}$ and
+$q=(f e^{-fT}T')^{-1/2}$. The Euler equations are
+\[
+ w'=a(-w\log w)-q^{-2},\qquad (\log q)'=a(1+\log w).
+\]
+The preceding regularity argument applies to the shifted boundary by the
+change of horizontal coordinate proved below.
+A stationary connector has $T'>0$ and $T(1-)=\infty$.
+
+\begin{theorem}\label{thm:finite-shots}
+For each $h$ there are only finitely many connecting stationary curves.
+For all but a locally finite set of $h$, there is a unique global
+maximizer, and every connecting shot is simple. Here simple means a
+nonzero derivative of its initial height with respect to the terminal
+shooting parameter $q(1)$. Distinct maximizing curves for the same $h$
+are disjoint in the open strip. These statements hold for $C^1$ rates
+without a sign or contrast restriction.
+\end{theorem}
+\begin{proof}
+Write $x(t)=T^{-1}(t)$ and $b(t)=\sqrt{f(x(t))e^{-f(x(t))t}x'(t)}$.
+The same Euler equations give
+\begin{equation}\label{eq:inverse-shots}
+ b'=-f(x)b,\qquad x'=b^2 e^{f(x)t}/f(x),\qquad x(h)=0 .
+\end{equation}
+For a sequence of connectors with $h$ in a fixed compact interval, their
+initial momenta $b(h)$ are bounded above and bounded away from zero.
+For the upper bound integrate the positive lower bound
+$x'\ge c b(h)^2$ on $[h,h+1]$. For the lower bound choose a short
+initial label interval $[0,e]$ on which the minimum $m_0$ and maximum
+$M_0$ satisfy $M_0<2m_0$. Until the clock reaches $x=e$ one has
+$x'(h+s)\le C b(h)^2 e^{-(2m_0-M_0)s}$, uniformly in $h$.
+This integral must account for distance $e$.
+
+Pass to a convergent subsequence of $h$ and $b(h)$. Continuous
+dependence in \eqref{eq:inverse-shots} gives convergence on every finite
+time interval (extend $f$ positively across the endpoints if needed).
+The limiting $x$ is increasing, takes values in $[0,1]$, and has a limit
+$x_\infty$. If $x_\infty<1$, take a small neighborhood $I$ of
+$x_\infty$ with $2m_I>M_I$ and right endpoint strictly beyond
+$x_\infty$. At a large fixed $t_0>0$ each approximating curve is in $I$
+and, until it leaves on the right, its further displacement is at most
+\[
+      \frac{ b_n(t_0)^2 e^{M_I t_0}}{m_I(2m_I-M_I)} .
+\]
+Since $t^{-1}\log b(t)\to-f(x_\infty)$, we can choose $I$ also with
+$M_I<2 f(x_\infty)$, then choose $t_0$ to make the bound for the limit
+smaller than half the distance to the right endpoint. At this fixed
+$t_0$ the same contradiction holds for the sequence. Thus $x_\infty=1$.
+
+Choose a terminal label collar $I$ with $2m_I>M_I$. All curves in this
+subsequence enter it by the same finite time and stay there. Integrating
+the bound on $x'$ starting at that fixed time yields
+$1-x_n(t)\le C e^{-(2m_I-M_I)t}$ there, including the limit. Since
+$f$ is Lipschitz, $f(x_n(t))-f_1$ has an integrable uniform
+exponential bound. Consequently $B_n=\lim_{t\to\infty}b_n(t)e^{f_1t}$
+exist, are positive and finite, and converge to the corresponding $B$.
+As $q=b/(f e^{-f t})$, one has
+$c_n=q_n(1)=B_n/f_1\to B/f_1\in(0,\infty)$.
+The parameter pairs $(h,c)$ of full connectors with $h$ in a compact
+interval are therefore compact. Also
+$x'(t)\sim(B^2/f_1)e^{-f_1t}$, so $w/(1-x)\to c^{-2}$.
+
+The terminal shooting curve is real analytic in $c$ near each full
+connector, including when $f$ is only $C^1$ in the label coordinate.
+Here are details at the singular endpoint. Set $r=1-x$, $w=rW$ and
+$Q=\log q$. On $[0,e]$ solve
+\begin{align*}
+ Q(r)&=\log c-\int_0^r a(1-y)(1+\log y+\log W(y))\,dy,\\
+ W(r)&=r^{-1}\int_0^r
+       \{e^{-2Q(y)}+a(1-y)y W(y)\log(yW(y))\}\,dy .
+\end{align*}
+The continuous extension at zero is $W(0)=c^{-2}$.
+Fix $c_0>0$ and take $c$ in a small complex disk around $c_0$ with
+a single logarithm. On a fixed closed ball of continuous complex
+functions around the constant $c_0^{-2}$, bounded away from zero,
+substitute the first integral into the second. The resulting map
+approaches the constant function $c^{-2}$ uniformly as $e\downarrow0$,
+because $\int_0^e(1+|\log y|)\,dy=O(e(1+|\log e|))$.
+Its Lipschitz constant on the ball is at most $C e(1+|\log e|)$:
+the change in $Q(y)$ is at most $C y\|\Delta W\|_\infty$, and the
+second integrand has derivative in $W$ bounded by $Cy(1+|\log y|)$.
+It is a contraction into the ball after reducing the disk and $e$.
+Its iterates are holomorphic in $c$ and converge uniformly there.
+Forward continuation from $x=1-e$ to $x=0$ along each full connector
+preserves this analytic dependence, by ordinary local Picard iteration
+away from $w=0,q=0$. In particular the initial time
+$H(c)=-\log w(0;c)/f(0)$ is analytic near each such $c$.
+Every nearby real parameter still has positive $w,q$ in the interior,
+and gives a full connector starting at its own $H(c)$.
+
+For fixed $h$ its compact parameter set is locally the zero set of
+$H(c)-h$. Were it infinite, an accumulation point would supply a
+nonempty interval of zeros by analyticity. A maximal connected interval
+of zeros has endpoints in the compact parameter set. Analyticity there
+extends the interval past either endpoint. This contradiction proves
+finiteness and also excludes a locally constant shooting map.
+On the compact parameter set for bounded $h$, $H'(c)$ consequently has
+only finitely many zeros, by the same accumulation argument.
+
+The action $J(c)=2\int_0^1q(x;c)^{-1}\,dx$ is analytic on the same
+neighborhoods. Its derivative satisfies $J'(c)=-b(H(c))H'(c)$.
+To see this first vary the action on $[0,1-r]$ using the Euler equation.
+Its boundary term at the right is $b(T(1-r))\partial_c T(1-r)$,
+which tends to zero: the integral construction gives bounded
+$\partial_c\log W$ near $r=0$ by uniform analyticity, and $b(t)\to0$.
+The omitted action and its derivative tend to zero by the same uniform
+bound on $q^{-1}$. On a regular inverse branch the slope of $J$ as a
+function of $h$ is therefore $-b(h)$. For distinct branches at a common
+$h$ these slopes are distinct, since \eqref{eq:inverse-shots} has a
+unique solution for the same initial data.
+
+For precision, fix any $h_0$ and use the finitely many disjoint
+parameter neighborhoods of its shots. Compactness ensures that all
+nearby shots lie in these neighborhoods. If the first nonzero term of
+$H(c)-h_0$ at $c_0$ has order $j$, a real analytic change of parameter
+reduces it to $\pm v^j$: factor out $(c-c_0)^j$ and take the real
+$j$th root of the positive analytic unit. On either side of $h_0$
+the finitely many inverse branches and their actions are analytic in
+$|h-h_0|^{1/L}$ for a common multiple $L$ of the orders. A pair of
+distinct inverse branches cannot have identical actions on an interval,
+by their distinct slopes. Analyticity now precludes accumulation of
+action ties even at a critical value. Together with the finite critical
+values this proves the asserted local finiteness. If two maximizing
+curves meet at an interior point, splicing them there cannot improve
+the maximal value. Both splices are maximizing by additivity, so
+regularity matches the slopes and interior ODE uniqueness identifies
+the two curves.
+\end{proof}
+
+\paragraph{Exponential survival and perturbations of the rate profile.}
+For real $h$ put
+\[
+ P_h=\int_0^1 e^{-h f(x)}\,dx,\quad
+ F_h(x)=P_h^{-1}\int_0^x e^{-h f(y)}\,dy,\quad f_h=f\circ F_h^{-1}.
+\]
+In coordinates $X=F_h(x)$ and $u=t-h$, the clock measure on $t\ge h$ is
+$P_h f_h(X)e^{-f_h(X)u}\,dX\,du$. For $h\ge0$ the reweighting is exactly the label distribution among surviving exponential clocks. The same memoryless clock representation underlies the residual-mass analysis of LRU caching and coupon collection \cite{Cache}.
+For $h<0$ the same integral identity holds for the positive measure
+extended backwards. The transformation takes increasing paths to
+increasing paths and multiplies all variational actions in the
+unit-mass model by $\sqrt{P_h}$ in the original coordinates. It follows
+that every positive $C^1$ profile is a $C^1$ limit of profiles with a
+unique maximizing graph and simple connecting shots, since
+$F_h\to\mathrm{id}$ in $C^1$ as $h\to0$. This is a deterministic
+conclusion. A fluctuation law still needs quantitative control of
+the random paths.
+
+\paragraph{Simple shots and the Dirichlet form.}
+In the action coordinates based on a maximizing branch the second
+variation, divided by its positive action factor, is
+$Q(\psi)=\int_0^1(\psi'^2+k\psi^2)$. Its Dirichlet realization is
+nonnegative by maximality, and the potential is a compact form
+perturbation because $|k(s)|\le C_f/(1-s)$. Indeed the integral of
+$\psi^2/(1-s)$ on the last $e$ units is bounded by
+$e\int_{1-e}^1|\psi'|^2$, and on the remaining interval use the
+compact embedding of $H^1$ into continuous functions.
+Vary the right shooting parameter $c$ while holding the horizontal
+label fixed. In the symmetric action coordinates the resulting
+normal first variation is
+$g(s)=-\partial_c T_c(x(s))/(2t'(s))$, where $t(s)=T(x(s))$
+on the reference branch. In each compact interior interval it
+satisfies $-g''+kg=0$. To verify this, express the neighboring
+stationary graphs in the fixed chart as
+$(s+z_c(s),s-z_c(s))$. Their integrand is
+$2d\sqrt{R(s+z,s-z)}\sqrt{1-z'^2}$.
+Differentiate its first variation against any compact smooth test at
+$z=0$. The transverse quadratic coefficient is $k$ and both first
+derivatives of $R$ vanish on the diagonal, giving
+$\int(g'\varphi'+kg\varphi)=0$. Only continuity of the mixed log
+derivative is needed, since integrating it from the diagonal gives
+the first transverse derivative $-2k(s)z+o(z)$ uniformly on compacts.
+Since $dt/ds=d/b(t)$ and $b'=-f(x)b$, one has
+$1/t'(s)=\int_s^1 f(x(v))\,dv$. Terminal analytic dependence gives
+$\partial_c T_c(x)\to2/(c f_1)$, so $g(s)/(1-s)\to-1/c$.
+In particular $kg$ is bounded near one, and $g'$ has a finite
+endpoint limit. Also $g(0)=-H'(c)/(2t'(0))$.
+
+Every Dirichlet null vector $v$ solves $v''=kv$ locally; its vanishing
+at one gives $|v(s)|\le \|v'\|_2\sqrt{1-s}$. Hence $v''$ is
+integrable near one and $v'(1-)$ exists. A solution with
+$v(1)=v'(1-)=0$ vanishes identically: integration twice from one
+bounds $\sup_{0<r<h}|v(1-r)|/r$ by $C_f h$ times this same finite
+supremum. Ordinary linear uniqueness continues the zero solution.
+Thus the terminal-vanishing Jacobi solutions in $H^1$ span the line
+generated by $g$. It follows that $Q$ is strictly coercive at a
+maximizer exactly when $H'(c)\ne0$. If it is degenerate, its kernel
+is one dimensional; a generator can be taken strictly positive in
+the interior. Indeed replacing it by its absolute value preserves
+the nonnegative form and gives another null vector, and a
+nonnegative solution cannot touch zero in the interior by ordinary
+ODE uniqueness.
+
+\paragraph{A family with explicit shooting data.}
+One can prescribe rates in action time to check both the normalization
+and the sign of the potential. Let $F(s)=1+bs$, $-1/2\le b\le1$,
+$Y(s)=\int_s^1 F(r)\,dr=(1-s)(1+b(1+s)/2)$, and set
+\[
+ t(s)=\frac{1}{1+b}\log\frac{1+b(1+s)/2}{(1+b/2)(1-s)},\qquad
+ d^{-2}=\int_0^1\frac{Y(s)e^{F(s)t(s)}}{F(s)}\,ds .
+\]
+Define $x(0)=0$, $x'(s)=d^2 Y(s)e^{F(s)t(s)}/F(s)$, and
+$f(x(s))=F(s)$. Then $t'=1/Y$ and $x(1)=1$.
+The derivative $x'$ has a strictly positive finite limit at one,
+as follows by inserting the displayed logarithm; hence $f$ extends to
+a positive $C^1$ profile. The raw action density in this parametrization
+is the constant $2d$. Its momentum $B=dY$ satisfies
+$dB/dt=-F B$, so this is indeed a stationary shot. It maximizes:
+in the survival coordinate of Theorem~\ref{thm:lis-ratio-two} its
+concave action is bounded above by the tangent along the shot,
+including the nonnegative endpoint term in the proof of that theorem.
+The theorem then gives its stability and uniqueness. Its potential
+is $k(s)=-2b/Y(s)$. The limiting law is strictly above the homogeneous
+one in their natural coupling for $b>0$, by testing the homogeneous
+geodesic, which almost surely leaves the axis on a subinterval of
+positive length \cite[Theorem~17.1, proof]{Comp}. For $b<0$ that
+companion theorem gives the reverse strict comparison.
+
+\section{Signed penalties and competing maximizing curves}
+\label{sec:signed-competing}
+
+Work in diagonal action coordinates on the unit square, writing
+$u=t+N^{-1/6}w$ and $v=t-N^{-1/6}w$. Suppose the intensity is $NR(u,v)$ and
+the candidate diagonal branch is stationary. In a fixed neighborhood of
+the diagonal, including both endpoints, suppose that $R$ is positive,
+bounded and has the uniform expansion
+\begin{equation}\label{eq:tenth-signed-expansion}
+ R(t+d,t-d)=1-k(t)d^2+o(d^2),\qquad k\in C[0,1].
+\end{equation}
+Only admissible arguments in the square are required. The coefficient
+may change sign. Under the notation of the compact nonnegative-potential
+theorem it is $k(t)=2(\partial_u\partial_v\log R)(t,t)$, and
+$V(t,w)=k(t)w^2$. Assume strict positivity of the Dirichlet form
+\begin{equation}\label{eq:tenth-jacobi}
+ Q(g)=\int_0^1(|g'|^2+k g^2)\,dt
+            \ge \lambda\int_0^1 g^2\,dt\quad(g\in H_0^1(0,1))
+ \qquad\text{for some }\lambda>0 .
+\end{equation}
+This is a local hypothesis on a single branch. A sufficiently narrow
+fixed open tube around the diagonal will suffice below, and no
+inequality between $R$ and one is required outside it.
+
+\begin{theorem}\label{thm:tenth-signed-tube}
+For a sufficiently narrow fixed tube about the diagonal, the restricted
+corner-to-corner passage length, centered by $2\sqrt N$ and divided by
+$N^{1/6}$, converges to
+\[
+ \max_{\pi(0)=\pi(1)=0}
+ \left\{|\pi|_{\mathcal L}-\int_0^1 k(t)\pi(t)^2\,dt\right\}.
+\]
+The maximum ranges over continuous paths and is finite and attained
+almost surely. Optimal paths in the tube satisfy
+$\sup_t|w_N(t)|=O_{\mathbb P}(1)$ in the transverse coordinates above.
+\end{theorem}
+
+\paragraph{Homogeneous moderate deviations on a transverse annulus.}
+Write $w=M z$, where $M\ge1$ is a dyadic parameter, and
+$l=M N^{-1/6}$. For a scalar $b$ define
+$P^{b}$ to have constant intensity $N(1+b l^2)$, using the common
+monotone marking for any finite set of $b$'s. Define
+\[
+ K^{b}_{N,M}(A,B)=
+ \frac{H^{b}(A,B)-2\sqrt N(t-s)}{M^2 N^{1/6}},
+ \qquad A=(x,s),\ B=(y,t)
+\]
+at physical positions $(s+lx,s-lx)$ and $(t+ly,t-ly)$.
+On any fixed compact set of endpoints with $t-s\ge h>0$ and any
+fixed finite set of $b$'s, for every $\eta>0$ we have
+\begin{equation}\label{eq:tenth-moderate-box}
+ \mathbb P\left\{\max_b\sup_{A,B}
+ \left|K^b_{N,M}(A,B)-b(t-s)+\frac{(y-x)^2}{t-s}\right|>\eta\right\}
+ \le C(1+M)^C e^{-cM^2},
+\end{equation}
+for all sufficiently large $M,N$ with $l$ sufficiently small.
+Constants and the required upper bound on $l$ may depend on the
+fixed compact set, $h,\eta$ and scalar levels.
+
+Here are details of uniformity in this estimate. The exact homogeneous square-root shape is
+\[2\sqrt{N(1+b l^2)}\sqrt{(t-s)^2-l^2(y-x)^2}.\]
+After subtracting the tangent and dividing by $M^2 N^{1/6}
+=\sqrt N l^2$, Taylor's formula gives the displayed deterministic
+kernel up to $O_h(l^2)$, uniformly. Partition the four endpoint
+coordinates $(x,s,y,t)$ into boxes of side $1/M$. At the center
+of each box apply an area-preserving diagonal linear map (and a
+translation) making the reference physical chord diagonal, after
+scaling the cloud to unit intensity. Its two stretches before intensity
+scaling are $a$ and $a^{-1}$ with $|a-1|=O_h(l)$.
+Varying an endpoint by $1/M$ in its
+$z$-coordinate produces a physical transverse change $O(l/M)$.
+Varying its time by $1/M$ contributes another $O_h(l/M)$ to the
+transverse difference after this diagonal map, since $a-a^{-1}=O_h(l)$.
+After scaling to unit intensity these are $O_h(N^{1/3})$, one fixed
+number of KPZ spatial units; the time coordinates lie in a fixed
+compact set with a positive time gap. Both endpoints therefore
+range over a single compact set in the homogeneous landscape
+normalization, with the same compact set for every box. The exact
+shape and its reference tangent differ by $O_h(N^{1/6})$ within
+such a box, including the moving initial endpoint. The exponential
+bound of \href{https://arxiv.org/abs/2104.08210}{Dauvergne--Vir\'ag,
+Theorem 13.8(3), (13.7)} bounds the probability of a shape error
+$\eta M^2N^{1/6}/2$ on a box by $C e^{-c M^2}$.
+There are at most $C(1+M)^4$ boxes. This proves
+\eqref{eq:tenth-moderate-box}, with no power of $N$ in the prefactor.
+
+\paragraph{A uniform annular exclusion.}
+There are numbers $\delta,c,C>0$, an integer $j_0$ and a fixed
+$\beta>0$ such that, for all large $N$ and $M=2^j$, $j\ge j_0$,
+$M N^{-1/6}\le\delta$, the probability that an actual increasing
+polygon with $1\le\|z\|_\infty\le2$ has normalized
+weight at least $-\beta M^2$ in the original $N^{1/6}$ units
+is at most $C(1+M)^C e^{-cM^2}$.
+
+We give the deterministic compactness argument establishing the
+finite estimates needed for this assertion. On $|z|\le2$ the actual
+cloud lies in the scalar cloud with a fixed $b_0>4\|k\|_\infty+2$
+for small $l$. Consider polygons of actual normalized weight divided
+by $M^2$ at least $-\beta$. The fields in
+\eqref{eq:tenth-moderate-box} can be requested on arbitrary positive
+time gaps, and on the extended homogeneous plane. In the limit where
+their errors vanish, such polygons have a uniform modulus of
+continuity. To see this, if two visited sites $C,D$ have time separation
+at most $h$, add homogeneous $b_0$-segments from the fixed site
+$(0,-1)$ to the initial endpoint and from the terminal endpoint to
+$(0,2)$. Their
+normalized weights are bounded below by the separated-time estimates.
+The outer terms from the sentinels to $C,D$ are bounded above, so the
+$C$-to-$D$ homogeneous value must be bounded below by a constant
+independent of $h$. For a separated-time upper bound for this short
+piece, add two more $b_0$ segments of duration $h$, starting at the
+same spatial position as $C$ a time $h$ earlier and ending at the
+same spatial position as $D$ a time $h$ later. Their normalized weights
+are bounded below by $b_0h$ minus the field error. The longer central
+segment has duration in $[2h,3h]$. Superadditivity and
+\eqref{eq:tenth-moderate-box} give an upper bound
+\[
+ 3b_0h+O(\text{field error})
+       -\frac{|z(C)-z(D)|^2}{3h}
+\]
+for the original central piece. Thus any subsequential polygon limit
+under convergence of the separated-time fields is continuous, and the
+polygons are equicontinuous in that subsequential limit. The use of
+sentinels removes any exception for visits at the initial or final time.
+
+Now take a uniformly convergent subsequence of such polygons, with
+limit $g$, $1\le\|g\|_\infty\le2$ and $g(0)=g(1)=0$. For each fixed
+fine partition of time with mesh $h$, enlarge the graph of $g$ on a
+cell by a small spatial and temporal buffer. On this box the local
+relative change in density, divided by $l^2$, tends uniformly to
+$-k(t)z^2$ by \eqref{eq:tenth-signed-expansion}. Bound the actual
+polygon on that cell from above by the unrestricted scalar passage
+whose $b$ rounds the supremum of $-k(t)z^2$ on the enlarged box
+upwards with a rational margin. Its endpoints are the actual points
+of the polygon at the interface times. Applying
+\eqref{eq:tenth-moderate-box} on each cell and sending the buffers
+and mesh to zero gives the upper bound
+\[
+  -\int_0^1 k(t)g(t)^2\,dt
+  -\sup_{\mathcal P}\sum_{[s,t]\in\mathcal P}
+                       \frac{(g(t)-g(s))^2}{t-s}
+   =-Q(g).
+\]
+Here the last supremum is the Dirichlet integral for $H^1$ paths and is
+infinite otherwise, by convergence of piecewise-linear interpolations
+on nested refinements. Positivity \eqref{eq:tenth-jacobi} implies
+$\int |g'|^2\le(1+\|k\|_\infty/\lambda)Q(g)$. Since
+$\|g\|_\infty\ge1$ and $g(0)=0$, $Q(g)\ge
+(1+\|k\|_\infty/\lambda)^{-1}=:\kappa$ for any finite-energy
+candidate. Taking $\beta=\kappa/2$ yields a contradiction.
+
+For clarity, only a fixed finite set of field estimates is used in
+the probability bound, although the compactness proof uses all
+refinements. Exhaust the required positive-gap compact sets, rational
+levels (including $b_0$) and inverse error tolerances by a nested
+countable list. If no finite initial list, threshold on $M,N$, and
+small fixed bound on $l$ ruled out every offending polygon, there
+would be configurations satisfying the first $j$ requirements,
+$M,N\ge j$, $l\le 1/j$, and still containing such a polygon.
+The preceding subsequence argument contradicts this. Thus a fixed
+finite list suffices. Its failure probability is bounded by a finite
+sum of \eqref{eq:tenth-moderate-box}. All constants are consequently
+independent of the dyadic index and the underlying intensity.
+
+\paragraph{Return to the fluctuation scale.}
+Take the fixed physical tube $|u-v|/2\le\delta$ about the diagonal,
+narrowing it to stay within the regular coordinate chart. The sum
+of the annular bounds over $2^j\ge K$ tends to zero as $K\to\infty$.
+The final annulus still covers its part inside the fixed tube.
+A tight lower bound on the centered restricted optimum is available
+without invoking any localization assumption. For large fixed $R_0$
+and then fixed $a>2+\sup_{|w|\le R_0,t}|k(t)w^2|$, take a scalar
+cloud of intensity $N(1-aN^{-1/3})$. A homogeneous maximizing polygon
+from corner to corner stays in $|w|\le R_0$ with arbitrarily high
+limiting probability as $R_0\to\infty$: for each fixed $a$ its
+centered metric and geodesic have the standard homogeneous limit
+with deterministic temporal shift, and the geodesic distribution
+in this limit does not depend on $a$. On this event its points are
+retained by the actual cloud by \eqref{eq:tenth-signed-expansion};
+its centered value divided by $N^{1/6}$ is tight for this fixed $a$.
+Combining this lower bound with the annuli proves tightness of the
+whole restricted optimizer in the $w$-coordinate.
+
+On fixed strips the proof of the continuum potential theorem now
+applies with both signs of scalar gain. In detail, use one marked
+Poisson process in space and intensity to nest the scalar clouds with
+intensities $N(1-aN^{-1/3})$ for all rational $a$, positive or negative.
+The scalar-coupling proof applies to a pair of levels by designating
+the more intense cloud as reference. Their relative deletion probability
+is $|a-a'|N^{-1/3}+O(N^{-2/3})$; both centered metric marginals and
+their common limit are therefore as before. A finite lower comparison
+on any prescribed finite-length landscape path uses the worst scalar
+on its small buffered cells. Their concatenated polygons are
+near-optimal for the most intense of the finitely bounded scalar
+levels, so compactness for this homogeneous cloud justifies the same
+buffer argument. This supplies the lower bound for every finite-length
+path, without assuming the resulting variational maximum is initially
+finite. For the upper bound use the tight strip just proved and on
+that strip dominate by a single constant scalar gain. Its nearly
+optimal paths obey the homogeneous compactness estimate. Taking the
+best scalar on successive buffered cells gives the reverse bound and
+an attaining path as in the nonnegative case.
+
+One precise way to combine the last probabilistic localization step
+with the pathwise variational comparison is to take a joint weakly
+convergent subsequence of the scalar fields, the maximal path and
+the normalized value. The values are tight: the lower bound was
+just proved, and on a tight spatial strip a fixed more intense
+homogeneous cloud gives a tight upper bound. The paths are tight in
+the uniform topology by the strip argument followed by homogeneous
+near-optimal compactness. In a Skorokhod representation their uniform
+limit and all the scalar limits can then be used simultaneously.
+The upper comparison holds on each sample in its eventual bounded
+strip (take the countable union over integer strip widths). The
+lower comparison works on the same event for every finite-energy
+candidate. This proves Theorem~\ref{thm:tenth-signed-tube}.
+
+\paragraph{Moments for a single tube.}
+For a positive normalized threshold $y$ choose a small fixed $a>0$.
+On $\|w\|_\infty\le a\sqrt y$ within the tube, the intensity is
+at most $N(1+C a^2 y N^{-1/3})$, since $(R-1)_+\le C d^2$.
+Choose $a$ so small that its homogeneous gain in the normalized
+center is at most $y/2$. This homogeneous upper cloud can be capped
+at $N(1+C\delta^2)$, so that all its natural height scales remain
+comparable to $N^{1/6}$. Its point-to-point upper tail is at most
+$Ce^{-cy}$ by the same one-point Poisson bound. The remaining annuli
+have $M\ge a\sqrt y/2$ and hence contribute at most $Ce^{-c'y}$
+for large $y$. For a lower comparison choose a homogeneous maximizing
+path before looking at its marks. Its physical transverse maximum
+$W=\max|u-v|$ satisfies $\|W\|_p\le C_pN^{-1/6}$ by
+\href{https://arxiv.org/abs/1804.07843}{Hammond--Sarkar, Theorem 2.6},
+and its length $H$ satisfies $\|H\|_p\le C_p\sqrt N$. Within the tube
+thinning to $\min(1,R)$ deletes at most $C H W^2$ points in conditional
+mean. The conditional Bernoulli moment bound and H\"older's inequality
+give $O_p(N^{1/6})$ for the $L^p$ norm of the lost count, with the
+constant depending only on $p$ and the tube. Escape of the homogeneous
+geodesic from the fixed tube has probability $O_D(N^{-D})$ for every
+$D$, by the same transversal bound. The deterministic nonnegativity of
+the restricted maximum and the homogeneous Poisson moment bound then
+control its negative tail in every fixed $L^p$. Therefore convergence
+holds with every finite absolute moment.
+
+
+\section{Terminal extension of the coercive annular argument}
+This section combines the signed moderate-deviation argument
+of the preceding section with a vertical change of clock coordinate near the terminal corner.
+Let a stationary branch have regular action coordinates on the open
+square. Assume $R(s,s)=1$, both first log derivatives vanish there,
+and $K=\partial_u\partial_v\log R$ is continuous on interior
+diagonal tubes up to the initial corner. Suppose on $0<u,v<1$
+(or on the fixed diagonal tube used below)
+\[
+ |\partial_v\log R(u,v)|\le C_f |u-v|/(1-v).
+\]
+For a smooth positive Luce profile and a successful regular shot
+with $q$ bounded above and below this follows from
+$x'=O_f(1)$, $t'(v)=O_f((1-v)^{-1})$ and the Lipschitz rate $f$.
+Let $k(s)=2K(s,s)$. Assume the full Jacobi form is coercive in gradient norm:
+\[
+ Q(g)=\int_0^1 (|g'|^2+k g^2)\,ds\ge \lambda \int_0^1|g'|^2\,ds,
+ \qquad g\in H^1_0(0,1),\qquad \lambda>0 .
+\]
+It suffices instead that $Q(g)\ge\lambda_0\|g\|_2^2$. Indeed
+$|k|\le C_f/(1-s)$; on a collar of width $\delta$, the terminal condition
+gives $\int_{1-\delta}^1 |k|g^2\le C_f\delta\int |g'|^2$ by
+Cauchy--Schwarz, and away from the collar $|k|\le C_f/\delta$.
+Absorb the first term with $\delta$ small and use the $L^2$ gap
+for the rest. No smallness of $C_f$ is assumed.
+
+Set $h=1-s$, $z=N^{1/6}(u-v)/2$ and $\beta=1/4$. The weighted excursion $W$ is the supremum along a polygon of $|z|/h^\beta$, taking its continuous terminal value zero. The last straight polygonal segment makes this convention valid. We first estimate crossings close to the terminal corner.
+
+\paragraph{An integrable vertical envelope.}
+The analysis of the successful shot gives, for a fixed regular branch, $x'(u)\le C$, $t'(v)\le C/(1-v)$, and
+\[
+ |\partial_v\log R(u,v)|
+ =|f(x(v))-f(x(u))|t'(v)\le C_f |u-v|/(1-v).
+\]
+Here $x(v)$ means the inverse horizontal action coordinate at the
+numerically equal action coordinate $v$ on the stationary diagonal.
+In particular
+$|V(s,z)|=|2K(s,s)|z^2\le C_f z^2/(1-s)$.
+All statements about vertical envelopes concern the interior; a
+vertical endpoint of zero Lebesgue measure is immaterial.
+
+For a dyadic $j\ge1$ consider $j\le W\le2j$ and write
+$a=jN^{-1/6}$. Necessarily $a\le1$, since on the unit square
+$|u-v|/2\le h$. Let $b=a^{4/3}$ and $r=1-v$. At every point of this
+weighted strip, $D=|u-v|\le4a h^\beta$ and $h\le r+D/2$.
+Consequently $D\le C(a r^\beta+b)$: distinguish $D\le2r$ and
+$D>2r$. If $v>u$, integration of the derivative bound from $u$
+to $v$ gives $|\log R|\le C_f D\log(1+D/r)$.
+For $u>v$, integrating $(u-y)/(1-y)$ over $v\le y\le u$ bounds
+$|\log R|$ by $C_f \min(D,D^2/r)$, since that integrand is
+at most both $1$ and $D/r$. Therefore there are reciprocal envelopes
+$g_a(v)^{-1}\le R(u,v)\le g_a(v)$ on this strip, where
+\[
+ \log g_a(1-r)=
+ \begin{cases}
+ C_f a^2r^{-1/2},&b\le r\le1,\\
+ C_f b[1+\log(b/r)],&0<r<b .
+ \end{cases}
+\]
+The same envelopes hold whenever $W\le2j$, without the lower bound
+on $W$. Define $E_a(r)=\int_{1-r}^1(g_a-1)\,dv$.
+Uniformly for sufficiently small $a$ depending on the branch,
+\begin{equation}\label{eq:tenth-envelope}
+ E_a(r)\le
+ \begin{cases} C_f a^2\sqrt r,&r\ge b,\\
+ C_f b^2,&r<b.
+ \end{cases}
+\end{equation}
+Indeed $a^2 r^{-1/2}\le b$ in the first range. In the second,
+$\int_0^b(e^\gamma(b/r)^\gamma-1)\,dr
+=b(e^\gamma/(1-\gamma)-1)\le C\gamma b$ with
+$\gamma=C_f b<1/2$ for $a$ sufficiently small. Use $a^2\sqrt b=b^2$.
+The lower-envelope deficit satisfies the same bounds.
+
+\paragraph{Score of a weighted annulus.}
+Every path in that annulus is dominated by a Poisson cloud of
+intensity $Ng_a(v)$, by thinning on its strip. Put $G(v)=\int_0^v g_a$,
+$v'=G(v)/G(1)$ and $N'=NG(1)$. This is homogeneous intensity $N'$
+on the unit square, $1\le N'/N\le1+C_f a^2$. A crossing
+$|z|=jh^\beta$ has untransformed coordinates
+\[
+        u=1-h\pm a h^\beta,\qquad v=1-h\mp a h^\beta.
+\]
+They are admissible only if $h\ge b$. At that crossing $r=1-v\le2h$.
+Since $1-v'=(r+E_a(r))/G(1)$, equation \eqref{eq:tenth-envelope} gives
+$|v'-v|\le C_f a^2 h^{1/2}$. Thus the transformed half-separation
+is at least $c a h^\beta$, at most $C a h^\beta$.
+
+Use dyadic $H\le h\le2H$ with $H\ge b/2$, $H\le1$, and fix a
+crossing sign. Extend by homogeneous maximal chains from
+$(-1,-1)$ to $(0,0)$ and from $(1,1)$ to $(1+H,1+H)$.
+At any transformed crossing the prefix and suffix horizontal and
+vertical displacements from their respective sentinels have sizes
+comparable to $1$ and $H$, respectively. In particular no rectangle
+has a degenerating aspect ratio, even for near-boundary crossings.
+The square-root sum via the crossing has a deficit at least
+$c\sqrt{N'} a^2 H^{2\beta-1}$ from the straight sentinel-to-sentinel
+shape. Indeed a rectangle with half-separation $y$ and mean side
+length $l$ has shape $2\sqrt{N'}\sqrt{l^2-y^2}
+\le2\sqrt{N'}l-\sqrt{N'}y^2/l$; use the suffix with $l\le CH$.
+Subtracting the two extension centers leaves the comparison
+$2\sqrt{N'}-c j^2 H^{-1/2}N^{1/6}$. The oversampling gains only
+$2(\sqrt{N'}-\sqrt N)\le C_f j^2 N^{1/6}$.
+Choose $h_0(f)>0$ small enough that at least half the deficit remains whenever $h\le h_0(f)$. We apply the crossing estimate only for these terminal crossings and choose $a$ small enough to preserve the separation after transformation.
+
+Here is a detailed cover of the transformed crossing curve, allowing
+$g_a$ to diverge at the upper edge. On the admissible subinterval
+of $H\le h\le2H$ the two functions $u(h),v(h)$ are monotone, since
+$a h^{\beta-1}\le1$. The admissible set is an interval for each sign.
+The total variation of $u-v$ there is $O(a H^\beta)$.
+As a function of $v$, the derivative of $v'-v$ is $g_a/G(1)-1$,
+and its absolute integral over this range is at most
+\[
+ E_a(\min(4H,1))+(G(1)-1)C H
+      \le C_f a^2 H^{1/2}.
+\]
+Moreover $u,v'$ are monotone with total variation $O(H)$, including the
+correction just bounded because $a H^\beta=O(H)$ whenever $H\ge b/2$.
+Use the nonnegative variation measure
+\[
+ |d(u-v')|+\frac{a H^\beta}{H}(|du|+|dv'|).
+\]
+Its total mass is $O(a H^\beta)$ and it has no atoms. Split the crossing
+curve into at most $C(1+j H^{-5/12})$ consecutive pieces of measure
+at most $(N')^{-1/6}H^{2/3}$. At a reference point of each piece,
+apply the area-preserving dilation $(x,y)\mapsto(\lambda x,y/\lambda)$
+rectifying the sentinel-to-reference ray, separately for the prefix
+and the reflected suffix. The aspect ratios above bound $\lambda$
+and its inverse; also $|\lambda-\lambda^{-1}|\le C a H^\beta/H$.
+The variation measure therefore controls the transformed coordinate
+difference across the piece. This difference is at most
+$C(N')^{-1/6}H^{2/3}$. That is the transverse KPZ unit in the suffix
+of length $H$, and is no greater than its prefix counterpart.
+Thus one fixed positive-time compact set of Dauvergne--Vir\'ag
+endpoints suffices for each piece after the respective time scalings
+by $H$ and by $1$. Exact rectangle shapes differ from transformed
+tangent centers by a bounded multiple of the corresponding edge unit.
+All constants in the exponential rectangle supremum bound (13.7)
+are uniform: the suffix parameter $\sqrt{N'}H\ge c\sqrt N\, b
+=c j^{4/3}N^{5/18}$ tends to infinity uniformly whenever $j\ge1$.
+The extension lengths obey the same bounds with their own centers.
+
+It follows, for each admissible dyadic $H$ and score level $y$ in
+original global edge units, that the probability of such a crossing
+on a path scoring at least $2\sqrt N+yN^{1/6}$ is bounded by
+\[
+ C(1+jH^{-5/12})\exp[-c(y+c'j^2H^{-1/2})],
+ \qquad y+c'j^2H^{-1/2}\ge0 .
+\]
+The prefix centered errors have global edge unit $O(N^{1/6})$;
+the suffix unit is smaller, $O(N^{1/6}H^{1/3})$. Summation over the
+dyadic $H$ meeting $h\le h_0(f)$ and both signs gives $C e^{-c_1 j^2-c_2 y}$ for $y\ge0$,
+and $C_K e^{-c_1j^2}$ at $y=-K$ for sufficiently large $j$.
+The polynomial cover is absorbed by the additional exponential decay
+in $H^{-1/2}$. These estimates exclude terminal crossings. The remaining annuli require the full Dirichlet form.
+
+
+\paragraph{Moderate weighted excursions.}
+Restrict paths to a fixed sufficiently narrow branch tube, and set
+$M\le W\le2M$, $a=M N^{-1/6}$, $b=a^{4/3}$ as above.
+Inside a physical tube of half-width $\rho$, $a\le\rho^{1-\beta}$:
+the crossing half-separation $d=a h^\beta$ satisfies $d\le h,\rho$.
+Thus $a$ can be made arbitrarily small. The vertical envelopes and
+their integrals remain valid with the constants of the given branch,
+requiring only $C_fb<1/2$ for the boundary integral.
+Write $G(v)=\int_0^v g_a$ and
+$E(v)=(G(v)-v)/a^2$. Then $E$ is deterministic and nondecreasing,
+$\|E\|_\infty\le C_f$ and
+\[
+ E(1)-E(1-\eta)\le C_f(\sqrt\eta+\sqrt b).
+\]
+It is equicontinuous as $a\downarrow0$, since its derivatives on
+$[0,1-\eta]$ are bounded by $C_f/\sqrt\eta$ for small $a$.
+The master in coordinates $(u,G(v))$ is homogeneous of intensity $N$;
+it dominates all points of every candidate restricted to its weighted
+strip and to the branch tube. It can be jointly constructed with the
+finitely many scalar clouds by a common Poisson height marking.
+One may extend $G(v)-v$ constantly outside $[0,1]$ for use with
+homogeneous sentinels.
+
+First exclude weighted maxima at remaining times $h$ smaller than
+a fixed $h_0(f)>0$. The weighted-shell proof gives shape deficit at
+least $c M^2h^{-1/2}$ in edge units and oversampling gain at most
+$C_f M^2$. For $h<h_0$ the former exceeds twice the latter, so
+its same annular tail bound holds, $C_f e^{-c_f M^2}$, even for
+threshold $-\nu M^2$ with a sufficiently small fixed $\nu>0$.
+In using the bound $|v'-v|\le C_f a^2 h^{1/2}$ at the crossing,
+take the tube narrow enough that $C_f a< c$; this preserves a
+fixed fraction of the half-separation $a h^\beta$. Thus
+$M^{-1}z$ has a value of magnitude at least $h_0^\beta$
+at some time on every remaining candidate.
+
+Use the separated-time finite moderate-box estimates in the signed
+annular proof also for the $G$-transformed homogeneous master. On
+any fixed separated-time compact, the transformed moderate coordinates
+of a point $(z,s)$ with physical separation $a z$ are
+\[
+        z'=z-aE(v)/2,\qquad s'=s+a^2 E(v)/2.
+\]
+These are in a fixed compact, the first differs from $z$ by $O_f(a)$
+and the second from $s$ by $O_f(a^2)$. After subtracting the original,
+rather than transformed, tangent the master moderate score between
+two sites is consequently, up to the prescribed finite tolerance
+and a term tending uniformly to zero,
+\[
+ E(v_2)-E(v_1)-\frac{(z_2-z_1)^2}{s_2-s_1}.
+\]
+This assertion applies to each sequence $a\downarrow0$ and every
+fixed positive separation. It follows directly by using the
+uniform scalar moderate estimate at the transformed endpoints with
+level zero, and adding their exact tangent difference. The same
+exponential tail bound covers this extra master field.
+
+Suppose now there were an offending sequence of paths reaching
+$M^{-2}$ times edge-centered score at least $-\nu$, with $M,N\to\infty$,
+$a\downarrow0$, and with all separated-time moderate-box errors
+tending to zero. They stay in $|z|\le2$ in moderate coordinates.
+The sentinel compactness from the signed annular argument applies
+directly in transformed coordinates: prepend and append homogeneous
+chains at separated times, and use the homogeneous upper bound
+through any two path points padded by gaps of length $h'>0$.
+The transformed total centered score is at least $-\nu-C_f$ since
+the tangent adjustment is bounded. Consequently the homogeneous
+parabola bounds imply equicontinuity in the transformed time and
+space; the $o(1)$ changes of coordinates give it in the originals.
+Thus take a uniform limit $g$ with endpoints zero,
+$|g(s)|\le2(1-s)^\beta$, and
+$\|g\|_\infty\ge h_0^\beta$ from the excluded early-collapse event.
+
+Fix $0<\eta<1$. On the prefix $[0,1-\eta]$ use arbitrarily fine
+separated-time partitions and the scalar upper comparisons with
+local coefficient $-k(s)z^2$ from the signed annular proof. This
+bounds the limiting moderate score of the prefix from above by
+$-\int_0^{1-\eta} (|g'|^2+k g^2)$, with value $-\infty$ if it
+has infinite prefix energy. At the remaining single suffix, use
+the separated-time master estimate above. Its contribution is at
+most $C_f\sqrt{\eta}-g(1-\eta)^2/\eta$ in the limit (the original
+vertical coordinate at the cut tends to $1-\eta$).
+Drop the nonpositive parabola, and then let $\eta\downarrow0$.
+The potential integral is absolutely bounded because
+$|k|g^2\le4C_f(1-s)^{-1/2}$. A finite lower score forces finite
+kinetic energy, and we obtain the upper bound $-Q(g)$.
+But $Q(g)\ge\lambda\|g\|_\infty^2\ge\lambda h_0^{2\beta}$, a
+contradiction when $\nu$ is smaller than this. As in the compact annular argument, exhaustion by rational scalar levels, positive-gap
+compact sets and inverse tolerances proves that finitely many
+uniform moderate-box requirements suffice to exclude those paths
+for all $M,N$ sufficiently large and $a$ sufficiently small. Their
+failure probability is $C_f(1+M)^{C_f}e^{-c_fM^2}$. Combining with
+the terminal crossing estimate yields the claimed weighted confinement
+inside a narrow regular branch tube.
+
+For positive moments, the unrestricted $G$ master upper comparison
+on each annulus has centered gain $\le C_f M^2$ and the homogeneous
+one-point upper tail. For score levels $y\ge 2 C_f M^2$ use that
+comparison; for $0\le y<2C_fM^2$ use the annular exclusion just
+proved. Both give bounds summable in $M$ and all powers of $y$.
+For a lower competitor in a restricted fixed branch tube, subdivide
+early diagonal squares if needed so their diameters are below the tube
+width, then use the dyadic terminal-square lower construction of \cite[\S\S11,16]{Comp}, applied to $\min(1,R)$. In particular $|1-R|\le C_f|u-v|^2/l^2$ on $[1-2l,1-l]^2$ by the mixed derivative estimate. Stop the dyadic sum at $Nl^2<1$.
+The constants depend on the fixed tube width and the profile, as allowed.
+
+\paragraph{One-sided cutoff and terminal limit.}
+Use the fixed closed convex tube $|u-v|\le2\rho$ in this branch's
+own physical action coordinates, with $\rho$ sufficiently small in
+the moderate argument. Set the response to zero for counted points
+outside it, before or after capping. Since both corners belong to the
+tube and it is convex, interpolating consecutive counted vertices
+and the endpoints yields exactly the restricted polygon; an
+unrestricted passage in the zero-extended density has the same value.
+For a tube open on its lateral edge the value is identical almost
+surely since that deterministic edge has zero intensity. This zero
+extension has no effect on the critical expansion on bounded
+transverse strips, which eventually lie strictly inside the tube. Choose an even continuous cutoff $0\le\phi\le1$,
+nonincreasing as a function of $|z|$, one on $[-1,1]$ and zero
+past $[-2,2]$. Set
+\[
+ R_M=\min(R,1)+\phi\big(z/(M h^\beta)\big)(R-1)_+ .
+\]
+This is at most $R$ pointwise and agrees with the true response in the
+whole strip $W\le M$. A confined optimum of the true process is therefore
+also an optimum for its thinned, capped response inside the branch
+tube. Hence the two passage values agree with high probability as $M$
+increases. For fixed $M$ the limiting local potential is
+$V_M=V_+-\phi V_-$ for $V=k(s)z^2$. Its negative part is bounded
+uniformly in $z$ by $B_M(s)=C_f M^2(1-s)^{-1/2}$.
+
+For fixed $M$ and cutoff $0<\delta<1/2$, $R_M$ is bounded above by
+$1+C_{f,M,\delta}N^{-1/3}$ on $v\le1-\delta$ in the branch tube.
+Indeed on its positive excess support the vertical envelope applies
+with $a=M N^{-1/6}$, and elsewhere $R_M\le1$. Leave the prefix
+zero outside the tube. Below the cutoff use that scalar master and
+the compact potential theorem: the zero extension has no effect on
+the expansion on bounded transverse coordinates. In particular the capped pinned
+prefix and the capped prefix with homogeneous terminal reset have
+the prescribed two continuum limits. In particular the pinned value has exactly its
+restricted-prefix law. Releasing the tube after the cutoff for the
+homogeneous upper bound only enlarges that comparison.
+
+For the actual capped terminal contribution use an upper and a lower
+comparison. For the upper bound replace the density on $v>1-\delta$
+by $g_a(v)$, which dominates: if $R_M>1$ then its position lies in
+$W\le2M$. Absorb this density into the vertical coordinate on this
+slab by integrating the vertical upper density from the cutoff, keeping the earlier coordinates fixed; the normalized tangent shift is
+$O_f(M^2\sqrt\delta)$ and the transverse shift is $o(1)$ for fixed
+$M,\delta$. For a lower bound concatenate the true capped pinned
+prefix with the dyadic terminal-square chain. Since
+$R_M\ge\min(1,R)$, this chain after restoring tangent center costs
+$O_p(\delta^{1/3}+N^{-1/6})$ in each finite norm. For $\delta$ small
+the whole terminal square is inside the fixed branch tube.
+Thus it remains to compare the two continuum terminal operations.
+
+Adding $B_M(s)$ to $V_M(s,z)$ makes it nonnegative. Its upper bound
+is $C_f z^2/(1-s)^2+B_M(s)$. The singular terminal reset lemma applies
+unchanged with this additional integrable time-only majorant:
+all connector and concatenated terminal-geodesic costs acquire at
+most $\int_{1-\delta}^1 B_M=O_f(M^2\sqrt\delta)$. Fixed-cut
+adding/subtracting a time-only function changes the penalized value by
+the corresponding deterministic integral. Hence the pinned and upper
+reset continuum values for $V_M$ both converge as $\delta\downarrow0$
+to its full finite-length-path variational value $Z_{V_M}$. The
+prelimit sandwiches give the same limit in distribution.
+As $M\uparrow\infty$ the quantities $Z_{V_M}$ increase to $Z_V$:
+for each candidate with finite directed length, $W<\infty$ by its
+$1/2$-H\"older bound and the cutoff eventually agrees along the
+entire path. Variational suprema therefore commute with this monotone
+limit. Tightness and the proved confinement ensure the limit is a
+finite random variable, and the uniform moments proved above provide
+all finite absolute moment convergence. The next section assembles the contributions of the global maximizers.
+
+\paragraph{Joint finite-slab limits and excision of common endpoints.}
+For fixed $M,\delta$ the capped pinned prefix and the cap with a
+homogeneous terminal replacement can be analyzed using one scalar
+marked master in the transformed rectangle. The vertical upper-envelope
+map is the identity on the prefix. Take the master on a deterministically
+larger square and read both fields from its prefix marks, with independent
+master points on the new homogeneous terminal slab. The scalar natural
+coupling and the pathwise mesh upper/lower comparisons give both
+fixed-cut limits on the same limiting landscape, including a moving
+upper endpoint. The actual lower terminal chain can be retained by
+disintegration conditional on these fields, or given its correct
+conditional coupling independently of the common prefix; its norm
+bound suffices. Consequently normalized full and pinned scores have
+iterated difference tending to zero in probability, and in each
+finite moment norm by the uniform bounds. One explicit proof works
+first at fixed $M$: the negative part of full minus pinned is bounded
+by the moment-controlled terminal chain, and the mean difference is
+at most the mean difference of the upper and pinned comparisons
+plus $C_f M^2\sqrt{\delta}$. The two continuum reset values converge
+on the same landscape, with UI inherited from comparison norms for
+fixed $M$ (the one-sided cap is below full). The upper comparison's
+positive moments are bounded for fixed $M$ uniformly down to
+$\delta=0$ because on the entire square it is dominated by the
+vertical master $g_{M N^{-1/6}}$ (on the prefix the cap has positive
+excess only in the weighted strip), with homogeneous tangent excess
+$O_f(M^2N^{1/6})$; the lower tail is bounded by the pinned plus
+terminal chain. The pinned prefix also has uniform finite moments:
+use the same full-square master for an upper bound on the prefix,
+centering its comparator at its actual separate rectangular shape,
+whose gain over its prefix tangent is $O_f(M^2N^{1/6})$ for
+$\delta<1/2$; use concatenated diagonal sub-squares for a lower
+bound as in the reset lemma. Alternatively use the general upper-minus-
+lower joint bound together with the three uniform magnitude estimates.
+Then increase $M$: the true full and capped full agree except on an
+event of probability tending to zero by confinement, and have
+uniform larger moments (for the capped lower tail use its diagonal
+minorant). Thus the true full score admits an approximation by the
+fixed-cap pinned prefix, arbitrarily accurate in iterated norms.
+
+To excise the initial endpoint as well, the same
+fixed-cap comparisons apply there after reversing both physical
+coordinates on a short initial interval. There $k$ is locally
+bounded, and the capped positive gain in $W\le2M$ is bounded by
+$C_f M^2N^{-1/3}$ uniformly in a sufficiently short initial slab;
+a constant vertical upper envelope has normalized gain $O_f(M^2\eta)$
+on an initial slab of width $\eta$. For a lower comparison prepend
+the true diagonal chain in its square. The nonnegative endpoint
+lemma also applies after time reversal, using the same time-only
+additive majorant for a signed potential. Therefore at fixed caps
+the centered two-ended full scores can be jointly approximated by
+centered point-to-point passages trimmed at both diagonal ends in
+the iterated order $N\to\infty$, cuts tending to zero, caps growing.
+For any finite family of disjoint trimmed stationary-curve segments,
+the corresponding original Poisson configurations are independent
+when restricted to disjoint fixed physical neighborhoods. In a
+single branch chart and for fixed cuts/cap, the planar scalar
+compactness bounds put all near-optimal polygons in bounded
+transverse units with arbitrarily high limiting probability, so
+restricting to such a neighborhood changes no trimmed value with
+probability tending to one. Independent trimmed branches and their
+individual joint endpoint approximations supply independence of
+the full limiting branch scores. For joint moving-endpoint lower continuity one may
+also use the continuum three-piece estimate directly: polygonal
+landscape geodesic concatenations of length bounded below and endpoints
+fixed on the diagonal at time $1-e$ have a common $1/2$-H\"older
+bound after extension to sentinels, as long as the moving endpoints
+and initial times remain in the respective compact separated sets.
+Consequently $|\pi(s)|^2/(1-s)\le C$ uniformly over such terminally
+pinned paths up to $1-e$. The terminal $\delta$-part of their signed
+potential integrals is at most $C_f C\delta$, uniformly for all fine
+interior meshes and $e$. This last independence statement requires actual
+disjointness of the trimmed curves or a separate argument at shared
+interior points.
+
+\section{The global limit for stable branches}\label{sec:all-branches}
+
+The preceding estimates give the stable part of Theorem~\ref{thm:main}. More generally, suppose a bounded continuous density on the unit square has exactly
+$m<\infty$ global maximizing curves. In a possibly different vertical
+or horizontal coordinate for each branch, suppose each has a regular
+increasing action chart on a closed tube reaching both endpoints, meeting the compact or weighted terminal estimates above and having a strictly positive Dirichlet form. All charts are
+coordinatewise increasing, and all have the same total action
+$2J$, so the scaling parameter for intensity $n\rho$ is $N=nJ^2$.
+Assume the open curves are pairwise disjoint. For regular positive
+charts this follows whenever every maximizer is a smooth extremal:
+at a putative intersection swapping optimal prefixes yields another
+maximizer, so the tangent directions must agree by the corner
+condition. Local uniqueness of the extremal ODE then identifies the
+two curves. Then the normalized global maximum converges to
+\begin{equation}\label{eq:tenth-competing-law}
+ \max_{1\le j\le m}\ \max_{\pi(0)=\pi(1)=0}
+ \left\{|\pi|_{\mathcal L_j}-\int_0^1 k_j(t)\pi(t)^2\,dt\right\},
+\end{equation}
+where $\mathcal L_j$ are independent directed landscapes. The
+convergence includes all finite absolute moments. Bounded continuous
+density in the common square is sufficient here; more generally one
+may assume directly the macroscopic localization with superpolynomial
+error established in the next paragraph for continuous densities.
+
+Here is the macroscopic localization in detail. Parametrize completed
+monotone curves by the sum of their original coordinates. They form
+a compact equi-Lipschitz family. On a segment the shape is bounded by
+$2\sup\sqrt\rho\,\sqrt{\Delta x\Delta y}$, with the supremum over
+the physical rectangle between its endpoints. Such sums on dyadic
+partitions are continuous, decrease upon refinement by Cauchy--Schwarz,
+and converge pointwise to the action by uniform continuity of $\rho$
+and Lebesgue differentiation. The closed complement of the neighborhoods
+of the $m$ optimal curves has a strictly smaller maximum action.
+By compactness the same gap, reduced by a fixed factor, holds for a
+sufficiently fine fixed dyadic upper sum on this complement. For the
+random upper bound round all rectangular endpoints outwards on a
+second, much finer, fixed mesh; this changes the upper shape by
+arbitrarily little, uniformly. Each of the resulting finitely many
+rectangle counts of longest chains is dominated by the homogeneous
+Poisson field with the maximum of $\rho$ on that rectangle. The
+one-point exponential upper bounds give $O_D(n^{-D})$ failure for
+any fixed fraction of the macroscopic gap. A zero-intensity rectangle
+has zero count. Outward rounding may use positive-area rectangles
+even for a zero-area original segment. Thus every path whose score
+is within a fixed $O(n^{1/6})$ of $2J\sqrt n$ lies in a fixed narrow
+tube about one of the branches, with this probability bound on the
+exceptional event. All moments of the total point count grow only
+polynomially in $n$, giving the corresponding positive-moment control
+outside the tubes.
+
+For the Luce density a common compact square with bounded continuous density is provided by $y=1-e^{-ct}$ for any $0<c<\min f$. Section~\ref{sec:shots} proves finiteness, regularity and the endpoint bounds for each chart. To see independence, pin cut endpoints on each branch at action times $e,1-e$. The interior pieces of finitely many distinct branches have disjoint narrow physical neighborhoods. Their restricted scores are independent Poisson functionals. The endpoint approximations above compare each full score in probability with a pinned, trimmed score. A trimmed score may be restricted to any sufficiently narrow tube with the same limit by the annular estimates, or compared within nested tubes using ordering and equality of limiting marginals. One first fixes the cap and cuts and takes the Poisson limit, then removes these approximations as in the preceding section. Bounded Lipschitz tests transfer independence to the limiting branch vector. The maximum over that finite vector, with the macroscopic exclusion just proved, gives the asserted limit. The bounds in every higher moment norm give moment convergence.
+
+\section{Two competing curves for a smooth Luce profile}
+\label{sec:tenth-three-block-example}
+
+There is a positive nonconstant $C^\infty$ nondecreasing Luce rate
+profile on $[0,1]$ for which the deterministic action has exactly
+two nondegenerate maximizing curves. Both enter each of the
+three original rate blocks at finite clock heights (with the final
+corner completed at infinite raw clock). The independent maximum
+law of \eqref{eq:tenth-competing-law} applies to its grid of
+deterministic label rates, including convergence of moments.
+
+\paragraph{Two nondegenerate interior maximizers at a three-block tie.}
+Fix $2<r<4$ and $r/2<s<2$. Give three contiguous blocks the rates
+$1,s,r$ and fractions $p,\delta,b=1-p-\delta$, respectively. One
+can take, for example, $r=3,s=7/4$. In survival coordinates at the
+two cuts, $1\ge x\ge y\ge0$, the action divided by two is
+\[
+ G_{p,\delta}(x,y)=\sqrt p\sqrt{1-x}
+       +\sqrt\delta\sqrt{x^s-y^s}+\sqrt b\,y^{r/2}.
+\]
+Each constrained block optimizer is a straight line after transforming
+its clock by its own distribution function. For $x>0$, put
+$v=(y/x)^s$, $\alpha=r/(2s)\in(0,1)$ and
+$\lambda=\sqrt{b/\delta}\,x^{(r-s)/2}$. The free cut at $y$
+maximizes $H_\lambda(v)=\sqrt{1-v}+\lambda v^\alpha$.
+This function is strictly concave with its maximum at a unique
+$v(\lambda)\in(0,1)$. Write $F_{p,\delta}(x)=\max_y G_{p,\delta}(x,y)$.
+At its possible interior extrema the loss in the eliminated variable
+is strictly quadratic. For the remaining variable the following two
+local regimes suffice.
+
+Let $d_\delta=\delta^{1/(2-s)}$. On $x=d_\delta \xi$ with $\xi$
+in a compact positive interval, uniformly for $p$ in a sufficiently
+small fixed neighborhood of the two-block coexistence value $p_c$,
+\begin{equation}\label{eq:tenth-small-split}
+ \frac{F_{p,\delta}(d_\delta\xi)-\sqrt p}{d_\delta}
+       \longrightarrow -\tfrac12\sqrt p\,\xi+\xi^{s/2}
+       \quad\hbox{in }C^2\text{ as a function of }\xi .
+\end{equation}
+Indeed $\lambda=\sqrt b\,\delta^{(r-2)/(2(2-s))}
+\xi^{(r-s)/2}$ tends to zero. The critical equation is
+$v^{1-\alpha}=2\alpha\lambda\sqrt{1-v}$. Thus
+$v=\theta U(\theta)$ for $\theta=(2\alpha\lambda)^{1/(1-\alpha)}$
+and a smooth $U$ near zero with $U(0)=1$, by the implicit function
+theorem. The optimal $H_\lambda$ is $1+O(\theta)$, smoothly as
+a function of $\theta$ (use the critical equation in the second term).
+This yields \eqref{eq:tenth-small-split}. Its limit has one strictly
+nondegenerate maximum. To exclude additional maxima closer to or
+farther from zero in a small neighborhood, the envelope derivative is
+\[
+ F'=-\frac{\sqrt p}{2\sqrt{1-x}}
+       +\frac{s}{2}\sqrt\delta\,x^{s/2-1}\sqrt{1-v(\lambda)}
+       +\frac r2\sqrt b\, x^{r/2-1}v(\lambda)^\alpha .
+\]
+For $x\le c\,d_\delta$ its middle term is uniformly larger than the
+absolute first term if $c$ is sufficiently small and then $\delta$
+is small, since $v(\lambda)\to0$ uniformly there. For
+$C\,d_\delta\le x\le\eta$ it is bounded by
+$(s/2) C^{s/2-1}$, and the last term by $(r/2)\sqrt b\,\eta^{r/2-1}$.
+Choosing $C$ large and $\eta$ small makes the derivative strictly
+negative throughout that range. The compact middle range is handled
+by \eqref{eq:tenth-small-split}. Thus there is exactly one small
+local maximum, it is strictly interior in both cuts, and its reduced
+second derivative is negative.
+
+For $x$ bounded away from $0$, $\lambda\to\infty$ and
+$1-v=\lambda^{-2}U_1(\lambda^{-2})$ for a smooth $U_1$ with
+$U_1(0)=(2\alpha)^{-2}$, by the same critical equation. Consequently
+$F_{p,\delta}(x)$ converges locally in $C^2$ inside $(0,1)$ to
+$\sqrt p\sqrt{1-x}+\sqrt{1-p}\,x^{r/2}$. It also converges uniformly
+on $[0,1]$: the choice $y=x$ gives the two-block score with $b$ in
+place of $1-p$ as a lower bound and the middle contribution is at
+most $\sqrt\delta$. At the two-block tie that limiting shape has
+exactly two maximizing cuts, $0$ and a strictly nondegenerate interior
+cut. On taking a small closed interval $[p_-,p_+]$ about $p_c$,
+the latter local maximum persists and the scores outside the
+two neighborhoods have a fixed gap from the largest score.
+The interior branch strictly dominates the boundary branch at
+$p_-$, and the strict reverse holds at $p_+$. These strict statements
+persist for small fixed $\delta$. Shrinking the neighborhood of the
+interior cut, $C^2$ convergence shows there is only one stationary
+maximum there. Both full two-variable Hessians are negative definite:
+the eliminated direction is strictly negative and the reduced second
+derivative is the scalar Schur complement. Continuous dependence on
+$p$ gives a tie. All relevant cut clock times are strictly ordered
+and finite, even for the branch close to the old boundary. The final
+smoothing below retains the two endpoint inequalities and retunes $p$.
+
+\paragraph{Stability of the branches under smoothing.}
+Use height $Y=1-e^{-r t}$. The row density is
+$\rho(x,Y)=(f(x)/r)(1-Y)^{f(x)/r-1}$. Along a tube about either
+of the two three-block curves, $\rho$ and its first three height
+derivatives are bounded, $\rho$ is bounded below, and the derivatives
+may be evaluated right up to the final corner using the last constant
+block, where $\rho=1$. The tube can be continued a little past
+$Y=0$ near the initial point and past $Y=1$ inside the terminal
+collar. Its width need not be uniform as $\delta\downarrow0$;
+$\delta$ has already been fixed. Introduce the momentum
+$q=\sqrt{\rho/Y'}$ for the full action integrand $2\sqrt{\rho Y'}$.
+The endpoint shooting equations are
+\begin{equation}\label{eq:tenth-smooth-ode}
+        Y'=\rho/q^2,\qquad q'=\rho_Y/q .
+\end{equation}
+They are used separately in each original block with $q,Y$ continuous
+across a block interface, the momentum continuity following also by
+differentiating the reduced cut action. They involve only the rate
+and derivatives in height, not derivatives of the rate in the row
+coordinate.
+
+For clarity we verify the nondegeneracy required by shooting.
+In each block the second variation on variations vanishing at both
+boundary heights is strictly negative and bounded above by minus
+a positive multiple of the squared $H^1$ norm. Indeed in that
+block's clock CDF coordinate $F(Y)$ the optimizer is affine and the
+second variation is a negative constant times
+$\int |(F'(Y)\eta)'|^2$ on zero-endpoint variations $\eta$.
+The equivalence of norms follows from the positive slope and bounded
+derivatives on the tube. For any variation, interpolate its interface
+values with derivatives of the family of exact optimal block paths
+as their two heights vary. The remaining variation has zero boundary
+values in each block. The mixed terms vanish by the linearized
+Euler--Lagrange equation on each block. The quadratic form on the
+interpolants is exactly the Hessian of the sum of the optimal
+block actions in the two interface heights: the first variation at
+the connecting extremal vanishes and the interpolation is the
+derivative of those optimal paths. This finite-dimensional form is
+negative definite by the cut calculation and the regular coordinate
+change. The decomposition bounds the negative of the full second
+variation below by a positive multiple of the squared $H_0^1$ norm.
+
+As a consequence, the linearized solution of
+\eqref{eq:tenth-smooth-ode} with initial height variation zero and
+initial slope variation positive has positive height variation up to
+and including the terminal time. If its height first vanished at
+some $x_0>0$, that Jacobi variation stopped at $x_0$ and extended
+by zero would have zero second variation, by integration by parts
+and its transmission conditions. This contradicts the preceding
+strict bound. In particular initial momentum is a nonsingular shooting
+parameter for the connecting endpoint. There is also a Jacobi
+variation with height component strictly positive on the whole
+closed interval: perturb its initial height slightly upwards in this
+linear system, using positiveness of the original derivative near
+zero and the positive minimum away from zero. This second variation
+will supply a foliation.
+
+Let $\psi$ be a smooth nondecreasing transition from zero to one on
+$[0,1]$, constant outside it, and replace the step profile by
+\[
+ f_{p,\varepsilon}(x)=1+(s-1)\psi((x-p)/\varepsilon)
+        +(r-s)\psi((x-p-\delta)/\varepsilon).
+\]
+For small $\varepsilon$ the ramps are disjoint and the initial and
+terminal collars persist. The above density coefficients and
+their height derivatives converge to the step coefficients in
+$L^1(dx)$ uniformly locally on each branch tube, since the two
+exceptional strips have total width $2\varepsilon$. Their bounds
+are uniform on a small neighborhood of the reference shots, with
+$q$ bounded away from zero. The integral equation, Gronwall's
+inequality, and its first linearization give convergence of the
+flows and their initial-data differentials through both ramps.
+This also holds as $p$ varies locally, since translating a jump
+changes an $L^1$ coefficient by $o(1)$. The nonsingular endpoint
+map therefore yields one nearby connecting shot for each branch,
+continuous in $(p,\varepsilon)$, including $\varepsilon=0$. Its
+strictly positive Jacobi variation persists to the two endpoints.
+
+For completeness, this positive variation implies both a uniform
+neighborhood of local uniqueness and strict Dirichlet positivity
+for the smoothed curve. The family of nearby solutions obtained by
+varying their initial data along the positive variation fills a
+tube by nonintersecting graphs. For small perturbations its transverse
+derivative remains bounded away from zero, giving a fixed narrower
+tube of graphs for all close parameters. Let $q(x,Y)$ be the
+momentum of the graph through $(x,Y)$. The one-form
+\[
+              \omega=q(x,Y)\,dY+\rho(x,Y)q(x,Y)^{-1}\,dx
+\]
+is closed there by \eqref{eq:tenth-smooth-ode}, since
+$q_x=\partial_Y(\rho/q)$. The arithmetic--geometric mean inequality
+gives $2\sqrt{\rho\,dX\,dY}\le\omega$ along every monotone
+parametrized curve there. Equality forces the curve to follow the
+given slope almost everywhere, hence the prescribed connecting
+curve is the unique maximizing path in this tube, also among completed
+curves. This is the classical field-of-extremals test; see
+\href{https://doi.org/10.5802/aif.451}{Goldschmidt--Sternberg, Theorem~5.2}.
+In its smooth action coordinates, divide the action by the branch
+factor $J$ and substitute $(u,v)=(t+eg,t-eg)$. The normalized action is
+\[
+ 2\int\sqrt{R(t+eg,t-eg)(1-e^2g'^2)}\,dt .
+\]
+The coefficient of $-e^2$ is $\int(|g'|^2+k g^2)$. The positive transverse
+Jacobi variation induces a strictly positive solution $h$ of
+$-h''+k h=0$ in this parametrization: the transverse displacement
+equals a positive coordinate factor times the original height
+variation, up to an overall sign, and differentiating the family of
+stationary curves gives the Jacobi equation. Integration by parts
+yields
+\[
+ \int(|g'|^2+kg^2)=\int h^2 |(g/h)'|^2,\qquad g\in H_0^1.
+\]
+Since $h$ has a positive minimum, the Dirichlet Poincar\'e inequality
+gives exactly the required spectral gap.
+
+Finally no additional branch becomes globally maximizing during
+smoothing. To see compactness in a common coordinate over the entire
+square, use instead $\widetilde Y=1-e^{-t/2}$, in which the density is
+$2f(x)(1-\widetilde Y)^{2f(x)-1}$ and is bounded, including at the
+upper edge. For any completed increasing curve, changing the rate on
+row strips of total width $O(\varepsilon)$ changes the total action
+by $O(\sqrt\varepsilon)$, by Cauchy--Schwarz and the uniform density
+bound. The step action is upper semicontinuous on the compact space
+of completed curves: remove small row strips at its finitely many
+jumps and use the continuous-density upper bound, or approximate
+uniformly in action by the smoothed profiles. The same comparison
+holds under translation of the two interfaces as $p$ varies. Hence
+any sequence of global maximizers at smoothing widths tending
+to zero, and parameters in $[p_-,p_+]$ converging to a limit, has
+subsequential limits among that parameter's step maximizing branches.
+These are precisely the local maxima already controlled by the
+uniform neighborhoods and calibration. Covering the fixed compact
+parameter interval by finitely many such neighborhoods shows that,
+for all sufficiently small fixed smoothing widths, only the two
+constructed connecting shots can be globally maximizing. Their
+actions depend continuously on $p$ and retain the opposite strict
+inequalities at $p_-,p_+$. At an intervening parameter they tie.
+Their cuts remain distinct, giving exactly two maximizing curves.
+On each closed branch tube the rate is smooth in the row coordinate,
+and the terminal constant collar makes the action-coordinate density
+smooth and bounded up to both endpoint corners, as required in
+\eqref{eq:tenth-signed-expansion}.
+
+The resulting fixed smooth positive profile has a log-Lipschitz rate.
+The deterministic/iid row comparison therefore has $O_p(1)$
+discrepancy in each finite moment norm. The usual independent Poisson
+count sandwich at mean $n\pm\sqrt n\log n$ transfers the Poisson result
+to the fixed-size iid model first; the changes in centering are
+$O(\log n)$ and the scales are asymptotic. This proves the claimed
+two-branch Luce fluctuation law for both models.
+
+Here $k_j\le0$ on both branches, since $f$ is nondecreasing and
+the mixed log derivative of the raw density equals $-f'(x)$.
+Consequently each variational value dominates its own homogeneous
+point-to-point landscape passage. Those two passages are independent
+GUE Tracy--Widom variables. In the natural common branch normalization,
+the CDF of the two-branch limit is therefore bounded above by
+$F_{\rm GUE}(t)^2$, strictly smaller than $F_{\rm GUE}(t)$ for finite
+$t$. Each branch wins with positive probability: each value is finite
+and has unbounded upper support, and the two are independent. This
+comparison uses the stated shape center and $N^{1/6}$ normalization.
+
+
+\section{A smooth profile with a degenerate global maximum}
+\label{sec:lis-global-degeneracy}
+
+\begin{theorem}\label{thm:lis-global-degeneracy}
+For every $r_0>2$ there is a positive $C^\infty$ profile with
+$2<\max f/\min f\le r_0$ for which a global maximizing curve has
+a nonzero endpoint-preserving first-order variation with zero second
+variation. The profiles in the construction rise to a plateau and
+then fall. This conclusion is about the variational problem; it
+does not determine a stochastic fluctuation exponent at degeneracy.
+\end{theorem}
+
+\begin{proof}
+Consider blocks of lengths $A^2,1,C^2$ and respective rates $1,r,1$,
+with $A,C>0$, $1\le r\le r_0$. We use the unnormalized horizontal
+interval throughout; linear rescaling to the unit interval multiplies
+all actions by the same positive factor at fixed parameters. Write
+$u=e^{-t_1},v=e^{-t_2}$ for the two cut survivals. Half the maximum
+at prescribed cuts equals
+\[
+ F(A,r,u,v)=A\sqrt{1-u}+\sqrt{u^r-v^r}+C\sqrt v,
+ \qquad 0\le v\le u\le1 .
+\]
+Each block is a uniform rectangle in its own distribution coordinate.
+For $u>0$ the latter two terms have a unique maximizing $v$ in
+$(0,u)$. Indeed stationarity is equivalent to
+\[
+ u=v(1+k v^{r-1})^{1/r},\qquad k=(r/C)^2 ,
+\]
+whose right side is strictly increasing; the endpoint derivatives
+have opposite signs. Write $\psi_r(u)$ for the resulting value
+of the latter two terms. Its envelope derivative is
+$\psi_r'(u)=C u^{r-1}/(2v^{r-1/2})>0$. Thus maximizers for $A>0$
+are interior (near $u=0$ one may test $v=u$, and the square-root
+gain near $u=1$ dominates the bounded change in $\psi_r$).
+
+For each fixed $C>0$ one can choose $0<A_-<A_+$ so that, at
+both control boundaries, the global maximizer is unique and has
+negative definite Hessian, uniformly for $1\le r\le r_0$.
+As $A\downarrow0$, all maxima approach $u=1$ uniformly by
+strict increase and compactness. In the coordinate $a=\sqrt{1-u}$,
+the function $Aa+\psi_r(1-a^2)$ has uniformly negative second
+derivative near zero: $\psi_r'(1)>0$ depends continuously on $r$
+and the implicit equation controls its derivatives there. As
+$A\uparrow\infty$, every maximizer instead approaches $u=0$
+uniformly. Differentiation gives
+\[
+ \frac{d\log\psi'_r}{d\log v}
+   =-\tfrac12+\frac{(r-1)^2}{r}
+                  \frac{k v^{r-1}}{1+k v^{r-1}} .
+\]
+This is strictly negative for $1\le r\le2$. For $2\le r\le r_0$
+it is uniformly negative for small $v$, since $k$ is bounded.
+Consequently $A\sqrt{1-u}+\psi_r(u)$ is strictly concave there.
+The second derivative in $v$ of the middle-plus-last terms is
+strictly negative at its optimum (or differentiate the strictly
+increasing implicit stationarity equation). The Schur complement
+then gives negative definiteness of the two-cut Hessian at both
+control boundaries.
+
+At $r=r_0$ and $C=0$, the two-block phase diagram in
+\cite[Theorem~3.1]{Comp} has a value of $A$ with precisely
+two maximizing $u$'s, $0$ and $1-(r_0-1)^{-2}$. On a compact
+small interval of controls about this value there is a strict
+gap outside two disjoint closed neighborhoods of those points;
+at its opposite ends the two neighborhoods win in opposite orders.
+Adding $C\sqrt v$ changes every constrained maximum by at most $C$.
+Fix $C>0$ small enough that the gap and both strict inequalities
+persist, and take $A_-,A_+$ as above outside this smaller control
+interval.
+
+Smooth both jumps by inserting transition intervals of length $e>0$,
+each given by a fixed smooth cutoff (flat at its ends) rescaled from
+$[0,1]$. Leave the three plateau lengths unchanged. Dependence on
+$r$ is smooth. For fixed survival $u$ at the end of the first plateau,
+the resulting constrained half-action differs from
+$A\sqrt{1-u}+\psi_r(u)$ by $O_{r_0}(\sqrt e)$ uniformly in all
+parameters. A step curve may traverse each new interval at constant
+height. In the reverse direction collapse the intervals to vertical
+segments; in the common height $1-e^{-t}$ the density is bounded
+by $r_0$, so each omitted action is at most $2\sqrt{r_0 e}$.
+Monotone cuts allow a vertical segment at the chosen crossing.
+Thus the separated neighborhoods and opposite winners still persist
+for all sufficiently small $e$. At fixed $r=r_0$ the constrained
+maximum in either closed neighborhood varies continuously in $A$:
+only the first plateau length varies and its contribution is
+$2A\sqrt{1-u}$. Even for a curve with multiple crossings on its
+vertical segment, taking the best fixed-height prefix gives that same
+formula. Varying $A$ therefore gives a global tie of distinct curves.
+
+We justify that smoothing also preserves unique simple global optima
+on the two control boundaries. A global optimizer for the smooth
+profile is regular by Theorem~\ref{thm:lis-positive-geometry}.
+It is specified by its first-interface survival $u\in(0,1)$.
+At that interface its data are
+\[
+ T_1=-\log u,qquad B_1=A u/\sqrt{1-u},\qquad
+ B=\sqrt{f e^{-fT}/T'}.
+\]
+This follows from the straight optimal prefix in the uniform
+coordinate. Integrate $T'=f e^{-fT}/B^2$, $B'=-f^2 e^{-fT}/B$
+through the two transitions and the middle plateau; denote the
+resulting data by $(T_R,B_R)$. The required matching to the
+optimal last constant plateau is exactly
+\[
+ G_e(A,r,u)=B_R-Ce^{-T_R/2}=0 .
+\]
+For $e=0$ these equations describe direct matching between
+plateaus. Near any regular interior step solution the two transition
+maps tend to the identity in $C^2$ in the initial data and parameters:
+on their rescaled unit intervals the ODE vector field is multiplied
+by $e$, with bounded derivatives on compact sets with $B>0$.
+The middle plateau map is smooth there. At a strict two-cut optimum
+with negative definite Hessian the root $G_0$ is simple. Indeed the
+first match is $F_u=0$ with $F_{uv}\ne0$ in the interior. It gives
+$v=v(u)$ locally; the remaining match is $F_v=0$ up to a smooth
+nonzero factor and has derivative $-\det D^2_{u,v}F/F_{uv}\ne0$.
+Compactness in $r$ and the uniform cut-action estimate now give the
+claim on both boundaries. Explicitly, if it failed along $e_j\downarrow0$,
+pass to $r_j\to r$; every maximizing first cut tends to the unique
+step cut, near which the $C^2$ convergence and implicit function
+theorem yield just one simple root. Fix an $e>0$ meeting both this
+condition and the coexistence condition above.
+
+Suppose for contradiction that every global maximizing root for this
+fixed smooth family is simple. Maximizing roots are compact under
+parameter limits on the rectangle $[A_-,A_+]\times[1,r_0]$.
+Indeed completed curves in a fixed compact height have convergent
+subsequences. Mapping corresponding plateaus and transitions
+horizontally by piecewise affine maps gives slopes tending to one
+when parameters converge. The densities in height $1-e^{-t/2}$ vary
+uniformly; hence actions of corresponding curves differ uniformly
+by $o(1)$. Upper semicontinuity therefore makes every limit maximizing.
+It is regular, so its first cut is strictly interior with a unique
+crossing. Smooth ODE dependence gives a common neighborhood of this
+cut on which $G_e$ is defined. In particular there are finitely many
+maximizing roots at each parameter if all are simple.
+
+Let $E$ be the set of $r$ admitting a tie for some $A\in[A_-,A_+]$.
+Under the simplicity assumption this set is closed: two distinct
+maximizing roots cannot collapse into a single simple root, by the
+implicit function theorem. It is also relatively open. At any tie
+the control is interior, and all nearby maximizing roots belong to
+the finite disjoint continuations of its maximizing roots.
+The derivative in $A$ of the full action of each such stationary
+branch is $2\sqrt{1-u}$; the other first-boundary-value derivative
+terms cancel by stationarity. More explicitly, split at the first
+cut: the prefix has action $2A\sqrt{1-u}$ and the tail has first
+variation $-B_1\,dT_1$, exactly canceling the $u$-derivative
+of the prefix. Thus the tied branches have pairwise distinct slopes.
+For two sufficiently close control values on opposite sides of the
+tie, the branches of smallest and largest slope respectively win
+strictly. These strict inequalities persist for nearby $r$; as $A$
+ranges between them two maxima must tie again. This proves openness.
+But $1\notin E$ since all rates at $r=1$ coincide, while $r_0\in E$.
+Connectedness gives the contradiction.
+
+At the resulting globally maximizing root, $G_e=\partial_u G_e=0$.
+To see actual degeneracy in path space, vary $u$ in the shooting
+construction and follow the middle solution by the optimal last
+plateau segment for its current $T_R$. These curves satisfy both
+endpoint conditions, and their first variation is nonzero at the
+first interface. Their action $J(u)$ has derivative
+$J'(u)=(B_R-Ce^{-T_R/2})T_R'(u)$ by the endpoint
+Euler--Lagrange formula (the prefix and middle slopes already match).
+Therefore $J''(u)=0$ at the global optimum. In survival coordinates
+the family is linear on the last plateau and smooth on the preceding
+pieces, so the resulting variation has finite $H_0^1$ norm in action
+coordinates. Nonnegativity of the Hessian of the deficit at a maximum
+makes it a null direction. The coercivity in
+Theorem~\ref{thm:lis-ratio-two}, including at equality, forces
+$r>2$. All constructed profiles have maximum-to-minimum ratio $r$.
+\end{proof}
+
+\section{Logarithmic growth at a smooth degenerate maximum}
+\label{sec:tenth-logarithmic}
+
+\begin{theorem}\label{thm:tenth-logarithmic}
+Let $f$ be any fixed positive $C^1$ profile on $[0,1]$ with
+maximal action $J_*$. If even one global maximizing curve has a
+Dirichlet Jacobi null direction, there are $0<c<C<\infty$ such that
+\[
+ \mathbb P\!\left\{c\,n^{1/6}(\log n)^{2/3}
+       \le L_n-\sqrt n J_*\le C\,n^{1/6}(\log n)^{2/3}\right\}
+           \longrightarrow1 .
+\]
+In particular such profiles exist by
+Theorem~\ref{thm:lis-global-degeneracy}. The upper bound holds for
+every fixed positive $C^1$ profile, with no degeneracy assumption.
+These statements hold for deterministic grid rates and iid Luce
+permuton samples. They measure excess above the first-order center
+and do not identify a limiting law about a refined center.
+\end{theorem}
+
+\begin{proof}
+First use the Poisson clock density $nf(x)e^{-f(x)t}\,dx\,dt$.
+Fix a degenerate global maximizer $T_*$ and two interior label cuts
+$0<a<b<1$. Vary the raw clock at $a$ as $T_*(a)+z$, and continue it
+by nearby stationary shots separately on $[0,a]$ and $[a,1]$, with
+the original initial and terminal boundary conditions. We justify
+that these shots and their actions depend real analytically on $z$
+even for $C^1$ rather than analytic $f$. In label time the left
+shooting ODE is analytic in its initial momentum: its coefficients
+depend on the fixed label, while the vector field is analytic in the
+clock and positive momentum. Varying it gives a nonzero Jacobi
+solution vanishing at zero. The right shooting construction in
+Theorem~\ref{thm:finite-shots} gives an analytic dependence on its
+positive terminal parameter and a nonzero Jacobi solution vanishing
+at one. The space of Jacobi solutions vanishing at either specified
+end is one dimensional, as shown there (ordinary initial value
+uniqueness applies at zero). Thus both variations are proportional
+to the Dirichlet ground-state null solution, of strict constant
+sign in the interior. In particular each cut-height derivative at
+$a$ is nonzero. Analytic inversion gives the two shots as functions
+of $z$, and their normalized first variations agree on the two sides:
+both are the same null solution normalized to change the raw height
+by one at $a$.
+
+Let $J(z)$ be their summed action. The endpoint formula gives
+$J'(z)=B_{\rm left}(a,z)-B_{\rm right}(a,z)$ with
+$B=\sqrt{fe^{-fT}/T'}$. At the infinite endpoint the terminal term
+vanishes: the right terminal shooting estimates give bounded
+$\partial_zT$ there and $B\to0$ uniformly locally in $z$.
+Equivalently the right action is $\int2/q$ in its regular terminal
+variables, where $q$ is uniformly bounded away from zero. This also
+justifies differentiation under terminal exhaustion. The momenta
+match at $z=0$, and their first derivatives agree because the two
+Jacobi variations agree in both height and derivative at the cut.
+Thus $J$ is analytic, $J'(0)=J''(0)=0$, and $J'''(0)=0$ by
+global maximality. In particular $J(z)\ge J_*-Cz^4$.
+On $[a,b]$ smooth dependence and the strictly signed Jacobi field
+give, for the right shots,
+\[
+ \inf_{a\le x\le b}|T_z(x)-T_{z'}(x)|\ge c_0|z-z'|
+\]
+for all $z,z'$ in a fixed neighborhood of zero.
+
+For each such stationary middle segment, introduce its own horizontal
+and vertical cumulative action coordinates as in the compact passage
+theorem, without dividing by the total action. The image is a square
+$[0,d_z]^2$, where $2d_z$ is the middle action. The curve is its
+diagonal and the intensity is $nR_z$, with $R_z(u,u)=1$. Uniformly in
+these nearby shots $d_z$ is bounded above and below, the inverse vertical
+coordinate has bounded derivative, and
+$R_z(u,v)\ge1-K|u-v|^2$ near the diagonal. Indeed all middle clock
+times lie in a compact interval, the data and the positive slopes
+lie in a common compact set, and the mixed derivative of $\log R_z$
+is bounded there; both first derivatives vanish along the diagonal.
+
+Choose $k=\lfloor\beta\log n\rfloor$ with small fixed $\beta>0$.
+In a middle square of side $h=d_z/k$ between two successive diagonal
+pins, restrict attention to the strip
+$|u-v|\le B n^{-1/6}h^{2/3}$ for a constant $B$. In raw coordinates
+these central strips stay within $C B n^{-1/6}h^{2/3}$ of the
+respective shot. Their horizontal intervals within each shot are
+disjoint except for boundary lines. The true cloud in each such strip
+dominates homogeneous intensity
+$n(1-K B^2 n^{-1/3}h^{4/3})$. The latter process can be extended to
+the whole $h$-square to estimate a single strip event. There is a
+constant $p_0>0$ such that with probability at least $p_0$ the true
+strip contains a chain of length
+\[
+                  2\sqrt n h+c_1 n^{1/6}h^{1/3}.
+\]
+To see this, the homogeneous edge limit has positive probability of
+exceeding a fixed positive standardized level. Choose $B$ so large
+that the homogeneous transversal tail for leaving the strip is less
+than half this probability. The edge and transversal scales at the
+reduced intensity are asymptotically those at $n$, uniformly in
+$h\asymp1/\log n$. Its lost center is at most
+$C B^2 n^{1/6}h^{7/3}=o(n^{1/6}h^{1/3})$.
+The Poisson square has mean tending to infinity uniformly. These
+claims follow respectively from the homogeneous Baik--Deift--Johansson
+limit and Hammond--Sarkar's Theorem~2.6.
+
+Take shots with $0\le z\le n^{-1/12}$ spaced $K_1 n^{-1/6}$ apart,
+giving order $n^{1/12}$ candidates. All their middle strips are
+disjoint for large $n$, by the uniform separation in the raw chart.
+The event of successes in all $k$ cells of a candidate depends only
+on its own disjoint middle strips and has probability at least
+$p_0^k$. With $\beta|\log p_0|<1/12$, with probability tending to
+one some candidate succeeds. Choose the first such candidate using
+only the central cloud. By concatenation its middle score exceeds
+its own middle center by at least $c n^{1/6}k^{2/3}$. Conditionally
+on the choice, the two outside clouds are independent unexposed
+Poisson processes. At either end, the actual cap passage centered
+by its own selected stationary action times $\sqrt n$ has a negative
+part $O_{\mathbb P}(n^{1/6})$ uniformly over these shots; an upper
+bound for the cap is unnecessary. Here are details for this uniformity.
+On the initial cap the selected positive slopes and finite clock
+heights lie in a compact regular set. On the final cap the terminal
+shooting estimates give $q\asymp1$ and
+$w=e^{-fT}\asymp1-x$ uniformly for nearby terminal parameters.
+Consequently, in its unnormalized action coordinates on a square
+of side $d$, $A=1/q\asymp1$, $d-u\asymp1-x$, and the derivative
+of the inverse vertical clock coordinate is $O((d-v)^{-1})$.
+Both cap action lengths stay bounded above and away from zero.
+The mixed log derivative of the cap density divided by $n$ is
+$-f'(x)(dx/du)(dt/dv)$. On a terminal diagonal square
+$[d-2h,d-h]^2$ the independent thinning defect of
+$\min(R,1)$ is therefore at most $C|u-v|^2/h^2$ uniformly;
+both log derivatives vanish on the diagonal and
+$1-\min(R,1)\le[-\log R]_+$. On the initial cap the mixed derivative
+is bounded and the same estimate holds on its entire square after
+adjusting constants. Actual passage dominates the cloud thinned
+by $\min(R,1)$, including when $R>1$ elsewhere. Apply the
+homogeneous longest-chain and transversal moment bounds on each
+square before marking: with mean count $m=nh^2\ge1$ and maximum
+relative transverse displacement $W$, the conditional mean loss
+is at most $C H W^2$, of expectation $O(m^{1/6})$ by
+Cauchy--Schwarz. Also
+$\mathbb E|H-2\sqrt m|=O(m^{1/6})$. Concatenating the terminal
+dyadic squares down to $nh^2\ge1$ costs
+$O(n^{1/6}\sum_j (d2^{-j})^{1/3}+1)=O(n^{1/6})$ in expected
+negative deficit; the initial bound is the same. Markov's inequality
+gives the asserted conditional tightness because the winner was
+selected independently of both caps. The three centers sum to
+$\sqrt nJ(z)\ge\sqrt nJ_*-Cn^{1/6}$, proving the lower bound.
+
+For the upper bound we record a one-rectangle estimate. Suppose a
+unit square has Poisson intensity $M R(u,v)$, where $M\le C_0 n$ and
+\[
+               R(u,v)\le1+\tfrac1{32}(u-v)^2.
+\]
+For each fixed $D>0$ its unrestricted increasing passage is at most
+$2\sqrt M+C_D[M^{1/6}(\log n)^{2/3}+\log n]$ except with probability
+$O_D(n^{-D})$. Write $w$ for the maximum of $|u-v|$ on a completed
+chain polygon between opposite corners. For $w\le d_0=\min(1,M^{-1/6})$ use
+a homogeneous majorant on that strip, extending it to the whole
+square; the change of center is $O(1+M^{1/6})$. For the other chains
+use dyadic classes $d/2<w\le d$ with $d_0\le d\le2$. In their
+strip dominate by homogeneous intensity $M(1+d^2/32)$, again extended
+to the square. Split any qualifying polygon where $|u-v|=d/2$.
+The sum of the square roots of the two rectangle areas through this
+point is at most $1-d^2/16$. Indeed for any $u,v\in[0,1]$,
+\[
+ 1-\sqrt{uv}-\sqrt{(1-u)(1-v)}
+ =\tfrac12\{(\sqrt u-\sqrt v)^2+
+                 (\sqrt{1-u}-\sqrt{1-v})^2\}\ge (u-v)^2/4 .
+\]
+The resulting loss absorbs the intensity factor $\sqrt{1+d^2/32}$.
+Round each of the two crossing coordinates to a grid of mesh
+$n^{-2}$, enlarging both rectangles separately. Their extra
+square-root-area centers are $O(\sqrt M/n)=O(1)$. Include any
+boundary point in both rectangles for an upper bound.
+
+For a homogeneous rectangle of mean point count $s^2$, $1\le s\le
+C\sqrt n$, the upper estimate of
+\cite[Theorem~1.3]{LM}, in the form stated in the proof
+of Dauvergne--Vir\'ag's Theorem~13.8(3), gives
+\[
+ \mathbb P(H\ge2s+y)\le C\exp[-c y^{3/2}/\sqrt{s+y}]
+       \qquad(y\ge s^{1/3}).
+\]
+For $s<1$ dominate by a unit-mean rectangle. At
+$y=B_D[M^{1/6}(\log n)^{2/3}+\log n]$, each rectangle has $s\le C\sqrt M$ and the failure probability is at most
+$n^{-D-10}$ for $B_D$ sufficiently large. There are
+$O(n^4\log n)$ enlarged rectangles in the square test. A union
+bound proves the one-rectangle assertion; the majorants for
+different dyadic classes need not be jointly independent.
+
+For the global upper bound let $m=\min f>0$. The Poisson cloud
+contains no clock above $T_n=C_D\log n$ except with probability
+at most $n\exp(-m T_n)$. Divide the clock range into unit bands
+$[j,j+1]$, stopping at $\lceil T_n\rceil$. In the band with index
+$j$ divide the horizontal interval into $O_f(1+j)$ equal pieces
+of width at most $l_0/(1+j)$ for a sufficiently small fixed
+$l_0>0$. Every tile has uniformly comparable raw density throughout:
+the logarithmic change in $f$ is bounded, while the maximal change
+in $ft$ within a tile is at most
+$\max f+\|f'\|_\infty l_0$. Its density is at most
+$C_f e^{-mj}$.
+
+Take any subrectangle of positive width $l$ and height $d_t$ in
+one tile. A stationary graph with those two prescribed endpoints
+suffices. Extend $f$ constantly beyond the horizontal endpoints.
+Shoot in inverse clock time by $x'=b^2e^{f(x)t}/f(x)$,
+$b'=-f(x)b$ from the lower-left corner with initial momentum
+$c>0$. On this fixed finite time interval $b/c$ stays between two
+positive constants and $f$ is positive and bounded. The horizontal
+travel tends to zero as $c\downarrow0$ and to infinity as
+$c\uparrow\infty$. Continuous dependence yields the required shot,
+which remains in the actual rectangle by monotonicity. Denote its
+action by $J_{\rm shot}$; it is at most the constrained optimum $J_R$,
+which satisfies $J_R\le2\sqrt{C_f l d_t e^{-mj}}$ by
+Cauchy--Schwarz. In its action chart normalized to the unit
+square one has $|dx/du|\le C_f l$ and $|dt/dv|\le C_f d_t$.
+Indeed $\rho$ varies by a bounded ratio and the inverse-clock
+momentum obeys $b'=-fb$, so it too varies by a bounded ratio
+over $d_t\le1$. Hence $T'=\rho/b^2$ is comparable to $d_t/l$.
+These estimates also hold on arbitrarily thin positive subrectangles.
+Thus the mixed log derivative in the chart has magnitude at most
+$C_f\|f'\|_\infty l d_t$. With both first derivatives zero along its
+diagonal, $R\le1+(u-v)^2/32$ on the whole chart if $l_0$ is small
+enough. Here the constants may be fixed uniformly for $l_0\le1$
+before choosing its final value. The intensity multiplier is now
+$M=n(J_{\rm shot}/2)^2\le C_fn e^{-mj}$.
+
+Within each tile grid possible start and end coordinates at mesh
+$n^{-2}$, including its boundaries. Polynomially many subrectangles
+suffice across all tiles. Apply the one-rectangle estimate
+simultaneously to every gridded subrectangle, with probability
+$1-O_D(n^{-D})$ after enlarging constants. For any completed
+increasing polygon, each rectangular tile intersects its parameter
+range in an interval; assign shared boundary pieces consistently.
+There are almost surely no Poisson points on the fixed tile
+boundaries. Round the two endpoints of its portion in a tile
+outwards to a gridded subrectangle. Its deterministic constrained
+action exceeds the unrounded one by $O_f(n^{-1})$: clip any
+competing path to the original rectangle and discard parts in
+the added horizontal or vertical strips. By Cauchy--Schwarz and
+the bounded density, each such strip of width $n^{-2}$ costs
+$O_f(n^{-1})$, also when an original side degenerates to zero.
+The remaining graph can be completed by horizontal and vertical
+segments. The sum of the unrounded actions over visited tiles is
+at most $J_*$, by concatenation; complete the last path with
+zero-action boundary segments if needed.
+There are at most $O_f((\log n)^2)$ tiles in total, while
+\[
+ \sum_{j\ge0}(1+j)(n e^{-mj})^{1/6}=O_f(n^{1/6}).
+\]
+Thus the total edge contribution is $O_f(n^{1/6}(\log n)^{2/3})$.
+The additive logarithms and the rounding errors contribute only
+$O_f((\log n)^3)$, proving the Poisson upper bound without any
+assumption on the number or degeneracy of the maximizing curves.
+
+Finally the standard Poisson sandwich at means $n\pm\sqrt n\log n$
+moves the square-root center by $O(\log n)$, negligible here, so
+the bounds pass to fixed-size iid samples. The fixed smooth
+log-Lipschitz rate comparison has $O(1)$ discrepancy in every fixed
+moment norm between these and the grid model, proving the result.
+\end{proof}
+
+\paragraph{Mean correction and crossing height.}
+For each fixed $D$ the upper proof has a polynomial failure bound $O_D(n^{-D})$ with a suitable constant in the upper threshold. Thus it controls all fixed moment norms of the positive part, since the fixed-size statistic is at most $n$. In the Poisson model the point count has polynomial moments as well. A single regular maximizing shot and the surviving diagonal chains give $\|(L_n-2d\sqrt n)_-\|_p=O_{f,p}(n^{1/6})$, without any Jacobi positivity requirement. The count bracket and exact-row coupling preserve that bound. Together with the lower probability estimate this proves, in the degenerate case,
+\[
+ \mathbb E L_n-2d\sqrt n\asymp_f n^{1/6}(\log n)^{2/3}.
+\]
+Likewise each fixed absolute moment norm of the shape-centered length has this order. These bounds do not estimate the variance from below about the actual mean.
+
+There is also a localization consequence in the Poisson model. Include any fixed interior label line $x=a$ among the tile boundaries in each clock band. The same single high-probability event then bounds the score of every polygon crossing at raw height $t$ by $\sqrt n S(t)+C_f n^{1/6}(\log n)^{2/3}$, where $S(t)$ is the best action constrained to that crossing. A constrained path can be completed with a zero-action segment on the cut if necessary. At any maximizing height $t_*$ the two half-optimizers are unique: a different optimal half would splice to a global optimum through the same interior site, violating the noncrossing theorem. Their pinned second variations are coercive, by restriction in the stable case, and in the degenerate case because the sole positive null mode does not vanish at the cut. Compactness of maximizing graphs and the two nonsingular shooting maps then identify the optimized constrained action near $t_*$ with the local analytic action. This can be seen directly by taking constrained optima at heights tending to $t_*$: their compact-graph limits maximize at $t_*$, their interior shot data converge by the finite-interval shooting equations (or the compactness argument in Section~\ref{sec:shots}), and the local inverse function theorem identifies the two shoots. The function $S$ cannot be constant there. At every critical height the momenta would match, giving infinitely many full stationary shots. Thus at a degenerate global branch $2d-S(t)$ vanishes to a finite even order $2p\ge4$. Comparing the uniform stochastic upper estimate with the diagonal lower bound shows that the optimal crossing on this branch lies within
+\[
+ O_{\mathbb P}\big(n^{-1/(6p)}(\log n)^{1/(3p)}\big)
+\]
+of $t_*$. Here the branch may be specified by any sufficiently small fixed neighborhood of its maximizing crossing height. Other maximizing heights are finitely many and distinct.
+
+\section{Moving the crossing height at a null direction}
+Suppose one global maximizing shot has a Dirichlet null mode
+$g>0$ on $(0,1)$, with $g(0)=g(1)=0$.
+Then $g''=kg$ and $g$ has bounded derivative up to both ends.
+In fact $|k(s)|\le C/(1-s)$ and $g(1)=0$ imply that $kg$ is bounded.
+The following comparison explains why distinct crossing heights can contribute comparable scores. It concerns a fixed interval and a fixed displacement. A growing collection of such comparisons would be needed for a finer extreme-value law.
+
+\paragraph{Changes of moving frame.}
+Fix an interval $I=[a,b]$ on which $k$ is bounded. For a path $z$ with
+both endpoint displacements zero write $S_I(z)=|z|_{\mathcal L}
+-\int_I k z^2$. For any real $v$ put
+$D_I(v)=v^2\int_I(g'^2+kg^2)$. The distribution of the best score
+in a tube about the curve $vg$, pinned to that curve at both ends,
+admits the following lower comparison. For $R'>R>0$ and any $y$,
+\begin{equation}\label{eq:moving-frame-lower}
+ \mathbb P\big\{\sup_{\|z\|_\infty<R'}
+          [S_I(z+vg)+D_I(v)]>y\big\}
+ \ \ge\ \mathbb P\big\{\sup_{\|z\|_\infty<R}S_I(z)>y\big\}.
+\end{equation}
+The length in $S_I$ always uses the displayed path's own endpoints.
+
+For a piecewise affine shear $p$, the landscape symmetries on
+each linearity slab and independence of the slabs give the following
+pathwise equality with a coupled standard landscape $\mathcal L_p$:
+\[
+ |z+p|_{\mathcal L}=|z|_{\mathcal L_p}
+       -2\int_I p'\,dz-\int_I(p')^2.
+\]
+For a linear shear of slope $v$ this is the directed landscape skew
+and spatial stationarity with correction $-2v(y-x)-v^2(t-s)$.
+Stitch the independently shifted slab metrics by composition; on a
+path, length is additive under subdivision, even when it is $-\infty$.
+For a polygonal shear $\int p'\,dz$ is the finite sum of slopes times
+path increments. These identities are simultaneous for all paths.
+
+Take linear interpolants $p_m$ of $vg$ on a refining uniform mesh.
+Their derivatives converge uniformly off vertices to $vg'$ and are
+uniformly of bounded variation. Their second derivative measures
+converge weakly to $vg''\,ds$ on the interior, with the corresponding
+one-sided first derivatives converging at the endpoints. This follows
+also by integration by parts and the bound of their total variations
+by $|v|\int|g''|$. Thus for any uniformly convergent bounded paths
+$z_m\to z$, pinned to zero,
+$\int p_m'\,dz_m\to-v\int g''z$ by integration by parts.
+The error is uniform on every compact set of such paths.
+
+Here are details for passing from the polygonal identity to
+\eqref{eq:moving-frame-lower} on a fixed probability space.
+A competitor with $\|z\|_\infty<R$ and score above a fixed
+threshold in the ordinary landscape has homogeneous length bounded
+below by a deterministic constant depending on the interval, threshold
+and $R$. Such paths have, with probability arbitrarily close to one,
+a common deterministic modulus of continuity. This follows from the
+three-piece parabolic bound for finite-length paths in the companion
+paper, or directly from the uniform landscape shape estimate.
+The same probability bound holds for each $\mathcal L_{p_m}$,
+which has the same law. On this compact family summation by parts gives
+uniform cancellation of the cross term against $2v\int kgz$.
+The deterministic terms converge to $-D_I(v)$. Test the winning
+path for $\mathcal L_{p_m}$ as the physical path $z+p_m$ in
+$\mathcal L$. Its displacement from $vg$ is less than $R'$ eventually,
+and its endpoint values are exact. Taking a strict margin above $y$,
+then decreasing it to zero and discarding the arbitrarily small
+modulus exception proves \eqref{eq:moving-frame-lower}.
+This argument compares probabilities and requires no joint convergence
+of the landscapes for different shear parameters.
+
+
+
+\paragraph{Literature and open problem.}
+The generic limit uses a signed potential in a planar Poisson model.
+Quadratic spatial potentials also arise in time-inhomogeneous
+finite-temperature KPZ models \cite{BLR}. Edge limits in the
+geometric model of Byun, Jung and Simm use a different sampling law
+\cite{BJS}. At degeneracy the shape-centered statistic escapes to
+the right. A distributional theorem after a refined deterministic
+centering, or after centering by the true mean, would require control
+of large values over a growing family of nearby paths. Basu and
+Bhattacharjee obtain a leading extreme-value growth rate for stationary
+Airy processes \cite{BB}. A one-parameter stationary Airy process
+has not been identified with this constrained Luce passage field. Chen and Pu prove Gumbel convergence for the maximum of the Airy$_1$ process by analyzing local and joint exceedances \cite{ChenPu}. The corresponding estimates for neighboring Luce paths are an open problem.
+
+\paragraph{Provenance.} OpenAI Codex generated the proof and text and
+assisted with independent proof checks. A complete human proof review
+has not been recorded.
+
+\begin{thebibliography}{99}
+\bibitem{CDK} S. Chatterjee, P. Diaconis and G. B. Kim. Enumerative theory for the Tsetlin library. \emph{J. Algebra} \textbf{655} (2024), 139--162. \href{https://doi.org/10.1016/j.jalgebra.2023.08.009}{Publisher record}.
+\bibitem{BD} J. Borga and V. Dubach. The longest increasing subsequences of Luce permutations and permutons. \href{https://arxiv.org/abs/2610.30382v2}{arXiv:2610.30382v2}.
+\bibitem{Cache} C. D. Long. Residual-mass transform order for LRU caching and the coupon collector. \href{https://hexagonmath.org/abs/2612.00065v1}{Hexagon 2612.00065v1}.
+\bibitem{Shape} C. D. Long. Stratified Hammersley laws for Luce permutations. \href{https://hexagonmath.org/abs/2612.00080v1}{Hexagon 2612.00080v1}.
+\bibitem{Comp} C. D. Long. Edge fluctuations and maximizing curves for Luce increasing subsequences. \href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/80955aef01d46bf77923713cdd91cc0856b182be/output/pdf/luce-lis-fluctuations.pdf}{Research manuscript, 1 December 2026}.
+\bibitem{DZ} J.-D. Deuschel and O. Zeitouni. Limiting curves for i.i.d. records. \emph{Ann. Probab.} \textbf{23} (1995), 852--878. \href{https://cims.nyu.edu/~zeitouni/pdf/recordfinalsent.pdf}{Author manuscript}.
+\bibitem{BDJ} J. Baik, P. Deift and K. Johansson. On the distribution of the length of the longest increasing subsequence of random permutations. \emph{J. Amer. Math. Soc.} \textbf{12} (1999), 1119--1178. \href{https://arxiv.org/abs/math/9810105}{Author manuscript}.
+\bibitem{DV} D. Dauvergne and B. Vir\'ag. The scaling limit of the longest increasing subsequence. \href{https://arxiv.org/abs/2104.08210v4}{arXiv:2104.08210v4}.
+\bibitem{DOV} D. Dauvergne, J. Ortmann and B. Vir\'ag. The directed landscape. \emph{Acta Math.} \textbf{229} (2022), 201--285. \href{https://arxiv.org/abs/1812.00309}{Author manuscript}.
+\bibitem{HS} A. Hammond and S. Sarkar. Modulus of continuity for polymer fluctuations and weight profiles in Poissonian last passage percolation. \emph{Electron. J. Probab.} \textbf{25} (2020). \href{https://arxiv.org/abs/1804.07843}{Author manuscript}.
+\bibitem{BLR} G. Barraquand, P. Le Doussal and A. Rosso. Stochastic growth in time dependent environments. \emph{Phys. Rev. E} \textbf{101} (2020), 040101. \href{https://arxiv.org/abs/1909.11557}{Author manuscript}.
+\bibitem{BJS} S.-S. Byun, Y.-G. Jung and N. Simm. Inhomogeneous geometric last passage percolation and the $q$-deformed Jacobi unitary ensemble. \href{https://arxiv.org/abs/2610.38646}{Author manuscript}.
+\bibitem{BB} R. Basu and S. Bhattacharjee. Limit theorems for extrema of Airy processes. \href{https://arxiv.org/abs/2406.11826}{Author manuscript}.
+\bibitem{LM} M. L\"owe and F. Merkl. Moderate deviations for longest increasing subsequences: the upper tail. \emph{Commun. Pure Appl. Math.} \textbf{54} (2001), 1488--1520. \href{https://pure.tue.nl/ws/files/3380521/553767.pdf}{Author manuscript}.
+\bibitem{ChenPu} L. Chen and F. Pu. Gumbel fluctuations of the maximum of the Airy$_1$ process. \href{https://arxiv.org/abs/2611.23658}{arXiv:2611.23658} (November 2026).
+\end{thebibliography}
+\end{document}

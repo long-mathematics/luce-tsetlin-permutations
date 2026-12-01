@@ -152,6 +152,14 @@
       "pdf": "output/pdf/luce-lis-fluctuations.pdf",
       "pdf_sha256": "a228516afc1af3b2e3407cad7bd3c027a8376b5f4025002259f3b4700c664b7a",
       "pages": 41
+    },
+    {
+      "id": "regular-lis-fluctuations",
+      "source": "papers/regular-lis-fluctuations/regular-lis-fluctuations.tex",
+      "source_sha256": "ff4b04e4e492b00c7cae7432348fe065e49dca17fd1288a1fbef7e899bf066a6",
+      "pdf": "output/pdf/regular-lis-fluctuations.pdf",
+      "pdf_sha256": "3048eeea65903bfdd7bbb964d7416e2c494cc55ee049cb3f920a1c98a623235e",
+      "pages": 30
     }
   ]
 }

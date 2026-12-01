@@ -1,5 +1,7 @@
 # Disposition of the eleven remaining manuscripts, 1 December 2026
 
+Subsequent research on fluctuations is documented in the [ordinary Sukhatme audit](luce-lis-fluctuations.md) and the [positive-profile audit](regular-lis-fluctuations.md). The first-order assessment below records the scope of the shape manuscript at the time of this review.
+
 The two repositories contain **nine standalone papers recommended for submission** and **two drafts retained as companions** in this round. Seven standalone papers have their canonical sources here. The two shuffle papers are maintained in *Nonuniform Random Permutations*. Earlier Luce snapshots in that repository describe the same manuscripts and were counted once. The proof reviews used AI assistance. The author reports partial human understanding. For deposit and public-version evidence, consult the [Luce receipts](../submissions/) and the [nonuniform receipts](https://github.com/long-mathematics/nonuniform-random-permutations/tree/main/submissions).
 
 ## Standalone papers
