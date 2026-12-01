@@ -65,7 +65,7 @@ then, under a common exponential-clock coupling, the normalized clocks converge 
 \]
 where $S_i$ are the arrival times of a rate-one Poisson process and the $\xi_i$ are independent standard exponentials.  For $1\leq p<\infty$, convergence also holds in $\ell^p$ when $p\gamma>1$, the sharp range for summability of the limit.  Every fixed bottom window therefore eventually agrees with the limiting reverse Luce race, quenched in the Poisson environment.  The coupling allows arbitrary slowly varying factors and does not require a monotone profile.
 
-For power profiles, the limiting rank law and last-label distribution agree with earlier results of Pitman and Tran.  We give a direct Poisson-environment derivation of the last-label law and obtain its stretched-exponential tail.  For exact deterministic profile weights, with pointwise isolation of the endpoint, the limiting rates are $(i^\gamma)_{i\geq1}$.  The probabilities that label $1$ is not last are asymptotic to $(\log2)/\gamma$ in the sampled model and $2^{-\gamma}$ in the exact model as $\gamma\to\infty$.  At index zero the fixed bottom labels escape to infinity.  For the logarithmic critical profile $f_\alpha(x)=(\log(e/x))^{-\alpha}$, a Weibull-product tail gives a Poisson--Gumbel clock limit, and every fixed bottom label lies at $n^{1/(\alpha+1)+o_{\Pp}(1)}$.
+For power profiles, the limiting rank law and last-label distribution agree with earlier results of Pitman and Tran.  We give a direct Poisson-environment derivation of the last-label law and obtain its stretched-exponential tail.  For exact deterministic profile weights, with pointwise isolation of the endpoint, the limiting rates are $(i^\gamma)_{i\geq1}$.  The probabilities that label $1$ is not last are asymptotic to $(\log2)/\gamma$ in the sampled model and $2^{-\gamma}$ in the exact model as $\gamma\to\infty$.  At index zero the fixed bottom labels escape to infinity.  For the logarithmic critical profile $f_\alpha(x)=(\log(e/x))^{-\alpha}$, a Weibull-product tail gives a Poisson--Gumbel clock limit, and a joint Gaussian limit for the logarithms of the bottom labels, independent of the limiting clock heights. For several isolated vanishing sides we prove convergence to a superposition of independent Poisson-environment races and identify the probabilities of the winning sides.
 \end{abstract}
 
 \medskip
@@ -104,7 +104,8 @@ multiplicative constants and slowly varying factors disappear under clock normal
 
 The last-label laws also give a quantitative distinction between the models.  As $\gamma\to\infty$, the probabilities that label $1$ is not last are asymptotic to $(\log2)/\gamma$ for permuton sampling and $2^{-\gamma}$ for exact weights.  At index zero, every fixed bottom label escapes to infinity.  For the canonical logarithmic profile $f_\alpha(x)=(\log(e/x))^{-\alpha}$, we derive the extreme-clock limit and locate each fixed bottom label at $n^{1/(\alpha+1)+o_{\Pp}(1)}$.
 
-The paper is organized as follows.  Section~\ref{sec:setup} fixes conventions and recalls the conditional random-weight representation.  Section~\ref{sec:functional} proves the $c_0$ and $\ell^p$ coupling theorem.  Section~\ref{sec:bottom} deduces bottom-window convergence and explicit finite-dimensional laws.  Section~\ref{sec:lastlabel} derives a Poisson-environment form of the last-label law and its tail asymptotic.  Section~\ref{sec:ppp} identifies the limiting point process and the Poisson--Dirichlet regime.  Section~\ref{sec:exact} treats exact deterministic profiles and the large-exponent comparison.  Section~\ref{sec:linear} compares the linear-profile probabilities and explains the orientation issue in \cite[Section~2.4]{BCD}.  Section~\ref{sec:critical} proves the loss of tightness at index zero, the extreme-clock scaling, and logarithmic label localization for a canonical critical profile.  Section~\ref{sec:conjectures} records further directions.
+The paper is organized as follows.  Section~\ref{sec:setup} fixes conventions and recalls the conditional random-weight representation.  Section~\ref{sec:functional} proves the $c_0$ and $\ell^p$ coupling theorem.  Section~\ref{sec:bottom} deduces bottom-window convergence and explicit finite-dimensional laws.  Section~\ref{sec:lastlabel} derives a Poisson-environment form of the last-label law and its tail asymptotic.  Section~\ref{sec:ppp} identifies the limiting point process and the Poisson--Dirichlet regime.  Section~\ref{sec:exact} treats exact deterministic profiles and the large-exponent comparison.  Section~\ref{sec:linear} compares the linear-profile probabilities and explains the orientation issue in \cite[Section~2.4]{BCD}.  Section~\ref{sec:critical} proves the loss of tightness at index zero, the extreme-clock scaling, and logarithmic label localization for a canonical critical profile.  A marked refinement gives the Gaussian fluctuations of the extremal labels.
+Section~\ref{sec:several} treats several vanishing sides, and Section~\ref{sec:conjectures} records further directions.
 
 \section{Luce races, permuton samples, and conventions}
 \label{sec:setup}
@@ -1033,6 +1034,35 @@ Alternatively, condition on $S_1=s$ and use the probability generating functiona
 Integrating over $S_1\sim\Exp(1)$ yields the same formula.  Equation \eqref{eq:exact-linear-constant} is \eqref{eq:p-exact-general} with $\gamma=1$, followed by the substitution $y=e^{-t}$; it also appears in \cite[Section~4.2]{CDK}.
 \end{proof}
 
+\begin{corollary}[A rigorous crossing]
+\label{cor:crossing}
+At $\gamma=1$ one has $p_1^{\rm perm}>p_1^{\rm ex}$.
+There is at least one $\gamma>1$ at which the two probabilities coincide.
+\end{corollary}
+\begin{proof}
+With $y=e^{-t}$ the sampled probability is the integral from zero to one of
+$(-\log y)/(-\log y+y)$. The inequality $-\log y\ge 2(1-y)/(1+y)$
+follows by differentiation and equality at one. Hence the integrand is at least
+\[
+ \frac{1-y}{1-y(1-y)/2}
+ \ \ge\ (1-y)\bigl(1+y(1-y)/2\bigr).
+\]
+Integration gives $p_1^{\rm perm}\ge13/24$. Dropping from
+\eqref{eq:exact-linear-constant} all factors with $j>5$ gives
+\[
+ p_1^{\rm ex}\le\int_0^1\prod_{j=2}^5(1-y^j)\dd y
+   =\frac{96601}{180180}<\frac{13}{24}.
+\]
+Both probabilities are continuous on $(0,\infty)$. On a compact range
+$\gamma\ge a>0$ the products in \eqref{eq:p-exact-general} converge
+locally uniformly in $\gamma$ for each $t>0$, since
+$\sum_{j\ge2}e^{-t j^a}<\infty$. The same bound in integral form controls
+$A_\gamma(t)$ in \eqref{eq:p-perm-general}. The outer integrands are
+dominated by $e^{-t}$. Proposition~\ref{prop:large-gamma} reverses the
+strict inequality for sufficiently large $\gamma$, giving a crossing
+by continuity.
+\end{proof}
+
 \subsection{A convention correction for Section~2.4 of BCD}
 \label{subsec:orientation}
 
@@ -1291,44 +1321,141 @@ $d_\alpha^{-(\alpha+1)}
 \eqref{eq:log-clock-scale}.
 \end{proof}
 
-\section{Conjectures and further directions}
-\label{sec:conjectures}
+The horizontal coordinate paired with an extreme clock is its concomitant.
+For the general conditional-extremes framework see Heffernan and
+Resnick~\cite{HeffernanResnick}. In the present model the curvature of the
+clock saddle determines the variance after conversion to a horizontal rank.
 
-The preceding results suggest several natural continuations.
+\begin{corollary}[Gaussian fluctuations of the critical bottom labels]
+\label{cor:critical-marks}
+For the logarithmic profile of Theorem~\ref{thm:log-critical} and each fixed
+$k$, jointly for $1\le j\le k$,
+\[
+ \left(d_\alpha\bigl(T_{n,(j)}^{1/(\alpha+1)}-b_n\bigr),
+ \frac{(\alpha+1)\log B_{n,j}-\log n}{\sqrt{\alpha\log n}}\right)
+ \ \Longrightarrow\ (-\log G_j,Z_j).
+\]
+The $G_j$ are the successive arrival times of a rate-one Poisson process.
+The $Z_j$ are independent standard normals independent of the entire
+limiting height process.
+\end{corollary}
 
-\subsection{Several vanishing points}
+\begin{proof}
+For an unsorted observation write $Y=\log(e/U)$, $X_n=d_\alpha
+(W^{1/(\alpha+1)}-b_n)$, and set $s_n=\sqrt{b_n/h''(z_\alpha)}$,
+with $h(z)=z+z^{-\alpha}$ as above. We show for every fixed $x,t$ that
+\[
+ n\,\Pp\{X_n>x,\ (Y-z_\alpha b_n)/s_n\le t\}
+ \longrightarrow e^{-x}\Phi(t),
+\]
+where $\Phi$ is the standard normal distribution function. At
+$q=b_n+x/d_\alpha$, the conditional law of $z=Y/q$ given $X_n>x$
+has density proportional to $e^{-qh(z)}$ on $z\ge1/q$, by
+\eqref{eq:log-clock-tail}. Near $z_\alpha$, use
+$u=\sqrt{q h''(z_\alpha)}(z-z_\alpha)$.
+Taylor's formula gives pointwise convergence of
+$\exp[-q(h(z)-d_\alpha)]$ to $e^{-u^2/2}$ and a bound $e^{-c u^2}$
+on a fixed small neighborhood, by positivity of the second derivative.
+The complement is exponentially negligible by the off-saddle estimate
+in the proof of Theorem~\ref{thm:log-critical}. Conditional integration
+gives the standard normal law. Replacing $q$ by $b_n$ in the centering
+and scaling changes the centering by $O(1)=o(s_n)$ and the scale by a
+factor tending to one. Equation~\eqref{eq:log-tail-poisson} proves the claim.
 
-Condition \eqref{eq:isolated} excludes competing zeros.  A local point-process argument suggests a general tangent-superposition principle.
+Differences of these limits give the intensities of height-mark rectangles.
+The independent binomial sample therefore gives a Poisson process with
+product intensity $e^{-x}\dd x\,\Phi(\dd z)$, where $\Phi(\dd z)$ denotes
+standard Gaussian measure. Above each fixed height the marks are tight
+by the same conditional limit. Truncation below at $-L$ and then
+$L\to\infty$, together with the upper-tail estimate in the preceding
+proof, gives joint convergence of the top $k$ heights and their marks.
 
-\begin{conjecture}[Tangent superposition with convergent relative scales]
+To pass to horizontal ranks let $H_n(u)=\#\{i:U_i\le u\}$ in the original
+sample. Fix $0<\epsilon<1/(\alpha+1)$. With probability tending to one,
+$H_n(u)/(nu)$ is bounded between $1/4$ and $4$ simultaneously for
+$n^{-1+\epsilon}\le u\le1$. Indeed, apply binomial Chernoff bounds on a
+dyadic grid starting at $n^{-1+\epsilon}$, including the endpoint one,
+then use monotonicity between adjacent grid points. There are $O(\log n)$
+grid points, each of mean at least $n^\epsilon$. By
+\eqref{eq:log-saddle-location} all $k$ extremal coordinates lie in this
+range with probability tending to one. Hence $\log B_{n,j}=\log n+1-Y_j+
+O_{\Pp}(1)$ simultaneously. Finally
+$z_\alpha b_n=\alpha\log n/(\alpha+1)+O(\log\log n)$ and
+$s_n^2\sim\alpha\log n/(\alpha+1)^2$. The sign change of each centered
+Gaussian mark preserves their joint law and independence of the heights.
+\end{proof}
+
+\section{Several vanishing sides}
+\label{sec:several}
+
+\begin{theorem}[Superposition of endpoint races]
 \label{conj:superposition}
-Index the finitely many vanishing sides of the profile by $j\in J$.
-For each side, write
-$f_j(u)=f(z_j+\epsilon_j u)$ on a sufficiently small one-sided
-neighborhood, where $\epsilon_j\in\{-1,1\}$ and $f_j$ is regularly
-varying at zero with index $\gamma_j>0$.  An interior zero may
-contribute both sides.  Assume these neighborhoods are disjoint and
-$f$ is essentially bounded away from zero on their complement.
-Suppose there is a common scale $a_n\to0$ such that
+Let $J$ index finitely many one-sided neighborhoods of points $z_j$ in
+$[0,1]$, parametrized by $z_j+\epsilon_j u$, $0<u<d_j$, with
+$\epsilon_j\in\{-1,1\}$. The open intervals are disjoint. Suppose
+$f_j(u)=f(z_j+\epsilon_j u)$ is regularly varying at zero with index
+$\gamma_j>0$. Outside the union of the sides truncated to distance
+$\delta$ from their respective points, the essential infimum of $f$ is
+positive for each sufficiently small $\delta>0$. Suppose $a_n\to0$ and
 \[
- \frac{f_j(1/n)}{a_n}\longrightarrow c_j\in(0,\infty]
- \qquad(j\in J),
+ f_j(1/n)/a_n\longrightarrow c_j\in(0,\infty],\qquad j\in J,
+ \qquad J_0=\{j:c_j<\infty\}\ne\varnothing.
 \]
-with at least one finite $c_j$.
+Mark points on side $j$ by $(j,i)$ in increasing order of distance from
+$z_j$. Give all complementary points a common background tag. For every fixed $k$, the bottom $k$ marked labels converge in total
+variation to the first $k$ labels in the reverse race with rates
+\[
+ \bigl(c_j S_{j,i}^{\gamma_j}: j\in J_0,\ i\ge1\bigr).
+\]
+On each side the $S_{j,i}$ are the successive arrival times of a rate-one
+Poisson process, independently across sides. With a common coupling the marked windows eventually agree
+almost surely. All surviving indices $\gamma_j$ coincide, say with
+$\gamma$. The limiting side marks in bottom order are independent, each
+with probabilities $c_j^{-1/\gamma}/\sum_{\ell\in J_0}c_\ell^{-1/\gamma}$,
+and are independent of the ranked limiting clock heights.
+\end{theorem}
 
-Mark a sample point in neighborhood $j$ by $(j,i)$, where $i$ is its
-rank in increasing distance from $z_j$ on that side.  For each fixed
-bottom-window size, the marked labels converge to the reverse
-exponential race with rates
-\[
- \left(c_j S_{j,i}^{\gamma_j}:
-       j\in J,\ c_j<\infty,\ i\geq1\right),
-\]
-where the rate-one Poisson arrival sequences $(S_{j,i})_{i\geq1}$
-are independent across $j$.  Sides with $c_j=\infty$, and points
-outside the specified neighborhoods, have vanishing probability of
-appearing in a fixed bottom window.
-\end{conjecture}
+\begin{proof}
+Use a single sequence of independent categorical draws with cell
+probabilities $d_j$ and residual probability $1-\sum_jd_j$ to generate
+the counts $m_{j,n}$ of the $n$ sampled uniforms. Almost surely
+$m_{j,n}/n\to d_j$. Conditional on the counts, distances on side $j$ are
+uniform on $(0,d_j)$. Independently across sides, realize their order
+statistics as $u_{j,i}=d_j S_{j,i}/S_{j,m_{j,n}+1}$ and assign independent
+standard exponential marks $\xi_{j,i}$. Generate the complementary sample
+conditionally uniformly on the complement when it has positive measure,
+using another independent sequence of marks. This gives the correct joint
+law for each $n$.
+
+For each side $n d_j/S_{j,m_{j,n}+1}\to1$ almost surely. Thus the scaled
+distance $nu_{j,i}$ converges to $S_{j,i}$ for every fixed $i$ and is
+bounded below by $i/4$ simultaneously for all large $i,n$ with
+$i\le m_{j,n}$. For $u_{j,i}$ small, Potter's bound
+\eqref{eq:potter-lower} applied to $f_j$ with $0<\beta_j<\gamma_j$
+bounds the clock scaled by $f_j(1/n)$ by $C\xi_{j,i}/i^{\beta_j}$
+for large $i$. Its tail supremum vanishes almost surely. On the part
+of the side bounded away from zero, isolation bounds that same maximum
+by $O(f_j(1/n)\log n)=o(1)$ almost surely.
+The uniform convergence theorem gives the fixed-coordinate limits, so the
+entire side vector converges in $c_0$ to
+$(\xi_{j,i}/S_{j,i}^{\gamma_j})_{i\ge1}$ under its own scaling.
+Multiplication by $a_n/f_j(1/n)$ divides the limit by $c_j$ for surviving
+sides and kills the entire vector for $c_j=\infty$. Any one surviving
+side gives $a_n=n^{-\gamma_j+o(1)}$. Isolation and the almost-sure
+$O(\log n)$ bound on the maximum of the complementary marks make the
+remaining clocks vanish uniformly after scaling by $a_n$.
+
+The finite union of the surviving vectors has positive, distinct heights
+tending to zero, with a positive gap around each fixed ordered height.
+Uniform convergence gives eventual agreement and hence the total-variation
+claim by coupling. All finite ratios force the same exponent since
+$f_j(1/n)=n^{-\gamma_j+o(1)}$. The clock-height process of side $j$ has
+tail intensity $\Gamma(1+1/\gamma)c_j^{-1/\gamma}t^{-1/\gamma}$ by
+Theorem~\ref{thm:ppp} and scaling. Independent Poisson processes with
+proportional intensity measures superpose with independent marks of the
+stated probabilities, as follows also by multiplying their Laplace
+functionals.
+\end{proof}
 
 The marks specify the zero, the side, and the local rank; they retain a
 fixed label space even at an interior or right-endpoint zero.
@@ -1340,7 +1467,7 @@ indices alone do not force a limiting ratio.  For example, take
 \]
 near the two endpoints, with $f$ bounded away from zero between them.
 At scale $a_n=n^{-\gamma}$, the right-to-left rate ratio
-$c_n=2+\sin(\log\log n)$ oscillates.  Along a subsequence with
+$c_n=2+\sin(\log\log n)$ oscillates.  By the theorem, along a subsequence with
 $c_n\to c$, the two endpoint clock processes have tail intensities
 $C_\gamma z^{-1/\gamma}$ and
 $C_\gamma c^{-1/\gamma}z^{-1/\gamma}$, respectively.  Thus the
@@ -1350,9 +1477,13 @@ For unequal indices, the faster-vanishing sides dominate; a genuine
 superposition requires finite relative scales among the surviving
 sides.
 
+
+\section{Conjectures and further directions}
+\label{sec:conjectures}
+
 \subsection{The exact-versus-permuton crossover}
 
-At $\gamma=1$, Proposition~\ref{prop:bcd-constant} gives
+At $\gamma=1$, Corollary~\ref{cor:crossing} gives
 \[
   p_1^{\mathrm{perm}}>p_1^{\mathrm{ex}},
 \]
@@ -1452,6 +1583,7 @@ M.~Arendarczyk and K.~D\k{e}bicki,
 \bibitem{BCD}
 J.~Borga, S.~Chatterjee, and P.~Diaconis,
 \newblock Permuton and local limits for the Luce model,
+\newblock \emph{Annals of Applied Probability}, to appear.
 \newblock \href{https://arxiv.org/abs/2509.07729v3}{arXiv:2509.07729v3} (2026).
 
 \bibitem{BGT}
@@ -1466,6 +1598,12 @@ S.~Chatterjee, P.~Diaconis, and G.~B. Kim,
 \newblock \emph{J. Algebra} \textbf{655} (2024), 139--162.
 \newblock \href{https://doi.org/10.1016/j.jalgebra.2023.08.009}
   {doi:10.1016/j.jalgebra.2023.08.009}.
+
+\bibitem{HeffernanResnick}
+J.~E. Heffernan and S.~I. Resnick,
+\newblock Limit laws for random vectors with an extreme component,
+\newblock \emph{Ann. Appl. Probab.} \textbf{17} (2007), 537--571.
+\newblock \href{https://doi.org/10.1214/105051606000000835}{doi:10.1214/105051606000000835}.
 
 \bibitem{HKMRS}
 C.~Hoppen, Y.~Kohayakawa, C.~G. Moreira, B.~R\'ath, and R.~M. Sampaio,
