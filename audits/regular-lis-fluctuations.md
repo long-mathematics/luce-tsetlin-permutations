@@ -2,6 +2,24 @@
 
 The manuscript treats a fixed positive continuously differentiable rate function sampled on the deterministic grid. It also treats a fixed-size independent sample from its Luce permuton. The stable law uses the deterministic variational shape as its center. At a degenerate global maximizer the larger correction and its fine centering are essential. [Manuscript](../papers/regular-lis-fluctuations/regular-lis-fluctuations.tex)
 
+## Explicit centering for the critical three-plateau profile
+
+The discontinuous example has rates $1,3,1$ and specific label widths proportional to $A_*^2,1,C_*^2$. Write $d=J_*/2$, $N=nd^2$, and $E=N^{1/6}$. The exceedance prefactor $\mathcal A$ is approximately 0.0205844461. Let $H$ solve
+
+$$
+ \mathcal A N^{1/12}H^{-11/8}e^{-4H^{3/2}/3}=1.
+$$
+
+The original deterministic rows, the fixed-size independent sample and the Poisson model have the standard Gumbel limit centered at $2\sqrt N+EH$ with scale $E/(2\sqrt H)$. With $b=(\log N/16)^{2/3}$, the correction to $b$ is $[(\log\mathcal A)/2-(11/16)\log b]/\sqrt b+o(1/\sqrt b)$. The exact coefficient is the action-derivative expression in the paper. The decimal is a numerical check of that expression. The named parameters $A_*,C_*$ specify the widths in this example. [Manuscript](../papers/regular-lis-fluctuations/regular-lis-fluctuations.tex)
+
+| Part of the new proof | Checks |
+| --- | --- |
+| Two fixed cut clocks | The independent homogeneous rectangle saddle gives a survival of order $h^{-3}e^{-4h^{3/2}/3}$. On the two outside plateaus, the two-time Plancherel covariance supplies the extra decay in pin separation while retaining this prefactor. The middle plateau needs only its one-point tails, even when both endpoints move. |
+| Entire gate boxes and their multiplicities | For two candidate boxes each exterior plateau uses a shared added strip. Comparing a target box between two homogeneous squares preserves its internal dependence. Endpoint tangents cancel only after summing over both sides of each cut. The first-row comparison controls the resulting small height shift in relative probability. Second Bonferroni bounds on separated boxes and integration of the two-dimensional free Gaussian yield the local intensity factor 64 after the large-box limit. |
+| Quartic saddle and the full sample | Integration follows the curved conditional optimum of the second gate. Its normal Gaussian width and the first gate’s quartic width give the power $H^{-11/8}$. Uniform collar bounds allow comparisons at shifted thresholds before summation over independent core strips. The deterministic rows and fixed-size model follow by subsampling within plateaus. |
+
+The finite verification script recovers the quartic coefficient and the normal curvature from the original two-clock action, then recomputes $\mathcal A$. Finite checks and independent AI readings accompany the argument. A complete independent human proof review remains outstanding. For smooth transitions the clock density varies inside a plateau replacement, and transferring the absolute local intensity remains open. [Reproducible verification](../scripts/review/check_high_lis_crossings.py) · [Borodin–Olshanski, Theorem 3.3](https://arxiv.org/abs/math-ph/0402064)
+
 ## Relation to the original question
 
 Chatterjee, Diaconis and Kim ask for the distribution of the longest increasing subsequence on page 140. Borga, Chatterjee and Diaconis discuss increasing subsequences in §5.3. Borga and Dubach give first-order results for overlapping profiles and identify fluctuations as a further question in §1.6. The companion manuscript handles the ordinary Sukhatme rates. The present paper identifies the fluctuation law for every fixed positive C¹ rate profile on the unit interval, including profiles with several maximizing curves. This completes the repository’s ten distributional cases at the manuscript stage. The count covers five statistics in the ordinary Sukhatme and fixed regular positive-profile regimes, subject to each result’s own hypotheses. Unrestricted triangular arrays and the full Robinson–Schensted–Knuth shape remain separate questions. [CDK, p. 140](https://doi.org/10.1016/j.jalgebra.2023.08.009) · [BCD, §5.3](https://arxiv.org/html/2509.07729v3#S5.SS3) · [Borga and Dubach, §1.6](https://arxiv.org/html/2610.30382v2#S1.SS6) · [Ordinary Sukhatme theorem](../papers/luce-lis-fluctuations/luce-lis-fluctuations.tex).
@@ -19,7 +37,7 @@ $$
 
 Theorem 23.1 gives this limit. Corollary 23.2 also permits centering at any median $m_n$ of the actual length in the chosen sampling model. With $s_n=E/(2\sqrt b)$, one has $(m_n-k_n)/s_n\to-\log(\log 2)$ and $\mathbb P(L_n\le m_n+y s_n)\to 2^{-e^{-y}}$. [Theorem 23.1, p. 78](../output/pdf/regular-lis-fluctuations.pdf#page=78) · [Corollary 23.2, p. 82](../output/pdf/regular-lis-fluctuations.pdf#page=82).
 
-The unknown logarithmic and constant terms within the centering error can exceed or match the fluctuation scale. A numerical evaluation of the leading correction alone therefore does not locate the limiting distribution. For the smooth rate-ratio-three example the optimal action has quartic contact, $p=2$, giving the explicit leading coefficient $16^{-2/3}$.
+For the smooth rate-ratio-three example the optimal action has quartic contact, $p=2$, giving the leading coefficient $16^{-2/3}$. At a fixed positive smoothing width the finite-model logarithmic and constant corrections remain conditional on a relative estimate of the crossing intensity. These terms can exceed or match the fluctuation scale.
 
 ### Proof and independent AI review
 
