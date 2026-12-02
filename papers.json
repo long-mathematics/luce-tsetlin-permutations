@@ -318,9 +318,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00167v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-02 01:08:41",
-        "record": "submissions/sukhatme-total-cycles-2612.00167v1.json"
+        "record": "submissions/sukhatme-total-cycles-2612.00167v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00167v1",
+        "published_at_utc": "2026-12-02 02:15:32"
       }
     },
     {
@@ -335,9 +337,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00168v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-02 01:08:46",
-        "record": "submissions/sukhatme-order-2612.00168v1.json"
+        "record": "submissions/sukhatme-order-2612.00168v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00168v1",
+        "published_at_utc": "2026-12-02 02:15:35"
       }
     },
     {
@@ -352,9 +356,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00169v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-02 01:08:51",
-        "record": "submissions/luce-lis-fluctuations-2612.00169v1.json"
+        "record": "submissions/luce-lis-fluctuations-2612.00169v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00169v1",
+        "published_at_utc": "2026-12-02 02:15:38"
       }
     },
     {
@@ -369,9 +375,11 @@
       "publication": {
         "service": "Hexagon",
         "identifier": "2612.00170v1",
-        "status": "under_review",
+        "status": "published",
         "submitted_at_utc": "2026-12-02 01:08:56",
-        "record": "submissions/regular-lis-fluctuations-2612.00170v1.json"
+        "record": "submissions/regular-lis-fluctuations-2612.00170v1.json",
+        "url": "https://hexagonmath.org/abs/2612.00170v1",
+        "published_at_utc": "2026-12-02 02:15:48"
       }
     }
   ]

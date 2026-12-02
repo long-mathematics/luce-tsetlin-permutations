@@ -2,8 +2,8 @@
   "title": "Stable and degenerate fluctuations of increasing subsequences in Luce permutations",
   "service": "Hexagon",
   "identifier": "2612.00170v1",
-  "status": "under_review",
-  "public_release_confirmed": false,
+  "status": "published",
+  "public_release_confirmed": true,
   "received_at_utc": "2026-12-02 01:08:56",
   "submitted_repository_commit": "959e65b56e0ef369a5fada287da133c5854737a8",
   "source_files": [
@@ -19,5 +19,9 @@
     "server_static_precheck_warnings": [],
     "server_preview": "succeeded",
     "pages": 96
-  }
+  },
+  "published_at_utc": "2026-12-02 02:15:48",
+  "public_record_url": "https://hexagonmath.org/abs/2612.00170v1",
+  "public_pdf_url": "https://hexagonmath.org/pdf/2612.00170v1",
+  "public_status_checked_at_utc": "2026-12-02T02:16:47.235077+00:00"
 }
