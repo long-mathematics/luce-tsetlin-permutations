@@ -1,6 +1,8 @@
 # Spectral PD(1) / Sukhatme proof and integration record
 
-## Revision of 1 December 2026
+The [two-colour proof audit](macroscopic-pd-marking.md) covers the later repository revision, its finite Wasserstein rates and its answer to Question 9.7. The version-specific records below describe the earlier spectral proofs.
+
+## Hexagon v2, 1 December 2026
 
 Hexagon received the revised manuscript at 2026-12-01 06:57:55 UTC and assigned `2612.00052v2`. It is publicly available. [Version 2](https://hexagonmath.org/abs/2612.00052v2). [Source-bound receipt](../submissions/macroscopic-pd-2612.00052v2.json).
 

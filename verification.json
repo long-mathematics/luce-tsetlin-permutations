@@ -67,6 +67,9 @@
     {
       "script": "scripts/review/check_high_lis_crossings.py",
       "args": []
+    },
+    {
+      "script": "scripts/macroscopic-pd/check_colours.py"
     }
   ]
 }
