@@ -307,7 +307,14 @@
       "status": "current-research",
       "dependencies": [
         "endpoint-short-cycles"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00167v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-02 01:08:41",
+        "record": "submissions/sukhatme-total-cycles-2612.00167v1.json"
+      }
     },
     {
       "id": "sukhatme-order",
@@ -317,7 +324,14 @@
       "status": "current-research",
       "dependencies": [
         "sukhatme-total-cycles"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00168v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-02 01:08:46",
+        "record": "submissions/sukhatme-order-2612.00168v1.json"
+      }
     },
     {
       "id": "luce-lis-fluctuations",
@@ -327,7 +341,14 @@
       "status": "current-research",
       "dependencies": [
         "stratified-hammersley-lis"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00169v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-02 01:08:51",
+        "record": "submissions/luce-lis-fluctuations-2612.00169v1.json"
+      }
     },
     {
       "id": "regular-lis-fluctuations",
@@ -337,7 +358,14 @@
       "status": "current-research",
       "dependencies": [
         "luce-lis-fluctuations"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00170v1",
+        "status": "under_review",
+        "submitted_at_utc": "2026-12-02 01:08:56",
+        "record": "submissions/regular-lis-fluctuations-2612.00170v1.json"
+      }
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "title": "The order of a Sukhatme permutation",
+  "service": "Hexagon",
+  "identifier": "2612.00168v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-02 01:08:46",
+  "submitted_repository_commit": "b1970f53a21dc5eaec0315135f46539a32c435c5",
+  "source_files": [
+    "papers/sukhatme-order/sukhatme-order.tex"
+  ],
+  "source_zip_sha256": "74a5e6a15400ef901c4647fc7ba1e7d9a4beb54769d835f4e5d18495bd073449",
+  "review_bundle_sha256": "37e8d9a6b8038422b468a5e1cfb602f346cc84e8382a959e74b2c3e4380eb18c",
+  "server_source_tree_sha256": "873df10b13fc09daed3d62fe71f3098361e13bf8be0fbf9d0c1bd3e3cbb5a9aa",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00168v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 9
+  }
+}

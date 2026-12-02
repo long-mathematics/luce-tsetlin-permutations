@@ -1,0 +1,23 @@
+{
+  "title": "The total number of cycles of a Sukhatme permutation",
+  "service": "Hexagon",
+  "identifier": "2612.00167v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-02 01:08:41",
+  "submitted_repository_commit": "b1970f53a21dc5eaec0315135f46539a32c435c5",
+  "source_files": [
+    "papers/sukhatme-total-cycles/sukhatme-total-cycles.tex"
+  ],
+  "source_zip_sha256": "bbf5b42e838f536cc09e1032cc702585a57d20b849fc4c6f04a83374eea63225",
+  "review_bundle_sha256": "8ff05aa0827d395d965b57898456deb19a2c26feedc0cf273e41447aaebb4f0a",
+  "server_source_tree_sha256": "c9ab5f3a8d7e6c1525c4bf635674acca487c664bcf45be9f4664673ace8147d2",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00167v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 12
+  }
+}

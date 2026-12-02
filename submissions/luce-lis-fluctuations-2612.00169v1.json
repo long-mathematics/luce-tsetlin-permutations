@@ -1,0 +1,23 @@
+{
+  "title": "Edge fluctuations and maximizing curves for Luce increasing subsequences",
+  "service": "Hexagon",
+  "identifier": "2612.00169v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-02 01:08:51",
+  "submitted_repository_commit": "b1970f53a21dc5eaec0315135f46539a32c435c5",
+  "source_files": [
+    "papers/luce-lis-fluctuations/luce-lis-fluctuations.tex"
+  ],
+  "source_zip_sha256": "5da57d2963e8570b2df05486288cb6c13349df6585a8f56ee7b66868f3e1cf4b",
+  "review_bundle_sha256": "849e15d9f37e4eeda5d8dc557d3ceca9cd3e3ad3790685b4546e4fb57b3a4a02",
+  "server_source_tree_sha256": "ef689d2ab8630e2fdbe18405d9c98a45c7add0e83c8d52e13d3892f9879be3c2",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00169v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 41
+  }
+}
