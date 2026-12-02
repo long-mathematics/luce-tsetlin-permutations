@@ -1,13 +1,14 @@
-"""Exact single and paired upcrossing probabilities for a finite Luce clock race."""
+"""Check finite Luce clock crossings and the critical three-plateau LIS coefficient."""
 
 from bisect import bisect_left
 from collections import defaultdict
 from fractions import Fraction
 from functools import lru_cache
 from itertools import permutations
-from math import exp, factorial, prod
+from math import exp, factorial, gamma, log, pi, prod, sqrt
 
 import numpy as np
+from scipy.optimize import brentq
 from scipy.special import jv
 
 
@@ -182,7 +183,61 @@ def check_recording_row_lift():
     print("Two-sided recording-row lifts agree with exact tableau counts and barrier shifts.")
 
 
+def check_quartic_center():
+    """Recover the step prefactor from the raw two-clock action."""
+    y = (3 * sqrt(21) - 9) / 8
+    u = (8 * y - 3) / (10 * y)
+    v = u * (1 - y)**(1 / 3)
+    last_width_root = 3 * u * (1 - y)**(5 / 6) / sqrt(y)
+    first_width_root = last_width_root * u**2 * sqrt(1 - u) / v**2.5
+    label_length = first_width_root**2 + 1 + last_width_root**2
+    first_clock, last_clock = -log(u), -log(v)
+
+    def action(t, s):
+        return 2 * (first_width_root * sqrt(1 - exp(-t))
+                    + sqrt(exp(-3*t) - exp(-3*s))
+                    + last_width_root * exp(-s / 2)) / sqrt(label_length)
+
+    def optimized_action(t):
+        # Stationarity in the last survival probability while the first clock is fixed.
+        first_survival = exp(-t)
+        last_survival = brentq(lambda z: z**3 + 9*z**5 / last_width_root**2 - first_survival**3,
+                               0, first_survival, xtol=1e-15)
+        return action(t, -log(last_survival))
+
+    shape = action(first_clock, last_clock)
+    d = shape / 2
+
+    def quartic_difference(step):
+        return (2*shape - optimized_action(first_clock + step)
+                - optimized_action(first_clock - step)) / (2 * step**4)
+
+    def curvature_difference(step):
+        return (2*shape - action(first_clock, last_clock + step)
+                - action(first_clock, last_clock - step)) / step**2
+
+    # Cancel the leading even powers before extracting a small quartic deficit.
+    coarse = (4*quartic_difference(.07) - quartic_difference(.14)) / 3
+    fine = (4*quartic_difference(.035) - quartic_difference(.07)) / 3
+    quartic = (16*fine - coarse) / 15
+    curvature = (4*curvature_difference(.001) - curvature_difference(.002)) / 3
+    assert abs(quartic - .00945467566) < 3e-9
+    assert abs(curvature - .42335810066) < 2e-8
+    half_action = d * sqrt(label_length)
+    fractions = [first_width_root * sqrt(1-u) / half_action,
+                 sqrt(u**3-v**3) / half_action, last_width_root * sqrt(v) / half_action]
+    first_jacobian = first_width_root * u / (2 * half_action * sqrt(1-u))
+    last_jacobian = last_width_root * sqrt(v) / (2 * half_action)
+    amplitude = (first_jacobian * last_jacobian * gamma(1.25) * (d/(2*quartic))**.25
+                 * sqrt(pi*d/curvature) / (4*pi**2 * sqrt(prod(fractions))))
+    assert abs(sum(fractions) - 1) < 1e-14
+    assert abs(amplitude - .02058444610) < 3e-9
+    print(f"Critical three-plateau action: d={d:.9f}, quartic={quartic:.9f}, "
+          f"normal curvature={curvature:.9f}, Gumbel prefactor={amplitude:.9f}.")
+
+
 def main():
+    check_quartic_center()
     check_recording_row_lift()
     check_pivotal_counts()
     rates = (3, 1, 4, 2, 6, 5)
