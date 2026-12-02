@@ -72,21 +72,21 @@ uniform law. This gives the longest-cycle distribution and all its positive
 moments for this class, including every rearrangement of the Sukhatme weights
 singled out by Chatterjee, Diaconis, and Kim.
 
-An injective orbit visits each label at most once. Its cell occupation
-relative to cell size is therefore bounded, and the exponential observation
-kernel gives a stability estimate on these bounded densities, uniform over
-label arrangements and finite partitions. This allows regeneration even for
-slowly varying lower tails, where the channel has mean-zero norm one.
-A separated two-block array exhibits failure of the single $\PD(1)$ limit
-when the limiting rate distribution has an atom at zero. We also prove a
-subsequential criterion, a random-environment extension, and spectral-gap
-estimates for positive-index regularly varying and dyadic rate laws.
+A two-colour marking of the clocks leaves a uniform permutation of weighted
+paths and gives a direct proof. For rates in a fixed multiplicative band we
+obtain the sharp order $(1+\log n)/n$ in $\ell^1$ Wasserstein distance for
+both ranked and size-biased lengths. A finite bound allows exceptional
+rates and gives explicit rates for power spectra. It also gives convergence
+for growing log-linear spectra up to $\limsup\beta_n/\log n\le1/2$.
+A separate conditional exploration yields estimates after deletion. We retain
+the spectral-gap criteria for regularly varying and dyadic rate laws, the
+slowly varying no-gap theorem, and the two-block examples at a zero atom.
 \end{abstract}
 
 \medskip
 \noindent\textbf{Keywords.}
 Luce permutations; Poisson--Dirichlet distributions; exponential races;
-spectral gaps; regular variation.
+Poisson--Dirichlet approximation; Wasserstein distance; regular variation.
 
 \section{Introduction}
 \label{sec:introduction}
@@ -123,7 +123,10 @@ Sukhatme weights.  Borga, Chatterjee, and Diaconis~\cite{BCD2026} subsequently
 proved permuton and local-limit theorems, limiting pattern laws, a quenched
 Benjamini--Schramm limit, and an inversion central limit theorem.  Their
 Sukhatme permuton is singular at an endpoint and its pattern statistics are
-far from uniform, making the macroscopic-cycle question especially natural.
+far from uniform, making the macroscopic-cycle question especially natural. Sellke
+and Wang~\cite{SellkeWang2026} obtain joint laws for fixed collections of
+short-cycle lengths, including a different normalization at power-law
+endpoints. Here the cycle lengths are measured on the scale of $n$.
 
 A related but different source of Poisson--Dirichlet limits is the model of
 random standardized permutations studied by Guerder~\cite{Guerder2026}.  In
@@ -141,7 +144,7 @@ the limiting marginal distribution of the normalized rates.
 
 This paper extends the author's earlier comparable-rate theorem
 \cite{LongPD2026}, whose full scope, including arrays without a limiting
-empirical rate law, is recovered in Corollary~\ref{cor:comparable}.  We retain
+empirical rate law, is recovered in Corollary~\ref{cor:comparable}.  The conditional argument retains
 its clock-slab and residual permanental framework, adaptive relative-prefix
 estimates, rooted exploration, and deletion-regeneration argument, reproducing
 the necessary proofs here. The first version of the present paper
@@ -149,7 +152,10 @@ the necessary proofs here. The first version of the present paper
 Theorem~\ref{thm:main-spectral} removes that hypothesis. The bounded-density
 estimate in Lemma~\ref{lem:bounded-stability} and the cutoff choices in
 Proposition~\ref{prop:residual-uniforms} extend the argument to every
-limiting rate law on $(0,1]$.
+limiting rate law on $(0,1]$. The marking proof below gives an independent
+route to the unconditional cycle partition. The conditional estimates after
+specified deletions also enter the microscopic--macroscopic independence
+theorem of \cite{LongPeeling}.
 
 \subsection*{The exponential channel}
 
@@ -365,7 +371,7 @@ inequalities, and weak-convergence facts are taken from
 Kallenberg~\cite{Kallenberg2002}, Durrett~\cite{Durrett2019},
 Billingsley~\cite{Billingsley1999}, and Dudley~\cite{Dudley2002}.
 
-Two estimates drive the proof. The channel controls the deviation of a bounded
+Two estimates drive the conditional proof. The channel controls the deviation of a bounded
 orbit occupation from stationarity, uniformly over finite partitions. Late
 clock rows are controlled by the exact finite-state inequality
 \[
@@ -379,6 +385,100 @@ gap, Section~\ref{sec:applications} gives the principal applications, and
 Section~\ref{sec:boundary} proves the dyadic-doubling criterion and the slowly
 varying boundary theorem before recording the remaining spectral and multiscale
 questions.
+
+\subsection*{A direct proof by marking the clocks}
+\label{sec:short-marking}
+
+Here is a proof of Theorem~\ref{thm:main-spectral} independent of the
+conditional exploration in Sections~\ref{sec:channel}--\ref{sec:regeneration}.
+It uses the common exponential component from \cite{LongMarks,LongCount,LongOrder}
+twice, once to cut paths and once to estimate the cycles missed by the cuts.
+
+\begin{proof}[Direct proof of Theorem~\ref{thm:main-spectral}]
+Use normalized clocks $T_i\sim\Exp(r_i)$, suppressing $n$ in the indices.
+Given the labelled clocks, independently colour each outgoing edge
+$i\to\sigma(i)$ red or blue with probability
+$p_i=\tfrac12 e^{-(1-r_i)T_i}$ for each colour, and leave it uncoloured
+with probability $1-2p_i$. Since $2p_i r_i e^{-r_it}=r_i e^{-t}$
+when $T_i=t$, the indicators of receiving either colour are independent
+Bernoulli variables with means $r_i$. The clocks on this set have the
+common $\Exp(1)$ law, and their colours are independent fair coin tosses.
+The same argument for red alone gives probabilities $r_i/2$ and the same
+common clock law.
+
+For either choice of marks, reveal their source labels, the clocks on the
+complement, and the sorted marked times without their labels. This data
+determines the target ranks of the marked edges and every unmarked edge.
+Cut the marked edges. The remaining graph consists of intact cycles and
+one directed path per mark, starting at a marked target and ending at a
+marked source. Isolated vertices count as paths. The missing assignment
+is a uniform bijection, so reconnecting gives a uniform permutation of
+these paths conditional on their vertex sets. With both colours revealed
+only as a union, the colours on its targets are still iid fair coins,
+independent of the bijection.
+
+\emph{Cycles missed by red.}
+For $T>0$ call a source good if $T_i\le T$. Let $D$ count the other
+sources and $c=e^{-T}/2$. Then $p_i\ge c$ on good sources and
+$\Ee D/n\to\int e^{-rT}\nu(\dd r)$. Fix an integer $s\ge1$.
+Cycles with no good source, and cycles of length greater than $s$ with
+fewer than $s/2$ good sources, together use at most $2D$ vertices.
+In every other cycle of length greater than $s$, conditional on all
+clocks the probability of missing red is at most $(1-c)^{s/2}$.
+In a cycle of length at most $s$ containing a good source, choose one such
+source as a function of the clocks. Conditional on missing red, it is blue
+with probability $p_i/(1-p_i)\ge c$. Thus the expected mass of these short
+red-free cycles is at most $c^{-1}$ times the expected mass of short cycles
+meeting the union of the colours.
+
+Write $M$ for the number of union marks. A physical cycle of length at most
+$s$ uses at most $s$ paths. Given the union reveal with $M>0$, the number
+of paths in the cycle of any fixed path is uniform on $1,\ldots,M$.
+Weighting by its physical length bounds the last expected mass by
+$n\min(1,s/M)$. There is zero marked-cycle mass when $M=0$.
+Since $\Ee M/n\to\int r\nu(\dd r)>0$, a Bernoulli lower-tail bound
+gives $\Ee[\min(1,s/M)\one_{\{M>0\}}]=O(s/n)$ for fixed $s$.
+For the total mass $H_0$ of red-free cycles this gives
+\[
+ \limsup_n \Ee H_0/n\le 2\int e^{-rT}\nu(\dd r)+(1-c)^{s/2}.
+\]
+First send $s$ to infinity and then $T$ to infinity. The absence of an atom
+at zero gives $H_0/n\to0$ in mean.
+
+\emph{Path lengths.}
+Given the clocks, an oriented simple arc of $k$ consecutive edges
+with at least $k/2$ good sources avoids red with probability at most
+$(1-c)^{k/2}$. There are at most $n^2$ arcs in the given permutation.
+With probability tending to one every red-free arc of length
+$k\ge K_T\log n$ therefore has more than $k/2$ bad sources, for a fixed
+sufficiently large $K_T$. Such an arc has $k\le 2D$.
+A red path with $h$ vertices has $h-1$ surviving edges. Markov's
+inequality, followed by $T\to\infty$, gives $\max h/n\to0$ in probability.
+
+\emph{Weighted paths.}
+Condition on the red reveal, with total path weight $W=n-H_0>0$.
+The cycle partition of a uniform permutation of the paths has the
+Ewens$(1)$ paintbox representation \cite[Chapter~3]{Pitman2006}:
+given independent $P\sim\GEM(1)$, assign each path independently to box
+$j$ with probability $P_j$. The sets of paths in occupied boxes have the
+same law as the cycle partition. If $Q_j$ is the fraction of $W$ in box
+$j$, then $\Ee[Q_j\mid P]=P_j$ and
+$\Var(Q_j\mid P)\le \max h/W$, conditional also on the red reveal.
+For fixed $k$ the first $k$ coordinates approach $P_j$ in mean, and the
+expected sum of both tails is $2^{1-k}$. Since $W/n\to1$, restoring the
+red-free cycles and sorting gives ranked convergence in $\ell^1$.
+Size-biased ordering preserves this convergence in law at $\PD(1)$:
+couple each of finitely many successive draws using a common uniform
+variable on the cumulative masses. The limiting residual mass is positive
+at each finite step, and the uniforms avoid the countably many interval
+endpoints almost surely. The expected limiting residual after $k$ draws
+is $2^{-k}$. Truncating and then sending $k$ to infinity proves the
+size-biased assertion. Its first coordinate gives the uniform-root law.
+\end{proof}
+
+Section~\ref{sec:marking-rates} obtains finite-size rates by charging
+one or two specified marks and coupling weighted paths directly to
+uniform stick breaking.
 
 \section{The limiting exponential channel}
 \label{sec:channel}
@@ -2023,7 +2123,9 @@ macroscopic and submacroscopic cycles?
 After normalization the empirical spectrum collapses to an atom at zero, so
 this problem is outside Theorem~\ref{thm:main-spectral}.  Unlike a finite
 hierarchy of separated scales, it has a continuum of logarithmic rate scales.
-It is therefore a natural test of how the placement of a continuum of rate scales affects long cycles.
+Corollary~\ref{cor:colour-applications} gives a positive range through
+$\limsup\beta_n/\log n\le1/2$ for every placement. The maximal range and the
+behaviour beyond this sufficient condition are open.
 
 \begin{conjecture}[Multiscale endpoint phase]
 \label{conj:multiscale}
@@ -2049,9 +2151,11 @@ convergence to $\GEM(1)$ or $\PD(1)$ in Wasserstein or bounded-Lipschitz
 metric?
 \end{question}
 
-Such a theorem would require growing partitions and quantitative approximation
-of the finite-state spectral gap.  The present proof deliberately fixes all
-cutoffs and the mesh before sending $n\to\infty$.
+Section~\ref{sec:marking-rates} answers the finite-array version:
+a uniform polynomial empirical tail suffices, and a uniform gap for the
+empirical channels gives such a tail under the hypotheses of
+Theorem~\ref{thm:main-spectral}. A gap and a tail bound for the limiting
+channel alone allow arbitrarily slow convergence.
 
 \begin{question}[Exact power-law gap]
 \label{q:exact-gap}
@@ -2060,12 +2164,454 @@ $\alpha\to\infty$, of $q(\nu_\alpha)$.  Is there a Mellin transform that
 diagonalizes an appropriate scale-invariant comparison channel?
 \end{question}
 
+\section{Finite-size bounds from the two-colour construction}
+\label{sec:marking-rates}
+
+Write $W_1$ for Wasserstein distance with cost $\|x-y\|_1$ and let
+$L^\downarrow_n$ be the ranked normalized cycle lengths.
+For any band $0<a\le b$, let $m$ count the rates in $[a,b]$ and put
+$d=1-m/n$, $u=a/b$. The band may depend on $n$ and need not contain
+the largest rate.
+
+\begin{theorem}[A finite bound uniform over rate arrangements]
+\label{thm:colour-rate}
+For all positive rate vectors,
+\[
+ W_1(\mathcal L(L^\downarrow_n),\PD(1))
+ \le \min\!\left\{2,\ C\inf_{0<a\le b}
+     \left(d+\frac{1+\log n}{n u^2}\right)\right\}
+\]
+with a universal $C$. If all rates lie in a band of fixed ratio $b/a$,
+the distance is of order $(1+\log n)/n$. The same order holds in
+physical size-biased order with target $\GEM(1)$ for this class.
+\end{theorem}
+
+The equal-rate case has the classical couplings of Arratia, Barbour and
+Tavar\'e~\cite{ABT2006}. Here path weights are random and may be dependent
+before the marked times are exposed.
+
+\subsection{Two colours and the mass of the contracted paths}
+
+Use label-to-rank arrows $i\mapsto\sigma(i)$ and write $T_i$ for the
+clock of label $i$, of rate $\lambda_i$. Fix $0<a\le b$ and set
+$I=\{i:a\le\lambda_i\le b\}$, $m=|I|$, $u=a/b$, and $d=1-m/n$.
+Give unit mass to each vertex in $G=\sigma(I)$ and zero mass elsewhere.
+On each cycle its mass equals the number of its labels in $I$, since
+$\sigma$ permutes the vertices of that cycle. Attaching mass to targets
+will ensure that every contracted path has positive mass.
+
+Independently conditional on the clocks, colour the arrow out of each
+$i\in I$ red or blue, with probability
+$\tfrac12 e^{-(b-\lambda_i)T_i}$ for each colour, and otherwise leave
+it uncoloured. Arrows out of $I^{\rm c}$ are uncoloured. Regard an
+arrow's colour as attached to its target. Write $M$ for the number
+of coloured arrows and $N$ for the number of red arrows.
+Delete just the red arrows. The remaining graph consists of cycles
+and $N$ directed paths, including one-vertex paths.
+Write $H$ for the total $G$-mass of the remaining cycles, $w_j$ for
+the $G$-mass of the $j$th path, and $S_2=\sum_{j=1}^N w_j^2$.
+
+\begin{lemma}[Colour bounds for active mass]\label{lem:colour-moments}
+Each $w_j\ge1$ and $H+\sum_j w_j=m$. Conditional on the red source
+set, the clocks outside it and the ordered unlabelled clocks inside
+it, $H$ and the path masses are determined and the red arrows close the
+paths by a uniform permutation. Moreover
+\[
+ \mathbb E M=\sum_{i\in I}\lambda_i/b,\qquad
+ \mathbb E N=\tfrac12\mathbb E M,\qquad
+ \mathbb E H\le 2/u,\qquad
+ \mathbb E S_2\le m+4\mathbb E M/u^2 .
+\]
+In particular $\mathbb P(N<\mathbb E M/4)\le e^{-\mathbb E M/16}$.
+The statements include empty path lists and empty bands.
+\end{lemma}
+
+\begin{proof}
+The joint density of $T_i=t$ and a specified colour is
+$(\lambda_i/2)e^{-bt}$. The marks are independent between sources.
+Conditional on the red source set, all red times are independent of
+the remaining clocks and have the common $\mathrm{Exp}(b)$ law.
+After revealing their ordered times the red target set is fixed and
+its matching to the red sources is uniform. All arrows from nonred
+sources are fixed, so $G$ is the union of the red targets and the known
+targets of the nonred sources in $I$. Every path starts at a red
+target, giving $w_j\ge1$. Matching its last vertex to the initial
+vertex of another path closes the paths by a uniform permutation.
+This proves the structural statements. The mark means give the
+first two identities, and the usual lower-tail Chernoff bound for
+the red count gives the probability estimate.
+
+We will also expose the uncoloured-source clocks, the union of the
+marked sources and the ordered unlabelled times of their union.
+Conditional on these data, matching the marked targets to the marked
+sources induces a uniform permutation of the $M$ marked targets:
+follow each target through unmarked arrows and then its next marked
+arrow. The colours on these targets are independent fair coins,
+independent of this permutation. Indeed, the mark density of the union
+is $\lambda_i e^{-bt}$ and a marked source receives an independent
+fair coin. These coins remain independent after the uniform matching.
+Write $s_v$ for the ordered clock time at target rank $v$, and
+$B_v=\exp((b-a)s_v)$. Conditional only on the marked source set,
+the unordered collection of the marked-target times is an independent
+$\mathrm{Exp}(b)$ sample. In particular, for $M\ge1$ the mean of
+$M^{-1}\sum_{v\ {\rm marked}}B_v$ is $1/u$, and for $M\ge2$ the mean
+of the ordered distinct-pair average of $B_v B_w$ is $1/u^2$.
+Here and below these mean identities also hold conditional on $M$.
+
+First condition on all clocks, fixing $G$ and $\sigma$. If $v\in G$,
+its incoming arrow has blue probability at least $1/(2B_v)$.
+Conditioning on its cycle avoiding red can only increase this
+probability, by independence of different arrows. Consequently
+\[
+ \mathbb E H\le 2\,\mathbb E\!
+ \sum_{v\ {\rm marked}} B_v\,
+  {\bf1}\{v\text{ belongs to an all-blue marked cycle}\}.
+\]
+A specified one of $M\ge1$ marked targets has uniform cycle
+cardinality on $\{1,\ldots,M\}$. The conditional probability in the
+last display is $M^{-1}\sum_{k=1}^M2^{-k}\le 1/M$ under the union
+exposure. Taking the time average proves $\mathbb E H\le2/u$.
+The sum on the right is zero on $M=0$; the comparison preceding it
+was made before knowing $M$.
+
+For distinct vertices $v,w$ on the same cycle let $(v,w]$ denote
+the portion strictly after $v$ up to and including $w$, following
+the direction of $\sigma$. If two vertices lie on the same red-cut
+path, one of their two directed portions has no red target. The
+diagonal contribution to $S_2$ is at most $m$. Thus its off-diagonal
+part is at most twice the number of ordered $v,w\in G$ on the same
+cycle with $(v,w]$ free of red. Given the clocks, conditioning on
+the latter event leaves the incoming colour at $v$ unrestricted
+and conditions the incoming colour at $w$ only to be nonred.
+Independence shows that both endpoints can be required blue at a
+cost of at most $4B_v B_w$. Once both are blue their sources are
+automatically eligible. In the projection onto marked targets, the
+ordered arc from $v$ to $w$, now including both endpoints, must be
+entirely blue.
+
+For distinct specified marked targets and $M\ge2$, the probability
+that $w$ occurs $k$ steps ahead of $v$ before the orbit closes is
+at most $1/(M-1)$ for each $1\le k<M$: conditional on reaching a
+$k$th distinct successor, its label is uniform among the $M-1$
+other targets. The probability that the resulting $k+1$ targets
+are blue is $2^{-(k+1)}$. The all-blue arc probability is therefore
+at most $1/[2(M-1)]$. On averaging over ordered pairs, the preceding
+comparisons give
+\[
+ \mathbb E(S_2-m)\le
+ 4\,\mathbb E\!\left[
+ {\bf1}_{\{M\ge2\}}\frac{1}{M-1}
+ \sum_{v\ne w\ {\rm marked}} B_vB_w\right]
+ \le 4\mathbb E M/u^2 .
+\]
+For $M\le1$ the distinct-pair witness sum is empty; no division by
+$M-1$ is needed. This proves the claim.
+\end{proof}
+
+\subsection{Rounding a mass-uniform cut to a prefix}
+
+\begin{lemma}[Weighted-prefix coupling]\label{lem:prefix-rounding}
+Assign positive integer weights $w_1,\ldots,w_N$ to the elements of a
+uniform permutation, where $N\ge1$. Write $W=\sum_i w_i$ and $H_N=\sum_{j=1}^N 1/j$.
+Order the cycles by successively picking a remaining element
+proportionally to its weight and deleting its entire cycle.
+Let $X$ be their sequence of weights divided by $W$, padded with zeros.
+There is a coupling to $G\sim\mathrm{GEM}(1)$ such that
+\[
+ \mathbb E\|X-G\|_1\le H_N\,\frac{\sum_i w_i^2}{NW}.
+\]
+Decreasing rearrangement gives the same
+upper bound for coupling the ranked masses to $\mathrm{PD}(1)$.
+\end{lemma}
+
+\begin{proof}
+For a nonempty subset $B$ of size $k$, write $w(B)=\sum_{i\in B}w_i$.
+The chance that $B$ forms one cycle is
+$(k-1)!(N-k)!/N!=1/[k\binom Nk]$.
+The chance that the next weight-proportional pick lies in $B$ is
+$w(B)/W$. Given that $B$ is the selected cycle, the remaining
+permutation is uniform on its complement.
+
+Draw a fresh uniform ordering of the $N$ elements and an independent
+$U$ uniform on $(0,1)$. Take the shortest prefix whose weight is at
+least $UW$. For each $B$ of size $k$, the first $k$ elements form
+$B$ with probability $1/\binom Nk$. Conditional on this event, the
+last element of the prefix of length $k$ is uniform in $B$. Its
+weight gives the length of the interval of cut locations selecting
+exactly this prefix. Thus the chance of selecting $B$ is
+$w(B)/[Wk\binom Nk]$, as required. Redraw the ordering of the
+remaining set at each step. These auxiliary orderings sample the
+cycle sets and need not give the cyclic order within any cycle.
+
+Write $D=w(B)-UW$ for the overshoot when the current residual weight is
+$W$. Conditional on the selected set $B$, its last label is $i\in B$
+with probability $w_i/w(B)$: before locating the cut this last label
+was uniform in $B$, and its interval of accepting cut locations has
+length $w_i$. Given $B$ and its last label $i$, the cut is uniform
+on that interval, so the expected overshoot is $w_i/2$.
+Consequently the expected overshoot, conditional on the past and the
+selected cycle set $B$, is $\sum_{i\in B}w_i^2/(2w(B))$.
+Summing over the successive cycles removes their order. If $C(i)$ is
+the cycle of $i$ in the uniform permutation, then
+\[
+ \mathbb E\sum_j D_j
+   =\frac12\mathbb E\sum_{i=1}^N\frac{w_i^2}{w(C(i))}
+   \le\frac12\sum_{i=1}^N w_i^2\,
+                 \mathbb E\frac1{|C(i)|}
+   =\frac{H_N}{2N}\sum_{i=1}^N w_i^2 .
+\]
+The inequality uses $w_i\ge1$. For the last equality, the cycle of
+any prescribed label has cardinality uniform on $\{1,\ldots,N\}$:
+summing its subset probabilities over the $\binom{N-1}{k-1}$
+sets of size $k$ containing that label gives $1/N$.
+
+Use the same independent cuts $U_j$ for the ideal stick-breaking
+process, starting both sticks at $W$. Let $\Delta_j$ be the ideal
+remaining mass minus the actual remaining mass after step $j$.
+Continue the uniform cuts after exhaustion with actual mass and
+overshoot zero. Then $\Delta_0=0$ and
+$\Delta_j=(1-U_j)\Delta_{j-1}+D_j\ge0$. The actual minus the ideal
+mass of piece $j$ is $D_j-U_j\Delta_{j-1}$.
+Since $\Delta_j\to0$ almost surely, the recursion gives
+$\sum_j U_j\Delta_{j-1}=\sum_j D_j$. Thus the sum of all absolute
+piece errors is at most $2\sum_j D_j$. Dividing by $W$ proves the
+assertion. Decreasing rearrangement is a contraction in $\ell^1$.
+\end{proof}
+
+\begin{lemma}[Transfer to physical size-biased order]\label{lem:transfer-order}
+Suppose a random ranked mass partition $P$ of total mass one is
+coupled to $Q\sim\mathrm{PD}(1)$ with
+$\varepsilon=\mathbb E\|P-Q\|_1$. There is a coupling of its
+size-biased order $\widetilde P$ to $\widetilde Q\sim\mathrm{GEM}(1)$
+such that, for every integer $k\ge0$,
+\[
+ \mathbb E\|\widetilde P-\widetilde Q\|_1
+ \le (2k+2)\varepsilon+2^{1-k}.
+\]
+In particular the bound is $O(\varepsilon\log(1/\varepsilon))$
+as $\varepsilon\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+Index the two sequences by their common ranked coordinates, including
+zeros. While the selections agree, let $I$ be the remaining index set
+and let $x=P(I)$, $y=Q(I)$, $d=\sum_{i\in I}|P_i-Q_i|$.
+When $x,y>0$, maximally couple the next indices drawn from
+$P_i/x$ and $Q_i/y$ on $I$. Their total variation distance is
+at most $d/\max(x,y)$. For example, if $x\ge y$, use the triangle
+inequality with common denominator $x$ and $|x-y|\le d$.
+Following a first mismatch any coupling of subsequent draws preserving
+the two marginal laws suffices, and the entire cost from this step
+onwards is bounded by $x+y$. Its conditional expectation restricted
+to a first mismatch at this step is at most $2d$. If one residual
+mass is zero, stop matching and charge its counterpart's whole
+mass $d$ at that step.
+
+Write $\delta=\|P-Q\|_1$. Matched coordinates before any mismatch
+cost at most $\delta$ in total. The expected cost of a first mismatch
+within $k$ draws is at most $2k\varepsilon$, since $d\le\delta$.
+After $k$ matches the whole tail costs at most $2y+\delta$.
+The marginal size-biased order of $Q$ has independent uniform
+stick fractions, so the unconditional expected residual $Q$-mass
+after its first $k$ selections is $2^{-k}$. Restricting this
+nonnegative mass to the matching event can only reduce its
+expectation. Adding the three estimates proves the bound.
+\end{proof}
+
+\subsection{Proof of the finite bound and its consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:colour-rate}]
+Fix a band. We can assume $m\ge n/2$, since the cost is at most two.
+Use Lemma~\ref{lem:colour-moments}, and put $\mu=\Ee N=\Ee M/2$.
+The red count is a sum of independent Bernoulli variables, so
+$\mu\ge m u/2$ and $\Pp(N<\mu/2)\le e^{-\mu/8}$.
+On $N\ge\mu/2$ the positive active weights total $W=m-H$.
+Apply Lemma~\ref{lem:prefix-rounding} conditional on the red reveal.
+Scale its coupling by $W/n$. Restoring the inactive targets and the
+active vertices of red-free cycles adds $(n-W)/n$ in mass, and rescaling
+the comparison partition to total mass one costs the same amount.
+Sorting contracts $\ell^1$. Hence
+\[
+ W_1(\mathcal L(L^\downarrow_n),\PD(1))
+ \le 2e^{-\mu/8}+2d+\frac{2\Ee H}{n}
+       +\frac{2(1+\log n)}{n\mu}\Ee S_2 .
+\]
+Here the bad event can be coupled to an independent $\PD(1)$ sample.
+Use $\Ee H\le 2/u$, $\Ee S_2\le m+C\mu/u^2$,
+$m/\mu\le2/u$ and $\mu\ge nu/4$ to obtain the asserted upper bound.
+
+For the size-biased assertion take all rows in the band of Lemma~\ref{lem:colour-moments}, and put
+$R=b/a$. Condition on its red reveal. The $N$ paths have total physical
+mass $W=n-H$ and $S_2=\sum_jw_j^2$. On $N>0$, use
+Lemma~\ref{lem:prefix-rounding} to couple the masses of the cycles
+meeting red, in their own size-biased order and now divided by $n$,
+to $(W/n)G$, $G\sim\mathrm{GEM}(1)$. The conditional expected
+$\ell^1$ error is at most $H_N S_2/(Nn)$.
+
+To insert the red-free cycles, condition on the realized masses
+of the red cycles and their size-biased ordering. Before the first
+insertion, when their remaining total mass is $x>0$, select the next
+cycle from the red-free collection with probability $H/(x+H)$,
+using a fresh coin. Otherwise follow the given red ordering.
+Within the red-free collection choose proportionally to mass.
+Continue interleaving with the same proportional rule, using its
+remaining mass in place of $H$. This preserves the physical
+size-biased law. A first insertion at residual mass $x$ costs at
+most $(2x+H)/n$ in the entire tails of the interleaved and red-only
+sequences. Multiplied by the conditional insertion probability,
+this is at most $2H/n$ per potential red draw. If all $K$ red cycles
+come first, their tails differ by $H/n$. Thus the conditional
+expected insertion cost is at most $(2K+1)H/n$.
+Given the red reveal, $H$ is fixed and $K$ is the cycle count of a
+uniform permutation on $N$ paths, of mean $H_N$.
+The rescaling from $(W/n)G$ to $G$ itself costs $H/n$.
+Together these bounds give
+\[
+ \frac{H_NS_2}{Nn}+\frac{(2H_N+2)H}{n}\qquad(N>0).
+\]
+Lemma~\ref{lem:colour-moments} gives $\mathbb E S_2=O_R(n)$,
+$\mathbb E H=O_R(1)$, and $\mathbb P(N<n/(4R))\le e^{-n/(16R)}$.
+On this exceptional event, which includes $N=0$, use the trivial
+bound $2$. The resulting upper bound is $O_R(H_n/n)$, also after
+decreasing rearrangement.
+
+For the lattice lower bound of Arratia, Barbour and Tavar\'e~\cite[Theorem~2.1]{ABT2006}, let
+$P\sim\PD(1)$. A size-biased pick from $P$ is uniform on $(0,1)$,
+so $\Ee\sum_j f(P_j)=\int_0^1 f(x)\dd x/x$ for $f\ge0$ with $f(0)=0$.
+In every coupling, the cost of matching these coordinates to multiples of
+$1/n$ is at least
+\[
+ \frac1n\Ee\sum_j\operatorname{dist}(nP_j,\mathbb Z)
+  =\frac1n\int_0^n \operatorname{dist}(t,\mathbb Z)\frac{\dd t}{t}
+  =\frac{\log n}{4n}+O(n^{-1}).
+\]
+Indeed the distance integrates to $1/4$ on each unit interval, and
+replacing $1/t$ by $1/j$ on $[j,j+1]$ costs $O(j^{-2})$ for $j\ge1$.
+The same bound holds in any ordering of the coordinates.
+\end{proof}
+
+\begin{corollary}[Finite polynomial tails and growing log-linear rates]
+\label{cor:colour-applications}
+For maximum-normalized rates let $F_n(x)=n^{-1}\#\{i:r_{n,i}\le x\}$.
+If $F_n(x)\le A x^\alpha$ for $0<x\le1$ uniformly in $n$, put
+$h_n=((1+\log n)/n)^{\alpha/(\alpha+2)}$. The ranked Wasserstein
+error is $O_{A,\alpha}(h_n)$ and the size-biased error is
+$O_{A,\alpha}(h_n(1+|\log h_n|))$.
+For the spectrum $\{\exp(\beta_n i/n):1\le i\le n\}$, the ranked
+and size-biased limits hold under every rearrangement whenever
+$\limsup_{n\to\infty}\beta_n/\log n\le1/2$ and $\beta_n\ge0$.
+\end{corollary}
+
+\begin{proof}
+Take $b=1$ and $a=((1+\log n)/n)^{1/(\alpha+2)}$ in
+Theorem~\ref{thm:colour-rate} and apply Lemma~\ref{lem:transfer-order}.
+The empirical clock tail $n^{-1}\sum_i e^{-Ur_{n,i}}\le A U^{-\alpha}$
+for $U\ge1$ suffices since $F_n(x)\le e\,n^{-1}\sum_i e^{-r_{n,i}/x}$.
+For the log-linear spectrum, discard the lowest $\lceil\eps n\rceil$
+rates at any fixed $0<\eps<1$. The remaining band ratio is at most
+$e^{(1-\eps)\beta_n}$. Its squared ratio times $(1+\log n)/n$
+tends to zero. Send $\eps$ to zero and use the transfer lemma.
+\end{proof}
+
+More generally, suppose that after row-wise rescaling, for every
+$\eps>0$ some fixed compact interval of $(0,\infty)$ eventually contains
+at least $(1-\eps)n$ rates. The band bound gives ranked convergence by first
+letting $n\to\infty$ and then $\eps\downarrow0$. Size-biased convergence
+follows from Lemma~\ref{lem:transfer-order}. This permits exceptional
+rates above the band as well as below it.
+
+For a power spectrum $r_{n,i}=(i/n)^\gamma$ the ranked error is thus
+$O_\gamma(((1+\log n)/n)^{1/(1+2\gamma)})$, including all
+rearrangements of ordinary Sukhatme rates when $\gamma=1$.
+
+\paragraph{Why the limiting spectrum alone does not determine a rate.}
+Put rate $1$ on the first $n-k$ labels and rate $n^{-10}$ on the
+last $k$, where $d_n=k/n\to0$. The limiting spectrum is $\delta_1$
+with zero mean-zero channel norm and exponential clock tail.
+With probability at least $1-n^{-8}$ every fast clock precedes every
+slow clock, by the pairwise inversion bound. On that event the
+permutation agrees with the direct sum of the independent within-block
+uniform permutations. The expected squared-mass sum of that direct sum is
+$((n-k)^2+k^2+n)/(2n^2)$, by the uniform tagged cycle length.
+For $\PD(1)$ the mean is $1/2$. The squared-mass sum is $2$-Lipschitz
+in $\ell^1$, so
+\[
+ W_1(\mathcal L(L^\downarrow_n),\PD(1))
+ \ge \tfrac12\left(d_n(1-d_n)-1/(2n)-n^{-8}\right).
+\]
+The exceptional fraction can tend to zero arbitrarily slowly. This
+explains the finite-array qualification in the quantitative question.
+
+\subsection{A uniform gap for the empirical channels}
+
+\begin{lemma}[Empirical gap and small rates]\label{lem:empirical-gap-tail}
+Normalize the rates to $(0,1]$ and let $R_n$ have their empirical
+law $\nu_n$. Suppose the medians of $X_n=-\log R_n$ are bounded
+above and
+\[
+ \delta:=1-\sup_n q(\nu_n)^2>0 .
+\]
+For $s=\min\{1,\sqrt{2\delta/\zeta(2)}\}$ there is a constant $C$
+depending only on the median bound and $\delta$ such that
+\[
+ \sup_n\mathbb E R_n^{-s}\le C,
+ \qquad \nu_n((0,t])\le Ct^s\quad(0<t\le1).
+\]
+The median hypothesis holds if $\nu_n$ converges weakly to a law
+with no atom at zero.
+\end{lemma}
+
+\begin{proof}
+Suppress $n$ and take $Y=X+Z$ with $Z=\log E$,
+$E\sim\mathrm{Exp}(1)$ independent of $X$.
+Here $e^Y=E/R$ is the observed clock. The maximal correlation
+$q(\nu_n)$ is invariant under bijective changes of both variables.
+By the variance decomposition, for every square-integrable $f$
+and every square-integrable estimator $g(Y)$,
+\[
+ \delta\,\mathrm{Var}(f(X))
+ \le\mathbb E\,\mathrm{Var}(f(X)\mid Y)
+ \le\mathbb E(f(X)-g(Y))^2 .
+\]
+Using $f(X)=X$, $g(Y)=Y-\mathbb EZ$ gives
+$\mathrm{Var}(X)\le\mathrm{Var}(Z)/\delta=\zeta(2)/\delta$.
+A median upper bound $K$ therefore yields
+$\mathbb EX\le K+\sqrt{2\zeta(2)/\delta}$. Indeed, if
+$\mathbb EX>K$, the event $X\le K$ already contributes at least
+$(\mathbb EX-K)^2/2$ to the variance.
+
+Write $M(t)=\mathbb E e^{tX}$, finite for each empirical law.
+For $f=e^{tX/2}$ choose the best estimator of the form $c e^{tY/2}$.
+Since $\mathbb E e^{tZ}=\Gamma(1+t)$, the minimum squared error is
+$M(t)\eta(t)$ with
+\[
+ \eta(t)=1-\frac{\Gamma(1+t/2)^2}{\Gamma(1+t)} .
+\]
+Consequently $(1-\eta(t)/\delta)M(t)\le M(t/2)^2$.
+For $x\ge1$ the classical series
+$(\log\Gamma)''(x)=\sum_{k\ge0}(x+k)^{-2}\le\zeta(2)$
+bounds the centered second difference of $\log\Gamma$ on $[1,1+t]$,
+giving $0\le\eta(t)\le \zeta(2)t^2/4$. Thus for $0<t\le s$,
+\[
+ \log M(t)\le 2\log M(t/2)+\frac{\zeta(2)t^2}{2\delta}.
+\]
+Iteration and $2^j\log M(t/2^j)\to t\mathbb EX$ give
+$\log M(t)\le t\mathbb EX+\zeta(2)t^2/\delta$. Taking $t=s$ and
+using Markov's inequality proves the assertion. Finally, if the
+stated weak limit has no zero atom, there is a continuity point
+$r>0$ with $\nu([0,r])<1/2$. Eventually more than half the rates
+are at least $r$, which bounds the medians; the finitely many
+remaining rows also admit a common bound.
+\end{proof}
+
 \paragraph{Acknowledgment of AI assistance.}
 GPT and Claude were used in the development of the manuscript. Gemini proposed
 using the bounded occupation of an injective orbit to remove the channel-gap
 hypothesis. Claude reviewed that argument and supplied the separated-block
 example. Codex assisted with the marginal stability inequality, the
-regeneration estimates, and manuscript revision.
+regeneration estimates, and manuscript revision. Claude proposed the
+two-colour marking proof. Codex developed the finite-size bounds and
+weighted-prefix coupling and assisted with proof checks and exposition.
 
 \begin{thebibliography}{99}
 
@@ -2076,6 +2622,39 @@ under arbitrary rate arrangements.
 \newblock \href{https://hexagonmath.org/abs/2612.00052v1}{Hexagon:2612.00052v1}
 (2026).
 
+
+\bibitem{SellkeWang2026}
+M. Sellke and J. Wang.
+\newblock Fixed points and short cycles of Luce permutations:
+Poisson limits and power-law endpoint singularities.
+\newblock \href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Versioned manuscript}, 4 October 2026.
+
+\bibitem{ABT2006}
+R. Arratia, A. D. Barbour, and S. Tavar\'e.
+\newblock A tale of three couplings: Poisson--Dirichlet and GEM approximations
+for random permutations.
+\newblock \emph{Combin. Probab. Comput.} \textbf{15} (2006), 31--62.
+\href{https://doi.org/10.1017/S0963548305007054}{doi:10.1017/S0963548305007054}.
+
+\bibitem{LongMarks}
+C. D. Long.
+\newblock An exact uniform component and analytic mod-Poisson convergence
+for Luce permutations.
+\newblock \href{https://hexagonmath.org/abs/2612.00053v1}{Hexagon:2612.00053v1} (2026).
+
+\bibitem{LongCount}
+C. D. Long. \newblock The total number of cycles of a Sukhatme permutation.
+\newblock \href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/8ec6b11526f599d07ce1212f84f993015f68a931/papers/sukhatme-total-cycles/sukhatme-total-cycles.tex}{Repository manuscript} (2026).
+
+\bibitem{LongOrder}
+C. D. Long. \newblock The order of a Sukhatme permutation.
+\newblock \href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/8ec6b11526f599d07ce1212f84f993015f68a931/papers/sukhatme-order/sukhatme-order.tex}{Repository manuscript} (2026).
+
+\bibitem{LongPeeling}
+C. D. Long.
+\newblock Microscopic--macroscopic independence and Poisson peeling
+for Luce permutations.
+\newblock \href{https://hexagonmath.org/abs/2612.00055v1}{Hexagon:2612.00055v1} (2026).
 
 \bibitem{BCD2026}
 J. Borga, S. Chatterjee, and P. Diaconis.

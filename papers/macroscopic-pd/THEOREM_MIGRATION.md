@@ -39,4 +39,8 @@ The predecessor is preserved as [source](../../archive/macroscopic-pd-comparable
 
 The proved promotions are `thm:dyadic-doubling` (Theorem 9.1) and `thm:slow-boundary` (Theorem 9.2). The latter establishes channel norm one for slowly varying lower tails; it does not establish failure of PD(1).
 
-The 1 December revision retains `q:sharpness` as Corollary 9.3, resolving both questions in the first version. Its marginal stability modulus is uniform in the marked arrangement and the finite partition. Under a strict channel gap the original linear root and deletion interfaces still hold. The remaining questions are `q:log-linear-growth` (Question 9.5), `conj:multiscale` (Conjecture 9.6), `q:quantitative` (Question 9.7), and `q:exact-gap` (Question 9.8). These are not promoted by this integration.
+The 1 December revision retains `q:sharpness` as Corollary 9.3, resolving both questions in the first version. Its marginal stability modulus is uniform in the marked arrangement and the finite partition. Under a strict channel gap the original linear root and deletion interfaces still hold. In Hexagon v2 the remaining questions were `q:log-linear-growth` (Question 9.5), `conj:multiscale` (Conjecture 9.6), `q:quantitative` (Question 9.7), and `q:exact-gap` (Question 9.8). These are not promoted by this integration.
+
+## Two-colour revision
+
+The direct proof follows Corollary 1.7. Section 10 gives the finite rate-band bound, its optimal comparable-rate specialization, the polynomial empirical-tail estimates, the log-linear sufficient range, and the empirical-gap criterion. The paper retains the Section 2–9 labels and conditional hypotheses cited by the independence paper. Question 9.7 is answered for finite arrays, with an obstruction for the limiting-law interpretation. Question 9.5 is partially answered. [Proof audit](../../audits/macroscopic-pd-marking.md).
