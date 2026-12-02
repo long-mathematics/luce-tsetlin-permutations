@@ -3,8 +3,8 @@
   "service": "Hexagon",
   "identifier": "2612.00052v3",
   "revision_of": "2612.00052v2",
-  "status": "under_review",
-  "public_release_confirmed": false,
+  "status": "published",
+  "public_release_confirmed": true,
   "received_at_utc": "2026-12-02 01:45:43",
   "submitted_repository_commit": "cc7ce32d7ccec32939107ffcd4c77535f4efcc8a",
   "source_files": [
@@ -20,5 +20,9 @@
     "server_static_precheck_warnings": [],
     "server_preview": "succeeded",
     "pages": 35
-  }
+  },
+  "original_work_published_at_utc": "2026-12-01 05:31:23",
+  "public_record_url": "https://hexagonmath.org/abs/2612.00052v3",
+  "public_pdf_url": "https://hexagonmath.org/pdf/2612.00052v3",
+  "public_status_checked_at_utc": "2026-12-02T02:15:57.999029+00:00"
 }
