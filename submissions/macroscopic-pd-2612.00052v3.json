@@ -3,7 +3,7 @@
   "service": "Hexagon",
   "identifier": "2612.00052v3",
   "revision_of": "2612.00052v2",
-  "status": "processing",
+  "status": "under_review",
   "public_release_confirmed": false,
   "received_at_utc": "2026-12-02 01:45:43",
   "submitted_repository_commit": "cc7ce32d7ccec32939107ffcd4c77535f4efcc8a",
