@@ -1,0 +1,23 @@
+{
+  "title": "Stable and degenerate fluctuations of increasing subsequences in Luce permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00170v1",
+  "status": "under_review",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-02 01:08:56",
+  "submitted_repository_commit": "959e65b56e0ef369a5fada287da133c5854737a8",
+  "source_files": [
+    "papers/regular-lis-fluctuations/regular-lis-fluctuations.tex"
+  ],
+  "source_zip_sha256": "1e9f3551966d313e13eb4eb146034b73e65caca54df1099c3858b8168ba63592",
+  "review_bundle_sha256": "ab1c2ae70c4ec2b8b7d9166445def4758298c163526acc715756b2a070c8e252",
+  "server_source_tree_sha256": "a9d5db90fea59c273139122118b8a170da6b1e3663a4149f84056604ecc2602b",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00170v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 96
+  }
+}
