@@ -140,17 +140,17 @@
     {
       "id": "sukhatme-order",
       "source": "papers/sukhatme-order/sukhatme-order.tex",
-      "source_sha256": "437159b394ec9f38d9cf3062b5bd58563f196e914358901a2fae7f9cba2d0032",
+      "source_sha256": "a781191f8db848a9f5039e9a73e84fd19373eecc50d8a6650c89251c9b8ac802",
       "pdf": "output/pdf/sukhatme-order.pdf",
-      "pdf_sha256": "b787661aa0e199c344a56a44032ec7f0e5b10ec41d54df55a55ad004d241ccac",
+      "pdf_sha256": "629c7fbd1c2cc1b5c71d9a6fbb95334275bfcf41f22cbd03413f18fb667d0c12",
       "pages": 9
     },
     {
       "id": "luce-lis-fluctuations",
       "source": "papers/luce-lis-fluctuations/luce-lis-fluctuations.tex",
-      "source_sha256": "4cdf97e2f3604c76c5e7725896542a3e1435da5dcd9c71ed58e105beec8c20c5",
+      "source_sha256": "3333cb6cc16100bf5a9057ee83c2275063bb175f5488a702dead2c0bb96d4842",
       "pdf": "output/pdf/luce-lis-fluctuations.pdf",
-      "pdf_sha256": "a228516afc1af3b2e3407cad7bd3c027a8376b5f4025002259f3b4700c664b7a",
+      "pdf_sha256": "739b5fe301973f2adf4f89f8a9e90b630091fcc0efc1e196a12b40add30d66b4",
       "pages": 41
     },
     {

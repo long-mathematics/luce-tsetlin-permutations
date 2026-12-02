@@ -64,7 +64,9 @@ The proof identifies the joint limit of different sparse thinnings of
 the same Poisson passage field, then controls optimization all the way
 to the terminal clock singularity. The paper also treats the fluctuation
 question in \cite[\S1.6]{BD} for fixed positive nonincreasing smooth
-profiles. A general nonmonotone smooth profile remains open.
+profiles. A companion manuscript treats all fixed positive $C^1$
+profiles, including competing stable curves and degenerate maxima
+\cite[Theorem~1.1 and \S\S19--23]{Regular}.
 
 \paragraph{A full law at a rate step.}
 Suppose the first $\lfloor0.9n\rfloor$ labels have rate one and all
@@ -75,9 +77,10 @@ fluctuations on the $\lfloor0.9n\rfloor^{1/6}$ scale have law $\chi_2$
 in the limit. A smooth strictly increasing profile with two maximizing curves is constructed in Section~\ref{sec:smooth-coexistence}. Theorem~\ref{thm:two-step-tw} specifies the range of
 parameters and gives convergence of moments. Theorem~\ref{thm:lis-two-step-gluing} determines the limiting laws throughout the two-rate phase diagram. Sections~\ref{sec:near-flat-tw}
 and~\ref{sec:lis-rate-stability} treat small perturbations of rates.
-The centering $2\sqrt n$ already needs qualification for analytic
-arrays converging to the constant profile at relative spread
-of order $n^{-1/3}$. Section~\ref{sec:lis-finite-blocks} bounds the
+For the analytic array $\lambda_{n,i}=1+c n^{-1/3}(1-i/n)$, centering
+by $2\sqrt n$ produces the shifted limit $\chi_2+c/4$ for every fixed
+$c>0$ (Proposition~\ref{prop:analytic-tilt}).
+Section~\ref{sec:lis-finite-blocks} bounds the
 fluctuation scale for any fixed number of constant-rate blocks. Theorem~\ref{thm:lis-several-blocks} identifies the law for all nonincreasing step profiles and whenever the block cuts have a unique nondegenerate interior optimum.
 
 \paragraph{A maximizing curve for the full ordinary array.}
@@ -672,89 +675,87 @@ bounds give uniform integrability of every fixed power, proving the
 moment assertion.
 \end{proof}
 
-\begin{proposition}[Analytic arrays with a supercritical centering shift]
+\begin{proposition}[First variation of the shape and the critical centering shift]
 \label{prop:analytic-tilt}
-Take any $\eta_n\downarrow0$ with $\eta_n n^{1/3}\to\infty$ and
-let $\lambda_{n,i}=1+\eta_n(1-i/n)$. These are samples of positive
-analytic profiles converging to $1$ in every fixed $C^k$ norm, yet
+Let $0\le g\le1$ be nonincreasing on $[0,1]$, and write $2d_\eta$ for
+the variational value of the raw clock density at rates $1+\eta g$.
+Uniformly in $g$, for $0\le\eta\le1/4$,
 \[
-  \frac{L_n-2\sqrt n}{n^{1/6}}\ \longrightarrow\ +\infty
- \qquad\text{in probability}.
+ 2d_\eta=2+\eta C(g)+O(\eta^2),\qquad
+ C(g)=\int_0^1 g(x)\bigl(1+\log(1-x)\bigr)\,dx .
 \]
-Even at $\eta_n=c\,n^{-1/3}$ for sufficiently large \emph{fixed} $c$,
-the statistic centered by $2\sqrt n$ cannot converge to $\chi_2$.
-Thus the little-oh window in Theorem~\ref{thm:near-flat-tw} cannot be
-replaced uniformly by a big-oh window. These examples leave open the
-exact-mean fluctuation law for a fixed smooth nonconstant profile.
+For continuous nonincreasing $g_n:[0,1]\to[0,1]$, row rates
+$1+\eta_n g_n((i-1)/n)$, and $0\le\eta_n=O(n^{-1/3})$, this gives
+\[
+ \frac{L_n-2\sqrt n-\eta_n\sqrt n\,C(g_n)}{n^{1/6}}
+        \ \Longrightarrow\ \chi_2
+\]
+with convergence of all fixed absolute moments.
+In particular, take the exact row rates $\lambda_{n,i}=1+\eta_n(1-i/n)$,
+with $\eta_n\ge0$ tending to zero. If $n^{1/3}\eta_n\to c<\infty$, then
+\[
+ \frac{L_n-2\sqrt n}{n^{1/6}}\ \Longrightarrow\ \chi_2+\frac{c}{4}
+\]
+with convergence of all fixed absolute moments. If $n^{1/3}\eta_n\to\infty$,
+then $(L_n-2\sqrt n)/(\eta_n\sqrt n)\to 1/4$ in each finite $L^p$,
+$p\ge1$. Thus every positive critical amplitude in this analytic family
+changes the law at the classical center.
 \end{proposition}
 
 \begin{proof}
-Use the increasing clock coordinate $z=1-e^{-t}$. For
-$g(x)=1-x$ and $\eta=\eta_n$, the density of $z_i$ is
-$\lambda_{n,i}(1-z)^{\eta g(i/n)}$ on $(0,1)$.
-Partition $[0,1]$ into $k=8$ successive intervals $I_j$ of equal
-width $\Delta=1/k$, assigning any shared endpoint consistently.
-In each block of labels $i/n\in I_j$ put $g_j^*=\max_{\overline I_j}g$.
-Keep a row only when $z_i\in I_j$, and then independently retain
-it with probability $(1-z_i)^{\eta(g_j^*-g(i/n))}$. The kept
-subdensity on the interval is proportional to
-$(1-z)^{\eta g_j^*}$, with row-dependent constant $\lambda_{n,i}$.
-The kept count $M_j$ is Poisson-binomial with mean
+Use the uniform maximizing clock graph $t_0(x)=-\log(1-x)$.
+Substitution into the action for the perturbed density gives
 \[
- m_j=\Big(\sum_{i/n\in I_j}\lambda_{n,i}\Big)
-                     \int_{I_j}(1-z)^{\eta g_j^*}\,dz .
+ 2d_\eta\ge 2\int_0^1\sqrt{1+\eta g(x)}
+                 \exp[-\eta g(x)t_0(x)/2]\,dx
+          =2+\eta C(g)+O(\eta^2).
 \]
-Conditional on the retained row set the scores in that block are iid
-and continuous. Their LIS therefore has law $H_{M_j}$. Since
-$m_j\asymp n$ for fixed $k$, $M_j-m_j=O_{\mathbb P}(\sqrt n)$ and
-\eqref{eq:two-step-bdj} gives a block LIS of
-$2\sqrt{m_j}+O_{\mathbb P}(n^{1/6})$.
-The blocks concatenate because their label and score intervals are
-ordered in the same direction.
+For the upper bound define
+\[
+ G(t)=\int_0^t g(1-e^{-s})\,ds,\qquad
+ B(t)=e^{-t-\eta G(t)},\qquad
+ A(x)=\frac{\rho_\eta(x,t_0(x))}{B(t_0(x))}\quad(0\le x<1).
+\]
+At fixed $x$, the almost-everywhere derivative of
+$\log(\rho_\eta(x,t)/B(t))$ is $\eta[g(1-e^{-t})-g(x)]$.
+It is nonnegative before $t_0(x)$ and nonpositive afterwards.
+Consequently $\rho_\eta(x,t)\le A(x)B(t)$, and Cauchy--Schwarz along
+each increasing curve gives $2d_\eta\le2\sqrt{\int_0^1 A\,dx
+\,\int_0^\infty B\,dt}$. Vertical segments contribute zero to the action.
 
-Write $\bar g_j=\Delta^{-1}\int_{I_j}g(x)\,dx$.
-Taylor expansion in $\eta$ and the row Riemann sum give, uniformly over
-these finitely many blocks,
+Write $\bar g=\int_0^1g(x)\,dx$. Fubini's theorem and the substitution
+$x=1-e^{-t}$ give $\int_0^\infty e^{-t}G(t)\,dt=\bar g$ and
+$\int_0^1G(t_0(x))\,dx=\bar g$. Since
+$A(x)=(1+\eta g(x))\exp[\eta(G(t_0(x))-g(x)t_0(x))]$, we have
 \[
- \frac{m_j}{n}=\Delta^2\left[
- 1+\eta\left(\bar g_j+
-       \frac{g_j^*}{\Delta}\int_{I_j}\log(1-z)\,dz\right)
-               +O_k(\eta^2+n^{-1})\right].
+ \int_0^1 A\,dx=1+\eta\bigg(2\bar g-\int_0^1 g(x)t_0(x)\,dx\bigg)
+                   +O(\eta^2),\qquad
+ \int_0^\infty B\,dt=1-\eta\bar g+O(\eta^2).
 \]
-At the last interval the same expansion follows from
-$0\le e^{-v}-1+v\le v^2/2$ for $v\ge0$ and integrability of
-$\log^2(1-z)$. Hence
-\[
- 2\sum_j\sqrt{m_j}
-   =2\sqrt n+\eta\sqrt n\,[c_k+O_k(\eta)]+O_k(n^{-1/2}),
- \qquad
- c_k=\int_0^1g(x)\,dx+\sum_j g_j^*\int_{I_j}\log(1-z)\,dz .
-\]
-Since $0\le g_j^*-g(z)\le\Delta$ and
-$\int_0^1|\log(1-z)|\,dz=1$, we have
-\[
- c_k\ge\int_0^1(1-z)(1+\log(1-z))\,dz-\Delta
-       =\frac14-\Delta=\frac18 .
-\]
-The concatenated lower bound has stochastic error $O_{\mathbb P}(n^{1/6})$.
-Its positive deterministic increment dominates that scale if
-$\eta n^{1/3}\to\infty$.
+Since $0\le g\le1$ and $0\le G(t)\le t$, all integrated second
+derivatives in the three Taylor expansions are bounded by a constant
+times $\int_0^\infty (1+t^2)e^{-3t/4}\,dt$, uniformly in $g$ and
+$\eta\le1/4$. The upper bound therefore has the same linear term as the
+lower bound.
 
-At $\eta=c n^{-1/3}$ the concatenated lower bound, after subtracting
-$2\sqrt n$ and dividing by $n^{1/6}$, converges in distribution to
-\[
- c\,c_k+\Delta^{1/3}\sum_{j=1}^k\chi_2^{(j)},
-\]
-where the $\chi_2^{(j)}$ are independent copies. Indeed the row
-blocks are independent, $(M_j/n)^{1/6}\to\Delta^{1/3}$ in probability,
-and the random shift $2(\sqrt{M_j}-\sqrt{m_j})=O_{\mathbb P}(1)$
-in each block is negligible on the fluctuation scale. Apply BDJ
-conditionally on $M_j$. For any continuity point $t$ of $\chi_2$ with
-$\mathbb P(\chi_2>t)<1$, the displayed lower bound has limiting
-probability of exceeding $t$ arbitrarily close to one by taking $c$
-large, because $c_k>0$. Its limiting distribution is continuous.
-This excludes the unshifted Tracy--Widom limit for all sufficiently
-large fixed $c$.
+For the continuous $g_n$, divide each rate profile by its value at zero.
+This preserves both the ranking and the variational value by a clock
+change. The normalized profile is positive, continuous, nonincreasing,
+and its endpoint ratio tends to one. Theorem~\ref{thm:steep-flat}
+therefore gives the GUE limit and convergence of absolute moments at
+center $2d_{\eta_n}\sqrt n$ and scale $(nd_{\eta_n}^2)^{1/6}$.
+The expansion just proved has $d_{\eta_n}\to1$, and its centering error
+is $O(\eta_n^2\sqrt n)=o(n^{1/6})$ in the critical window.
+
+For $g(x)=1-x$ integration gives $C(g)=1/4$. To use the grid convention
+$(i-1)/n$ exactly, the specified row rates are a common factor
+$1-\eta_n/n$ times the samples of $1+\eta'_n g$, where
+$\eta'_n=\eta_n/(1-\eta_n/n)$. The same application of
+Theorem~\ref{thm:steep-flat} holds for every $\eta'_n\to0$ at the
+variational center. Now $2d_{\eta'_n}=2+\eta'_n/4+O((\eta'_n)^2)$. In the critical
+regime the normalized deterministic shift tends to $c/4$.
+In the supercritical regime the centered fluctuation has $L^p$ norm
+at most $C_p n^{1/6}=o(\eta_n\sqrt n)$.
 \end{proof}
 
 \section{A smooth increasing profile with two maximizing curves}
@@ -833,8 +834,11 @@ an interval of heights and would include a forbidden intermediate
 crossing. The resulting smooth profile has $f'\ge\sigma>0$.
 \end{proof}
 
-This example concerns deterministic nonuniqueness in the increasing-rate
-orientation. The fluctuation law at such coexistence remains open.
+This construction establishes deterministic nonuniqueness in the
+increasing-rate orientation. The fluctuation law in the companion
+manuscript is indexed by the maximizing curves: stable curves give
+independent landscape contributions, and a degenerate global maximum
+gives a Gumbel limit \cite[Theorem~1.1 and \S\S19--23]{Regular}.
 
 \section{Stability under changes of the rates}\label{sec:lis-rate-stability}
 
@@ -2853,9 +2857,11 @@ cannot pass through zero at this fixed time. This proves strictness.
 The strict comparison and integrability also give $\mathbb E Z_f<\mathbb E\chi_2$ for every nonconstant profile in the theorem. The law in \eqref{eq:global-limit-law} gives a variational description,
 including a convergent mean correction and variance coefficient. A
 closed scalar formula for its cumulative distribution and a comparison
-under other affine normalizations remain open. For arbitrary positive
-nonmonotone profiles, the sign needed for global thinning may fail and
-the deterministic variational problem may have competing maximizers.
+under other affine normalizations remain open. For positive nonmonotone
+$C^1$ profiles the sign needed for global thinning may fail and several
+maximizers may compete. The companion manuscript identifies the
+fluctuation law for both stable and degenerate maxima
+\cite[Theorem~1.1 and \S\S19--23]{Regular}.
 
 \paragraph{Provenance.}
 OpenAI Codex generated the new arguments and manuscript text and
@@ -2872,6 +2878,9 @@ The longest increasing subsequences of Luce permutations and permutons.
 \href{https://arxiv.org/abs/2610.30382v2}{arXiv:2610.30382v2} (2026).
 \bibitem{Shape} C. D. Long. Stratified Hammersley laws for Luce permutations.
 \href{https://hexagonmath.org/abs/2612.00080v1}{Hexagon 2612.00080v1} (2026).
+\bibitem{Regular} C. D. Long. Stable and degenerate fluctuations of
+increasing subsequences in Luce permutations.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/77a7a0c6070566e9f3e4fc96a2839a92860a851d/papers/regular-lis-fluctuations/regular-lis-fluctuations.tex}{Companion manuscript} (2026).
 \bibitem{BaikDeiftJohansson1999} J. Baik, P. Deift and K. Johansson.
 On the distribution of the length of the longest increasing subsequence
 of random permutations. \emph{J. Amer. Math. Soc.} \textbf{12} (1999),
