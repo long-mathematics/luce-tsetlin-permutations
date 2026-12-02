@@ -45,10 +45,10 @@ The table tracks each submitted version. Published identifiers link to the verif
 | Poisson Approximation for the Total Number of Fixed Points of Endpoint-Regular Luce Permutations | [2612.00082v1](https://hexagonmath.org/abs/2612.00082v1) | Published | [Receipt](submissions/global-endpoint-poisson-2612.00082v1.json) |
 | Short Cycles in Logarithmic Windows of Endpoint-Regular Luce Permutations | [2612.00083v1](https://hexagonmath.org/abs/2612.00083v1) | Published | [Receipt](submissions/endpoint-short-cycles-2612.00083v1.json) |
 | A Sharp Berry–Esseen Theorem and First Edgeworth Expansion for the Erdős–Turán Law of Comparable-Rate Luce Permutations | [2612.00085v1](https://hexagonmath.org/abs/2612.00085v1) | Published | [Receipt](submissions/sharp-order-edgeworth-2612.00085v1.json) |
-| The total number of cycles of a Sukhatme permutation | `2612.00167v1` | Under review | [Receipt](submissions/sukhatme-total-cycles-2612.00167v1.json) |
-| The order of a Sukhatme permutation | `2612.00168v1` | Under review | [Receipt](submissions/sukhatme-order-2612.00168v1.json) |
-| Edge fluctuations and maximizing curves for Luce increasing subsequences | `2612.00169v1` | Under review | [Receipt](submissions/luce-lis-fluctuations-2612.00169v1.json) |
-| Stable and degenerate fluctuations of increasing subsequences in Luce permutations | `2612.00170v1` | Under review | [Receipt](submissions/regular-lis-fluctuations-2612.00170v1.json) |
+| The total number of cycles of a Sukhatme permutation | [2612.00167v1](https://hexagonmath.org/abs/2612.00167v1) | Published | [Receipt](submissions/sukhatme-total-cycles-2612.00167v1.json) |
+| The order of a Sukhatme permutation | [2612.00168v1](https://hexagonmath.org/abs/2612.00168v1) | Published | [Receipt](submissions/sukhatme-order-2612.00168v1.json) |
+| Edge fluctuations and maximizing curves for Luce increasing subsequences | [2612.00169v1](https://hexagonmath.org/abs/2612.00169v1) | Published | [Receipt](submissions/luce-lis-fluctuations-2612.00169v1.json) |
+| Stable and degenerate fluctuations of increasing subsequences in Luce permutations | [2612.00170v1](https://hexagonmath.org/abs/2612.00170v1) | Published | [Receipt](submissions/regular-lis-fluctuations-2612.00170v1.json) |
 
 ## Current manuscripts
 
