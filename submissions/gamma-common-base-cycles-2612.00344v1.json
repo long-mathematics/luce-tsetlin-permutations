@@ -22,5 +22,7 @@
     "pages": 10,
     "preview_layout_text_matches_repository": true
   },
-  "note": "Hexagon issued a submission receipt. Public release is a separate service decision."
+  "note": "Hexagon issued a submission receipt. Public release is a separate service decision.",
+  "moderation_status": "under_review",
+  "moderation_status_checked_at_utc": "2026-12-03T18:32:05+00:00"
 }

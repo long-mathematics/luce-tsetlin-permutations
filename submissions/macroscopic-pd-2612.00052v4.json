@@ -24,5 +24,7 @@
     "preview_comparison": "The repository PDF and Hexagon preview have identical raw extracted text on every page after Unicode and whitespace normalization. The layout extraction differs in mathematical display spacing. The page counts match, and the rendered preview was visually checked."
   },
   "revision_of": "2612.00052v3",
-  "note": "Hexagon issued a submission receipt. Public release is a separate service decision."
+  "note": "Hexagon issued a submission receipt. Public release is a separate service decision.",
+  "moderation_status": "under_review",
+  "moderation_status_checked_at_utc": "2026-12-03T18:32:05+00:00"
 }

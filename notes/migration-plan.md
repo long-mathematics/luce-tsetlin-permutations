@@ -1,6 +1,6 @@
 # Staged migration
 
-Status date: 30 November 2026.
+Migration and deposit status updated 3 December 2026.
 
 ## Initial reviewed stages
 
@@ -15,17 +15,17 @@ The original `nonuniform-random-permutations` repository points here as the cano
 
 ## Consolidated monolith-decomposition status
 
-| Paper | Extracted? | Completeness checked? | Audit verdict | Repairs required? | Promotion status | Active-paper dependencies | Remaining monolith-only theorem material? |
+| Paper | Extracted? | Completeness checked? | Audit verdict | Revisions | Current disposition | Active-paper dependencies | Remaining monolith-only theorem material? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Boundary Laws for Luce Rankings | Yes | Yes; selected blocks remain recoverable, labels/references close, deterministic PDF and regression checks pass | New full proof pass; attribution corrected and source counterexamples added | Six clarifications applied; separate correction section added | Repaired working manuscript; final prior-work assessment pending | None | None |
-| Sukhatme Fixed Points and the Terminal Poisson Process | Yes | Yes; complete saddle, localization, point-process, and factorial-moment package preserved | Passed; no fatal gap | Yes; six localized clarifications recorded and deferred | Working mechanical extraction; audit passed, repairs pending | None | None |
-| Endpoint-Regular Fixed-Point Universality | Yes | Yes; endpoint framework, fixed-point laws, tangent kernel, and microscopic limit preserved | Passed; no fatal gap | Yes; six localized clarifications recorded and deferred | Working mechanical extraction; audit passed, repairs pending | None | None |
-| Global Endpoint Poisson Approximation | Yes | Yes; endpoint framework, Palm/Stein coupling, swap law, quantitative saddle, and two-cycle package preserved | Passed; no fatal gap | Yes; six localized clarifications recorded and deferred | Working mechanical extraction; audit passed, repairs pending | None | None |
-| Endpoint Short Cycles | Yes | Yes; point-constraint saddle, global envelope, trace, and factorial-moment package preserved | Passed; no fatal gap | Yes; six localized clarifications recorded and deferred | Working mechanical extraction; audit passed, repairs pending | None | None |
+| Boundary Laws for Luce Rankings | Yes | Yes; selected blocks remain recoverable, labels/references close, deterministic PDF and regression checks pass | New full proof pass; attribution corrected and source counterexamples added | Six clarifications applied; separate correction section added | Internally reviewed and published on Hexagon | None | None |
+| Sukhatme Fixed Points and the Terminal Poisson Process | Yes | Yes; complete saddle, localization, point-process, and factorial-moment package preserved | Passed; no fatal gap | Linear-rate specialization reviewed on 1 December | Repository companion, standalone deposit held | None | None |
+| Endpoint-Regular Fixed-Point Universality | Yes | Yes; endpoint framework, fixed-point laws, tangent kernel, and microscopic limit preserved | Passed; no fatal gap | Full-row rate comparison and endpoint stabilization checked | Internally reviewed and published on Hexagon | None | None |
+| Global Endpoint Poisson Approximation | Yes | Yes; endpoint framework, Palm/Stein coupling, swap law, quantitative saddle, and two-cycle package preserved | Passed; no fatal gap | Exact-mean Poisson error bound strengthened | Internally reviewed and published on Hexagon | None | None |
+| Endpoint Short Cycles | Yes | Yes; point-constraint saddle, global envelope, trace, and factorial-moment package preserved | Passed; no fatal gap | Scheduled deletion and moving-window estimates strengthened | Internally reviewed and published on Hexagon | `endpoint-regular-universality` | None |
 | Microscopic Cycles and Sparse Entries for Regular Luce Profiles | Yes | Yes | Passed; no fatal gap | Six localized clarifications were applied and regression-checked | Audited current manuscript | None | None |
 | Poisson–Dirichlet Universality for Luce Permutations | Yes | Yes | Passed; no fatal gap | Six localized clarifications were applied and regression-checked | Audited predecessor; now preserved and superseded by the spectral manuscript | None | None |
 
-At the October decomposition stage, five papers deliberately remained below audited-current status because that stage prohibited applying repairs. The 30 November review has applied the boundary clarifications and added a separately reviewed correction section; four endpoint repair packages remain outstanding. Their historical audit reports specify the pending clarifications.
+The October audit reports record the state at extraction. The December reviews cover the boundary corrections, the three general endpoint editions and the rationale for holding the direct Sukhatme proof. [Boundary review](../audits/boundary-review-2026-12-01.md) · [Endpoint review](../audits/endpoint-family-2026-12-01.md) · [Hexagon edition history](../README.md#hexagon-submissions-and-publications).
 
 ## Remaining material in the frozen monolith
 
