@@ -130,7 +130,8 @@
         "mesoscopic-switching",
         "regular-profile-cycles",
         "macroscopic-pd",
-        "sharp-order-edgeworth"
+        "sharp-order-edgeworth",
+        "sukhatme-total-cycles"
       ],
       "publication": {
         "service": "Hexagon",

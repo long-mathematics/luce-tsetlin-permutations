@@ -45,7 +45,7 @@
 \title{Microscopic--Macroscopic Independence and\\
 Poisson Peeling for Luce Permutations}
 \author{Christopher D. Long\\\texttt{galizur@gmail.com}}
-\date{20 October 2026}
+\date{2 December 2026}
 
 \begin{document}
 \maketitle
@@ -57,6 +57,11 @@ ranked macroscopic $\mathrm{PD}(1)$ partition, with convergence of mixed
 factorial moments against bounded continuous partition observables.
 The proof verifies stability under finitely many prescribed cycles on good
 clock-slab data and then averages with factorial-moment weights.
+A rate band containing all but a vanishing fraction of the labels gives
+a second joint law. When its lower-to-upper ratio $u_n$ satisfies
+$nu_n^2\to\infty$, every divergent-scale total-count limit is independent
+of the ranked partition. This gives a Gaussian--Poisson--Dirichlet
+product limit for ordinary and fixed-power Sukhatme rates.
 For arbitrary comparable-rate arrays, a marked switching argument gives a
 quantitative joint Poisson approximation for two separated cycle-length
 annuli with the remaining count as a passive mark.  Its finite-depth error
@@ -109,7 +114,7 @@ The partition space
 \]
 is equipped with the $\ell^1$ metric.
 
-We distinguish two hypotheses.  The quantitative peeling results assume
+The short-cycle and peeling arguments use two hypotheses. The quantitative peeling results assume
 only a fixed bound on the largest-to-smallest rate ratio; after a common
 rescaling, write
 \begin{equation}\label{eq:comparable}
@@ -174,7 +179,7 @@ marginal convergence theorems would not prove independence.  A consequence
 is uniform mixed-moment convergence for macroscopic threshold counts on
 compact threshold intervals.
 
-Our second result, Theorem~\ref{lem:annular}, is a finite quantitative
+Theorem~\ref{lem:annular} is a finite quantitative
 statement under \eqref{eq:comparable}.  For nested cutoffs
 $b'<b<U<U'$, it compares the \emph{joint} law of the lower-annulus count,
 the upper-annulus count, and the retained count with two independent
@@ -182,6 +187,19 @@ Poisson variables independent of a copy of the retained count.  The
 retained marginal is preserved exactly.  Section~\ref{sec:peeling}
 then gives stage-uniform iterated-logarithm estimates and explains the
 separate moment assumptions needed for unbounded tests.
+
+Section~\ref{sec:count-partition} treats the total count under a rate-band
+hypothesis that permits singular endpoints. It compares masses on the
+same cycles of a uniform permutation of paths. Arratia, Barbour and
+Tavar\'e~\cite{ABTCouplings} give couplings of uniform cycle lengths to
+$\PD(1)$. Gnedin and Pitman~\cite{GnedinPitman} identify the Ewens
+limit of finite label restrictions when a uniform permutation is
+conditioned to have asymptotically $\theta\log n$ cycles, $\theta>0$.
+Here the count includes both path cycles and the cycles left
+intact by marking. Sellke and Wang~\cite{SellkeWang} give Gaussian limits
+for lists of fixed lengths at power-law endpoints. Our Sukhatme applications
+use the full-count limits of~\cite{LongSukhatmeCount}. The marking question
+was motivated by Guetz's common-clock temperature path~\cite{Guetz}.
 
 Appendix~\ref{sec:PD-cumulants} treats a separate property of the limiting
 $\PD(1)$ partition.  It proves an analytic threshold-count limit with an
@@ -1044,10 +1062,215 @@ those coordinates in every switching test.  Neither the number of
 factorial-cumulant orders nor the number of arbitrary passive coordinates
 is allowed to grow under the fixed-order statements above.
 \end{remark}
+\section{The total count and the ranked partition}\label{sec:count-partition}
+
+Fix a band $0<a\le b$. Write $m=\#\{i:a\le\theta_{n,i}\le b\}$,
+$d=1-m/n$ and $u=a/b$. At finite $n$ the number of positive parts of $\mathbf P_n$ equals $K_n$.
+Both ends of the band and the arrangement of
+the rates may vary with $n$. Let $\mathbf P\sim\PD(1)$.
+
+\begin{theorem}[Independence on a divergent count scale]\label{thm:count-pd}
+Suppose $d_n\to0$ and $n u_n^2\to\infty$ for some sequence of bands.
+For deterministic $\alpha_n\in\mathbb R$ and $s_n>0$ with $s_n\to\infty$,
+suppose $X_n=(K_n-\alpha_n)/s_n\Rightarrow Z$. Then
+\[
+ (X_n,\mathbf P_n)\ \Rightarrow\ (Z,\mathbf P)
+ \quad\text{in }\mathbb R\times\mathcal S^\downarrow,
+ \qquad Z\ \text{and }\mathbf P\ \text{independent}.
+\]
+The partition coordinate carries the $\ell^1$ metric. More precisely,
+let $F:\mathcal S^\downarrow\to[-1,1]$ be $1$-Lipschitz. For $n\ge2$,
+$d\le1/2$, $t,\alpha\in\mathbb R$, $s>0$, and integers $r\ge1$, put
+$X=(K_n-\alpha)/s$. With a universal constant $C$,
+\begin{equation}\label{eq:count-pd-finite}
+ \left|\E[e^{itX}F(\mathbf P_n)]-\E[e^{itX}]\,\E F(\mathbf P)\right|
+ \le C\left(d+\frac{1}{u\sqrt n}\right)
+       +2r|e^{it/s}-1|+2^{1-r}.
+\end{equation}
+\end{theorem}
+
+Two facts about a uniform permutation give control of its count and
+partition on a single probability space. Write $U_j$ for a uniform
+permutation of $j$ labels, $k_j$ for its cycle count and $V_j$ for its
+ranked cycle lengths divided by $j$. Set $k_0=0$, $V_0=(1,0,\ldots)$,
+$h_j=\sum_{i=1}^j1/i$ and $h_0=0$.
+
+\begin{lemma}[Revealing uniform cycles]\label{lem:uniform-count-pd}
+For $F$ as above, $|z|=1$, $j\ge0$ and $r\ge1$ integral,
+\[
+ \left|\E[z^{k_j}F(V_j)]-\E[z^{k_j}]\,\E F(V_j)\right|
+ \le 2r|z-1|+2^{1-r}.
+\]
+\end{lemma}
+\begin{proof}
+The assertion is immediate at $j=0$. For $j\ge1$, reveal the cycle
+of a uniform remaining label, repeating up to $r$ times or until exhaustion.
+Given the revealed cycles, the permutation on the $R$ remaining labels
+is uniform. If $q$ cycles were revealed and $\phi_j(z)=\E z^{k_j}$,
+the conditional phase mean is $z^q\phi_R(z)$. Inserting a new label
+in one of $j$ uniform positions starts a new cycle with probability $1/j$.
+Thus $\phi_j=(1+(z-1)/j)\phi_{j-1}$ with $\phi_0=1$, and $\E k_j=h_j$.
+Since $|\phi_i|\le1$, telescoping gives
+$|\phi_j-\phi_R|\le |z-1|(h_j-h_R)$. Conditional expectation of the
+count gives $\E(q+h_R)=h_j$. Consequently
+\[
+ \E|z^q\phi_R-\phi_j|\le |z-1|\,\E(q+h_j-h_R)\le 2r|z-1|.
+\]
+Extend $F$ to ranked sequences of mass at most one by Lipschitz
+extension and clipping to $[-1,1]$. Its value on the ranked revealed
+lengths divided by $j$ is measurable at the reveal. Replacing this
+test by $F(V_j)$ costs at most $R/j$ because sorting contracts
+$\ell^1$. A uniform label in a uniform permutation of size $l\ge1$
+has cycle length uniform on $\{1,\ldots,l\}$, leaving mean size
+$(l-1)/2$. Hence $\E(R/j)\le2^{-r}$. Replacing the test in both
+expectations gives the stated bound.
+\end{proof}
+
+\begin{lemma}[Weights on the same cycles]\label{lem:same-cycle-weights}
+Give the labels of $U_j$, $j\ge1$, nonnegative weights $w_i$ of sum
+$W>0$. On each cycle $A$ take mass $\sum_{i\in A}w_i/W$ and rank the
+result to obtain $Q$. Then
+\[
+ \E\|Q-V_j\|_1\le 2\sqrt{\sum_i(w_i/W-1/j)^2}.
+\]
+\end{lemma}
+\begin{proof}
+Write $b_i=w_i/W-1/j$ and $S=\sum_i b_i^2$. For $j>1$, the sum of
+the $b_i$ on a uniform $l$-subset has mean zero and variance
+$l(j-l)S/[j(j-1)]$ by sampling without replacement. The probability
+that a particular $l$-subset is a cycle is $1/[l\binom jl]$.
+Pair each cycle with itself before sorting. By Cauchy--Schwarz,
+\[
+ \E\|Q-V_j\|_1
+ \le \sum_{l=1}^j\frac1l\sqrt{\frac{l(j-l)S}{j(j-1)}}
+ \le \sqrt{S/j}\sum_{l=1}^{j-1}l^{-1/2}\le 2\sqrt S .
+\]
+For $j=1$ the discrepancy is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count-pd}]
+Give unit mass to the target of each in-band source and zero to all
+other vertices. Conditional on the clocks, independently colour the
+edge from each in-band $i$ red or blue, with probability
+$\tfrac12 e^{-(b-\theta_{n,i})X_{n,i}}$ for each colour.
+Reveal the red sources, the labelled clocks outside this set and the
+ordered \emph{unlabelled} red clocks. Denote this information by
+$\mathcal G$. The red subdensity at time $x$ for source $i$ is
+$(\theta_{n,i}/2)e^{-bx}$. Thus the red matching is uniform given
+$\mathcal G$. Removing its edges exposes $D$ intact cycles and $N$
+paths, including singletons. Every path starts at a red target. The
+active target set is known, being the union of the red targets and the
+targets of the other in-band sources. Thus $\mathcal G$ determines
+the positive path masses $w_i$ and the intact active mass $H$.
+Closing the paths gives one conditionally uniform $U_N$ and the exact identity
+\[
+ K_n=D+k_N .
+\]
+Here $D$ counts even intact cycles of zero active mass. Lemma~10.2
+of~\cite{LongPDColours} gives, with $W=\sum_iw_i=m-H$,
+$S_2=\sum_iw_i^2$ and $\eta=\sum_{i:\,a\le\theta_{n,i}\le b}\theta_{n,i}/b$,
+\[
+ \E H\le 2/u,\qquad \E S_2\le m+4\eta/u^2\le5m/u^2,\qquad
+ \Pp(N<\eta/4)\le e^{-\eta/16},\qquad mu\le\eta\le m.
+\]
+
+Form $Q$ from the active masses of the cycles of this $U_N$, with
+$Q=V_0$ when $N=0$. Removing all inactive mass and the intact active
+mass leaves $W/n$ of the original mass. Restoring unit mass costs
+another $1-W/n$ in $\ell^1$, so
+$\|\mathbf P_n-Q\|_1\le 2(d+H/n)$, also for $W=0$. On $W\ge m/2>0$,
+Lemma~\ref{lem:same-cycle-weights} bounds the conditional mean distance
+to $V_N$ by $4\sqrt{S_2}/m$. On the complement the distance is at most
+two, and $\Pp(H>m/2)\le4/(mu)$. Jensen's inequality now yields, for $m\ge n/2$,
+\begin{equation}\label{eq:physical-to-uniform-paths}
+ \E\|\mathbf P_n-V_N\|_1
+ \le 2d+\frac4{nu}+\frac{4\sqrt5}{u\sqrt m}+\frac8{mu}
+ \le C\left(d+\frac1{u\sqrt n}\right).
+\end{equation}
+
+Put $f_j=\E F(V_j)$ and $f_*=\E F(\mathbf P)$. The unit-weight case
+of the weighted-prefix coupling, Lemma~10.3 of~\cite{LongPDColours},
+gives $|f_j-f_*|\le h_j/j$ for $j\ge1$. We use only the resulting
+bound on these deterministic expectations. Splitting at $N=\eta/4$ gives
+\[
+ \E|f_N-f_*|\le 2e^{-\eta/16}+\frac{4(1+\log n)}{mu}
+ \le \frac{C}{u\sqrt n}.
+\]
+The last step uses $\eta\ge mu$, $e^{-x/16}\le C/x$ for $x>0$, and
+$1+\log n\le C\sqrt n$.
+
+Set $z=e^{it/s}$. The phase $e^{itX}=e^{it(D-\alpha)/s}z^{k_N}$ has a
+$\mathcal G$-measurable first factor of modulus one. Given $\mathcal G$,
+Lemma~\ref{lem:uniform-count-pd} factors the path phase and $F(V_N)$
+up to $2r|z-1|+2^{1-r}$ for every $N$. Replacing $f_N$ by $f_*$
+costs at most $\E|f_N-f_*|$. Restoring $\mathbf P_n$ by
+\eqref{eq:physical-to-uniform-paths} proves \eqref{eq:count-pd-finite}.
+
+At $t=0$, let $r\to\infty$ in the finite estimate. The band hypotheses
+then give marginal bounded-Lipschitz convergence of $\mathbf P_n$ to
+$\mathbf P$. Together with the assumed count limit this gives joint
+tightness. For fixed $t,r$, take $n\to\infty$ in
+\eqref{eq:count-pd-finite}, then take $r\to\infty$. Each subsequential
+joint law factors against $e^{itx}F(p)$. Uniqueness of characteristic
+functions and the measure-determining bounded Lipschitz tests on
+$\mathcal S^\downarrow$ identify the product law.
+\end{proof}
+
+\begin{corollary}[Ordinary Sukhatme rates]\label{cor:ordinary-count-pd}
+For $\theta_{n,i}=n+1-i$, put $p(x)=\exp(x-e^x)$ and
+$c=1+\sum_{j\ge1}p^{*j}(0)/j=1.6408032948\ldots$, where $*$ denotes
+convolution. Then
+\[
+ \cL\left(\frac{K_n-c\log n}{\sqrt{c\log n}},\mathbf P_n\right)
+ \Rightarrow \mathcal N(0,1)\otimes\PD(1).
+\]
+\end{corollary}
+\begin{proof}
+Theorem~1.1 of~\cite{LongSukhatmeCount} gives the count limit with
+this deterministic center. In the band $[n^{3/4},n]$,
+$d_n\le n^{-1/4}$ and $nu_n^2=n^{1/2}$. Apply Theorem~\ref{thm:count-pd}.
+\end{proof}
+
+\begin{corollary}[Fixed powers of the Sukhatme rates]\label{cor:power-count-pd}
+Fix $\gamma>0$ and take $\theta_{n,i}=(n+1-i)^\gamma$. Define
+\[
+ A_\gamma=\Gamma(1+1/\gamma)^\gamma,\qquad
+ p_\gamma(x)=\gamma A_\gamma e^{\gamma x}\exp(-A_\gamma e^{\gamma x}),
+ \qquad c_\gamma=1+\sum_{j\ge1}\frac{p_\gamma^{*j}(0)}j .
+\]
+Then
+\[
+ \cL\left(\frac{K_n-c_\gamma\log n}{\sqrt{c_\gamma\log n}},\mathbf P_n\right)
+ \Rightarrow \mathcal N(0,1)\otimes\PD(1).
+\]
+\end{corollary}
+\begin{proof}
+Theorem~5.1 of~\cite{LongSukhatmeCount} gives the marginal CLT.
+Divide all rates by $n^\gamma$ and use $[n^{-1/4},1]$.
+Omitted labels satisfy $(n+1-i)/n<n^{-1/(4\gamma)}$, so
+$d_n\le n^{-1/(4\gamma)}$ and $nu_n^2=n^{1/2}$. At $\gamma=1$,
+$A_1=1$ recovers Corollary~\ref{cor:ordinary-count-pd}.
+\end{proof}
+
+The same band $[n^{-1/4},1]$ applies to maximum-normalized arrays
+whose empirical laws have only weak limit points with zero mass at
+zero. Along each weakly convergent subsequence, bound the omitted
+fraction by the mass below a fixed positive continuity point and
+then send that point to zero.
+
+The proof also admits a factor $e^{iv\cdot Y_n}$ measurable at the
+red reveal. Thus a known joint marginal limit of $(X_n,Y_n)$ is
+independent of the limiting partition. For a fixed list of lengths
+at most $B$, the corresponding intact counts approximate the physical
+counts at any divergent scale. Indeed the total discrepancy is bounded
+by the number of cycles of $U_N$ with at most $B$ paths, of conditional
+mean at most $h_B$. A joint marginal limit for a proposed vector must
+still be established.
+
 \section{Scope and further questions}\label{sec:open}
 
-The independence theorem concerns every fixed short-cycle vector and the
-whole ranked partition; the quantitative peeling estimates concern
+Theorem~\ref{prop:micro-macro} concerns every fixed short-cycle vector and the
+whole ranked partition. The quantitative peeling estimates concern
 unweighted comparable-rate arrays.  The explicit cutoff error in
 Theorem~\ref{thm:PD-analytic} belongs to the limiting $\PD(1)$ model.
 It is not a convergence rate for $\mathbf P_n$, nor does it justify
@@ -1062,13 +1285,14 @@ complex cycle tilt.  The scalar result of~\cite{LongModPoisson2026} and
 the untilted joint limit here do not, by themselves, supply such a theorem:
 one must also control the tilted dependence and unbounded generating tests.
 
-The positive-profile assumption in the independence theorem excludes
-endpoint-singular families.  Extending these joint statements to such
-families requires a separate boundary-process analysis; no transfer is
-asserted from comparable rates alone when the rate ratio is unbounded.
+Theorem~\ref{thm:count-pd} covers total-count fluctuations at singular
+endpoints whenever its rate-band and marginal-limit hypotheses hold.
+The positive-profile assumption in Theorem~\ref{prop:micro-macro}
+still applies to its unscaled short-cycle vector and mixed factorial
+moments. Their endpoint analogues require separate microscopic estimates.
 
 \paragraph{Dependency boundary.}
-The independence theorem uses the microscopic mixed factorial moments and
+Theorem~\ref{prop:micro-macro} uses the microscopic mixed factorial moments and
 the conditional regular-history interfaces of the macroscopic paper.
 The annular and iterated comparisons additionally use the exact marked
 switch, finite two-root endpoint interface, and the fixed-order factorial
@@ -1265,6 +1489,7 @@ which proves the final bound.
 
 
 \begin{thebibliography}{99}
+
 \small\raggedright
 \setlength{\itemsep}{3pt}
 
@@ -1361,6 +1586,35 @@ Wiley, New York, 1959.
 J.~Pitman, \emph{Combinatorial Stochastic Processes},
 Lecture Notes in Mathematics, vol.~1875, Springer, Berlin, 2006.
 \url{https://doi.org/10.1007/b11601500}.
+
+\bibitem{ABTCouplings}
+R.~Arratia, A.~D.~Barbour and S.~Tavar\'e,
+\emph{A tale of three couplings: Poisson--Dirichlet and GEM approximations
+for random permutations}, Combin. Probab. Comput. 15 (2006), 31--62.
+\url{https://doi.org/10.1017/S0963548305007054}.
+
+\bibitem{GnedinPitman}
+A.~Gnedin and J.~Pitman, \emph{Exchangeable Gibbs partitions and
+Stirling triangles}. \url{https://arxiv.org/abs/math/0412494}.
+
+\bibitem{Guetz}
+A.~Guetz, \emph{Cycles of Luce permutations along a temperature path} (2026).
+\href{https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html}{Author's manuscript}.
+
+\bibitem{LongPDColours}
+C.~D.~Long, \emph{Poisson--Dirichlet universality for Luce permutations
+with no limiting rate mass at zero}, Lemmas 10.2 and 10.3.
+\href{https://hexagonmath.org/abs/2612.00052v3}{Hexagon 2612.00052v3}.
+
+\bibitem{LongSukhatmeCount}
+C.~D.~Long, \emph{The total number of cycles of a Sukhatme permutation},
+Theorems 1.1 and 5.1.
+\href{https://hexagonmath.org/abs/2612.00167v1}{Hexagon 2612.00167v1}.
+
+\bibitem{SellkeWang}
+M.~Sellke and J.~Wang, \emph{Fixed points and short cycles of Luce permutations:
+Poisson limits and power-law endpoint singularities} (2026).
+\href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Versioned manuscript}.
 
 \end{thebibliography}
 \end{document}

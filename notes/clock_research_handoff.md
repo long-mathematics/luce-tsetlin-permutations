@@ -13,7 +13,7 @@ Two companion notes contain the mathematical work:
 - [Total cycle count and macroscopic partition independence](count_partition_independence.md): complete proofs of a count-preserving weight comparison, a finite uniform-permutation decorrelation bound, and a broad Luce independence theorem, with ordinary and fixed-power Sukhatme corollaries.
 - [Clock augmentation and Gamma ranking models](clock_augmentation_and_gamma_races.md): shifted auxiliaries and their optimality within a stated class; fixed versus random extra clocks; capacitated bridges; common-shape Gamma and common-base exponential-tilt universality; eligible-head Ewens identities and weighted short-cycle bounds.
 
-These are research-note results derived and cross-checked during this review. They are not yet integrated into the canonical manuscripts or their publication records. A future agent should independently audit the proofs before promoting them, verify all source interfaces at its current checkout, and perform an explicit literature comparison. The status of a conjectural research target must not be changed merely because its finite conditional representation is exact.
+These are research-note results derived and cross-checked during this review. The count–partition theorem and its Sukhatme corollaries are now integrated in Section 5 of the independence manuscript. A future agent should independently audit the proofs before promoting them, verify all source interfaces at its current checkout, and perform an explicit literature comparison. The status of a conjectural research target must not be changed merely because its finite conditional representation is exact.
 
 ## What the current library already proves
 
@@ -73,6 +73,8 @@ Each package is intentionally narrow enough for an independent checkout or workt
 
 ### L1. Audit and integrate count/partition independence
 
+**Completed.** [The L1 audit](../audits/count-partition-independence.md) records Theorem 5.1, its two supporting lemmas and Corollaries 5.4–5.5.
+
 **Read:** `notes/count_partition_independence.md`, `papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex`, `papers/sukhatme-total-cycles/sukhatme-total-cycles.tex`, and `papers/independence-peeling/luce_independence_peeling.tex`.
 
 **Task:** audit the new finite coupling and characteristic-function estimate; integrate a self-contained joint-limit theorem in the appropriate manuscript or a short companion; spell out the ordinary and fixed-power Sukhatme normalization. Decide how much of the short-cycle vector factorization is useful without assuming an unproved joint marginal theorem.
@@ -118,7 +120,7 @@ Bounded-batch discovery and partial-population inference share a kernel but have
 
 The new finite inequalities and CLIMB representations were checked by proof and independently by exact enumeration. The reproducible script is `scripts/review/check_clock_augmentation.py` (standard library only). It checks all 5,913 permutations for sizes one through seven, eight weight profiles, four Ewens parameters, 3,220 short-mass thresholds, 56 same-cycle comparisons, and the small CLIMB histogram/slice cases described in its output. These finite checks corroborate the identities; they do not prove an asymptotic theorem.
 
-This handoff leaves canonical manuscript statements and publication records unchanged. It records concrete derivations for independent audit and later integration, plus explicit open tasks. Research agents should follow `AGENTS.md` and `CONTRIBUTING.md`, use feature branches, preserve attribution and frozen archives, and avoid promoting a research note into a cited input without auditing its stated interface.
+At the original handoff, all canonical manuscript statements and publication records were unchanged. It records concrete derivations for independent audit and later integration, plus explicit open tasks. Research agents should follow `AGENTS.md` and `CONTRIBUTING.md`, use feature branches, preserve attribution and frozen archives, and avoid promoting a research note into a cited input without auditing its stated interface.
 
 ## Primary antecedents to consult
 
