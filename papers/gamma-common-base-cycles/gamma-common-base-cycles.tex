@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Cycle laws for Gamma rankings and common-base exponential tilts},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\PD}{\mathrm{PD}(1)}
+\newcommand{\GEM}{\mathrm{GEM}(1)}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\ind}{\mathbf 1}
+\numberwithin{equation}{section}
+\title{Cycle laws for Gamma rankings and\\common-base exponential tilts}
+\author{Christopher D. Long}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent clocks with densities proportional to $h(t)e^{-\theta_i t}$, we study the cycles of the permutation taking each label to its rank. A band $[a,b]$ containing a fraction $1-d$ of the parameters gives a ranked Poisson--Dirichlet approximation with $\ell^1$ Wasserstein error $C[d+(1+\log n)/(np^2)]$, where $p=Z(b)/Z(a)$. Convergence holds whenever $d\to0$ and $np^2\to\infty$, uniformly over arrangements. For Gamma clocks of shape $\alpha$, $p=(a/b)^\alpha$. A counterexample shows why rate ratios alone do not suffice for other bases. At fixed full-band overlap, tilting by $q$ to the number of cycles gives a $\mathrm{PD}(0,q)$ limit for each fixed $0<q\le1$; the cycle partition of $r$ uniformly sampled distinct labels is within $C_{p,q}r^2/n$ in total variation of Ewens$(q)$. At the same overlap the un-tilted total count has Gaussian fluctuations independent of the macroscopic partition. For decreasing power-law Gamma rates we compute the logarithmic fixed-point coefficient by a local rank estimate. At shape two and linear rates it equals $4e^{-2}$.
+\end{abstract}
+
+\section{Rankings and cycle laws}
+Independent clocks $T_1,\ldots,T_n$ with densities on $(0,\infty)$ give the permutation $\sigma(i)=1+\#\{j:T_j<T_i\}$. Listing labels by arrival time gives its inverse and the same cycles. Let $P_n$ be the decreasing sequence of cycle lengths divided by $n$, padded with zeros. Its physical size-biased order $\widetilde P_n$ repeatedly removes the cycle of a uniform remaining vertex. We use $W_1$ with cost $\|x-y\|_1$ on nonnegative sequences of total mass one. For iid uniform $(0,1)$ variables $U_j$, the sequence $U_j\prod_{i<j}(1-U_i)$ has law $\GEM$. Its decreasing rearrangement has law $\PD$.
+
+Fix a measurable $h\ge0$ and define
+\begin{equation}\label{eq:dens}
+ Z(x)=\int_0^\infty h(t)e^{-xt}\dd t,\qquad
+ f_x(t)=h(t)e^{-xt}/Z(x).
+\end{equation}
+Choose positive $\theta_i$ with $0<Z(\theta_i)<\infty$ and take $T_i$ with density $f_{\theta_i}$. All finite assertions allow a different base in each row of a triangular array. A band $0<a\le b$ with positive finite endpoint normalizers has data
+\begin{equation}\label{eq:band}
+ I=\{i:a\le\theta_i\le b\},\quad m=|I|,\quad
+ d=1-m/n,\quad p=Z(b)/Z(a)\in(0,1].
+\end{equation}
+
+\begin{theorem}[Macroscopic cycle bounds]\label{thm:band}
+For every such band and every assignment of parameters to labels,
+\begin{equation}\label{eq:main}
+ W_1(\Law(P_n),\PD)\le
+ \min\left\{2,\ C\left[d+\min\left(\frac{1+\log n}{np^2},
+                                    \frac{1}{\sqrt n\,p}\right)\right]\right\},
+\end{equation}
+with a numerical constant $C$. One may take the infimum over bands.
+If $d_n\to0$ and $np_n^2\to\infty$, the ranked and physical size-biased partitions converge in $W_1$ to $\PD$ and $\GEM$, respectively. If $d=0$ and $p\ge p_0>0$, both distances have order $(1+\log n)/n$ as $n\to\infty$, with upper constants depending only on $p_0$.
+\end{theorem}
+
+For common shape $\alpha>0$ and rate $\theta$, the Gamma density is
+$\theta^\alpha t^{\alpha-1}e^{-\theta t}/\Gamma(\alpha)$.
+Thus $Z(x)=\Gamma(\alpha)x^{-\alpha}$ and $p=(a/b)^\alpha$.
+Shape one gives the exponential representation of the Plackett--Luce law. Other shapes change the ranking law. For example, at shape two the chance that the first of two clocks wins is $3u^2-2u^3$, where $u=\theta_1/(\theta_1+\theta_2)$, by the beta$(2,2)$ law of the ratio of the first standardized clock to their sum.
+
+\paragraph{Relation to previous results.}
+Stern~\cite{stern} studied this common-shape Gamma ranking family and its finite ordering probabilities, including its Poisson-arrival interpretation at integer shapes. Our question concerns the cycle decomposition as the number of labels grows. Arratia, Barbour and Tavar\'e~\cite{abt} quantified the approximation of uniform permutation cycles by PD and GEM and gave the lattice lower bound. Long~\cite[Sec.~10]{long} proved the finite two-colour estimate for exponential clocks, including the sharp fixed-band order for physical size bias. Section~\ref{sec:marks} derives the necessary marked densities for \eqref{eq:dens} and checks the entire weighted completion argument. Guerder~\cite{guerder} obtained a PD limit for a different standardization model using an iid alphabet and a rule for ties. Here each label may have a different continuous clock law.
+
+For geometric rates $\exp(\beta_n i/n)$, Guetz~\cite{guetz} identifies the PD range $\beta_n=o(\sqrt n)$ in the two monotone exponential arrangements. His proof also controls deterministic roots and separates the critical window from PD. Corollary~\ref{cor:spectra} below treats arbitrary arrangements and fixed Gamma shapes in a sufficient logarithmic range. Guetz's conditional matching given deadlines motivated the clock investigation. In \eqref{eq:dens}, adding an independent rate-$\theta_i$ exponential to $T_i$ produces an endpoint $s$ with joint density $h(t)\theta_i e^{-\theta_i s}\ind_{0<t<s}/Z(\theta_i)$. Conditional on the endpoints and the ordered clock values, the product of $h$ over the slots cancels and all feasible assignments have equal probability. Our bounds require additional estimates for the masses of the paths.
+
+For short cycles, Sellke and Wang~\cite{sw} proved joint limit theorems for exponential rankings with power-law singularities. Their discussion of general clocks explicitly proposes Stern's Gamma family and gives a terminal truncation criterion. Section~\ref{sec:endpoint} proves a one-point local estimate and computes the fixed-point mean for the decreasing power-rate Gamma model. It recovers their one-cycle coefficient at shape one. Long~\cite{tot} obtained the total-count coefficient for exponential power rates by also controlling cycles of larger lengths. The Gamma calculation here concerns fixed points at that singular endpoint.
+
+\section{Two colours and the weighted uniform permutation}\label{sec:marks}
+Independently given the labelled clocks, mark each source $i\in I$ with probability $q_i(T_i)=e^{-(b-\theta_i)T_i}$. Colour a mark red or blue by a fair coin. Other sources stay unmarked. Attach each colour to the target of its arrow and put unit mass on the vertices $G=\sigma(I)$. The rest have mass zero. Let $M$ count all marks and $N$ count red marks. Cut the red arrows. Denote the $G$-mass of the remaining closed cycles by $H$ and the masses of the open paths by $w_1,\ldots,w_N$. Put $S_2=\sum w_j^2$.
+
+\begin{lemma}[Marked time and path estimates]\label{lem:marks}
+Condition on the red source set, all clocks outside it and the ordered, unlabelled red times. The path weights and $H$ are determined and the completion is a uniform permutation on the paths. Every path has $w_j\ge1$ and $H+\sum w_j=m$. With $\mu=\E N$,
+\begin{align}
+ 2\mu=\E M&=\sum_{i\in I}Z(b)/Z(\theta_i)\ge mp,
+ &\Prob(N<\mu/2)&\le e^{-\mu/8},\label{eq:means}\\
+ \E H&\le 2/p, &\E S_2&\le m+4\E M/p^2.\label{eq:mom}
+\end{align}
+\end{lemma}
+\begin{proof}
+The density of $T_i$ and a union mark is $h(t)e^{-bt}/Z(\theta_i)$. Its integral is $Z(b)/Z(\theta_i)$, and conditional on the mark the time has density $f_b$. Red alone gives half the same subdensity. Independence across labels proves \eqref{eq:means} by the Bernoulli lower-tail bound. In the red exposure all red slots and all other arrows are known. Exchangeability of the red clocks makes their assignment to these slots a uniform bijection. Each cut path starts at a red target and ends at a red source, including a singleton when they coincide. Thus every path has positive mass and the bijection closes the paths uniformly. The known targets of nonred band sources together with the red targets determine $G$.
+
+For the second exposure pool the two colours. Reveal only the union source set, the clocks outside it, and the ordered, unlabelled union times. The induced permutation of the $M$ marked targets, obtained by following arrows to the next mark, is again uniform. Their colours are iid fair coins independent of this permutation. Write $s_v$ for the time in rank $v$ and $B_v=e^{(b-a)s_v}$. Before ordering, the marked times are iid with law $f_b$ given the marked source set. Consequently the average of the $B_v$ over marked targets has conditional expectation $1/p$ when $M\ge1$, since
+\[
+  \int e^{(b-a)t} f_b(t)\dd t=Z(a)/Z(b).
+\]
+For $M\ge2$ the ordered distinct-pair average of $B_vB_w$ has conditional expectation $1/p^2$ by independence before sorting. These are symmetric averages. A prescribed order statistic need not have the marked density, and a diagonal second moment can be infinite.
+
+Condition first on \emph{all} clocks, so each physical cycle is fixed. A band target $v$ is blue with probability at least $1/(2B_v)$, also conditional on its cycle avoiding red: the latter restriction only excludes red at $v$ and at other independent arrows. Thus $\E H$ is at most twice the expected sum of $B_v$ over targets belonging to all-blue cycles of the marked permutation. In the pooled exposure, the cycle cardinality of a specified mark is uniform on $1,\ldots,M$. Its chance of lying in an all-blue cycle is $M^{-1}\sum_{k=1}^M2^{-k}\le 1/M$. The one-point average proves the first bound in \eqref{eq:mom}.
+
+The diagonal in $S_2$ contributes at most $m$. For distinct active vertices on one cut path, at least one of the two directed arcs between them avoids red on its targets, excluding the start and including the end. Hence the off-diagonal is at most twice the number of such ordered red-free arcs on full cycles. Given the clocks and a red-free arc $(v,w]$, the incoming arrow at $v$ is unrestricted and the one at $w$ is conditioned to avoid red. Imposing blue at both ends costs a factor at most $4B_vB_w$. Under the pooled exposure with $M\ge2$, any specified $w\ne v$ has probability at most $1/(M-1)$ of being the $k$th successor of $v$ before its orbit closes. The arc then has $k+1$ distinct marks including its ends. Summing $2^{-(k+1)}/(M-1)$ over $1\le k<M$ bounds the all-blue probability by $1/[2(M-1)]$. The resulting off-diagonal expectation is at most
+\[
+ 4\E\left[\frac{\ind_{\{M\ge2\}}}{M-1}
+                 \sum_{v\ne w\ {\rm marked}} B_v B_w\right]
+ \le 4\E M/p^2 ,
+\]
+where the entire expression inside the expectation is defined as zero for $M<2$. The one-point witness sum is empty for $M=0$ as well. The inequalities which impose witnesses preceded the exposure of $M$.
+\end{proof}
+
+\begin{lemma}[Weighted prefixes, Long~\cite{long}]\label{lem:prefix}
+Give the labels of a uniform permutation of $N\ge1$ positive integer weights $w_i$, with total $W$. Its cycles in weight-biased order, divided by $W$, can be coupled to $V\sim\GEM$ at expected $\ell^1$ cost at most $h_N S_2/(NW)$, where $h_k=\sum_{j=1}^k1/j$, $h_0=0$.
+\end{lemma}
+\begin{proof}
+A fixed $k$-set $A$ is a cycle with probability $1/[k\binom Nk]$. A weight-biased pick selects that cycle with additional probability $w(A)/W$, leaving a uniform complement. In a uniformly shuffled list, round a uniform weight cut $UW$ up to the end of its containing item. The first $k$ items form $A$ with probability $1/\binom Nk$ and their last item is uniform in $A$. Its mean weight $w(A)/k$ gives the same selection probability. Repeat with fresh shuffles and cuts on the remaining items.
+
+Given selection of $A$, its last item $i$ has probability $w_i/w(A)$ and the overshoot within it has mean $w_i/2$. Summing over cycles, the expected total overshoot is
+\[
+ \frac12\sum_i w_i^2\E\frac{1}{w(C(i))}
+ \le\frac12\sum_i w_i^2\E\frac{1}{|C(i)|}
+ =\frac{h_N S_2}{2N},
+\]
+since a specified label has cycle cardinality uniform on $1,\ldots,N$. Use the same cuts for a continuous stick of initial mass $W$. After cut $j$ its residual exceeds the rounded residual by $\Delta_j=(1-U_j)\Delta_{j-1}+D_j$ with $D_j$ the overshoot and $\Delta_0=0$. After exhaustion keep cutting the ideal stick, setting $D_j=0$. Both residuals tend to zero. Telescoping gives $\sum_j U_j\Delta_{j-1}=\sum_jD_j$, so the sum of absolute piece errors is at most twice the total overshoot. Divide by $W$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:band}]
+Write $\mathcal R$ for the red exposure and $W=m-H$. Sorting contracts $\ell^1$. Conditional on $\mathcal R$ with $N\ge\mu/2>0$, apply Lemma~\ref{lem:prefix}, scale by $W/n$, and sort. Restoring all inactive vertices and the active vertices in closed cycles costs $(n-W)/n$ in mass, by matching every contracted cycle to its physical cycle and appending the closed cycles. Scaling the comparison PD partition back to unit mass costs the same amount. On the complementary event the cost is at most two. For $m\ge n/2$, the resulting bound is
+\begin{equation}\label{eq:round}
+ 2e^{-\mu/8}+2d+2\E H/n+2h_n\E S_2/(n\mu).
+\end{equation}
+Use $\mu\ge np/4$, $m/\mu\le 2/p$, \eqref{eq:mom}, and $e^{-x}\le1/x$ for $x>0$. This proves the first rate. For $m<n/2$ the diameter bound suffices.
+
+For the second rate, condition again on $\mathcal R$. The cycle sets of the uniform path permutation have the Ewens$(1)$ paintbox law~\cite[Ch.~3]{pitman}: given a fresh $V\sim\GEM$, place paths independently into boxes with probabilities $V_j$. Within a box one can supply a uniform cyclic order, giving the same conditional permutation. If $A_j$ is the active mass assigned to box $j$ divided by $n$, its conditional mean is $WV_j/n$ and its conditional variance is $V_j(1-V_j)S_2/n^2$. Since $\E\sum_j\sqrt{V_j}=\sum_{j\ge1}(2/3)^j=2$, summing conditional standard deviations gives
+\begin{equation}\label{eq:conditional}
+ W_1\big(\Law(P_n\mid\mathcal R),\PD\big)
+ \le 2(d+H/n)+2\sqrt{S_2}/n .
+\end{equation}
+The inequality also holds with no paths. Now $\E S_2\le 5n/p^2$. Jensen's inequality and \eqref{eq:mom} prove the second rate.
+
+Ranked convergence transfers to physical size bias by coupling finitely many successive draws from their cumulative masses using common uniforms. More explicitly, in a ranked coupling of expected cost $\delta$, couple draws maximally while selected indices agree. If the remaining masses are $x,y>0$ and their remaining coordinate difference is $e$, the next mismatch has probability at most $e/\max(x,y)$ by the triangle inequality for the two normalized vectors. The cost charged to the whole remaining tails on a mismatch is at most $x+y$, hence at most $2e$ in conditional expectation. A zero residual costs only $e$. Matched entries have total cost at most the original coordinate difference. After $k$ matches the two residuals total at most twice the ideal residual plus that difference. The ideal size-biased order is GEM and its mean tail is $2^{-k}$~\cite{pitman}. The total cost is at most $(2k+2)\delta+2^{1-k}$. Let $n$ then $k$ tend to infinity.
+
+When $d=0$, path weights are physical. Interleave the already size-biased red-meeting cycles from Lemma~\ref{lem:prefix} with the closed cycles in their own size-biased order, choosing between lists proportionally to their remaining mass. Before the first closed cycle is inserted, if red-meeting mass $x$ remains, that insertion has probability $H/(H+x)$ and the two tails (interleaved versus red-only) cost at most $(2x+H)/n$. Its expected charge is at most $2H/n$ per possible red draw. After all such draws the closed tail costs $H/n$. Conditional on $\mathcal R$, the number of red-meeting cycles has mean $h_N$. Scaling the GEM comparison back to mass one costs another $H/n$. On $N\ge\mu/2>0$ the conditional cost is thus bounded by
+\[
+ \frac{h_N S_2}{Nn}+\frac{(2h_N+2)H}{n}.
+\]
+Equations \eqref{eq:means}--\eqref{eq:mom} and cost two on the bad event give the fixed-overlap rate.
+
+For the lower bound~\cite[Thm.~2.1]{abt}, a size-biased pick from $P\sim\PD$ is uniform. Hence $\E\sum_j f(P_j)=\int_0^1 f(x)\dd x/x$ for nonnegative $f$ with $f(0)=0$. In any ordering, each physical mass is a multiple of $1/n$, giving expected cost at least
+\[
+ n^{-1}\int_0^n \mathrm{dist}(t,\mathbb Z)\frac{\dd t}{t}
+ =\frac{\log n}{4n}+O(n^{-1}).
+\]
+The distance integrates to $1/4$ on each unit interval and replacing $1/t$ by $1/j$ on $[j,j+1]$, $j\ge1$, costs $O(j^{-2})$ in the integral.
+\end{proof}
+
+\section{Gamma spectra and the role of the base}
+\begin{corollary}\label{cor:spectra}
+Fix $\alpha>0$. Under every deterministic arrangement of common-shape Gamma rates, the following assertions hold.
+\begin{enumerate}
+\item If the empirical measures of $r_i=\theta_i/\max_j\theta_j$ converge weakly to a law giving zero mass to $0$, then $P_n\Rightarrow\PD$ and $\widetilde P_n\Rightarrow\GEM$ in $\ell^1$.
+\item For rates $1^\gamma,\ldots,n^\gamma$ and fixed $\gamma>0$, the ranked error is $O_{\alpha,\gamma}(((1+\log n)/n)^{1/(1+2\alpha\gamma)})$.
+\item For the spectrum $\{e^{\beta_n i/n}:1\le i\le n\}$ the two limits hold if $\beta_n\ge0$ and $\limsup\beta_n/\log n\le1/(2\alpha)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Represent $T_i=Y_i/\theta_i$ with iid unit-rate Gamma variables $Y_i$. Scaling every rate by the same constant preserves all ranks. For the first claim apply Theorem~\ref{thm:band} on $[\varepsilon,1]$ in the normalized array, first at a continuity point of the limiting law and then along such points decreasing to zero. For powers, discard the rates with $i/n<x$ and use $d\le x$, $p=x^{\alpha\gamma}$. Take $x=((1+\log n)/n)^{1/(1+2\alpha\gamma)}$. For the geometric spectrum discard the lowest $\lceil\varepsilon n\rceil$ rates. Then $p^{-2}\le e^{2\alpha(1-\varepsilon)\beta_n}$ and $h_np^{-2}/n\to0$ for fixed $0<\varepsilon<1$, even at equality in the limsup. Send $\varepsilon$ to zero. The theorem also allows varying shapes if the actual overlap condition holds in each row.
+\end{proof}
+
+\begin{proposition}[A fixed base with two macroscopic blocks]\label{prop:base}
+There is a common probability density $h$, with finite positive normalizer at all positive parameters, and an array with $\max_i\theta_i/\min_i\theta_i=4$ for which the ranked partition does not converge to $\PD$.
+\end{proposition}
+\begin{proof}
+Take $h(t)=\pi^{-1/2}t^{-3/2}e^{-1/t}$. Its Laplace transform is $Z(x)=e^{-2\sqrt{x}}$. Indeed substituting $u=t^{-1/2}$ gives $2\pi^{-1/2}J(\sqrt x)$, where $J(c)=\int_0^\infty e^{-u^2-c^2/u^2}\dd u$. Differentiation for $c>0$ and the substitution $v=c/u$ give $J'=-2J$, and $J(0)=\sqrt\pi/2$. Logarithmic differentiation gives tilted mean $x^{-1/2}$ and variance $(2x^{3/2})^{-1}$.
+
+For even $n$, put $4x$ on the first half of the labels and $x=n^8$ on the rest. Relative deviations of size $1/4$ from either group's mean have probability $O(x^{-1/2})$ per label by Chebyshev. A union bound makes all first-half clocks earlier than all second-half clocks with probability tending to one. The within-block rankings are independent uniform permutations, so the full permutation agrees with their direct sum with probability tending to one. Its limiting partition is the sorted union of two independent PD sequences scaled by $1/2$. Its expected sum of squared masses is $1/4$, whereas that of PD is $1/2$ by uniform size bias. The maximum-normalized parameter law is exactly $(\delta_1+\delta_{1/4})/2$, but the full-band overlap is $e^{-2\sqrt x}$. This proves the claimed failure along even sizes.
+\end{proof}
+
+\section{Cycle tilts at fixed full-band overlap}\label{sec:cycle-tilt}
+
+Write $K_n$ for the total number of cycles and, for $q>0$, define the
+cycle-tilted law by
+\[
+ G_n(q)=\E q^{K_n},\qquad
+ \frac{\dd\Prob_{n,q}}{\dd\Prob}=\frac{q^{K_n}}{G_n(q)}.
+\]
+Here $\mathrm{GEM}(0,q)$ denotes stick breaking with independent
+$\mathrm{Beta}(1,q)$ factors; its decreasing rearrangement has law
+$\mathrm{PD}(0,q)$. This notation separates the two-parameter convention
+from $\PD=\mathrm{PD}(0,1)$ used above.
+
+\begin{corollary}[Cycle-tilted common-base and Gamma rankings]
+\label{cor:cycle-tilt}
+Assume every row of the array has a full band, $d_n=0$, with
+$p_n=Z_n(b_n)/Z_n(a_n)\ge p_0>0$. Fix $0<q\le1$.
+Under $\Prob_{n,q}$,
+\[
+ P_n\Rightarrow\mathrm{PD}(0,q),\qquad
+ \widetilde P_n\Rightarrow\mathrm{GEM}(0,q)
+ \quad\text{in }\ell^1.
+\]
+The normalized cycle length of an independent uniform label converges
+to $\mathrm{Beta}(1,q)$. Moreover,
+$G_n(q)\asymp_{p_0,q}n^{q-1}$.
+
+For $1\le r\le n$, sample $r$ distinct labels uniformly and independently
+of the permutation, and let $\Pi_{n,r}$ partition their indices according
+to cycle membership. If $\mathcal E_r(q)$ is the Ewens$(q)$ partition law,
+then
+\begin{equation}\label{eq:tilted-sample}
+ d_{\rm TV}\bigl(\Law_{n,q}(\Pi_{n,r}),\mathcal E_r(q)\bigr)
+ \le\min\{1,C_{p_0,q}r^2/n\}.
+\end{equation}
+In particular, the approximation holds for $r=o(\sqrt n)$.
+All constants are independent of the parameter arrangement and the
+common base. The assertions apply to fixed-shape
+$\mathrm{Gamma}(\alpha,\theta_{n,i})$ races whenever
+$\max_i\theta_{n,i}/\min_i\theta_{n,i}\le\kappa<\infty$,
+with $p_0=\kappa^{-\alpha}$.
+\end{corollary}
+
+\begin{proof}
+Use Lemma~\ref{lem:marks} with all labels active. The red reveal
+$\mathcal R$ fixes $D$ closed cycles of total physical mass $H$, and
+$N$ open paths with physical masses $w_j$. Thus $D\le H$ and
+\[
+ \E D\le\E H\le2/p_0,\qquad
+ \E S_2\le n(1+4/p_0^2),\qquad
+ \Prob(N<np_0/4)\le e^{-np_0/16}.
+\]
+Conditional on $\mathcal R$ the path permutation $\tau_N$ is uniform
+and $K_n=D+K(\tau_N)$. These are precisely the hypotheses of the
+reveal-transfer proposition in the post-v3 spectral
+development~\cite[Proposition labelled \texttt{prop:tilt-transfer}]{longtilt}.
+
+In particular, with $u_m(q)=(q)_m/m!$ and $u_0(q)=1$,
+\[
+ G_n(q)=\E[q^D u_N(q)],\qquad
+ \left.\frac{\dd\Prob_{n,q}}{\dd\Prob}\right|_{\mathcal R}
+ =\frac{q^D u_N(q)}{G_n(q)}.
+\]
+For $0<q\le1$, monotonicity in $m$ and Jensen's inequality give
+$G_n(q)\ge u_n(q)\E q^D\ge u_n(q)q^{2/p_0}$.
+The upper bound follows from $q^D\le1$,
+$u_m(q)\asymp_q(m+1)^{q-1}$ and the displayed tail for $N$.
+Consequently the reveal density is bounded by $C_{p_0,q}$ on
+$N\ge np_0/4$; its contribution on the complement is exponentially
+small after multiplication by $n^{1-q}$.
+
+The bad event that a sample hits a closed cycle or repeats an open
+path is reveal-measurable after adjoining the sample. The moment
+bounds above give its original probability $O_{p_0}(r^2/n)$.
+The bounded reveal density transfers that estimate. On its complement
+the conditional completion is Ewens$(q)$, and its restriction to the
+distinct sampled paths has law $\mathcal E_r(q)$. This proves
+\eqref{eq:tilted-sample}; the same proposition promotes the fixed-sample
+limits to the displayed ranked, physical size-biased and uniform-root
+limits. For Gamma clocks the full-band overlap is
+$(\min_i\theta_{n,i}/\max_i\theta_{n,i})^\alpha$, completing the
+specialization.
+\end{proof}
+
+\section{Total count and the macroscopic partition}
+Let $K_n$ count all cycles. Under the red exposure, $D$ closed cycles are already determined and
+\[
+ K_n=D+K(\tau_N),
+\]
+where $\tau_N$ is the same uniform permutation that completes the paths. At full-band fixed overlap, this determines the leading count coefficient. In the general band it transfers a separately established marginal limit. At shape one, stronger distributional estimates for comparable rates follow from the exponential-clock analysis in~\cite{mod}.
+
+\begin{theorem}\label{thm:count}
+If $d=0$ and $p\ge p_0>0$, uniformly over arrays, $\E K_n=\log n+O_{p_0}(1)$ and $(K_n-\log n)/\sqrt{\log n}\Rightarrow \mathcal N(0,1)$. More generally, if $d_n\to0$, $np_n^2\to\infty$, $s_n\to\infty$, and $(K_n-c_n)/s_n\Rightarrow Z_*$ for deterministic $c_n,s_n$, then
+\[
+ \big((K_n-c_n)/s_n,P_n\big)\Rightarrow(Z_*,P),
+ \qquad P\sim\PD\ \text{independent of }Z_* .
+\]
+\end{theorem}
+\begin{proof}
+With no exceptional labels, $D\le H$ and $\E D\le2/p_0$. A uniform permutation on $k$ elements has count distributed as the sum of independent Bernoulli variables with probabilities $1/j$, $1\le j\le k$. This follows by inserting label $j$ uniformly either as a singleton or after one of the $j-1$ earlier labels. Its count mean is $h_k$, and its variance is $h_k-\sum_{j\le k}j^{-2}$. Given $\mathcal R$, the count of $\tau_N$ has that law. On a new space one can couple these \emph{marginal counts} to a single Bernoulli sequence independent of the reveal. Since $\Prob(N<np_0/4)\le e^{-np_0/16}$, the expected count difference from size $n$ is $\E(h_n-h_N)=O_{p_0}(1)$. This proves the expectation bound and transfers the bounded-summand central limit theorem by Markov's inequality.
+
+For the joint assertion retain the actual physical cycles. Fix $|z|=1$ and a real $1$-Lipschitz test $F$ on mass partitions with $|F|\le1$. Given $\mathcal R$, reveal at most $r$ cycles of $\tau_N$ by repeatedly picking a uniform remaining \emph{path label}. Keep all already closed physical cycles in a truncated partition, together with the newly revealed cycles and their full physical masses. After one draw in a uniform permutation of $k$ labels, a specified label remains with probability $(k-1)/(2k)$: the picked cycle has uniform length on $1,\ldots,k$ and labels are exchangeable. Thus after $r$ draws the expected omitted physical mass divided by $n$ is at most $2^{-r}$, for arbitrary path lengths. Sorting the truncated sequence and evaluating a $1$-Lipschitz extension of $F$ to subprobabilities (clipped to $[-1,1]$) changes its expectation by at most $2^{-r}$, also against a factor of modulus one.
+
+Write $q\le r$ for the number of cycles revealed and $k$ for the residual path count. If $\phi_j(z)=\E z^{K(\tau_j)}$, the conditional count transform after the draws is $z^{D+q}\phi_k(z)$. The Bernoulli product implies $|\phi_k(z)-\phi_N(z)|\le|z-1|(h_N-h_k)$, and the tower property gives $\E(h_N-h_k\mid\mathcal R)=\E(q\mid\mathcal R)$. For the truncated test we may therefore replace the transform by $z^D\phi_N(z)$ at cost at most $2r|z-1|$. Restoring the omitted mass on both sides gives
+\[
+ \big|\E[z^{K_n}F(P_n)\mid\mathcal R]
+ -\E[z^{K_n}\mid\mathcal R]\E[F(P_n)\mid\mathcal R]\big|
+ \le 2r|z-1|+2^{1-r}.
+\]
+This includes $N=0$. By \eqref{eq:conditional}, $\E[F(P_n)\mid\mathcal R]\to\E F(P)$ in $L^1$. Set $z=e^{it/s_n}$, include the deterministic centering phase, and let first $n$ and then $r$ tend to infinity. The mixed characteristic functions factor. Tightness of both marginals and uniqueness of characteristic functions against bounded Lipschitz tests give the asserted product law.
+\end{proof}
+
+\section{A power-law endpoint for Gamma rankings}\label{sec:endpoint}
+The arrangement now matters. Put rate $(n+1-j)^\gamma$ at label $j$ and fix $\alpha,\gamma>0$. Conjugate the label-to-increasing-rank permutation by reversal of both labels and ranks. In the resulting terminal coordinates,
+\begin{equation}\label{eq:terminal}
+ X_i=Y_i/i^\gamma,\qquad
+ \tau(i)=1+\#\{j:X_j>X_i\},\qquad Y_i\ \text{iid }\mathrm{Gamma}(\alpha,1).
+\end{equation}
+Thus $i=1$ is the slowest label and rank one is the last arrival.
+Let $g(y)=y^{\alpha-1}e^{-y}/\Gamma(\alpha)$ and put
+\[
+ A=\E Y_1^{1/\gamma}=\frac{\Gamma(\alpha+1/\gamma)}{\Gamma(\alpha)},
+ \qquad y_r=(A/r)^\gamma\quad(r>0).
+\]
+
+\begin{theorem}[Local rank probability and fixed-point mean]\label{thm:fixed}
+If $i=i_n\to\infty$, $i/n\to0$ and $k=k_n$ satisfies $k/i\to r\in(0,\infty)$, then
+\begin{equation}\label{eq:one}
+ i\Prob(\tau(i)=k)\longrightarrow \frac{\gamma y_r g(y_r)}{r}.
+\end{equation}
+In particular, if $F_n$ counts the fixed points of \eqref{eq:terminal}, then
+\begin{equation}\label{eq:c}
+ \E F_n\sim c_{\alpha,\gamma}\log n,\qquad
+ c_{\alpha,\gamma}=\gamma\,y_1^\alpha e^{-y_1}/\Gamma(\alpha).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $Q(y)=\Prob(Y_1>y)$. Conditional on $Y_i=y$ the rank minus one has the law of $S(y)$, the sum of independent Bernoulli variables with parameters $Q(y(j/i)^\gamma)$, $1\le j\le n$, $j\ne i$. Denote its mean and variance by $\mu_i(y),v_i(y)$ and let $l=k-1$. Then
+\begin{equation}\label{eq:integral}
+ \Prob(\tau(i)=k)=\int_0^\infty g(y)\Prob(S(y)=l)\dd y.
+\end{equation}
+Uniformly on each compact subinterval of $(0,\infty)$, Riemann sums give
+\begin{align}
+ i^{-1}\mu_i(y)&\to M(y)=\int_0^\infty Q(yx^\gamma)\dd x=Ay^{-1/\gamma},
+ &i^{-1}\mu'_i(y)&\to M'(y),\label{eq:fluid}\\
+ i^{-1}v_i(y)&\to V(y)=\int_0^\infty Q(yx^\gamma)(1-Q(yx^\gamma))\dd x>0.\nonumber
+\end{align}
+The mean integral follows by the tail formula for $Y_1^{1/\gamma}$. For the derivative the integrand is $-x^\gamma g(yx^\gamma)$ and is $O(x^{\alpha\gamma})$ at zero. All three integrands have an integrable polynomial-times-exponential envelope in $x^\gamma$ at infinity, uniformly on the compact interval. Splitting at fixed endpoints justifies the uniform Riemann sums, the derivative, omission of $j=i$, and the moving upper limit $n/i\to\infty$.
+
+Choose $0<L<y_r<U$ with $M(L)>r>M(U)$. For large $i$ the equation $\mu_i(y_i)=l$ has a unique solution $y_i\in(L,U)$ and $y_i\to y_r$. For $y<L$, monotonicity bounds $\Prob(S(y)=l)$ by $\Prob(S(L)\le l)$, and for $y>U$ by $\Prob(S(U)\ge l)$. Both bounds are $O(e^{-ci})$ by the Bernoulli concentration inequality and \eqref{eq:fluid}.
+
+For completeness we give the local estimate and an integrable bound on $[L,U]$. For any Bernoulli sum $S$ of variance $v$, its characteristic function has modulus at most $\exp(-2v\sin^2(t/2))$ on $[-\pi,\pi]$. Fourier inversion bounds its largest point probability by $C/\sqrt v$. For $v\to\infty$, if $(l-\E S)/\sqrt v\to z$, then
+\[
+ \sqrt v\Prob(S=l)\ \longrightarrow\ (2\pi)^{-1/2}e^{-z^2/2}.
+\]
+Indeed at $t=u/\sqrt v$ the logarithm of the centered product is $-u^2/2+O(|u|^3/\sqrt v)$ for bounded $u$. The Taylor remainder for each centered Bernoulli is bounded by a constant times its variance times $|t|^3$ for small $t$. The modulus bound supplies an integrable Gaussian majorant in the rescaled Fourier integral.
+
+Split $S$ into independent sums over even and odd $j$. Both have variance of order $i$, uniformly on $[L,U]$, since each has order $i$ indices with $1\le j/i\le2$ and parameters in a compact subset of $(0,1)$. If $S=l$, one part deviates from its mean by at least $D/2$, where $D=|l-\mu_i(y)|$. For either choice, sum over that part and bound every point probability of the other part by $C/\sqrt i$. Bernstein's inequality, using $D=O(i)$ and the variance upper bound $O(i)$, now yields
+\[
+ \Prob(S(y)=l)\le C i^{-1/2}\exp(-c D^2/i)
+ \le C i^{-1/2}\exp(-c' i(y-y_i)^2).
+\]
+The derivative limit in \eqref{eq:fluid} gives the second inequality.
+
+Set $y=y_i+s/\sqrt i$ and $b_r=-M'(y_r)=r/(\gamma y_r)>0$. At fixed $s$, $v_i(y)/i\to V(y_r)$ and $(l-\mu_i(y))/\sqrt i\to b_r s$. In \eqref{eq:integral}, multiplied by $i$, dominated convergence on the rescaled compact interval gives
+\[
+ g(y_r)\int_{\mathbb R}\frac{e^{-b_r^2s^2/(2V(y_r))}}{\sqrt{2\pi V(y_r)}}\dd s
+ =g(y_r)/b_r .
+\]
+The two outer tails contribute $O(i e^{-ci})$ even if $g$ is unbounded at zero. This proves \eqref{eq:one}.
+
+To sum its diagonal, first control a whole dyadic shell of labels $h\le i<2h$, intersected with $[n]$. Apply Lemma~\ref{lem:marks} to its rate band (one can include the upper endpoint). Its overlap is $2^{-\alpha\gamma}$. The marking proof depends only on label-to-slot exchangeability and hence applies also to the descending ranks in \eqref{eq:terminal}, or directly before reversal. A red-free fixed point of this shell contributes one unit to $H$. Each fixed point meeting red is a singleton cycle of the uniform path permutation, whose expected number of singleton cycles conditional on the red exposure is at most one. The expected number of fixed points in the shell is therefore at most $1+2^{1+\alpha\gamma}$ at every $n$. This step also bounds the last, possibly incomplete, shell.
+
+By the sequential formulation of \eqref{eq:one}, $i\Prob(\tau(i)=i)\to c_{\alpha,\gamma}$ uniformly for $\log n\le i\le n/\log n$. The harmonic sum on this interval is $\log n+O(\log\log n)$. The two discarded ranges meet only $O(\log\log n)$ dyadic shells in total. This proves \eqref{eq:c}.
+\end{proof}
+
+For $\gamma=1$, $y_1=\alpha$ so the coefficient is $\alpha^\alpha e^{-\alpha}/\Gamma(\alpha)$. It equals $e^{-1}$ for unit shape and $4e^{-2}$ for shape two. The additional fixed points coexist with the same macroscopic PD limit in Corollary~\ref{cor:spectra}. The full-band assumption of the count central limit theorem fails for this power spectrum. Obtaining a singular total-count coefficient at general shape requires control of cycles of length at least two as well. A sharp geometric-temperature threshold at general shape also remains open here.
+
+\paragraph{Provenance.}
+The common-base substitution and its Gamma consequences were proposed in the repository's clock research notes~\cite{handoff}. The marking and prefix estimates specialize to the previously published exponential argument~\cite{long}. The exponential count--partition theorem appears in Long~\cite[Thm.~5.1]{joint}. The conditional count argument here applies cycle deletion directly to physical path weights. OpenAI Codex assisted in auditing the transfer, deriving the endpoint and normalization results, checking finite cases and preparing this manuscript.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{abt}
+R. Arratia, A. D. Barbour and S. Tavar\'e.
+A tale of three couplings: Poisson--Dirichlet and GEM approximations for random permutations.
+\emph{Combin. Probab. Comput.} 15 (2006), 31--62.
+\href{https://doi.org/10.1017/S0963548305007054}{doi:10.1017/S0963548305007054}.
+\bibitem{guerder}
+A. Guerder. Cycle structure of random standardized permutations.
+\emph{AofA 2026}, LIPIcs 381, Article 15.
+\href{https://doi.org/10.4230/LIPIcs.AofA.2026.15}{doi:10.4230/LIPIcs.AofA.2026.15}.
+\bibitem{guetz}
+A. Guetz. Cycles of Luce permutations along a temperature path.
+Manuscript, 1 December 2026. \href{https://learnedresponselabs.github.io/sources/papers/luce_cycles_temperature_path/main.tex}{Author's source}, in particular the corollary on the Poisson--Dirichlet regime and the lemma on matching with deadlines.
+\bibitem{long}
+C. D. Long. Poisson--Dirichlet universality for Luce permutations with no limiting rate mass at zero.
+\href{https://hexagonmath.org/abs/2612.00052v3}{Hexagon 2612.00052v3} (2026).
+\bibitem{longtilt}
+C. D. Long. Poisson--Dirichlet universality for Luce permutations with no limiting rate mass at zero.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/3fbc6bef0f4cfb20344d3f0282e4caa72abb6783/papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex}{Repository cycle-tilt development},
+3 December 2026, proposition labelled \texttt{prop:tilt-transfer}.
+This result is a post-v3 addition to~\cite{long}.
+\bibitem{mod}
+C. D. Long. An exact uniform component and analytic mod-Poisson convergence for Luce permutations.
+\href{https://hexagonmath.org/abs/2612.00053v1}{Hexagon 2612.00053v1} (2026).
+\bibitem{tot}
+C. D. Long. The total number of cycles of a Sukhatme permutation.
+\href{https://hexagonmath.org/abs/2612.00167v1}{Hexagon 2612.00167v1} (2026), Theorems 1.1 and 5.1.
+\bibitem{joint}
+C. D. Long. Microscopic--macroscopic independence and Poisson peeling for Luce permutations.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/db0537d778c38d347e3f92a40f06045a260c1fa5/papers/independence-peeling/luce_independence_peeling.tex}{Repository revision db0537d}, Sec.~5 (2026).
+\bibitem{handoff}
+C. D. Long. Clock augmentation, Gamma races, and exact matching fibers, Sec.~3, and Count-preserving uniform paths and independence of total count from macroscopic cycles.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/tree/54cf4b00694b3b73ff954f324afd282ef41f2c56/notes}{Repository research notes}, 2 December 2026.
+\bibitem{pitman}
+J. Pitman. \emph{Combinatorial Stochastic Processes}.
+Lecture Notes in Mathematics 1875, Springer, 2006.
+\href{https://doi.org/10.1007/b11601500}{doi:10.1007/b11601500}.
+\bibitem{sw}
+M. Sellke and J. Wang. Fixed points and short cycles of Luce permutations: Poisson limits and power-law endpoint singularities.
+\href{https://github.com/jamiewang713/Lean_Luce/blob/385ad1efa1f49293f2689ecb22fb33e3e749ca47/fixed_points_sampled_profile.tex}{Manuscript, revision 385ad1e} (2026), power-law endpoint theorems and concluding discussion of general clocks.
+\bibitem{stern}
+H. Stern. Models for distributions on permutations.
+\emph{J. Amer. Statist. Assoc.} 85 (1990), 558--564.
+\href{https://doi.org/10.1080/01621459.1990.10476235}{doi:10.1080/01621459.1990.10476235}.
+\end{thebibliography}
+\end{document}

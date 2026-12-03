@@ -44,10 +44,10 @@
     {
       "id": "mod-poisson",
       "source": "papers/mod-poisson/luce_mod_poisson.tex",
-      "source_sha256": "e529ebf69ce2244a2d5b13ec35bc52a5bd962e758dd829fd1f0ea3abf87bb7b9",
+      "source_sha256": "88eb9cc0b66561f9a5cc5d61fd3d5f783ced4158e4bdaccf254876a5131c15be",
       "pdf": "output/pdf/luce-mod-poisson.pdf",
-      "pdf_sha256": "8ba54bf4c6b6a59781368ab1667fe2a6db460adcfe94941428ad3201fdc5005a",
-      "pages": 21
+      "pdf_sha256": "4c30e7fd3c53149b14fbb47890445e4496642da0267c935ec61f65f842c48458",
+      "pages": 23
     },
     {
       "id": "independence-peeling",
@@ -116,10 +116,10 @@
     {
       "id": "macroscopic-pd",
       "source": "papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex",
-      "source_sha256": "9fd687a720a7c3b4f61cffbc9691410e340930722aec8f75a0d27730c06e0542",
+      "source_sha256": "ac37030165089eb3e177c7acfbccf61edb0de78f880146687913c0d3a5d570de",
       "pdf": "output/pdf/spectral-poisson-dirichlet-luce.pdf",
-      "pdf_sha256": "a907a889a1cc98f73ec5e2156b410757480b55f9d6b4c0c7dee73c24016f2f2d",
-      "pages": 35
+      "pdf_sha256": "fa8d5131f365ac7c0a01fc926d58f5dbfdaeac5ff32325edc9f9b2f4b861f115",
+      "pages": 37
     },
     {
       "id": "stratified-hammersley-lis",
@@ -160,6 +160,14 @@
       "pdf": "output/pdf/regular-lis-fluctuations.pdf",
       "pdf_sha256": "b661313979e4f1a43b51ce1cfb2ba4ed47990409c6ff6cf0bd42ba31ffebc575",
       "pages": 96
+    },
+    {
+      "id": "gamma-common-base-cycles",
+      "source": "papers/gamma-common-base-cycles/gamma-common-base-cycles.tex",
+      "source_sha256": "d51576c3a2179e0754cbbefe1fe96233ba41a93b07381d60c53bd13378c3905f",
+      "pdf": "output/pdf/gamma-common-base-cycles.pdf",
+      "pdf_sha256": "f82f13129e0d78e1aa938bd0b0c6ff9ce8eb29e2970b581fb0001e15485e3c78",
+      "pages": 10
     }
   ]
 }

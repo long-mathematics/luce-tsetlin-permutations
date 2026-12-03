@@ -73,6 +73,12 @@
     },
     {
       "script": "scripts/review/check_clock_augmentation.py"
+    },
+    {
+      "script": "scripts/review/check_gamma_common_base.py"
+    },
+    {
+      "script": "scripts/review/check_cycle_tilt.py"
     }
   ]
 }

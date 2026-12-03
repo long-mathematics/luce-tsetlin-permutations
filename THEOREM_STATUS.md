@@ -1,6 +1,6 @@
 # Theorem status
 
-Status date: 2 December 2026.
+Status date: 3 December 2026.
 
 This is the canonical theorem/review map for the active Luce/Tsetlin manuscript series. It separates **catalog status** (the machine-readable state in `papers.json`) from **mathematical review state**. Neither an internal audit nor CI is independent external refereeing or formal verification.
 
@@ -48,6 +48,19 @@ The rows below are in the same order as `papers.json`. Every active manuscript a
 | `sukhatme-order` | The order of a Sukhatme permutation | `current-research` | [Internal proof audit](audits/sukhatme-order.md) | Scalar and functional Erdős–Turán laws for ordinary weights and monotone terminal arrays satisfying two-sided power bounds. Fixed powers have a joint Gaussian count and log-order limit. |
 | `luce-lis-fluctuations` | Edge fluctuations and maximizing curves for Luce increasing subsequences | `current-research` | [Internal proof audit](audits/luce-lis-fluctuations.md) | Full limiting distribution and convergence of moments for ordinary Sukhatme weights, fixed positive powers, and positive nonincreasing C¹ profiles. The law uses a standard directed landscape with an explicit quadratic path penalty. Full two-rate fluctuation classification, finite nonincreasing step-profile laws, shape-centered Tracy–Widom convergence for any nonincreasing array of vanishing relative spread, and uniqueness of every finite-value nonincreasing smooth-profile maximizer. |
 | `regular-lis-fluctuations` | Stable and degenerate fluctuations of increasing subsequences in Luce permutations | `current-research` | [Internal proof audit](audits/regular-lis-fluctuations.md) | For fixed positive C¹ profiles, all stable maximizing curves have independent directed-landscape contributions. At a degenerate global maximum the exact coefficient of the logarithmic excess is determined by the largest order of contact at the cut. A unique quartic smooth example has coefficient $16^{-2/3}$. One- and two-pin logarithmic probabilities are identified for the original model. When a global maximizer is degenerate, the standard Gumbel law holds about the block-exceedance center for Poisson clocks, the fixed-size independent sample and deterministic rows. For the discontinuous critical three-plateau example the full centering is explicit, including the quartic exceedance prefactor of approximately 0.0205844461. The corresponding smooth-profile prefactor is conditional. |
+| `gamma-common-base-cycles` | Cycle laws for Gamma rankings and common-base exponential tilts | `current-research` | [Scoped internal proof and prior-results audit](audits/gamma-common-base-cycles.md) | Finite common-base PD bounds, physical GEM convergence, fixed-overlap count CLT, conditional independence, and the fixed-point coefficient for decreasing Gamma power rates. Independent human review is outstanding. |
+
+## Cycle-tilted additions, 3 December 2026
+
+The [scoped proof audit](audits/cycle-tilted-pd.md) checks these post-publication additions. They concern uniform physical samples and retain the stated fixed-parameter hypotheses.
+
+| Manuscript and labels | Proved addition | Growing-sample range |
+| --- | --- | --- |
+| `macroscopic-pd`: `lem:tilted-sampling`, `prop:tilt-transfer`, `cor:tilted-pd` | Exact Ewens completion under any positive tilt; for fixed full overlap and $0<q\le1$, two-sided normalizer bounds, ranked PD(0,q), physical GEM(0,q), and a Beta(1,q) uniform-root limit. Comparable exponential arrays satisfy the interface with $p=1/\kappa$. | Sampled-partition TV at most $C_{p,q}r^2/n$, hence $r=o(\sqrt n)$. The original Cauchy–Schwarz bound is also retained. |
+| `gamma-common-base-cycles`: `cor:cycle-tilt` | The same conclusions for full bands with $Z_n(b_n)/Z_n(a_n)\ge p_0>0$, including fixed-shape comparable Gamma races with $p_0=\kappa^{-α}$. | $r=o(\sqrt n)$ for fixed $p_0,q$. |
+| `mod-poisson`: `cor:tilted-pd-above-one` | For exponential rates, the same limiting laws for $1<q\le\sqrt{s_\kappa}$, where $s_\kappa=(1+1/(4\kappa))^{1/(4\kappa+1)}$. The independent real-growth theorem supplies the two needed normalizers. | TV at most $C_{\kappa,q}r n^{-q(2-q)/2}$, hence $r=o(n^{q(2-q)/2})$. |
+
+The sharper bound below parameter one uses the density on the red reveal, after integrating the conditional completion. It does not assert that the full change-of-measure density is uniformly bounded. Constants are for fixed overlap and fixed $q$; growing $q_n$, all fixed $q>1$, Gamma tilts above one, arbitrary exceptional bands, and complex tilted partition laws remain outside these statements. The no-atom-at-zero spectral theorem remains an un-tilted theorem. Published receipts retain their original version-specific claims.
 
 ## Precision and non-claims
 
@@ -130,4 +143,4 @@ Formalization status: **not started in this repository**. CI, deterministic buil
 
 ## Clock augmentation research and integration
 
-The [research handoff](notes/clock_research_handoff.md) records derived proofs of a count-preserving total-count/PD independence theorem and a common-base/Gamma extension of the two-colour universality bound. It also records exact shifted-clock, eligible-head Ewens and incidence-bridge identities, with conjectural targets identified separately. The [count–partition audit](audits/count-partition-independence.md) records the integration of Theorem 5.1 and Corollaries 5.4–5.5 into the working revision of `independence-peeling`. The common-base extension and the other clock identities retain the status in the [original scoped review](audits/clock_augmentation_review.md).
+The [research handoff](notes/clock_research_handoff.md) records derived proofs of a count-preserving total-count/PD independence theorem and a common-base/Gamma extension of the two-colour universality bound. It also records exact shifted-clock, eligible-head Ewens and incidence-bridge identities, with conjectural targets identified separately. The [count–partition audit](audits/count-partition-independence.md) records the integration of Theorem 5.1 and Corollaries 5.4–5.5 into the working revision of `independence-peeling`. The [Gamma companion](papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) integrates the common-base transfer and proves the power-law fixed-point coefficient. The remaining clock identities retain the status in the [original scoped review](audits/clock_augmentation_review.md).

@@ -37,10 +37,31 @@ The rows are in exactly the `papers.json` order.
 | `sukhatme-order` | `sukhatme-total-cycles` |
 | `luce-lis-fluctuations` | `stratified-hammersley-lis` |
 | `regular-lis-fluctuations` | `luce-lis-fluctuations` |
+| `gamma-common-base-cycles` | `macroscopic-pd` |
 
 The graph is acyclic. Repository tests reject unknown document IDs and dependency cycles.
 
 ## Module-level dependency register
+
+### Gamma and common-base rankings
+
+The [companion](papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) uses the weighted uniform-permutation interface `macroscopic-pd:lem:prefix-rounding` and reproduces its proof. The source theorem `thm:colour-rate` and lemmas `lem:colour-moments` and `lem:transfer-order` identify the exponential antecedents. The companion derives the marked moments in its own model and proves its physical-order transfer. Its count and endpoint results have proofs in the companion. The [audit](audits/gamma-common-base-cycles.md) records the source revision and the literature comparison.
+
+Its new `cor:cycle-tilt` imports `macroscopic-pd:prop:tilt-transfer`, a finite completion/moment interface. The companion's own `lem:marks` verifies that interface for a full band with overlap bounded below. At common Gamma shape $α$, the overlap is the rate ratio to power $α$. The source citation explicitly identifies the post-v3 revision; the published v3 is not credited with this later theorem.
+
+### Positive cycle tilts
+
+The [cycle-tilt audit](audits/cycle-tilted-pd.md) records the precise chain:
+
+| Result | Exact inputs | Dependency boundary |
+| --- | --- | --- |
+| `macroscopic-pd:lem:tilted-sampling` | A uniform conditional path permutation, its exact cycle-count factor, and Ewens sampling consistency | Finite identity for any positive parameter; Cauchy–Schwarz transfers an original bad-event probability. |
+| `macroscopic-pd:prop:tilt-transfer` | Bounded expected closed mass, linear expected squared path mass, and an exponential lower tail for the path count | Jensen and a bounded reveal density prove the whole $0<q\le1$ range internally. No mod-Poisson input. |
+| `macroscopic-pd:cor:tilted-pd` | Its own `lem:colour-moments`, with all labels active | Comparable exponential rates; no new active-paper edge. |
+| `gamma-common-base-cycles:cor:cycle-tilt` | Its own `lem:marks` and `macroscopic-pd:prop:tilt-transfer` | Full overlap bounded below; fixed-shape comparable Gamma is a specialization. |
+| `mod-poisson:cor:tilted-pd-above-one` | Its own `cor:real-growth` and `eq:exponents`; `macroscopic-pd:lem:colour-moments` and `lem:tilted-sampling` | The real theorem controls $G_n(q)$ and $G_n(q^2)$ up to the explicit upper endpoint. The tilted corollary is not a premise of either analytic theorem. |
+
+The document graph stays acyclic: `macroscopic-pd` remains self-contained, while both companions use its finite interfaces. The original mod-Poisson profile theorem still has only its two named imported asymptotic inputs. Pagano's Cohen–Lenstra second-moment work is a methodological stimulus for inspecting weighted exceptional sets, not a mathematical dependency.
 
 ### Stable and degenerate subsequence fluctuations
 
@@ -191,7 +212,7 @@ Standard external references are not represented as document edges in `papers.js
 
 The frozen 139-page source under `archive/6178a99/` is an immutable provenance source, not a proof dependency. No active proof may import the historical rejected total-cycle candidate. The five final thematic papers are self-contained extractions even where that means duplicating archived preliminaries.
 
-No growing-number-of-roots theorem, arbitrary-deletion quenched theorem, profile smoothness assumption for the comparable-rate papers, endpoint-singular input for the regular-profile paper, or mod-Poisson convergence hypothesis has been silently added.
+The growing number of uniformly sampled physical labels is an explicit extension in the positive-cycle-tilt interfaces above. It does not supply a theorem for growing prescribed root sets or arbitrary deletion histories. No arbitrary-deletion quenched theorem, profile smoothness assumption for the comparable-rate papers, endpoint-singular input for the regular-profile paper, or mod-Poisson convergence hypothesis has been silently added.
 
 ## Open dependency-sensitive targets
 
@@ -202,11 +223,11 @@ The boundary extraction received its recorded clarifications during the 30 Novem
 
 ## Research-note interfaces: clock augmentation
 
-The [handoff index](notes/clock_research_handoff.md) is a continuation map, not a new active-paper dependency. Canonical manuscripts do not yet import these notes.
+The [handoff index](notes/clock_research_handoff.md) is a continuation map, not a new active-paper dependency. The Gamma companion cites the notes for provenance and proves the required statements in the manuscript.
 
 | Research note | Exact source inputs | Scope |
 | --- | --- | --- |
 | `notes/count_partition_independence.md` | `macroscopic-pd`: `lem:colour-moments`, `lem:prefix-rounding`; for the power corollary, `sukhatme-total-cycles`: Theorems 1.1 and 5.1 | The same residual permutation preserves total count. Section 5 of `independence-peeling` now proves the weight comparison and finite decorrelation estimate. No count-only Bernoulli replacement is used for the joint law. |
-| `notes/clock_augmentation_and_gamma_races.md` | The complete two-colour proof and weighted-prefix coupling in `macroscopic-pd`; Guetz's finite deadline and eligible-head constructions as stimulus and comparison | Shifted auxiliaries and common-base/Gamma extensions are proved in the note. The critical-temperature averaging hypothesis and growing-mark estimates are not imported as theorems. |
+| `notes/clock_augmentation_and_gamma_races.md` | The complete two-colour proof and weighted-prefix coupling in `macroscopic-pd`; Guetz's finite deadline and eligible-head constructions as stimulus and comparison | Shifted auxiliaries and common-base/Gamma extensions are proved in the note. The critical-temperature averaging hypothesis and growing-mark estimates for critical or adapted explorations are not imported as theorems. The proved growing-uniform-physical-sample result is imported only through the canonical cycle-tilt interfaces recorded above. |
 
 The [count–partition audit](audits/count-partition-independence.md) records the completed interface check. The common-base extension has its own review track. Positive-fugacity probabilities do not supply complex-tilt error bounds automatically.

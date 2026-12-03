@@ -6,7 +6,11 @@ Manuscript author: **Christopher D. Long**.
 
 ## Clock augmentation research handoff
 
-[Research map and independent-agent work packages](notes/clock_research_handoff.md) collect the follow-up to Adam Guetz's temperature-path extension. The companion notes give complete derived proofs for [total count/PD independence](notes/count_partition_independence.md) and [clock augmentation and Gamma ranking universality](notes/clock_augmentation_and_gamma_races.md), with explicit remaining questions and related-repository handoffs. Section 5 of the [independence manuscript](output/pdf/luce-independence-peeling.pdf) now contains the reviewed count–partition theorem and both Sukhatme corollaries. The [proof audit](audits/count-partition-independence.md) records the exact inputs and scope.
+[Research map and independent-agent work packages](notes/clock_research_handoff.md) collect the follow-up to Adam Guetz's temperature-path extension. The companion notes give complete derived proofs for [total count/PD independence](notes/count_partition_independence.md) and [clock augmentation and Gamma ranking universality](notes/clock_augmentation_and_gamma_races.md), with explicit remaining questions and related-repository handoffs. Section 5 of the [independence manuscript](output/pdf/luce-independence-peeling.pdf) now contains the reviewed count–partition theorem and both Sukhatme corollaries. The [proof audit](audits/count-partition-independence.md) records the exact inputs and scope. The [Gamma companion](output/pdf/gamma-common-base-cycles.pdf) integrates the common-base transfer and computes the power-law fixed-point coefficient.
+
+### Cycle-tilted PD laws
+
+The [cycle-tilt proof audit](audits/cycle-tilted-pd.md) records the new fixed-parameter corollaries. For comparable exponential rates and each fixed $0<q\le1$, weighting by $q^{K_n}$ gives ranked $\mathrm{PD}(0,q)$ and physical size-biased $\mathrm{GEM}(0,q)$ limits. The cycle partition of $r$ uniformly sampled labels is within $C_{\kappa,q}r^2/n$ of the Ewens sampling law, allowing $r=o(\sqrt n)$. The [macroscopic manuscript](papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex) proves the finite reveal-transfer interface; the [Gamma companion](papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) applies it to common-shape Gamma races and full bands with overlap bounded below. The [mod-Poisson companion](papers/mod-poisson/luce_mod_poisson.tex) gives an additional explicit interval above $q=1$ using its independent real-growth estimate. These additions are repository revisions after the recorded Hexagon versions.
 
 ## Questions raised in the Diaconis collaborations
 
@@ -56,6 +60,8 @@ The table tracks each submitted version. Published identifiers link to the verif
 | Stable and degenerate fluctuations of increasing subsequences in Luce permutations | [2612.00170v1](https://hexagonmath.org/abs/2612.00170v1) | Published | [Receipt](submissions/regular-lis-fluctuations-2612.00170v1.json) |
 
 ## Current manuscripts
+
+- **Cycle laws for Gamma rankings and common-base exponential tilts** — [PDF](output/pdf/gamma-common-base-cycles.pdf) · [Source](papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) · [Proof and literature audit](audits/gamma-common-base-cycles.md).
 
 - **Stable and degenerate fluctuations of increasing subsequences in Luce permutations** — [PDF](output/pdf/regular-lis-fluctuations.pdf) · [Source](papers/regular-lis-fluctuations/regular-lis-fluctuations.tex) · GitHub research manuscript.
 

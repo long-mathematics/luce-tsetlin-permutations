@@ -4,6 +4,8 @@
 
 This research note records deductions prompted by Adam Guetz's *Cycles of Luce Permutations Along a Temperature Path*. The density identities, counterexample, optimality statement, Ewens fiber identities, and Gamma proof transfer below have been checked directly. They are research results recorded for further audit, not additions to the claims of an existing paper. Global novelty has not been established.
 
+**Integration update, 3 December 2026.** The common-base transfer is now developed in the [Gamma companion](../papers/gamma-common-base-cycles/gamma-common-base-cycles.tex). The positive-tilt bad-event gap in Section 4 is closed at fixed full overlap for every fixed $0<q\le1$, with sampled-partition TV error $O(r^2/n)$. The [spectral manuscript](../papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex), `prop:tilt-transfer` and `cor:tilted-pd`, proves the abstract interface and Luce application; the Gamma companion applies it. The [proof audit](../audits/cycle-tilted-pd.md) records a further small interval above one for exponential clocks. These are post-publication repository developments, with the remaining scope listed below.
+
 The quantitative transfer uses the two-colour argument in [the macroscopic PD source at commit 2f4eb0266ac35bd1db23cde6621ef305ca30cbca](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/2f4eb0266ac35bd1db23cde6621ef305ca30cbca/papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex), specifically the lemmas labelled `lem:colour-moments` and `lem:prefix-rounding` and the proof of `thm:colour-rate`. Use that pinned source when checking this note.
 
 Related count-preserving coupling and independence results are in [count_partition_independence.md](count_partition_independence.md).
@@ -231,16 +233,44 @@ For $0<q\le1$, construct an Ewens partition by independently choosing a uniform 
 
 ### Sampled-partition transfer criterion
 
-Sample $r$ distinct physical labels uniformly, and expose a residual graph without revealing its final matching. Suppose that, on a reveal-measurable event of probability at least $1-ε_{n,r}$, the sampled labels lie on distinct open paths whose heads are all eligible for every remaining slot in one common part. The induced cycle partition of the samples is then within total variation $ε_{n,r}$ of the cycle partition of a uniform permutation on $r$ labels. Indeed, condition on every other free image and apply the exact uniform fiber above; the probability of a specified block partition is $\prod_D(|D|-1)!/r!$, independently of the additional revealed data. Average over the reveal and charge the complement by its probability.
+Sample $r$ distinct physical labels uniformly, and expose a residual graph whose entire remaining completion is a uniform permutation on its open paths. Suppose that, on an event measurable in this reveal and the sample, of probability at least $1-ε_{n,r}$, the sampled labels lie on distinct open paths. The induced cycle partition of the samples is then within total variation $ε_{n,r}$ of the cycle partition of a uniform permutation on $r$ labels. Apply sampling consistency to the conditional uniform path permutation: the probability of a specified block partition is $\prod_D(|D|-1)!/r!$, independently of which distinct paths were sampled. Average over the reveal and charge the complement. This formulation avoids revealing other free edges that might join sampled paths; for more general restricted boards, the required conditional completion law must itself be justified.
 
 If $ε_{n,r}\to0$ for every fixed $r$, all sampled partitions converge to the Ewens(1) sampling law. Exchangeable paintbox identification gives the PD(1) limit for ranked masses. Since the identified limit has total mass one, this also removes dust and gives convergence in the $\ell^1$ topology. Sampling with replacement instead costs an additional collision probability at most $r(r-1)/(2n)$.
 
 The same argument gives asymptotic independence from passive reveal-measurable observables whenever they have a limiting law. For a positive global cycle tilt, replace the uniform fiber by Ewens$(q)$ and measure the failure probability under the tilted law. The necessary high-probability exposure hypothesis is a genuine model-specific estimate; the finite identity alone does not verify it. For growing $r$, both that failure probability and sample collisions must be quantified.
 
+### Resolution at fixed full overlap
+
+Use the full-band red reveal, with $C$ closed cycles, $H$ closed physical mass and $N$ open paths. Put $u_m(t)=(t)_m/m!$, including $u_0(t)=1$. The existing moment and Chernoff bounds give
+
+$$
+\mathbb E C\le\mathbb E H\le2/p,\qquad
+\mathbb E S_2\le(1+4/p^2)n,\qquad
+\mathbb P(N<np/4)\le e^{-np/16}.
+$$
+
+The exact conditional completion yields $G_n(t)=\mathbb E[t^C u_N(t)]$. For fixed $0<t\le1$, monotonicity of $u_m(t)$ and Jensen give $G_n(t)\ge t^{2/p}u_n(t)$, while the lower tail of $N$ gives the matching upper bound $G_n(t)\le C_{p,t}n^{t-1}$. No independence of $C,N$ is used.
+
+The tilt on the reveal has density $q^C u_N(q)/G_n(q)$. For $0<q\le1$ this is bounded on $N\ge np/4$ and has total mass at most $C_{p,q}n^{1-q}e^{-np/16}$ on the complement. The event that a uniform sample hits closed mass or repeats an open path has original probability $O_p(r^2/n)$ and is reveal-measurable. Its tilted probability is therefore also $O_{p,q}(r^2/n)$. The exact Ewens completion now proves the growing-sample bound and the PD(0,q)/GEM(0,q) limits. Here $p=1/\kappa$ for exponential races and $p=\kappa^{-α}$ for fixed common Gamma shape $α$.
+
+For comparison, applying Cauchy–Schwarz to the full density gives
+
+$$
+\mathbb E\left[\left(\frac{q^{K_n}}{G_n(q)}\right)^2\right]
+=\frac{G_n(q^2)}{G_n(q)^2}\le C_{p,q}n^{(q-1)^2},\qquad
+d_{\mathrm{TV}}\le C_{p,q}r n^{-q(2-q)/2}.
+$$
+
+This verifies the initially proposed rate. Integrating the completion first improves it to $C_{p,q}r^2/n$, allowing $r=o(\sqrt n)$ for every fixed $0<q\le1$. The full-density argument remains useful above one: the mod-Poisson manuscript's independent `cor:real-growth` supplies the same normalizer bounds for $1\le t\le s_\kappa=(1+1/(4\kappa))^{1/(4\kappa+1)}$. Its new `cor:tilted-pd-above-one` therefore applies for $1<q\le\sqrt{s_\kappa}$ with the Cauchy–Schwarz rate. The macroscopic proof does not import that companion result.
+
+The expected mass missed by $r$ iid physical samples tends to $q/(q+r)$. This controls ranked tails and physical size-biased tails and gives convergence in $\ell^1$. It is distinct from the mean GEM residual after $r$ distinct cycles, which is $(q/(q+1))^r$.
+
+Reviewing Pagano's [Cohen–Lenstra second-moment argument](https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/second_moment_3_torsion.pdf) prompted the question about the mass of a weighted exceptional set. The proof above uses the existing Luce/common-base interfaces and elementary change of measure; Pagano's class-group theorem is not an input. This attribution supplements Guetz's earlier stimulus for the augmentation investigation.
+
 ## 5. Work items and acceptance criteria
 
 - **Local shifted exploration.** Specify the reveal and bin-dependent shifts before using conditional uniformity. Acceptance: every choice is measurable in the reveal, all conditional board laws are proved, and a quantitative improvement survives the competing increase in candidate denominators.
-- **Gamma manuscript extraction.** Write the theorem and proof independently of this note. Acceptance: verify all moment substitutions above, retain arbitrary arrangements and exceptional bands, distinguish Gamma scale invariance from general $h$, and obtain an independent referee-style check. Do not promote existing paper claims before that audit.
+- **Gamma manuscript extraction — completed in the companion.** The [Gamma/common-base manuscript](../papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) supplies the full band theorem and proof, retains arbitrary arrangements and exceptional bands in the un-tilted result, and distinguishes Gamma scale invariance from general $h$. Its [scoped proof and literature audit](../audits/gamma-common-base-cycles.md) records the interface checks; independent human review remains outstanding. The later fixed-full-overlap cycle-tilt corollary has its own [proof audit](../audits/cycle-tilted-pd.md).
 - **Critical Gamma window.** Determine whether a phase scale analogous to Guetz's is valid for fixed shape. Acceptance: prove new supply and closure estimates; neither the deadline identity nor the finite-band theorem establishes that phase diagram.
 - **Quota exploration.** Use the enlarged uniform word to study original first-occurrence ranks. Acceptance: prove the projection identity for the desired statistic and audit any exchange after projection. Clone uniformity alone is insufficient.
 - **Growing Ewens parameter.** Establish quantitative marked-path supply and normalization under a global $q_n^{K}$ tilt. Acceptance: control the changed clock law, errors uniformly in $q_n$, and the resulting residual mass. The fixed-fiber formulas are exact for each $q_n$ but do not prove a growing-parameter limit.

@@ -384,6 +384,16 @@
         "url": "https://hexagonmath.org/abs/2612.00170v1",
         "published_at_utc": "2026-12-02 02:15:48"
       }
+    },
+    {
+      "id": "gamma-common-base-cycles",
+      "title": "Cycle laws for Gamma rankings and common-base exponential tilts",
+      "source": "papers/gamma-common-base-cycles/gamma-common-base-cycles.tex",
+      "pdf": "output/pdf/gamma-common-base-cycles.pdf",
+      "status": "current-research",
+      "dependencies": [
+        "macroscopic-pd"
+      ]
     }
   ]
 }

@@ -56,7 +56,7 @@
 \title{Poisson--Dirichlet Universality for Luce Permutations\\
        with No Limiting Rate Mass at Zero}
 \author{Christopher D. Long\thanks{Email: \texttt{galizur@gmail.com}}}
-\date{1 December 2026}
+\date{3 December 2026}
 
 \begin{document}
 \maketitle
@@ -78,6 +78,10 @@ obtain the sharp order $(1+\log n)/n$ in $\ell^1$ Wasserstein distance for
 both ranked and size-biased lengths. A finite bound allows exceptional
 rates and gives explicit rates for power spectra. It also gives convergence
 for growing log-linear spectra up to $\limsup\beta_n/\log n\le1/2$.
+For comparable rates, weighting the law by $q$ to the number of cycles,
+with fixed $0<q\le1$, gives $\PD(0,q)$ and $\GEM(0,q)$ limits.
+The induced partition of $r$ uniform sampled labels is within
+$O_{\kappa,q}(r^2/n)$ in total variation of the Ewens$(q)$ sampling law.
 A separate conditional exploration yields estimates after deletion. We retain
 the spectral-gap criteria for regularly varying and dyadic rate laws, the
 slowly varying no-gap theorem, and the two-block examples at a zero atom.
@@ -2603,6 +2607,221 @@ $r>0$ with $\nu([0,r])<1/2$. Eventually more than half the rates
 are at least $r$, which bounds the medians; the finitely many
 remaining rows also admit a common bound.
 \end{proof}
+
+\section{Positive cycle tilts and growing samples}
+\label{sec:cycle-tilt}
+
+Let $K_n$ be the total number of cycles and set
+\[
+ G_n(q)=\Ee q^{K_n},\qquad
+ \frac{d\Pp_{n,q}}{d\Pp_n}=\frac{q^{K_n}}{G_n(q)},\qquad q>0.
+\]
+The same density tilts the augmented clock-and-mark probability space.
+Auxiliary marks retain their conditional law given the clocks; the clocks
+are no longer independent under $\Pp_{n,q}$. Write $\mathcal E_{q,r}$
+for the Ewens sampling law on partitions of $[r]$: a specified partition
+with blocks $D_1,\ldots,D_k$ has probability
+\[
+ \mathcal E_{q,r}(D_1,\ldots,D_k)
+ =\frac{q^k}{(q)_r}\prod_{j=1}^k(|D_j|-1)!,\qquad
+ (q)_r=q(q+1)\cdots(q+r-1).
+\]
+Here $\PD(0,q)$ uses the two-parameter notation; it is the one-parameter
+law often denoted $\PD(q)$. Its physical size-biased order is
+$\GEM(0,q)$, with independent $\mathrm{Beta}(1,q)$ stick factors
+\cite[Chapter~3]{Pitman2006}.
+
+\begin{lemma}[A sampled-partition transfer under any positive tilt]
+\label{lem:tilted-sampling}
+Suppose a reveal $\mathcal F$ leaves $C$ fixed closed cycles of total
+physical mass $H$ and $N$ directed paths of positive integer masses
+$w_1,\ldots,w_N$, with $H+\sum_jw_j=n$. Conditional on $\mathcal F$,
+the paths are completed by a uniform permutation $\tau_N$ and
+$K_n=C+K(\tau_N)$. Put $S_2=\sum_jw_j^2$ and
+\[
+ u_m(t)=\frac{(t)_m}{m!},\qquad u_0(t)=1.
+\]
+Then
+\begin{equation}
+ G_n(t)=\Ee[t^C u_N(t)],\qquad
+ \frac{d\Pp_{n,q}|_{\mathcal F}}{d\Pp_n|_{\mathcal F}}
+   =\frac{q^C u_N(q)}{G_n(q)}.
+ \label{eq:tilted-reveal}
+\end{equation}
+Under $\Pp_{n,q}$ the conditional completion is exactly Ewens$(q)$
+on the $N$ paths. Independently sample $r$ distinct physical labels,
+$1\le r\le n$, and let $\Pi_{n,r}$ be their cycle partition.
+Let $B_{n,r}$ be the event that a sample hits a closed cycle or two
+sampled labels lie on the same open path. For $n\ge2$,
+\begin{equation}
+ \varepsilon_{n,r}:=\Pp_n(B_{n,r})
+ \le \frac{r\Ee H}{n}
+       +\frac{r(r-1)\Ee S_2}{2n(n-1)}.
+ \label{eq:sample-bad}
+\end{equation}
+For every $q>0$,
+\begin{equation}
+ d_{\rm TV}\bigl(\mathcal L_{n,q}(\Pi_{n,r}),\mathcal E_{q,r}\bigr)
+ \le \Pp_{n,q}(B_{n,r})
+ \le \min\left\{1,
+       \frac{\sqrt{G_n(q^2)}}{G_n(q)}\sqrt{\varepsilon_{n,r}}\right\}.
+ \label{eq:tilted-sample-cs}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The cycle count of a uniform permutation has generating polynomial
+$u_m(t)$: insert each successive label either as a new singleton or
+after an earlier label. Conditional expectation proves
+\eqref{eq:tilted-reveal}, including the empty completion $N=0$.
+Tilting the conditional uniform law weights a permutation by
+$q^{K(\tau_N)}$, giving probability $q^{K(\tau_N)}/(q)_N$.
+Its restriction to any specified distinct path labels is Ewens$(q)$.
+For example, in the insertion construction label $j$ starts a new
+cycle with probability $q/(q+j-1)$ and is inserted after each earlier
+label with probability $1/(q+j-1)$; deleting labels and exchangeability
+give sampling consistency.
+
+Conditional on $\mathcal F$ and the physical sample, $B_{n,r}$ is
+known. On its complement the sampled vertices occupy distinct paths,
+so their conditional cycle partition is $\mathcal E_{q,r}$, whatever
+the selected paths and their weights. Averaging gives the first
+inequality in \eqref{eq:tilted-sample-cs}. A union bound charges a
+closed-cycle hit by $rH/n$ and a same-path pair by
+$\binom r2\sum_jw_j(w_j-1)/(n(n-1))$, proving
+\eqref{eq:sample-bad}. Finally Cauchy--Schwarz on the full augmented
+space gives
+\[
+ \Pp_{n,q}(B_{n,r})
+ \le \left(\Ee\left[\left(\frac{q^{K_n}}{G_n(q)}\right)^2\right]\right)^{1/2}
+          \Pp_n(B_{n,r})^{1/2}
+ =\frac{\sqrt{G_n(q^2)}}{G_n(q)}\sqrt{\varepsilon_{n,r}}.
+\]
+\end{proof}
+
+\begin{proposition}[Fixed-overlap transfer for $0<q\le1$]
+\label{prop:tilt-transfer}
+In Lemma~\ref{lem:tilted-sampling}, suppose that for a fixed
+$p\in(0,1]$,
+\begin{equation}
+ \Ee H\le 2/p,\qquad
+ \Ee S_2\le (1+4/p^2)n,\qquad
+ \Pp_n(N<np/4)\le e^{-np/16}.
+ \label{eq:tilt-input}
+\end{equation}
+Uniformly over all such laws, for every fixed $0<t\le1$,
+\begin{equation}
+ t^{2/p}u_n(t)\le G_n(t)\asymp_{p,t} n^{t-1}.
+ \label{eq:tilt-normalizer}
+\end{equation}
+For fixed $0<q\le1$ and $1\le r\le n$,
+\begin{equation}
+ d_{\rm TV}\bigl(\mathcal L_{n,q}(\Pi_{n,r}),\mathcal E_{q,r}\bigr)
+ \le \min\{1,C_{p,q}r^2/n\}.
+ \label{eq:tilted-sample-sharp}
+\end{equation}
+The same order holds for sampling with replacement. In particular the
+sampling laws converge for $r=o(\sqrt n)$. Under $\Pp_{n,q}$ the
+ranked normalized cycle lengths converge in distribution in $\ell^1$
+to $\PD(0,q)$, their physical size-biased order converges in $\ell^1$
+to $\GEM(0,q)$, and the cycle fraction of a uniform label converges
+to $\mathrm{Beta}(1,q)$.
+\end{proposition}
+
+\begin{proof}
+For $0<t\le1$, $u_m(t)$ decreases in $m$ and
+$u_m(t)\asymp_t(m+1)^{t-1}$, by the gamma-ratio formula. Since
+$C\le H$, Jensen's inequality gives
+\[
+ G_n(t)\ge u_n(t)\Ee t^C
+ \ge u_n(t)t^{\Ee C}\ge u_n(t)t^{2/p}.
+\]
+This requires no independence of $C$ and $N$. On
+$A_n=\{N\ge np/4\}$, $t^C\le1$ and
+$u_N(t)\le C_{p,t}n^{t-1}$. On $A_n^{\rm c}$, $t^Cu_N(t)\le1$,
+so the last bound in \eqref{eq:tilt-input} proves the upper estimate
+in \eqref{eq:tilt-normalizer}.
+
+Integrate the tilt over the still-unrevealed completion. The density
+in \eqref{eq:tilted-reveal} is bounded by $C_{p,q}$ on $A_n$, and
+its total mass on the complement is at most
+$C_{p,q}n^{1-q}e^{-np/16}$. The same assertions hold after adding the
+independent sample to the reveal. Since $B_{n,r}$ is measurable in
+this enlarged reveal, \eqref{eq:sample-bad} yields
+\[
+ \Pp_{n,q}(B_{n,r})
+ \le C_{p,q}\left(\frac{r^2}{n}+n^{1-q}e^{-np/16}\right)
+ \le C'_{p,q}\frac{r^2}{n}.
+\]
+The constants absorb the exponential term and the case $n=1$.
+This proves \eqref{eq:tilted-sample-sharp}. Replacing distinct labels
+by iid uniform labels costs at most $r(r-1)/(2n)$ in total variation.
+All constants are for fixed $p,q$; uniformity as $q\downarrow0$ is
+not asserted.
+
+For clarity, the full-density argument also proves the originally
+available, weaker estimate
+\begin{equation}
+ \Ee\left[\left(\frac{q^{K_n}}{G_n(q)}\right)^2\right]
+ =\frac{G_n(q^2)}{G_n(q)^2}\le C_{p,q}n^{(q-1)^2},\qquad
+ d_{\rm TV}\le\min\{1,C_{p,q}r n^{-q(2-q)/2}\}.
+ \label{eq:tilted-l2-rate}
+\end{equation}
+The stronger bound uses the measurability of the particular bad event.
+
+Every fixed iid sample partition now converges to the Ewens$(q)$
+law. The exchangeable paintbox correspondence identifies the ranked
+limit as $\PD(0,q)$ \cite[Chapter~3]{Pitman2006}. To check the topology,
+let $M_{n,r}$ be the physical mass missed by $r$ iid uniform labels.
+A further independent label hits a previously unseen cycle with
+conditional probability $M_{n,r}$. Thus for $r<n$,
+\begin{equation}
+ \left|\Ee_{n,q}M_{n,r}-\frac{q}{q+r}\right|
+ \le C_{p,q}\frac{(r+1)^2}{n}.
+ \label{eq:tilted-unseen-mass}
+\end{equation}
+The mass beyond the largest $r$ cycles is at most $M_{n,r}$, since
+at most $r$ cycles have been sampled. Hence the expected ranked
+tails vanish by first taking $n\to\infty$ and then $r\to\infty$;
+this supplies $\ell^1$ tightness and rules out loss of mass. For
+physical size bias, order cycles by their first occurrence in an
+infinite iid label sample. After its first $r$ distinct cycles the
+remaining mass is no greater than the mass missed after $r$ draws.
+The same tail argument and finite size-biased sampling give the
+$\GEM(0,q)$ limit and its first-coordinate beta law. The quantity
+$q/(q+r)$ is the expected unseen mass after $r$ draws, not the exact
+GEM tail after $r$ distinct cycles; the latter is
+$(q/(q+1))^r$ in the limit.
+\end{proof}
+
+\begin{corollary}[Cycle-tilted comparable-rate Luce permutations]
+\label{cor:tilted-pd}
+Suppose $\max_i\theta_{n,i}/\min_i\theta_{n,i}\le\kappa<\infty$.
+For every fixed $0<q\le1$, all conclusions of
+Proposition~\ref{prop:tilt-transfer} hold with $p=1/\kappa$.
+They are uniform over deterministic rate assignments and require no
+limiting empirical rate distribution.
+\end{corollary}
+
+\begin{proof}
+Take all labels in the band of Lemma~\ref{lem:colour-moments}.
+Then its masses are physical, $C\le H$, and
+$\Ee M\ge n/\kappa$, $\Ee M\le n$. The stated moment and Chernoff
+bounds give \eqref{eq:tilt-input}, and its conditional uniform
+completion gives the structural hypotheses.
+\end{proof}
+
+\paragraph{Scope and provenance.}
+This fixed-parameter, fixed-overlap corollary closes the positive-tilt
+good-event gap recorded in the clock-augmentation research notes.
+It does not extend the un-tilted spectral criterion automatically to
+positive tilts with exceptional rates, to a growing parameter $q_n$,
+or to complex weights. The proof uses only the conditional completion
+and moment interfaces already established here. Reading Pagano's
+Cohen--Lenstra second-moment argument prompted the focus on whether a
+small exceptional set can carry substantial tilted weight; no
+class-group theorem is a premise of this proof. The provenance and
+precise source links are recorded in the accompanying proof audit.
 
 \paragraph{Acknowledgment of AI assistance.}
 GPT and Claude were used in the development of the manuscript. Gemini proposed
