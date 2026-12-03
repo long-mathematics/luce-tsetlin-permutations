@@ -19,7 +19,7 @@ This is a mathematical proof audit, not an extraction check. The extraction-pres
 I found **no fatal mathematical gap** in the extracted proof. The manuscript supports the stated theorem under the exact hypothesis
 
 $$
-\sup_n \frac{\max_i\theta_{n,i}}{\min_i\theta_{n,i}}<\infty.
+\sup_n \frac{\max_i\theta_{n,i}}{\min_i\theta_{n,i}}\lt \infty.
 $$
 
 In particular, the proof supports:
@@ -269,7 +269,7 @@ The hierarchy is correct, but the notation `R_j`, `D_j`, `A_j`, and the forward 
 Set
 
 $$
-X_{n,j}=V_{n,j}\prod_{i<j}(1-V_{n,i}),
+X_{n,j}=V_{n,j}\prod_{i\lt j}(1-V_{n,i}),
 \qquad
 R_{n,k}=\prod_{i=1}^k(1-V_{n,i}).
 $$

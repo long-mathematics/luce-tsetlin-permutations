@@ -63,7 +63,7 @@ The maximal global shift is optimal within a precisely stated common-reference o
 
 ### 3. Several marks and positive cycle tilts
 
-An eligible set of $r$ path heads has an exactly uniform induced permutation after conditioning on the other edges. Under positive cycle fugacity $z$, this induced law is exactly Ewens$(z)$. The weighted short-cycle mass estimate extends to Ewens parameter $\theta>0$ with constant $\max(1,\theta)$.
+An eligible set of $r$ path heads has an exactly uniform induced permutation after conditioning on the other edges. Under positive cycle fugacity $z$, this induced law is exactly $\mathrm{Ewens}(z)$. The weighted short-cycle mass estimate extends to Ewens parameter $\theta>0$ with constant $\max(1,\theta)$.
 
 These identities support sampled-partition proofs, conditional independence and positive tilted estimates. Complex generating parameters give algebraic identities, not probability measures. Outside the fixed-overlap parameter ranges established below, the required tilted bad-event estimates and integrability bounds remain separate proof obligations.
 
@@ -103,7 +103,7 @@ Each package is intentionally narrow enough for an independent checkout or workt
 
 ### L4. Tilted and growing-mark independence
 
-**Partially completed.** The fixed-$q$ sampled-partition problem is proved in the ranges just listed, with $r=o(\sqrt n)$ for $0<q\le1$. This uses uniform physical samples under the original two-colour reveal. It does not assert estimates for arbitrary prescribed roots or deletion histories, a complex tilted joint law, or a parameter $q_n$ growing with $n$.
+**Partially completed.** The sampled-partition problem for fixed $q$ is proved in the ranges just listed, with $r=o(\sqrt n)$ for $0<q\le1$. This uses uniform physical samples under the original two-colour reveal. It does not assert estimates for arbitrary prescribed roots or deletion histories, a complex tilted joint law, or a parameter $q_n$ growing with $n$.
 
 **Read:** the eligible-head Ewens section, `mod-poisson`, `independence-peeling`, and the existing fixed-order multi-clock theorem.
 

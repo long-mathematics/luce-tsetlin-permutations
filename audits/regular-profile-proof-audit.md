@@ -219,9 +219,9 @@ finite-`n` mean equation. The ordered integration chamber contains a fixed
 neighborhood of the separated saddle. The integrated saddle result yields
 
 $$
- n^{-ell}\prod_a
- \frac{\theta_{n,p_a}e^{-\theta_{n,p_a}t_{n,a}^*}}
- {B_{n,P}(t_{n,a}^*)}+o(n^{-ell}),
+ n^{-\ell}\prod_a
+ \frac{\theta_{n,p_a}e^{-\theta_{n,p_a}t_{n,a}^{\ast}}}
+ {B_{n,P}(t_{n,a}^{\ast})}+o(n^{-\ell}),
 $$
 
 and uniform profile convergence identifies each ratio with

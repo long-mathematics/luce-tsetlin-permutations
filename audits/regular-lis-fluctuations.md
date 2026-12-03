@@ -4,13 +4,13 @@ The manuscript treats a fixed positive continuously differentiable rate function
 
 ## Explicit centering for the critical three-plateau profile
 
-The discontinuous example has rates $1,3,1$ and specific label widths proportional to $A_*^2,1,C_*^2$. Write $d=J_*/2$, $N=nd^2$, and $E=N^{1/6}$. The exceedance prefactor $\mathcal A$ is approximately 0.0205844461. Let $H$ solve
+The discontinuous example has rates $1,3,1$ and specific label widths proportional to $A_{\ast}^2,1,C_{\ast}^2$. Write $d=J_{\ast}/2$, $N=nd^2$, and $E=N^{1/6}$. The exceedance prefactor $\mathcal A$ is approximately 0.0205844461. Let $H$ solve
 
 $$
  \mathcal A N^{1/12}H^{-11/8}e^{-4H^{3/2}/3}=1.
 $$
 
-The original deterministic rows, the fixed-size independent sample and the Poisson model have the standard Gumbel limit centered at $2\sqrt N+EH$ with scale $E/(2\sqrt H)$. With $b=(\log N/16)^{2/3}$, the correction to $b$ is $[(\log\mathcal A)/2-(11/16)\log b]/\sqrt b+o(1/\sqrt b)$. The exact coefficient is the action-derivative expression in the paper. The decimal is a numerical check of that expression. The named parameters $A_*,C_*$ specify the widths in this example. [Manuscript](../papers/regular-lis-fluctuations/regular-lis-fluctuations.tex)
+The original deterministic rows, the fixed-size independent sample and the Poisson model have the standard Gumbel limit centered at $2\sqrt N+EH$ with scale $E/(2\sqrt H)$. With $b=(\log N/16)^{2/3}$, the correction to $b$ is $[(\log\mathcal A)/2-(11/16)\log b]/\sqrt b+o(1/\sqrt b)$. The exact coefficient is the action-derivative expression in the paper. The decimal is a numerical check of that expression. The named parameters $A_{\ast},C_{\ast}$ specify the widths in this example. [Manuscript](../papers/regular-lis-fluctuations/regular-lis-fluctuations.tex)
 
 | Part of the new proof | Checks |
 | --- | --- |
@@ -28,7 +28,7 @@ Chatterjee, Diaconis and Kim ask for the distribution of the longest increasing 
 
 A fixed positive C¹ profile with at least one degenerate global maximizer gives standard Gumbel fluctuations for the LIS. The theorem applies to the original deterministic rows, the fixed-size independent sample and the Poisson clock sample. When all global maximizing curves are stable, the earlier independent directed-landscape limits still describe their competing scores.
 
-Write $J_*$ for the maximal action, $N=n(J_*/2)^2$, $E=N^{1/6}$ and $2p\ge4$ for the largest order of contact at the cut. Put $γ=(p-1)/(6p)$ and $b=(3γ\log N/4)^{2/3}$. For each retained interval $I$ near a maximizing branch of that order, let $M_I$ be the greatest score through that interval in the full Poisson clock sample. Define $k_n$ to be the first integer $k$ with $\sum_I\mathbb P(M_I>k)\le1$. With $b_n=(k_n-2\sqrt N)/E$, the paper proves
+Write $J_{\ast}$ for the maximal action, $N=n(J_{\ast}/2)^2$, $E=N^{1/6}$ and $2p\ge4$ for the largest order of contact at the cut. Put $γ=(p-1)/(6p)$ and $b=(3γ\log N/4)^{2/3}$. For each retained interval $I$ near a maximizing branch of that order, let $M_I$ be the greatest score through that interval in the full Poisson clock sample. Define $k_n$ to be the first integer $k$ with $\sum_I\mathbb P(M_I>k)\le1$. With $b_n=(k_n-2\sqrt N)/E$, the paper proves
 
 $$
  b_n=b+O\left(\frac{\log b}{\sqrt b}\right),\qquad
@@ -96,14 +96,14 @@ Write $H_j$ for the first height at which $A$ reaches $j$, taking $+\infty$ if i
 Let $M_r$ be the expected number of $r$-element subsets of the upcrossings, counting only outcomes with $B(0)<u$. Then the exact lower-tail probability is $\sum_{r=0}^q(-1)^rM_r$, by inclusion-exclusion. The zeroth term is $\mathbb P(B(0)<u)$. For $r\ge1$ let $J$ range over the increasing $r$-tuples of distinct indices in the first $q$ levels. Let $F_J$ be the joint measure of the corresponding left record heights, restricted to finite coordinates. Conditioning on these heights and using independence gives
 
 $$
-M_r=\sum_J\int\mathbb P\left(B(0)<u, B(t_k)=u-j_k\text{ for all }k\right)dF_J(t).
+M_r=\sum_J\int\mathbb P\left(B(0)\lt u, B(t_k)=u-j_k\text{ for all }k\right)dF_J(t).
 $$
 
 Truncating at one and two gives lower and upper bounds, respectively, for the lower-tail probability. There is also an exact way to group repeated crossings. For an integer $d\ge1$, retain a crossing $I_j=1$ only when none of the preceding $d$ indices was a crossing. The retained count is zero exactly when $U=0$, since the first crossing is always retained. Two retained indices are more than $d$ apart. For $d=1$ the retained count is $U-\sum_{j=2}^q I_{j-1}I_j$. Its expectation removes the adjacent-pair contribution explicitly. Inclusion-exclusion now involves separated starts of groups. The size of the remaining joint probabilities is an asymptotic problem.
 
 The right-hand probability brings the caching result back into play. At one height $t$, right labels survive independently with probabilities $e^{-t\theta_i}$. Given the survivor set, subtracting $t$ leaves independent exponentials of the original rates. Thus $B(t)$ has the ordinary Luce LIS law on that random subset in its inherited label order. For two heights these subsets are nested and their orders share clocks. These joint probabilities remain of interest for computing explicit centering corrections from a local crossing law.
 
-One bound controls several record jumps occurring in an unusually short clock interval. Condition on the left labels and suppose $H_j=t<H_{j+d}=s<\infty$. For both indices to be upcrossings, the right length must drop by exactly $d$. Among any longest right chain at $t$, at least $d$ of its labels must then have clocks in $(t,s]$, since all its remaining labels still give a chain at $s$. For any specified $d$ increasing right labels, the integral over increasing clocks in this interval is at most the simplex volume $(s-t)^d/d!$ times the product of their densities at $t$. Summing the products over label sets is bounded by the $d$th power of their sum divided by $d!$. Set $V(t)=\sum_{i>m}\theta_i e^{-t\theta_i}$. The resulting conditional bound is
+One bound controls several record jumps occurring in an unusually short clock interval. Condition on the left labels and suppose $H_j=t<H_{j+d}=s<\infty$. For both indices to be upcrossings, the right length must drop by exactly $d$. Among any longest right chain at $t$, at least $d$ of its labels must then have clocks in $(t,s]$, since all its remaining labels still give a chain at $s$. For any specified $d$ increasing right labels, the integral over increasing clocks in this interval is at most the simplex volume $(s-t)^d/d!$ times the product of their densities at $t$. Summing the products over label sets is bounded by their sum raised to the power $d$ divided by $d!$. Set $V(t)=\sum_{i>m}\theta_i e^{-t\theta_i}$. The resulting conditional bound is
 
 $$
 \mathbb P(I_jI_{j+d}=1\mid\text{left clocks})\le\min\left(1,\frac{[(s-t)V(t)]^d}{(d!)^2}\right).
@@ -120,7 +120,7 @@ A separate first-moment check conditions on the left clock order. The waiting ti
 
 ## Single and joint high scores
 
-The updated paper determines the leading correction in probability and in mean. Write $J_*$ for the maximum action and $N=n(J_*/2)^2$. If the optimized action at a cut has a deficit of order $2p_i$ at the $i$th maximizing height, put $p=\max_i p_i$. The coefficient of $N^{1/6}(\log N)^{2/3}$ is $[(p-1)/(8p)]^{2/3}$. The paper constructs a smooth positive profile with a unique quartic optimum, giving $p=2$ and coefficient $16^{-2/3}$.
+The updated paper determines the leading correction in probability and in mean. Write $J_{\ast}$ for the maximum action and $N=n(J_{\ast}/2)^2$. If the optimized action at a cut has a deficit of order $2p_i$ at maximizing height $i$, put $p=\max_i p_i$. The coefficient of $N^{1/6}(\log N)^{2/3}$ is $[(p-1)/(8p)]^{2/3}$. The paper constructs a smooth positive profile with a unique quartic optimum, giving $p=2$ and coefficient $16^{-2/3}$.
 
 The original Poisson, fixed-size and exact-row models have one-pin logarithmic cost $4/3$ for thresholds $h$ in edge units at and above a fixed multiple of $(\log N)^{2/3}$ with $h=N^{o(1)}$. For two prescribed pins separated by a fixed multiple of $\sqrt h$ in edge coordinates, the joint cost is an explicit minimization over an interval containing the cut. Its small-separation expansion begins at $4/3$ with slope two. The cost equals $8/3$ beyond a finite profile-dependent separation. These are logarithms divided by $h^{3/2}$. Equality with twice the single cost leaves the relative error in the product probability undetermined. The proof uses separate homogeneous, extended time slabs to bound random endpoints without conditioning the extension clocks on their passage lengths. For a pair of paths the overlap slabs are charged once and the disjoint ones separately. [Homogeneous upper deviations](https://pure.tue.nl/ws/files/3380521/553767.pdf) · [Metric entropy in the continuum](https://arxiv.org/abs/2405.14924).
 

@@ -169,7 +169,7 @@ $$
 
 $$
 \mathbb E S_2\le m+4\mathbb E M/u^2\le5m/u^2,\qquad
-\mathbb P(N<\mathbb E M/4)\le\mathrm{exp}(-\mathbb E M/16).
+\mathbb P(N\lt \mathbb E M/4)\le\mathrm{exp}(-\mathbb E M/16).
 $$
 
 In particular, $\mathbb E M\ge mu$.
@@ -187,7 +187,7 @@ $$
 Let $P_N$ be the unweighted normalized partition of the same $τ_N$, with the earlier convention for $N=0$. On $W\ge m/2$, Lemma 2 gives conditional expected error at most $4\sqrt{S_2}/m$. On the complement, the distance is at most two and Markov's inequality gives
 
 $$
-\mathbb P(W<m/2)=\mathbb P(H>m/2)\le4/(mu).
+\mathbb P(W\lt m/2)=\mathbb P(H>m/2)\le4/(mu).
 $$
 
 Therefore, for $m>0$,
