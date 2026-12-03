@@ -1,5 +1,7 @@
 # Analytic mod-Poisson manuscript: proof and integration audit
 
+**Update, 3 December 2026.** The separate cycle-tilted partition corollary `cor:tilted-pd-above-one` combines the independently proved real-growth estimate with the later macroscopic finite sampling interface. The [cycle-tilt audit](cycle-tilted-pd.md) records its explicit parameter interval, growing-sample bound, conditioning checks and dependency boundary. Neither analytic theorem uses this corollary; the dated audit below records the earlier analytic proof and its original input scope.
+
 ## Scope
 
 Source: `papers/mod-poisson/luce_mod_poisson.tex`. Status: **internally audited current research** (20 October 2026); not an independent external referee report and not formal verification.

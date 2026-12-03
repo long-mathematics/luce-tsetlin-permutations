@@ -2,6 +2,8 @@
 
 Prepared 2 December 2026. This records a mathematical derivation and AI-assisted cross-check for research continuation, not external refereeing or formal verification.
 
+**Integration update, 3 December 2026.** The statements below preserve the original review snapshot, including its then-open tilted good-event problem and unchanged-manuscript boundary. The [Gamma/common-base companion](../papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) now integrates the common-base transfer. The [cycle-tilt audit](cycle-tilted-pd.md) separately checks the new spectral transfer proposition, its Gamma application, and the exponential extension above parameter one. At fixed full overlap, every fixed $0<q\le1$ now has the tilted PD(0,q)/GEM(0,q) limit and sampled-partition TV error $O(r^2/n)$. General complex tilts and the other recorded exploration problems retain their separate status. These additions do not retrospectively change the claims of the original review or published versions.
+
 ## Scope and source revision
 
 The reviewed baseline is `2f4eb0266ac35bd1db23cde6621ef305ca30cbca`. The inventory covers the current 20 active manuscripts and their dependency/status documents. Focused source inspection covers the complete two-colour proof and finite bound in `macroscopic-pd`, the exact conditional path construction and marginal limits in `sukhatme-total-cycles`, the existing count/order joint theorem, and the fixed-order switching and independence interfaces.

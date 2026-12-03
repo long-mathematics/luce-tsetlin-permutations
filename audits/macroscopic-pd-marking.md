@@ -1,5 +1,7 @@
 # The two-colour proof of Poisson–Dirichlet universality
 
+**3 December 2026 addition.** Section 11 now uses the same full-band moment interface to prove cycle-tilted PD(0,q) and physical GEM(0,q) limits for every fixed $0<q\le1$, with sample-partition error $O(r^2/n)$. The new conditional-completion, normalizer and weighted-exceptional-set arguments are reviewed separately in the [cycle-tilt audit](cycle-tilted-pd.md). The earlier original-measure proof and published-version record below retain their stated scope.
+
 The [manuscript](../papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex) gives a direct proof of Theorem 1.1 after Corollary 1.7. Section 10 gives finite estimates. The [published v2](https://hexagonmath.org/abs/2612.00052v2) already resolved the longest-cycle question of Chatterjee, Diaconis and Kim in its stated rate class. This revision supplies a different proof and quantitative information.
 
 ## Direct proof
