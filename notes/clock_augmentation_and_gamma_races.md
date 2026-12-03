@@ -27,7 +27,7 @@ $$
 The joint density is
 
 $$
-f_i(t,s)=\theta_i(\theta_i-c)e^{-(\theta_i-c)s}e^{-ct}\mathrm1_{\lbrace 0<t<s\rbrace}.
+f_i(t,s)=\theta_i(\theta_i-c)e^{-(\theta_i-c)s}e^{-ct}\mathrm1_{\lbrace 0\lt t\lt s\rbrace}.
 $$
 
 Conditioning on all endpoints $S_i^{(c)}$ and all ordered first times gives a uniform distribution on the bijections satisfying $t_{\pi(i)}<S_i^{(c)}$. Indeed, the row factors are fixed, while the remaining factor is $e^{-c\sum_jt_j}$, independent of the assignment. Thus Guetz's exact deadline matching extends to every permitted common shift; $c=0$ is his construction.
@@ -38,7 +38,7 @@ Under the coupling $X_i^{(c)}=E_i'/(\theta_i-c)$ with independent unit exponenti
 
 ### A useful implementation with more clocks
 
-For $0\le c<\theta_i$, run fresh rate-$\theta_i$ arrivals after $T_i$ and accept each arrival with probability $p_i=1-c/\theta_i$. The number of additional increments is geometric with parameter $p_i$, and their sum has law $\mathrm{Exp}(\theta_i-c)$. A geometrically randomized number of extra clocks therefore preserves exact uniformity and enlarges deadlines.
+For $0\le c<\theta_i$, run fresh arrivals of rate $\theta_i$ after $T_i$ and accept each arrival with probability $p_i=1-c/\theta_i$. The number of additional increments is geometric with parameter $p_i$, and their sum has law $\mathrm{Exp}(\theta_i-c)$. A geometrically randomized number of extra clocks therefore preserves exact uniformity and enlarges deadlines.
 
 Condition on the final accepted endpoint, not the number of trials or rejected arrival times. Revealing those additional variables generally reintroduces weights. Minimum-rate rows never accept at the maximal shift and have infinite endpoints.
 
@@ -47,7 +47,7 @@ Condition on the final accepted endpoint, not the number of trials or rejected a
 Suppose a one-sided augmentation has joint law
 
 $$
-h(t)\mathrm1_{\lbrace 0<t<s\rbrace} dt \mu_i(ds),\qquad g_i(t)=\mu_i((t,\infty]),
+h(t)\mathrm1_{\lbrace 0\lt t\lt s\rbrace} dt \mu_i(ds),\qquad g_i(t)=\mu_i((t,\infty]),
 $$
 
 where $h$ is positive, locally integrable, and common to all rows. Its original marginal requires $h(t)g_i(t)=\theta_i e^{-\theta_i t}$. Each $g_i$ is decreasing, and
@@ -79,7 +79,7 @@ is fixed. Each bin therefore retains a uniform deadline matching. The choice of 
 For a global shift the active-count gain is exactly
 
 $$
-\mathbb P(T_i\le t<S_i^{(c)})=\theta_i t e^{-\theta_it}\frac{e^{ct}-1}{ct}.
+\mathbb P(T_i\le t\lt S_i^{(c)})=\theta_i t e^{-\theta_it}\frac{e^{ct}-1}{ct}.
 $$
 
 Use the continuous value at $c=0$. For geometric rates normalized to $e^{-d(i-1)}$, the maximal global shift is $e^{-d(n-1)}$. At a bulk time $t≍ e^{d(j-1)}$, its product with $t$ is of order $e^{-d(n-j)}$. In the critical window $nd≍\sqrt n$, this gain is exponentially small away from the slow endpoint. Global deadline enlargement alone therefore does not resolve Guetz's critical averaging hypothesis.
@@ -89,31 +89,31 @@ Use the continuous value at $c=0$. For geometric rates normalized to $e^{-d(i-1)
 For an integer $m\ge2$, let $E_{i,1},⋯,E_{i,m}$ be independent $\mathrm{Exp}(\theta_i)$ increments, $T_i=E_{i,1}$, and $S_i=\sum_{r=1}^mE_{i,r}$. Then
 
 $$
-f_{T_i,S_i}(t,s)=\frac{\theta_i^m}{(m-2)!}e^{-\theta_i s}(s-t)^{m-2}\mathrm1_{\lbrace0<t<s\rbrace}.
+f_{T_i,S_i}(t,s)=\frac{\theta_i^m}{(m-2)!}e^{-\theta_i s}(s-t)^{m-2}\mathrm1_{\lbrace0\lt t\lt s\rbrace}.
 $$
 
 Thus $T_i/S_i$, conditional on $S_i$, is $\mathrm{Beta}(1,m-1)$, and conditioning on ordered original times gives matching weights
 
 $$
-\prod_i(S_i-t_{\pi(i)})^{m-2}\mathrm1_{\lbrace t_{\pi(i)}<S_i\rbrace}.
+\prod_i(S_i-t_{\pi(i)})^{m-2}\mathrm1_{\lbrace t_{\pi(i)}\lt S_i\rbrace}.
 $$
 
 For two labels, endpoints $(4,3)$ and ordered original times $(1,2)$ give identity weight $3^{m-2}$ and transposition weight $4^{m-2}$. The conditional two-cycle probability is $4^{m-2}/(3^{m-2}+4^{m-2})$: $1/2$ for two clocks, $4/7$ for three, and $16/25$ for four. Fully eligible heads no longer imply a fair switch.
 
 ### Enlarged quota representation
 
-Conditional on the $m$th arrival, the first $m-1$ arrivals of each label are uniform order statistics on its endpoint interval. Reveal all $n(m-1)$ intermediate times in one ordered list. Their label word is uniform subject to each label appearing $m-1$ times and every occurrence preceding that label's endpoint. Equivalently, distinguish $m-1$ clones per label and match them uniformly to allowed slots, then forget clone identities. At a descending-slot query the next label is chosen proportionally to its remaining eligible quota.
+Conditional on arrival number $m$, the first $m-1$ arrivals of each label are uniform order statistics on its endpoint interval. Reveal all $n(m-1)$ intermediate times in one ordered list. Their label word is uniform subject to each label appearing $m-1$ times and every occurrence preceding that label's endpoint. Equivalently, distinguish $m-1$ clones per label and match them uniformly to allowed slots, then forget clone identities. At a descending-slot query the next label is chosen proportionally to its remaining eligible quota.
 
 The original Luce order is obtained from first occurrences. That projection is nonlinear; an exchange of clones need not induce a fair cycle switch of the original permutation. Keeping the actual second arrivals, together with any later arrivals, simply recovers Guetz's original deadlines.
 
 ### Gamma races and brackets
 
-For integers $1\le r<m$, the $r$th arrival divided by the $m$th arrival is conditionally $\mathrm{Beta}(r,m-r)$. In the assignment likelihood the common factor $t_j^{r-1}$ cancels across ordered slots; the remaining exponent is $m-r-1$. Consequently the **penultimate-arrival ranking** has an exact uniform deadline augmentation for every $m$.
+For integers $1\le r<m$, the ratio of arrival times at indices $r$ and $m$ is conditionally $\mathrm{Beta}(r,m-r)$. In the assignment likelihood the common factor $t_j^{r-1}$ cancels across ordered slots; the remaining exponent is $m-r-1$. Consequently the **penultimate-arrival ranking** has an exact uniform deadline augmentation for every $m$.
 
 The continuous-shape version is more useful. If $T_i\sim\mathrm{Gamma}(α,\theta_i)$ independently with common $α>0$, adding independent $\mathrm{Exp}(\theta_i)$ variables gives
 
 $$
-f_{T_i,S_i}(t,s)=\frac{\theta_i^{α+1}}{\Gamma(α)}t^{α-1}e^{-\theta_i s}\mathrm1_{\lbrace0<t<s\rbrace}.
+f_{T_i,S_i}(t,s)=\frac{\theta_i^{α+1}}{\Gamma(α)}t^{α-1}e^{-\theta_i s}\mathrm1_{\lbrace0\lt t\lt s\rbrace}.
 $$
 
 The product of powers of the ordered slots cancels, proving exact uniform deadline matching. Shifted rates $\theta_i-c$ work too, with common reference $t^{α-1}e^{-ct}$.
@@ -172,7 +172,7 @@ $$
 $$
 
 $$
-\mathbb EH\le2/p,\qquad \mathbb ES_2\le m+4\mathbb EM/p^2,\qquad \mathbb P(N<\mu/2)\le e^{-\mu/8}.
+\mathbb EH\le2/p,\qquad \mathbb ES_2\le m+4\mathbb EM/p^2,\qquad \mathbb P(N\lt \mu/2)\le e^{-\mu/8}.
 $$
 
 For completeness, given the clocks a band target is blue with probability at least $1/(2B)$. Under the union reveal, the induced permutation of marked targets is uniform; a specified target belongs to an all-blue marked cycle with probability at most $1/M$. Requiring two endpoints blue costs at most $4B_vB_w$; their intervening marked arc is all blue with probability at most $1/(2(M-1))$. Averaging the one-point and distinct-pair factors gives the two moment bounds. No memoryless-clock property is used here.
@@ -211,7 +211,7 @@ The proof dependency is deliberately limited: exact marking, one-point and disti
 
 ## 4. Ewens fibers and weighted short-cycle mass
 
-Tilt the joint law by $q^{K(\sigma)}$, with $q>0$. Suppose a reveal leaves $r$ distinct marked paths, all their heads eligible for every remaining slot in one part. Condition additionally on all other free images. The remaining $r!$ completions are permutations of the marked paths. If $C$ counts the fixed closed cycles, the tilt is $q^{C+K(τ)}$. Consequently the induced permutation is exactly Ewens$(q)$.
+Tilt the joint law by $q^{K(\sigma)}$, with $q>0$. Suppose a reveal leaves $r$ distinct marked paths, all their heads eligible for every remaining slot in one part. Condition additionally on all other free images. The remaining $r!$ completions are permutations of the marked paths. If $C$ counts the fixed closed cycles, the tilt is $q^{C+K(τ)}$. Consequently the induced permutation is exactly $\mathrm{Ewens}(q)$.
 
 For a partition of the marks into blocks $D_1,⋯,D_k$, its conditional probability is
 
@@ -221,7 +221,7 @@ $$
 
 Two eligible marks therefore share a cycle with probability $1/(q+1)$. This includes Guetz's fair switch at $q=1$. The global tilt destroys the original independence of clocks; these exact conditional identities do not transfer un-tilted good-event probabilities automatically.
 
-For deterministic nonnegative weights $a_1,⋯,a_m$, an Ewens$(q)$ permutation of $[m]$, and $t\ge0$, one also has
+For deterministic nonnegative weights $a_1,⋯,a_m$, an $\mathrm{Ewens}(q)$ permutation of $[m]$, and $t\ge0$, one also has
 
 $$
 \mathbb E_q\sum_C a(C)\mathrm1_{\lbrace a(C)\le t\rbrace}\le\max(1,q)t.
@@ -237,7 +237,7 @@ Sample $r$ distinct physical labels uniformly, and expose a residual graph whose
 
 If $ε_{n,r}\to0$ for every fixed $r$, all sampled partitions converge to the Ewens(1) sampling law. Exchangeable paintbox identification gives the PD(1) limit for ranked masses. Since the identified limit has total mass one, this also removes dust and gives convergence in the $\ell^1$ topology. Sampling with replacement instead costs an additional collision probability at most $r(r-1)/(2n)$.
 
-The same argument gives asymptotic independence from passive reveal-measurable observables whenever they have a limiting law. For a positive global cycle tilt, replace the uniform fiber by Ewens$(q)$ and measure the failure probability under the tilted law. The necessary high-probability exposure hypothesis is a genuine model-specific estimate; the finite identity alone does not verify it. For growing $r$, both that failure probability and sample collisions must be quantified.
+The same argument gives asymptotic independence from passive reveal-measurable observables whenever they have a limiting law. For a positive global cycle tilt, replace the uniform fiber by $\mathrm{Ewens}(q)$ and measure the failure probability under the tilted law. The necessary high-probability exposure hypothesis is a genuine model-specific estimate; the finite identity alone does not verify it. For growing $r$, both that failure probability and sample collisions must be quantified.
 
 ### Resolution at fixed full overlap
 
@@ -246,7 +246,7 @@ Use the full-band red reveal, with $C$ closed cycles, $H$ closed physical mass a
 $$
 \mathbb E C\le\mathbb E H\le2/p,\qquad
 \mathbb E S_2\le(1+4/p^2)n,\qquad
-\mathbb P(N<np/4)\le e^{-np/16}.
+\mathbb P(N\lt np/4)\le e^{-np/16}.
 $$
 
 The exact conditional completion yields $G_n(t)=\mathbb E[t^C u_N(t)]$. For fixed $0<t\le1$, monotonicity of $u_m(t)$ and Jensen give $G_n(t)\ge t^{2/p}u_n(t)$, while the lower tail of $N$ gives the matching upper bound $G_n(t)\le C_{p,t}n^{t-1}$. No independence of $C,N$ is used.

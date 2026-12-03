@@ -129,7 +129,7 @@ def check_markdown_math(text: str, label: str = '<markdown>') -> None:
     # GitHub parses Markdown before MathJax. Keep editable Markdown to a
     # conservative subset that cannot lose backslashes to Markdown escaping.
     allowed_commands = {
-        'Delta', 'Gamma', 'Phi', 'Rightarrow',
+        'Delta', 'Gamma', 'Phi', 'Rightarrow', 'Sigma', 'Theta', 'alpha', 'ast', 'exp', 'gamma', 'lt',
         'beta', 'bigl', 'bigr', 'epsilon', 'ell', 'frac', 'ge',
         'in', 'infty', 'int', 'kappa', 'lambda', 'lbrace', 'le',
         'left', 'log', 'longrightarrow', 'lVert', 'rVert', 'mathbb', 'mathcal', 'mathscr',
@@ -202,6 +202,8 @@ def check_markdown_math(text: str, label: str = '<markdown>') -> None:
             continue
 
         if display:
+            if re.search(r'<[A-Za-z]', line):
+                raise ValueError(f'Use a TeX comparison command before letters in {label}:{lineno}')
             if stripped in {'=', '-', '---', '***', '___'} or (
                 len(stripped) > 1 and stripped[0] in '*+-' and stripped[1].isspace()
             ):

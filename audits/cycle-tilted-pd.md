@@ -27,7 +27,7 @@ K_n=C+K(τ_N),\qquad
 G_n(t)=\mathbb E[t^C u_N(t)],\qquad u_m(t)=(t)_m/m!,\qquad u_0(t)=1.
 $$
 
-Under the global weight $q^{K_n}$ the conditional path permutation is exactly Ewens$(q)$. The density on the reveal is $q^C u_N(q)/G_n(q)$. None of this asserts independent clocks under the tilted measure. The empty completion has zero path cycles and is explicitly included.
+Under the global weight $q^{K_n}$ the conditional path permutation is exactly $\mathrm{Ewens}(q)$. The density on the reveal is $q^C u_N(q)/G_n(q)$. None of this asserts independent clocks under the tilted measure. The empty completion has zero path cycles and is explicitly included.
 
 For sampled labels on distinct open paths, use projectivity of the whole conditional Ewens permutation. Do not first fix other free arrows: such extra conditioning can join the sampled paths. The research note's transfer criterion was sharpened to make this distinction explicit.
 
@@ -38,7 +38,7 @@ The exponential `lem:colour-moments` and common-base `lem:marks` give the same f
 $$
 \mathbb E C\le\mathbb E H\le2/p,\qquad
 \mathbb E S_2\le(1+4/p^2)n,\qquad
-\mathbb P(N<np/4)\le e^{-np/16}.
+\mathbb P(N\lt np/4)\le e^{-np/16}.
 $$
 
 For $0<t\le1$, $u_m(t)$ decreases in $m$ and is bounded above and below by constant multiples of $(m+1)^{t-1}$. Jensen's inequality therefore yields

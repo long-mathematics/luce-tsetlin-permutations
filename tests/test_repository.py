@@ -21,6 +21,7 @@ class RepositoryTests(unittest.TestCase):
             '$\n',
             '$$\nx\n=\ny\n$$\n',
             '$$\n- x\n$$\n',
+            '$$\nX_{i<j}\n$$\n',
             '$$\nx\n',
             r'$\Ee X$',
             r'$\operatorname{ord}(\sigma)$',

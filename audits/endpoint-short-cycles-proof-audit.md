@@ -38,10 +38,10 @@ For every fixed `R` and fixed nonnegative integers `m_1,...,m_R`, the audited
 argument proves
 
 $$
-E prod_{r=1}^R (C_r)_{m_r}
-~ prod_{r=1}^R (alpha_{gamma,r} log n)^{m_r},
-qquad
-alpha_{gamma,r}=k_gamma^{*r}(0)/r.
+\mathbb E \prod_{r=1}^R (C_r)_{m_r}
+\sim \prod_{r=1}^R (\alpha_{\gamma,r} \log n)^{m_r},
+\qquad
+\alpha_{\gamma,r}=k_{\gamma}^{\ast r}(0)/r.
 $$
 
 It also proves, jointly for fixed `R`, convergence of the normalized fixed
@@ -116,7 +116,7 @@ range for which it was proved.  All source and target terminal coordinates in
 the local estimate satisfy
 
 $$
-N <= p_j,q_j <= n/N,
+N \le p_j,q_j \le n/N,
 $$
 
 with source-to-target ratios in a fixed compact multiplicative interval and
@@ -140,7 +140,7 @@ indices or cycle lengths.
 For the constraint `tau_n(p_j)=q_j`, the centered threshold is
 
 $$
-y_j(h_j)=log lambda_{n,q_j}+h_j,
+y_j(h_j)=\log \lambda_{n,q_j}+h_j,
 $$
 
 and the specified centered Gumbel has density `varphi_{R_{n,j}}`, where
@@ -150,7 +150,7 @@ and the specified centered Gumbel has density `varphi_{R_{n,j}}`, where
 The mean cumulative lower-priority count satisfies
 
 $$
-M_j(h)=q_j A_gamma exp(h/gamma)(1+o(1)),
+M_j(h)=q_j A_{\gamma} \exp(h/\gamma)(1+o(1)),
 $$
 
 uniformly on compact `h`-sets after finitely many sources are deleted.  Hence
@@ -174,7 +174,7 @@ survive deletion of the fixed source set and every bounded exponential tilt.
 They imply the quadratic-form lower bound
 
 $$
-c D_q <= Sigma(h) <= C D_q.
+c D_q \le \Sigma(h) \le C D_q.
 $$
 
 The upper bound follows from the endpoint weighted-sum estimates and Cauchy--
@@ -196,7 +196,7 @@ The proof separates right offenders, left offenders, and locally regular
 coordinates.  The single interval-coordinate tilt
 
 $$
-Theta=T alpha^- + T alpha^+ + lambda
+\Theta=T \alpha^- + T \alpha^+ + \lambda
 $$
 
 is valid, and generalized Hölder separates its cumulant into three costs.  The
@@ -224,7 +224,7 @@ absorbs its missing `q_j^{-1/2}` local factor.
 For `j<=k`, the covariance entry has the nested-event formula
 
 $$
-Sigma_{jk}(h)=sum_b p_{b,j}(h_j)(1-p_{b,k}(h_k)).
+\Sigma_{jk}(h)=\sum_b p_{b,j}(h_j)(1-p_{b,k}(h_k)).
 $$
 
 Endpoint weighted sums give derivative bounds of orders `q_j` and `q_k`.
@@ -256,7 +256,7 @@ product of `varphi_{R_{n,j}}(h_j^*)/d_{n,j}`.  Using
 `R_{n,j}~(p_j/q_j)^gamma` and `exp(-h_j^*) -> K_gamma` yields
 
 $$
-q_j^{-1} k_gamma(log(q_j/p_j))
+q_j^{-1} k_{\gamma}(\log(q_j/p_j))
 $$
 
 for every factor.  The sign in the logarithm and all normalizing constants are
@@ -276,7 +276,7 @@ For compatible point constraints, the conditional probability of deleting
 source `p_i` at the prescribed level `q_i` is at most
 
 $$
-C lambda_{n,p_i}/(q_i lambda_{n,q_i}),
+C \lambda_{n,p_i}/(q_i \lambda_{n,q_i}),
 $$
 
 because every alive set of size `q_i` has total rate at least the sum of the
@@ -318,8 +318,8 @@ Multiplying the forced-deletion factors around a directed cycle cancels every
 rate:
 
 $$
-prod_{a->b} lambda_{n,a}/(b lambda_{n,b})
-=1/prod_{a in cycle} a.
+\prod_{a\to b} \lambda_{n,a}/(b \lambda_{n,b})
+=1/\prod_{a\in\mathrm{cycle}} a.
 $$
 
 This proves the basic harmonic envelope.  Choosing the capped-drop edge as the
@@ -348,7 +348,7 @@ the convolution majorant.  Letting the oscillation cutoff tend to infinity
 gives
 
 $$
-k_gamma^{*r}(0) T_n+o(T_n).
+k_{\gamma}^{\ast r}(0) T_n+o(T_n).
 $$
 
 **Verdict:** pass.  The construction of the local-supremum majorant and the
