@@ -37,10 +37,15 @@ The rows are in exactly the `papers.json` order.
 | `sukhatme-order` | `sukhatme-total-cycles` |
 | `luce-lis-fluctuations` | `stratified-hammersley-lis` |
 | `regular-lis-fluctuations` | `luce-lis-fluctuations` |
+| `gamma-common-base-cycles` | `macroscopic-pd` |
 
 The graph is acyclic. Repository tests reject unknown document IDs and dependency cycles.
 
 ## Module-level dependency register
+
+### Gamma and common-base rankings
+
+The [companion](papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) uses the weighted uniform-permutation interface `macroscopic-pd:lem:prefix-rounding` and reproduces its proof. The source theorem `thm:colour-rate` and lemmas `lem:colour-moments` and `lem:transfer-order` identify the exponential antecedents. The companion derives the marked moments in its own model and proves its physical-order transfer. Its count and endpoint results have proofs in the companion. The [audit](audits/gamma-common-base-cycles.md) records the source revision and the literature comparison.
 
 ### Stable and degenerate subsequence fluctuations
 
@@ -202,7 +207,7 @@ The boundary extraction received its recorded clarifications during the 30 Novem
 
 ## Research-note interfaces: clock augmentation
 
-The [handoff index](notes/clock_research_handoff.md) is a continuation map, not a new active-paper dependency. Canonical manuscripts do not yet import these notes.
+The [handoff index](notes/clock_research_handoff.md) is a continuation map, not a new active-paper dependency. The Gamma companion cites the notes for provenance and proves the required statements in the manuscript.
 
 | Research note | Exact source inputs | Scope |
 | --- | --- | --- |

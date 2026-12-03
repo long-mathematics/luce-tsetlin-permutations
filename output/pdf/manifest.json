@@ -160,6 +160,14 @@
       "pdf": "output/pdf/regular-lis-fluctuations.pdf",
       "pdf_sha256": "b661313979e4f1a43b51ce1cfb2ba4ed47990409c6ff6cf0bd42ba31ffebc575",
       "pages": 96
+    },
+    {
+      "id": "gamma-common-base-cycles",
+      "source": "papers/gamma-common-base-cycles/gamma-common-base-cycles.tex",
+      "source_sha256": "3dbbd0962a3039a2af4c615988d0a203502abb56c1f6ab5203ae35c760c337bf",
+      "pdf": "output/pdf/gamma-common-base-cycles.pdf",
+      "pdf_sha256": "d44fe8dab687b004d3b860cccf28f69c9a026f94a46f1a6dc7f2c4a6244db5b1",
+      "pages": 9
     }
   ]
 }

@@ -6,7 +6,7 @@ Manuscript author: **Christopher D. Long**.
 
 ## Clock augmentation research handoff
 
-[Research map and independent-agent work packages](notes/clock_research_handoff.md) collect the follow-up to Adam Guetz's temperature-path extension. The companion notes give complete derived proofs for [total count/PD independence](notes/count_partition_independence.md) and [clock augmentation and Gamma ranking universality](notes/clock_augmentation_and_gamma_races.md), with explicit remaining questions and related-repository handoffs. Section 5 of the [independence manuscript](output/pdf/luce-independence-peeling.pdf) now contains the reviewed count–partition theorem and both Sukhatme corollaries. The [proof audit](audits/count-partition-independence.md) records the exact inputs and scope.
+[Research map and independent-agent work packages](notes/clock_research_handoff.md) collect the follow-up to Adam Guetz's temperature-path extension. The companion notes give complete derived proofs for [total count/PD independence](notes/count_partition_independence.md) and [clock augmentation and Gamma ranking universality](notes/clock_augmentation_and_gamma_races.md), with explicit remaining questions and related-repository handoffs. Section 5 of the [independence manuscript](output/pdf/luce-independence-peeling.pdf) now contains the reviewed count–partition theorem and both Sukhatme corollaries. The [proof audit](audits/count-partition-independence.md) records the exact inputs and scope. The [Gamma companion](output/pdf/gamma-common-base-cycles.pdf) integrates the common-base transfer and computes the power-law fixed-point coefficient.
 
 ## Questions raised in the Diaconis collaborations
 
@@ -56,6 +56,8 @@ The table tracks each submitted version. Published identifiers link to the verif
 | Stable and degenerate fluctuations of increasing subsequences in Luce permutations | [2612.00170v1](https://hexagonmath.org/abs/2612.00170v1) | Published | [Receipt](submissions/regular-lis-fluctuations-2612.00170v1.json) |
 
 ## Current manuscripts
+
+- **Cycle laws for Gamma rankings and common-base exponential tilts** — [PDF](output/pdf/gamma-common-base-cycles.pdf) · [Source](papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) · [Proof and literature audit](audits/gamma-common-base-cycles.md).
 
 - **Stable and degenerate fluctuations of increasing subsequences in Luce permutations** — [PDF](output/pdf/regular-lis-fluctuations.pdf) · [Source](papers/regular-lis-fluctuations/regular-lis-fluctuations.tex) · GitHub research manuscript.
 

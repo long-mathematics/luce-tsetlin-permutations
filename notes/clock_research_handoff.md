@@ -83,6 +83,8 @@ Each package is intentionally narrow enough for an independent checkout or workt
 
 ### L2. Gamma and common-base ranking universality
 
+**Completed in a companion manuscript.** The [paper](../papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) and [proof and literature audit](../audits/gamma-common-base-cycles.md) cover the common-base band theorem, its scale limitation, total counts at fixed overlap, and the decreasing-power Gamma fixed-point coefficient.
+
 **Read:** the clock note and the complete two-colour proof, including the weighted-prefix step.
 
 **Task:** independently check every substitution in the common-base theorem, especially $p=Z(b)/Z(a)$, then develop a publishable statement for common-shape Gamma races. Investigate whether total-count or endpoint constants can also be derived; those are not supplied by the PD transfer.
