@@ -20,11 +20,11 @@
 \numberwithin{equation}{section}
 \title{Cycle laws for Gamma rankings and\\common-base exponential tilts}
 \author{Christopher D. Long}
-\date{2 December 2026}
+\date{3 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For independent clocks with densities proportional to $h(t)e^{-\theta_i t}$, we study the cycles of the permutation taking each label to its rank. A band $[a,b]$ containing a fraction $1-d$ of the parameters gives a ranked Poisson--Dirichlet approximation with $\ell^1$ Wasserstein error $C[d+(1+\log n)/(np^2)]$, where $p=Z(b)/Z(a)$. Convergence holds whenever $d\to0$ and $np^2\to\infty$, uniformly over arrangements. For Gamma clocks of shape $\alpha$, $p=(a/b)^\alpha$. A counterexample shows why rate ratios alone do not suffice for other bases. At fixed full-band overlap the total count has Gaussian fluctuations independent of the macroscopic partition. For decreasing power-law Gamma rates we compute the logarithmic fixed-point coefficient by a local rank estimate. At shape two and linear rates it equals $4e^{-2}$.
+For independent clocks with densities proportional to $h(t)e^{-\theta_i t}$, we study the cycles of the permutation taking each label to its rank. A band $[a,b]$ containing a fraction $1-d$ of the parameters gives a ranked Poisson--Dirichlet approximation with $\ell^1$ Wasserstein error $C[d+(1+\log n)/(np^2)]$, where $p=Z(b)/Z(a)$. Convergence holds whenever $d\to0$ and $np^2\to\infty$, uniformly over arrangements. For Gamma clocks of shape $\alpha$, $p=(a/b)^\alpha$. A counterexample shows why rate ratios alone do not suffice for other bases. At fixed full-band overlap, tilting by $q$ to the number of cycles gives a $\mathrm{PD}(0,q)$ limit for each fixed $0<q\le1$; the cycle partition of $r$ uniformly sampled distinct labels is within $C_{p,q}r^2/n$ in total variation of Ewens$(q)$. At the same overlap the un-tilted total count has Gaussian fluctuations independent of the macroscopic partition. For decreasing power-law Gamma rates we compute the logarithmic fixed-point coefficient by a local rank estimate. At shape two and linear rates it equals $4e^{-2}$.
 \end{abstract}
 
 \section{Rankings and cycle laws}
@@ -162,6 +162,90 @@ Take $h(t)=\pi^{-1/2}t^{-3/2}e^{-1/t}$. Its Laplace transform is $Z(x)=e^{-2\sqr
 For even $n$, put $4x$ on the first half of the labels and $x=n^8$ on the rest. Relative deviations of size $1/4$ from either group's mean have probability $O(x^{-1/2})$ per label by Chebyshev. A union bound makes all first-half clocks earlier than all second-half clocks with probability tending to one. The within-block rankings are independent uniform permutations, so the full permutation agrees with their direct sum with probability tending to one. Its limiting partition is the sorted union of two independent PD sequences scaled by $1/2$. Its expected sum of squared masses is $1/4$, whereas that of PD is $1/2$ by uniform size bias. The maximum-normalized parameter law is exactly $(\delta_1+\delta_{1/4})/2$, but the full-band overlap is $e^{-2\sqrt x}$. This proves the claimed failure along even sizes.
 \end{proof}
 
+\section{Cycle tilts at fixed full-band overlap}\label{sec:cycle-tilt}
+
+Write $K_n$ for the total number of cycles and, for $q>0$, define the
+cycle-tilted law by
+\[
+ G_n(q)=\E q^{K_n},\qquad
+ \frac{\dd\Prob_{n,q}}{\dd\Prob}=\frac{q^{K_n}}{G_n(q)}.
+\]
+Here $\mathrm{GEM}(0,q)$ denotes stick breaking with independent
+$\mathrm{Beta}(1,q)$ factors; its decreasing rearrangement has law
+$\mathrm{PD}(0,q)$. This notation separates the two-parameter convention
+from $\PD=\mathrm{PD}(0,1)$ used above.
+
+\begin{corollary}[Cycle-tilted common-base and Gamma rankings]
+\label{cor:cycle-tilt}
+Assume every row of the array has a full band, $d_n=0$, with
+$p_n=Z_n(b_n)/Z_n(a_n)\ge p_0>0$. Fix $0<q\le1$.
+Under $\Prob_{n,q}$,
+\[
+ P_n\Rightarrow\mathrm{PD}(0,q),\qquad
+ \widetilde P_n\Rightarrow\mathrm{GEM}(0,q)
+ \quad\text{in }\ell^1.
+\]
+The normalized cycle length of an independent uniform label converges
+to $\mathrm{Beta}(1,q)$. Moreover,
+$G_n(q)\asymp_{p_0,q}n^{q-1}$.
+
+For $1\le r\le n$, sample $r$ distinct labels uniformly and independently
+of the permutation, and let $\Pi_{n,r}$ partition their indices according
+to cycle membership. If $\mathcal E_r(q)$ is the Ewens$(q)$ partition law,
+then
+\begin{equation}\label{eq:tilted-sample}
+ d_{\rm TV}\bigl(\Law_{n,q}(\Pi_{n,r}),\mathcal E_r(q)\bigr)
+ \le\min\{1,C_{p_0,q}r^2/n\}.
+\end{equation}
+In particular, the approximation holds for $r=o(\sqrt n)$.
+All constants are independent of the parameter arrangement and the
+common base. The assertions apply to fixed-shape
+$\mathrm{Gamma}(\alpha,\theta_{n,i})$ races whenever
+$\max_i\theta_{n,i}/\min_i\theta_{n,i}\le\kappa<\infty$,
+with $p_0=\kappa^{-\alpha}$.
+\end{corollary}
+
+\begin{proof}
+Use Lemma~\ref{lem:marks} with all labels active. The red reveal
+$\mathcal R$ fixes $D$ closed cycles of total physical mass $H$, and
+$N$ open paths with physical masses $w_j$. Thus $D\le H$ and
+\[
+ \E D\le\E H\le2/p_0,\qquad
+ \E S_2\le n(1+4/p_0^2),\qquad
+ \Prob(N<np_0/4)\le e^{-np_0/16}.
+\]
+Conditional on $\mathcal R$ the path permutation $\tau_N$ is uniform
+and $K_n=D+K(\tau_N)$. These are precisely the hypotheses of the
+reveal-transfer proposition in the post-v3 spectral
+development~\cite[Proposition labelled \texttt{prop:tilt-transfer}]{longtilt}.
+
+In particular, with $u_m(q)=(q)_m/m!$ and $u_0(q)=1$,
+\[
+ G_n(q)=\E[q^D u_N(q)],\qquad
+ \left.\frac{\dd\Prob_{n,q}}{\dd\Prob}\right|_{\mathcal R}
+ =\frac{q^D u_N(q)}{G_n(q)}.
+\]
+For $0<q\le1$, monotonicity in $m$ and Jensen's inequality give
+$G_n(q)\ge u_n(q)\E q^D\ge u_n(q)q^{2/p_0}$.
+The upper bound follows from $q^D\le1$,
+$u_m(q)\asymp_q(m+1)^{q-1}$ and the displayed tail for $N$.
+Consequently the reveal density is bounded by $C_{p_0,q}$ on
+$N\ge np_0/4$; its contribution on the complement is exponentially
+small after multiplication by $n^{1-q}$.
+
+The bad event that a sample hits a closed cycle or repeats an open
+path is reveal-measurable after adjoining the sample. The moment
+bounds above give its original probability $O_{p_0}(r^2/n)$.
+The bounded reveal density transfers that estimate. On its complement
+the conditional completion is Ewens$(q)$, and its restriction to the
+distinct sampled paths has law $\mathcal E_r(q)$. This proves
+\eqref{eq:tilted-sample}; the same proposition promotes the fixed-sample
+limits to the displayed ranked, physical size-biased and uniform-root
+limits. For Gamma clocks the full-band overlap is
+$(\min_i\theta_{n,i}/\max_i\theta_{n,i})^\alpha$, completing the
+specialization.
+\end{proof}
+
 \section{Total count and the macroscopic partition}
 Let $K_n$ count all cycles. Under the red exposure, $D$ closed cycles are already determined and
 \[
@@ -260,6 +344,7 @@ For $\gamma=1$, $y_1=\alpha$ so the coefficient is $\alpha^\alpha e^{-\alpha}/\G
 The common-base substitution and its Gamma consequences were proposed in the repository's clock research notes~\cite{handoff}. The marking and prefix estimates specialize to the previously published exponential argument~\cite{long}. The exponential count--partition theorem appears in Long~\cite[Thm.~5.1]{joint}. The conditional count argument here applies cycle deletion directly to physical path weights. OpenAI Codex assisted in auditing the transfer, deriving the endpoint and normalization results, checking finite cases and preparing this manuscript.
 
 \begin{thebibliography}{10}
+\small
 \bibitem{abt}
 R. Arratia, A. D. Barbour and S. Tavar\'e.
 A tale of three couplings: Poisson--Dirichlet and GEM approximations for random permutations.
@@ -275,6 +360,11 @@ Manuscript, 1 December 2026. \href{https://learnedresponselabs.github.io/sources
 \bibitem{long}
 C. D. Long. Poisson--Dirichlet universality for Luce permutations with no limiting rate mass at zero.
 \href{https://hexagonmath.org/abs/2612.00052v3}{Hexagon 2612.00052v3} (2026).
+\bibitem{longtilt}
+C. D. Long. Poisson--Dirichlet universality for Luce permutations with no limiting rate mass at zero.
+\href{https://github.com/long-mathematics/luce-tsetlin-permutations/blob/research/cycle-tilted-pd/papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex}{Repository cycle-tilt development},
+3 December 2026, proposition labelled \texttt{prop:tilt-transfer}.
+This result is a post-v3 addition to~\cite{long}.
 \bibitem{mod}
 C. D. Long. An exact uniform component and analytic mod-Poisson convergence for Luce permutations.
 \href{https://hexagonmath.org/abs/2612.00053v1}{Hexagon 2612.00053v1} (2026).

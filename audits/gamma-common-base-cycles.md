@@ -30,3 +30,11 @@ The integrated exponential count–partition theorem and its Sukhatme corollarie
 ## Reproducible corroboration
 
 The [Gamma checker](../scripts/review/check_gamma_common_base.py) compares a Poisson arrival recursion with polynomial integration of conditional rank probabilities. All 64 rational comparisons agree, including a mixed-shape control. The polynomial base $h(t)=1+3t+2t^2$ gives exact overlap $11/250$ on $[1,5]$, with a divergent diagonal second witness moment. Three separate finite quadratures at 512 labels check the descending-rank convention and saddle scale, including a fractional shape and an off-diagonal target. The [prefix and marking checker](../scripts/macroscopic-pd/check_colours.py) supplies the finite combinatorial checks. The manuscript's proofs establish the limiting statements.
+
+## Cycle-tilt integration, 3 December 2026
+
+The new `cor:cycle-tilt` in Section 4 imports `macroscopic-pd:prop:tilt-transfer` from the post-v3 spectral development, separately cited in the companion. The published v3 source above remains the antecedent for the original two-colour comparison; it is not credited with this later proposition.
+
+The companion's `lem:marks`, used with all labels active and overlap $p_n\ge p_0>0$, supplies bounded expected closed physical mass, expected squared path mass of order $n$, and an exponential lower tail for the path count. The exact conditional uniform completion then gives $G_n(q)=\mathbb E[q^D u_N(q)]$. Jensen bounds the normalizer below, and the density on the reveal is bounded on the typical linear-path-count event for each fixed $0<q\le1$. This verifies the imported interface and proves PD(0,q), physical GEM(0,q), the Beta(1,q) uniform-root limit, and sampled-partition TV at most $C_{p_0,q}r^2/n$.
+
+For fixed common Gamma shape $α$, comparable rates give $p_0=\kappa^{-α}$. The result does not apply the rate-ratio criterion to arbitrary bases, extend the singular-spectrum corollaries to tilted laws, or assert Gamma tilts above one. The [cycle-tilt audit](cycle-tilted-pd.md) records the independent scoped proof review, exact finite checks, attribution, and remaining parameter boundaries. The original audit findings above remain a record of the earlier companion.
