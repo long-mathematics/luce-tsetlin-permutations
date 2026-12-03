@@ -14,7 +14,7 @@ class IndependencePeelingTests(unittest.TestCase):
         self.assertEqual(document['status'], 'current-research')
         self.assertEqual(set(document['dependencies']), {
             'regular-profile-cycles', 'macroscopic-pd',
-            'mesoscopic-switching', 'sharp-order-edgeworth'})
+            'mesoscopic-switching', 'sharp-order-edgeworth', 'sukhatme-total-cycles'})
         self.assertNotIn('mod-poisson', document['dependencies'])
         self.assertNotIn('total-cycle-edgeworth', document['dependencies'])
         self.assertTrue((ROOT / 'audits/independence-peeling-proof-audit.md').exists())
@@ -43,6 +43,16 @@ class IndependencePeelingTests(unittest.TestCase):
         self.assertIn(r"\cup(U',U'+r]", text)
         self.assertIn('does not assert simultaneous independence', text)
         self.assertIn(r'\E|S_{n,r}/n-1|', text)
+
+    def test_count_partition_theorem_interfaces(self):
+        text = SOURCE.read_text()
+        section = text.split(r'\label{sec:count-partition}', 1)[1].split(r'\section{', 1)[0]
+        for label in ('thm:count-pd', 'eq:count-pd-finite', 'lem:uniform-count-pd',
+                      'lem:same-cycle-weights', 'cor:ordinary-count-pd', 'cor:power-count-pd'):
+            self.assertIn(r'\label{' + label + '}', section)
+        self.assertIn(r'\cite{LongPDColours}', section)
+        self.assertIn(r'Theorem~1.1 of~\cite{LongSukhatmeCount}', section)
+        self.assertIn(r'Theorem~5.1 of~\cite{LongSukhatmeCount}', section)
 
     def test_leading_theorem_and_appendix(self):
         text = SOURCE.read_text()

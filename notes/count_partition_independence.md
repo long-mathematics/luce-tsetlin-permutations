@@ -2,7 +2,7 @@
 
 ## Status, provenance, and intended use
 
-Research note prepared on 2026-12-02. This is a derived result with a complete proposed proof, pending independent mathematical review and integration. It is not a published theorem, a change to a manuscript, or a promotion of a repository theorem-status entry.
+Research note prepared on 2026-12-02. The reviewed theorem, finite estimate and both Sukhatme corollaries now appear in Section 5 of the [canonical independence manuscript](../papers/independence-peeling/luce_independence_peeling.tex). The [L1 proof audit](../audits/count-partition-independence.md) records the conditioning and limit checks.
 
 The source audit is pinned to repository commit `2f4eb0266ac35bd1db23cde6621ef305ca30cbca`. The argument combines an exact representation already present in the current manuscripts with two elementary uniform-permutation lemmas. The count-preserving comparison in Lemma 2 below is the additional bridge. The investigation was prompted by Adam Guetz's common-clock extension, but the theorem in this note does not require his temperature-path estimates or any claim that they have been fully verified.
 
@@ -349,19 +349,9 @@ This observation transfers an established joint Gaussian law of total and fixed 
 - No order or LIS conclusion follows directly. Those observables need their own comparison with the same marked-path construction.
 - The fixed positive-profile Poisson-vector/PD independence theorem already in `independence-peeling` is a separate established result. This note must not be described as proving it for the first time.
 
-## Concrete tasks for the next agent
+## Integration record and further questions
 
-### 1. Independently review the theorem before integration
-
-Check both uniform-permutation lemmas, the conditioning sigma field, the case of an empty path list, the deletion-and-renormalization bound, and the two limits in the characteristic-function argument. Check that the current source still matches the pinned interfaces before integrating anything.
-
-Acceptance criteria: every bound in the theorem and the finite factorization estimate is verified from the stated assumptions; all comparisons use the same $τ_N$; no count-only Bernoulli replacement is used for partitions; and an independent review records either approval or a precise correction. A numerical experiment alone is not a proof check.
-
-### 2. Choose an integration location and update scope narrowly
-
-After independent review, decide whether the abstract theorem belongs beside the color-moment lemma in the macroscopic paper or in the independence paper, with a Sukhatme corollary pointing to the total-count manuscript. Preserve the separation between the abstract transfer theorem and the existing marginal count results.
-
-Acceptance criteria: the new statement specifies topology, rate-band hypotheses, divergent scale, and exact marginal-limit assumption; the singular scope discussion is narrowed only for the result actually proved; unrelated growing-window and tilted questions remain open; and publication metadata is unchanged unless separately authorized.
+The [L1 audit](../audits/count-partition-independence.md) completed the first two tasks, proof review and canonical manuscript integration. The following research questions have separate hypotheses.
 
 ### 3. Establish the joint total/short-count marginal Gaussian law
 

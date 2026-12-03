@@ -22,7 +22,7 @@ The rows are in exactly the `papers.json` order.
 | `functional-erdos-turan` | `mesoscopic-switching`, `erdos-turan-order` |
 | `total-cycle-edgeworth` | `mesoscopic-switching`, `erdos-turan-order`, `sharp-order-edgeworth`, `mod-poisson` |
 | `mod-poisson` | `mesoscopic-switching`, `regular-profile-cycles`, `macroscopic-pd` |
-| `independence-peeling` | `mesoscopic-switching`, `regular-profile-cycles`, `macroscopic-pd`, `sharp-order-edgeworth` |
+| `independence-peeling` | `mesoscopic-switching`, `regular-profile-cycles`, `macroscopic-pd`, `sharp-order-edgeworth`, `sukhatme-total-cycles` |
 | `boundary-laws` | None |
 | `bottom-window-universality` | None |
 | `sukhatme-fixed-points` | None |
@@ -114,18 +114,20 @@ The exact marked clock-swap identity is cited from `mesoscopic-switching` (`prop
 
 The new proof derives the profile mean shift, marked residual Poisson cloud, rank-one Fredholm determinant correction, and locally uniform analytic mod-Poisson limit. Its higher-factorial-cumulant corollary does not import the separate unpublished profile mean-shift/cumulant manuscript. Internal proof checks and finite numerical tests are not independent external refereeing.
 
-### `independence-peeling` → `mesoscopic-switching`, `regular-profile-cycles`, `macroscopic-pd`, `sharp-order-edgeworth`
+### `independence-peeling` → `mesoscopic-switching`, `regular-profile-cycles`, `macroscopic-pd`, `sharp-order-edgeworth`, `sukhatme-total-cycles`
 
-The principal result is microscopic–macroscopic independence, not another scalar total-cycle theorem. The two proof branches use different upstream interfaces:
+The fixed short-cycle theorem, the peeling estimates and the total-count theorem use the following inputs.
 
 | Result in this manuscript | Exact input | Scope |
 | --- | --- | --- |
 | Joint short-cycle/partition independence | `regular-profile-cycles`: `thm:regular-cycles`, `prop:regular-cycle-factorial` | Fixed vectors and all fixed mixed factorial moments under a positive continuous profile. |
 | Finite-deletion uniformity | `macroscopic-pd`: `lem:residual-factorization`, `prop:uniform-root-fraction`, `lem:deletion-stability`; equations `eq:root-cdf`, `eq:deletion-error`, `eq:deletion-joint` | Under the existing positive-profile hypothesis, conditional uniformity over regular histories on good slab data; the initial bounded-deletion error is propagated explicitly. Unconditional PD/GEM convergence alone is not sufficient. |
+| Total count and ranked partition (`thm:count-pd`) | `macroscopic-pd`, v3, `lem:colour-moments` and `lem:prefix-rounding` | The first lemma preserves the physical path cycles. The second supplies the unit-weight marginal expectation. Both uniform-permutation comparisons are proved in Section 5. |
+| Ordinary and fixed-power Sukhatme applications | `sukhatme-total-cycles`, v1, `thm:main` and `thm:powers` | The marginal CLTs supply the deterministic center and scale for `cor:ordinary-count-pd` and `cor:power-count-pd` in their given label order. |
 | Finite annular passive-mark comparison | `mesoscopic-switching`: `prop:master-switch`, `cor:selected-moments`, `prop:endpoint-mixing`, `cor:quantitative-truncation-interface` | One- and two-root truncated moments, with a finite numerical depth range; absolute switching-intensity error and constants uniform in the truncation level. |
 | Iterated fixed-moment/cumulant comparison | `sharp-order-edgeworth`: `cor:factorial-domination`, following `thm:multiclock` | Only fixed-order distinct-cycle domination for total prescribed length at most n/2; no arithmetic order theorem or Edgeworth conclusion is used. |
 
-The unconditional comparable-array input uses `thm:main-spectral` and `cor:comparable`. The conditional proof now uses maximum-normalized clocks and the exact spectral error `delta + 2h + chi_n + sqrt(p_n(D(U)))`. Its empirical clock-tail envelope is `exp(-U/kappa) + epsilon_n^2`. The full product of previously fixed root and deletion coefficients controls propagation through a fixed number of deletions; cutoffs control tails, the mesh controls `2h`, and n is chosen last. These inputs are pinned to spectral-source commit `89b1a7c2582ef99a36fef245dc61c4ce63b7e01b`. No endpoint-singular independence or uniformity over varying profiles is added.
+The unconditional comparable-array input uses `thm:main-spectral` and `cor:comparable`. The conditional proof now uses maximum-normalized clocks and the exact spectral error `delta + 2h + chi_n + sqrt(p_n(D(U)))`. Its empirical clock-tail envelope is `exp(-U/kappa) + epsilon_n^2`. The full product of previously fixed root and deletion coefficients controls propagation through a fixed number of deletions; cutoffs control tails, the mesh controls `2h`, and n is chosen last. These inputs are pinned to spectral-source commit `89b1a7c2582ef99a36fef245dc61c4ce63b7e01b`. These conditional inputs retain the positive-profile scope of the fixed short-cycle theorem.
 
 The PD(1) cutoff appendix uses only the standard size-biased representation and the Dickman density cited there. `total-cycle-edgeworth` is cited for marked-Stein provenance and scalar comparisons; `mod-poisson` is cited only to delimit nonoverlap. Neither is an active dependency. The finite-deletion lemma does not assume uniform good-event probabilities after conditioning on a rare prescribed cycle, and the iterated scalar convolution comparison does not assert simultaneous independence of all actual annular counts.
 
@@ -204,7 +206,7 @@ The [handoff index](notes/clock_research_handoff.md) is a continuation map, not 
 
 | Research note | Exact source inputs | Scope |
 | --- | --- | --- |
-| `notes/count_partition_independence.md` | `macroscopic-pd`: `lem:colour-moments`, `lem:prefix-rounding`; for the power corollary, `sukhatme-total-cycles`: Theorems 1.1 and 5.1 | The same residual permutation preserves total count. The note proves the additional weight comparison and finite decorrelation estimate. No count-only Bernoulli replacement is used for the joint law. |
+| `notes/count_partition_independence.md` | `macroscopic-pd`: `lem:colour-moments`, `lem:prefix-rounding`; for the power corollary, `sukhatme-total-cycles`: Theorems 1.1 and 5.1 | The same residual permutation preserves total count. Section 5 of `independence-peeling` now proves the weight comparison and finite decorrelation estimate. No count-only Bernoulli replacement is used for the joint law. |
 | `notes/clock_augmentation_and_gamma_races.md` | The complete two-colour proof and weighted-prefix coupling in `macroscopic-pd`; Guetz's finite deadline and eligible-head constructions as stimulus and comparison | Shifted auxiliaries and common-base/Gamma extensions are proved in the note. The critical-temperature averaging hypothesis and growing-mark estimates are not imported as theorems. |
 
-Before a manuscript imports either result, audit its full proof and conditioning at the current source revision, then update the active dependency interface and theorem status in the integrating PR. Positive-fugacity probabilities do not supply complex-tilt error bounds automatically.
+The [count–partition audit](audits/count-partition-independence.md) records the completed interface check. The common-base extension has its own review track. Positive-fugacity probabilities do not supply complex-tilt error bounds automatically.

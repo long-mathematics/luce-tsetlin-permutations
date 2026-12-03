@@ -52,10 +52,10 @@
     {
       "id": "independence-peeling",
       "source": "papers/independence-peeling/luce_independence_peeling.tex",
-      "source_sha256": "2c3bed1341374d6fa57a7f7deb7c62ad5beaf0e65e35588dbd0a50d5d9e764dc",
+      "source_sha256": "16e33b86cd732d74e380d16b2868a1bfcf0641f2afc3a39703ec354f3570cd39",
       "pdf": "output/pdf/luce-independence-peeling.pdf",
-      "pdf_sha256": "f39be706ac36841a4c589a6c03eccf58f6ce766de12dde28157deef041c7cae7",
-      "pages": 18
+      "pdf_sha256": "a2809be62b792ce283b2b09735e3844c2df94b0252c5ce0fd5b1d96de4f7ae36",
+      "pages": 21
     },
     {
       "id": "boundary-laws",

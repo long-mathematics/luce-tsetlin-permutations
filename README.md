@@ -6,7 +6,7 @@ Manuscript author: **Christopher D. Long**.
 
 ## Clock augmentation research handoff
 
-[Research map and independent-agent work packages](notes/clock_research_handoff.md) collect the follow-up to Adam Guetz's temperature-path extension. The companion notes give complete derived proofs for [total count/PD independence](notes/count_partition_independence.md) and [clock augmentation and Gamma ranking universality](notes/clock_augmentation_and_gamma_races.md), with explicit remaining questions and related-repository handoffs. These are research notes pending independent review and manuscript integration; they do not change the published theorem register.
+[Research map and independent-agent work packages](notes/clock_research_handoff.md) collect the follow-up to Adam Guetz's temperature-path extension. The companion notes give complete derived proofs for [total count/PD independence](notes/count_partition_independence.md) and [clock augmentation and Gamma ranking universality](notes/clock_augmentation_and_gamma_races.md), with explicit remaining questions and related-repository handoffs. Section 5 of the [independence manuscript](output/pdf/luce-independence-peeling.pdf) now contains the reviewed count–partition theorem and both Sukhatme corollaries. The [proof audit](audits/count-partition-independence.md) records the exact inputs and scope.
 
 ## Questions raised in the Diaconis collaborations
 
@@ -216,6 +216,8 @@ The profile correction is the Fredholm determinant constant; after centering by 
 [PDF](output/pdf/luce-independence-peeling.pdf) · [LaTeX](papers/independence-peeling/luce_independence_peeling.tex)
 
 Under a positive continuous rate profile, every fixed vector of short-cycle counts is asymptotically independent of the entire ranked macroscopic PD(1) partition. The result includes mixed factorial-moment factorization and uniform mixed moments for macroscopic threshold counts. Its finite-deletion proof uses conditional regular-history estimates, not just the marginal PD limit.
+
+Section 5 gives a finite factorization estimate for the total count and the ranked partition. It yields independent Gaussian and PD(1) limits for the ordinary Sukhatme rates and each fixed positive power with its own deterministic centering. [Proof audit](audits/count-partition-independence.md).
 
 For arbitrary comparable-rate arrays, a quantitative two-annulus Poisson comparison retains the remaining count as a passive mark. The iterated conclusion is a scalar convolution approximation, not simultaneous independence of all original annular counts. An appendix gives an analytic cutoff law for the limiting PD(1) partition on the complex domain `|w| - Re(w) < 1`, with a uniform `O(epsilon)` error on bounded nonnegative real intervals. This is a threshold error for the limiting partition, not a finite-size Luce convergence rate.
 
