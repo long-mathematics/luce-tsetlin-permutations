@@ -210,7 +210,7 @@ External standard inputs include Logan–Shepp/Vershik–Kerov and uniform-permu
 
 Standard external references are not represented as document edges in `papers.json`. Each manuscript is responsible for citing the external probability, analysis, operator-theoretic, or permutation-limit input it actually uses.
 
-The frozen 139-page source under `archive/6178a99/` is an immutable provenance source, not a proof dependency. No active proof may import the historical rejected total-cycle candidate. The five final thematic papers are self-contained extractions even where that means duplicating archived preliminaries.
+The frozen 139-page source under `archive/6178a99/` is an immutable provenance source, not a proof dependency. No active proof may import the historical rejected total-cycle candidate. The short-cycle extraction imports the nine endpoint-regular results listed in its module entry. The other four thematic extractions supply their own proof inputs.
 
 The growing number of uniformly sampled physical labels is an explicit extension in the positive-cycle-tilt interfaces above. It does not supply a theorem for growing prescribed root sets or arbitrary deletion histories. No arbitrary-deletion quenched theorem, profile smoothness assumption for the comparable-rate papers, endpoint-singular input for the regular-profile paper, or mod-Poisson convergence hypothesis has been silently added.
 
@@ -218,7 +218,7 @@ The growing number of uniformly sampled physical labels is an explicit extension
 
 The active `mod-poisson` manuscript establishes the sampled positive continuous-profile mean constant, universal fixed higher factorial-cumulant limits, and locally uniform analytic mod-Poisson convergence near z = 1. For arbitrary comparable-rate arrays, it gives a uniform mean-shift bound and local analytic bound without identifying a limiting residue. Open extensions include more general rate-array limits, endpoint-singular profiles, and larger complex domains or full-axis convergence. The new theorem is not an imported premise of its own proof; its actual upstream inputs are recorded above.
 
-The boundary extraction received its recorded clarifications during the 30 November review. The four endpoint extractions still require their recorded repairs and fresh proof checks. Those repairs must not create new active-paper dependency edges unless such an edge is explicitly justified, documented here, and added to `papers.json`.
+The December review checked all four endpoint manuscripts. The direct Sukhatme proof is a repository companion. The endpoint-regular, global Poisson and short-cycle papers have public editions, with the short-cycle imports recorded above. [Endpoint review](audits/endpoint-family-2026-12-01.md).
 
 
 ## Research-note interfaces: clock augmentation
@@ -230,4 +230,4 @@ The [handoff index](notes/clock_research_handoff.md) is a continuation map, not 
 | `notes/count_partition_independence.md` | `macroscopic-pd`: `lem:colour-moments`, `lem:prefix-rounding`; for the power corollary, `sukhatme-total-cycles`: Theorems 1.1 and 5.1 | The same residual permutation preserves total count. Section 5 of `independence-peeling` now proves the weight comparison and finite decorrelation estimate. No count-only Bernoulli replacement is used for the joint law. |
 | `notes/clock_augmentation_and_gamma_races.md` | The complete two-colour proof and weighted-prefix coupling in `macroscopic-pd`; Guetz's finite deadline and eligible-head constructions as stimulus and comparison | Shifted auxiliaries and common-base/Gamma extensions are proved in the note. The critical-temperature averaging hypothesis and growing-mark estimates for critical or adapted explorations are not imported as theorems. The proved growing-uniform-physical-sample result is imported only through the canonical cycle-tilt interfaces recorded above. |
 
-The [count–partition audit](audits/count-partition-independence.md) records the completed interface check. The common-base extension has its own review track. Positive-fugacity probabilities do not supply complex-tilt error bounds automatically.
+The [count–partition audit](audits/count-partition-independence.md) records the completed interface check. The [Gamma audit](audits/gamma-common-base-cycles.md) records the common-base extension, and the [cycle-tilt audit](audits/cycle-tilted-pd.md) covers the later positive-parameter results. Positive-fugacity probabilities do not supply complex-tilt error bounds automatically.
