@@ -1,0 +1,26 @@
+{
+  "title": "Cycle laws for Gamma rankings and common-base exponential tilts",
+  "service": "Hexagon",
+  "identifier": "2612.00344v1",
+  "status": "submitted",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-03 18:00:55",
+  "submitted_repository_commit": "aa69cf3589d21daf2a539804b53bebbceff331bf",
+  "source_files": [
+    "papers/gamma-common-base-cycles/gamma-common-base-cycles.tex"
+  ],
+  "source_sha256": "d51576c3a2179e0754cbbefe1fe96233ba41a93b07381d60c53bd13378c3905f",
+  "source_zip_sha256": "f0f61533473aab7435594aaee351b8ef9e74fcfe32ebe14478a95dad88ea8f7b",
+  "review_bundle_sha256": "eeaff150479a144ecf008adbb92fcbb74ebfc972916fde65fd5f0a8602bae804",
+  "server_source_tree_sha256": "9eda260fec2d98a2d3dfc84e6aefc629eba11236434bd821f702bbc6dc26f310",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00344v1",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 10,
+    "preview_layout_text_matches_repository": true
+  },
+  "note": "Hexagon issued a submission receipt. Public release is a separate service decision."
+}

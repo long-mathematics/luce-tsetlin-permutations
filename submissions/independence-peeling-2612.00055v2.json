@@ -1,0 +1,28 @@
+{
+  "title": "Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00055v2",
+  "status": "submitted",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-03 18:05:20",
+  "submitted_repository_commit": "aa69cf3589d21daf2a539804b53bebbceff331bf",
+  "source_files": [
+    "papers/independence-peeling/luce_independence_peeling.tex"
+  ],
+  "source_sha256": "16e33b86cd732d74e380d16b2868a1bfcf0641f2afc3a39703ec354f3570cd39",
+  "source_zip_sha256": "283088c443065d035b7c511ef3da97069c6befa34935dc321f2d39f060045e0b",
+  "review_bundle_sha256": "ffb14ac258e550a52f4a72932c05e619f74660b4a4fc244cc52ed8f9352199ca",
+  "server_source_tree_sha256": "c199b0381763664ff8477559d8c69015b5fc99ce03be058ee8a8832c52c40cd8",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00055v2",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 21,
+    "preview_layout_text_matches_repository": false,
+    "preview_comparison": "The repository PDF and Hexagon preview have identical raw extracted text on every page after Unicode and whitespace normalization. The layout extraction differs in mathematical display spacing. The page counts match, and the rendered preview was visually checked."
+  },
+  "revision_of": "2612.00055v1",
+  "note": "Hexagon issued a submission receipt. Public release is a separate service decision."
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Poisson–Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero",
+  "service": "Hexagon",
+  "identifier": "2612.00052v4",
+  "status": "submitted",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-03 18:05:25",
+  "submitted_repository_commit": "aa69cf3589d21daf2a539804b53bebbceff331bf",
+  "source_files": [
+    "papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex"
+  ],
+  "source_sha256": "ac37030165089eb3e177c7acfbccf61edb0de78f880146687913c0d3a5d570de",
+  "source_zip_sha256": "2df4fb4f84d52c0c8db6973fb02e6da8c5b2f05dde8249e7624b79f416c68d98",
+  "review_bundle_sha256": "31b209216afb28ec01bd1b6946201cfc77c969999fd1055a226bd3b78449b019",
+  "server_source_tree_sha256": "9afdfb46ea3bd0ee33ab4965be204c8849e7605dc43ddf771261b6e7c9e33245",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00052v4",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 37,
+    "preview_layout_text_matches_repository": false,
+    "preview_comparison": "The repository PDF and Hexagon preview have identical raw extracted text on every page after Unicode and whitespace normalization. The layout extraction differs in mathematical display spacing. The page counts match, and the rendered preview was visually checked."
+  },
+  "revision_of": "2612.00052v3",
+  "note": "Hexagon issued a submission receipt. Public release is a separate service decision."
+}
