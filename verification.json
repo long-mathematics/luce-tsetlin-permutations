@@ -70,6 +70,9 @@
     },
     {
       "script": "scripts/macroscopic-pd/check_colours.py"
+    },
+    {
+      "script": "scripts/review/check_clock_augmentation.py"
     }
   ]
 }

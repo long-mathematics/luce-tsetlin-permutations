@@ -196,3 +196,15 @@ No growing-number-of-roots theorem, arbitrary-deletion quenched theorem, profile
 The active `mod-poisson` manuscript establishes the sampled positive continuous-profile mean constant, universal fixed higher factorial-cumulant limits, and locally uniform analytic mod-Poisson convergence near z = 1. For arbitrary comparable-rate arrays, it gives a uniform mean-shift bound and local analytic bound without identifying a limiting residue. Open extensions include more general rate-array limits, endpoint-singular profiles, and larger complex domains or full-axis convergence. The new theorem is not an imported premise of its own proof; its actual upstream inputs are recorded above.
 
 The boundary extraction received its recorded clarifications during the 30 November review. The four endpoint extractions still require their recorded repairs and fresh proof checks. Those repairs must not create new active-paper dependency edges unless such an edge is explicitly justified, documented here, and added to `papers.json`.
+
+
+## Research-note interfaces: clock augmentation
+
+The [handoff index](notes/clock_research_handoff.md) is a continuation map, not a new active-paper dependency. Canonical manuscripts do not yet import these notes.
+
+| Research note | Exact source inputs | Scope |
+| --- | --- | --- |
+| `notes/count_partition_independence.md` | `macroscopic-pd`: `lem:colour-moments`, `lem:prefix-rounding`; for the power corollary, `sukhatme-total-cycles`: Theorems 1.1 and 5.1 | The same residual permutation preserves total count. The note proves the additional weight comparison and finite decorrelation estimate. No count-only Bernoulli replacement is used for the joint law. |
+| `notes/clock_augmentation_and_gamma_races.md` | The complete two-colour proof and weighted-prefix coupling in `macroscopic-pd`; Guetz's finite deadline and eligible-head constructions as stimulus and comparison | Shifted auxiliaries and common-base/Gamma extensions are proved in the note. The critical-temperature averaging hypothesis and growing-mark estimates are not imported as theorems. |
+
+Before a manuscript imports either result, audit its full proof and conditioning at the current source revision, then update the active dependency interface and theorem status in the integrating PR. Positive-fugacity probabilities do not supply complex-tilt error bounds automatically.

@@ -4,6 +4,10 @@ Limit laws for Luce/Tsetlin permutations, including cycle statistics, Poisson–
 
 Manuscript author: **Christopher D. Long**.
 
+## Clock augmentation research handoff
+
+[Research map and independent-agent work packages](notes/clock_research_handoff.md) collect the follow-up to Adam Guetz's temperature-path extension. The companion notes give complete derived proofs for [total count/PD independence](notes/count_partition_independence.md) and [clock augmentation and Gamma ranking universality](notes/clock_augmentation_and_gamma_races.md), with explicit remaining questions and related-repository handoffs. These are research notes pending independent review and manuscript integration; they do not change the published theorem register.
+
 ## Questions raised in the Diaconis collaborations
 
 [Chatterjee–Diaconis–Kim, *Enumerative Theory for the Tsetlin Library* (2024)](https://doi.org/10.1016/j.jalgebra.2023.08.009) asks about fixed points, cycles, the longest cycle, permutation order, and longest increasing subsequences. [Borga–Chatterjee–Diaconis, *Permuton and Local Limits for the Luce Model* (2026), §5.2](https://arxiv.org/html/2509.07729v3#S5.SS2) explicitly conjectures a Poisson fixed-point limit and raises further cycle-count questions. The following manuscripts give asymptotic answers **under the stated rate hypotheses**, not for arbitrary positive-weight arrays.
