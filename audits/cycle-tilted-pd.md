@@ -14,7 +14,7 @@ The [clock-augmentation note, Section 4](../notes/clock_augmentation_and_gamma_r
 | [Gamma/common-base companion](../papers/gamma-common-base-cycles/gamma-common-base-cycles.tex), Section 4 | `cor:cycle-tilt`, `eq:tilted-sample` | Full bands with normalizer overlap bounded below, including comparable Gamma races of any fixed common shape. |
 | [Mod-Poisson manuscript](../papers/mod-poisson/luce_mod_poisson.tex), Section 6 | `cor:tilted-pd-above-one`, `eq:real-two-sided`, `eq:tilted-pd-L2` | Exponential races for $1<q\le\sqrt{s_\kappa}$ with the explicit $s_\kappa$ below. |
 
-These are repository revisions after the published Hexagon versions. Existing versioned submission receipts and earlier pinned asymptotic-input citations are preserved. Separate bibliography entries identify the new finite interfaces.
+These are repository revisions after the published Hexagon versions. Existing versioned submission receipts and earlier pinned asymptotic-input citations are preserved. Separate bibliography entries identify the new finite interfaces. Both companion citations are pinned to the spectral proof at revision `3fbc6bef0f4cfb20344d3f0282e4caa72abb6783`, distinct from their earlier published-version inputs.
 
 ## The proof obligations checked
 

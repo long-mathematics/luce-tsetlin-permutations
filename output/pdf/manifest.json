@@ -44,9 +44,9 @@
     {
       "id": "mod-poisson",
       "source": "papers/mod-poisson/luce_mod_poisson.tex",
-      "source_sha256": "384b0edf933446dae77e441f8a05f3f5f95087e2cd86dfd42a0e81ea786e48d9",
+      "source_sha256": "88eb9cc0b66561f9a5cc5d61fd3d5f783ced4158e4bdaccf254876a5131c15be",
       "pdf": "output/pdf/luce-mod-poisson.pdf",
-      "pdf_sha256": "a3362d4742e1e26127f7146faea50a76b30253a7f0966fab34a33356f93f1e3e",
+      "pdf_sha256": "4c30e7fd3c53149b14fbb47890445e4496642da0267c935ec61f65f842c48458",
       "pages": 23
     },
     {
@@ -164,9 +164,9 @@
     {
       "id": "gamma-common-base-cycles",
       "source": "papers/gamma-common-base-cycles/gamma-common-base-cycles.tex",
-      "source_sha256": "c4652f247df202d46f890aa650b4bdd9b4740744f073db06fe516ed66850d38e",
+      "source_sha256": "d51576c3a2179e0754cbbefe1fe96233ba41a93b07381d60c53bd13378c3905f",
       "pdf": "output/pdf/gamma-common-base-cycles.pdf",
-      "pdf_sha256": "fb8175874fb6233541a65cf8924fc8b6e067a0fb71b686beda0a58863cd0ee63",
+      "pdf_sha256": "f82f13129e0d78e1aa938bd0b0c6ff9ce8eb29e2970b581fb0001e15485e3c78",
       "pages": 10
     }
   ]
