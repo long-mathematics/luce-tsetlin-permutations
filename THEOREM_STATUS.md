@@ -52,7 +52,7 @@ The rows below are in the same order as `papers.json`. Every active manuscript a
 
 ## Cycle-tilted additions, 3 December 2026
 
-The [scoped proof audit](audits/cycle-tilted-pd.md) checks these post-publication additions. They concern uniform physical samples and retain the stated fixed-parameter hypotheses.
+The [scoped proof audit](audits/cycle-tilted-pd.md) checks the additions submitted in Macroscopic PD v4, Gamma rankings v1, and Mod-Poisson v2. They concern uniform physical samples and retain the stated fixed-parameter hypotheses.
 
 | Manuscript and labels | Proved addition | Growing-sample range |
 | --- | --- | --- |

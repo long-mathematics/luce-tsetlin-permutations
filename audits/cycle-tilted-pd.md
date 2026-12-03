@@ -4,7 +4,7 @@ Prepared 3 December 2026. This is a scoped mathematical derivation and two separ
 
 ## Repository context and integration
 
-The starting main revision was `db0537d778c38d347e3f92a40f06045a260c1fa5`. Existing [PR #70](https://github.com/long-mathematics/luce-tsetlin-permutations/pull/70), at `b9308ab2bcdd912543a9e32add3d5fbb0f1c825c`, already contains the Gamma/common-base companion and its full marked-moment proof. This development is based on that branch, so it extends the canonical Gamma source. [PR #71](https://github.com/long-mathematics/luce-tsetlin-permutations/pull/71) updates the X1 handoff and supplies no mathematical premise here. The user reserved the merge/close pass for 4 December; this work leaves all pull requests open.
+The starting main revision was `db0537d778c38d347e3f92a40f06045a260c1fa5`. At `b9308ab2bcdd912543a9e32add3d5fbb0f1c825c`, [PR #70](https://github.com/long-mathematics/luce-tsetlin-permutations/pull/70) already contained the Gamma/common-base companion and its full marked-moment proof. On 3 December 2026, [PR #72](https://github.com/long-mathematics/luce-tsetlin-permutations/pull/72) merged the cycle-tilted extension into that branch, and #70 brought both results onto main at `aa69cf3589d21daf2a539804b53bebbceff331bf`. [PR #71](https://github.com/long-mathematics/luce-tsetlin-permutations/pull/71) merged the separate X1 handoff. The proof below uses no result from X1.
 
 The [clock-augmentation note, Section 4](../notes/clock_augmentation_and_gamma_races.md) explicitly recorded the missing positive-tilt bad-event estimate. The new results close it at fixed full overlap for every fixed $0<q\le1$. The original Cauchy–Schwarz argument also extends exponential races to a small explicit interval above one.
 
@@ -14,7 +14,7 @@ The [clock-augmentation note, Section 4](../notes/clock_augmentation_and_gamma_r
 | [Gamma/common-base companion](../papers/gamma-common-base-cycles/gamma-common-base-cycles.tex), Section 4 | `cor:cycle-tilt`, `eq:tilted-sample` | Full bands with normalizer overlap bounded below, including comparable Gamma races of any fixed common shape. |
 | [Mod-Poisson manuscript](../papers/mod-poisson/luce_mod_poisson.tex), Section 6 | `cor:tilted-pd-above-one`, `eq:real-two-sided`, `eq:tilted-pd-L2` | Exponential races for $1<q\le\sqrt{s_\kappa}$ with the explicit $s_\kappa$ below. |
 
-These are repository revisions after the published Hexagon versions. Existing versioned submission receipts and earlier pinned asymptotic-input citations are preserved. Separate bibliography entries identify the new finite interfaces. Both companion citations are pinned to the spectral proof at revision `3fbc6bef0f4cfb20344d3f0282e4caa72abb6783`, distinct from their earlier published-version inputs.
+The 3 December Hexagon deposits carry these results in [Macroscopic PD v4](../submissions/macroscopic-pd-2612.00052v4.json), [Gamma rankings v1](../submissions/gamma-common-base-cycles-2612.00344v1.json), and [Mod-Poisson v2](../submissions/mod-poisson-2612.00053v2.json). Existing versioned submission receipts and earlier pinned asymptotic-input citations are preserved. Separate bibliography entries identify the new finite interfaces. Both companion citations are pinned to the spectral proof at revision `3fbc6bef0f4cfb20344d3f0282e4caa72abb6783`, distinct from their earlier published-version inputs.
 
 ## The proof obligations checked
 

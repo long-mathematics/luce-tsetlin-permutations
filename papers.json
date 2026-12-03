@@ -112,13 +112,22 @@
       ],
       "publication": {
         "service": "Hexagon",
-        "identifier": "2612.00053v1",
-        "status": "published",
-        "submitted_at_utc": "2026-12-01 04:44:27",
-        "record": "submissions/mod-poisson-2612.00053v1.json",
-        "published_at_utc": "2026-12-01 05:31:30",
-        "url": "https://hexagonmath.org/abs/2612.00053v1"
-      }
+        "identifier": "2612.00053v2",
+        "status": "submitted",
+        "submitted_at_utc": "2026-12-03 18:05:31",
+        "record": "submissions/mod-poisson-2612.00053v2.json"
+      },
+      "previous_publications": [
+        {
+          "service": "Hexagon",
+          "identifier": "2612.00053v1",
+          "status": "published",
+          "submitted_at_utc": "2026-12-01 04:44:27",
+          "record": "submissions/mod-poisson-2612.00053v1.json",
+          "published_at_utc": "2026-12-01 05:31:30",
+          "url": "https://hexagonmath.org/abs/2612.00053v1"
+        }
+      ]
     },
     {
       "id": "independence-peeling",
@@ -135,13 +144,22 @@
       ],
       "publication": {
         "service": "Hexagon",
-        "identifier": "2612.00055v1",
-        "status": "published",
-        "submitted_at_utc": "2026-12-01 04:44:35",
-        "record": "submissions/independence-peeling-2612.00055v1.json",
-        "published_at_utc": "2026-12-01 05:31:45",
-        "url": "https://hexagonmath.org/abs/2612.00055v1"
-      }
+        "identifier": "2612.00055v2",
+        "status": "submitted",
+        "submitted_at_utc": "2026-12-03 18:05:20",
+        "record": "submissions/independence-peeling-2612.00055v2.json"
+      },
+      "previous_publications": [
+        {
+          "service": "Hexagon",
+          "identifier": "2612.00055v1",
+          "status": "published",
+          "submitted_at_utc": "2026-12-01 04:44:35",
+          "record": "submissions/independence-peeling-2612.00055v1.json",
+          "published_at_utc": "2026-12-01 05:31:45",
+          "url": "https://hexagonmath.org/abs/2612.00055v1"
+        }
+      ]
     },
     {
       "id": "boundary-laws",
@@ -264,12 +282,10 @@
       "dependencies": [],
       "publication": {
         "service": "Hexagon",
-        "identifier": "2612.00052v3",
-        "status": "published",
-        "submitted_at_utc": "2026-12-02 01:45:43",
-        "record": "submissions/macroscopic-pd-2612.00052v3.json",
-        "public_release_confirmed_at_utc": "2026-12-02T02:15:57.999029+00:00",
-        "url": "https://hexagonmath.org/abs/2612.00052v3"
+        "identifier": "2612.00052v4",
+        "status": "submitted",
+        "submitted_at_utc": "2026-12-03 18:05:25",
+        "record": "submissions/macroscopic-pd-2612.00052v4.json"
       },
       "previous_publications": [
         {
@@ -289,6 +305,15 @@
           "record": "submissions/macroscopic-pd-2612.00052v2.json",
           "public_release_confirmed_at_utc": "2026-12-01T07:20:21.701695+00:00",
           "url": "https://hexagonmath.org/abs/2612.00052v2"
+        },
+        {
+          "service": "Hexagon",
+          "identifier": "2612.00052v3",
+          "status": "published",
+          "submitted_at_utc": "2026-12-02 01:45:43",
+          "record": "submissions/macroscopic-pd-2612.00052v3.json",
+          "public_release_confirmed_at_utc": "2026-12-02T02:15:57.999029+00:00",
+          "url": "https://hexagonmath.org/abs/2612.00052v3"
         }
       ]
     },
@@ -393,7 +418,14 @@
       "status": "current-research",
       "dependencies": [
         "macroscopic-pd"
-      ]
+      ],
+      "publication": {
+        "service": "Hexagon",
+        "identifier": "2612.00344v1",
+        "status": "submitted",
+        "submitted_at_utc": "2026-12-03 18:00:55",
+        "record": "submissions/gamma-common-base-cycles-2612.00344v1.json"
+      }
     }
   ]
 }

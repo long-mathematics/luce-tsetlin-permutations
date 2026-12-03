@@ -1,0 +1,28 @@
+{
+  "title": "An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations",
+  "service": "Hexagon",
+  "identifier": "2612.00053v2",
+  "status": "submitted",
+  "public_release_confirmed": false,
+  "received_at_utc": "2026-12-03 18:05:31",
+  "submitted_repository_commit": "aa69cf3589d21daf2a539804b53bebbceff331bf",
+  "source_files": [
+    "papers/mod-poisson/luce_mod_poisson.tex"
+  ],
+  "source_sha256": "88eb9cc0b66561f9a5cc5d61fd3d5f783ced4158e4bdaccf254876a5131c15be",
+  "source_zip_sha256": "cd902c7247b03ff109d69e5e84d8bb35358b6a439d60b8699ad92bc60559ed0c",
+  "review_bundle_sha256": "e1bec86be70a05f9d4b9e4b5dc1376cf000c9b37e3947ea7b2de16ab2fe1cfeb",
+  "server_source_tree_sha256": "fcb2d2942db94f556f8b86b528b44d1ebbea5594ac5ca9c659f7c7dcdf1a0cb1",
+  "license": "CC BY 4.0",
+  "record_url_when_live": "https://hexagonmath.org/abs/2612.00053v2",
+  "checks": {
+    "source_hashes_match": true,
+    "server_static_precheck_warnings": [],
+    "server_preview": "succeeded",
+    "pages": 23,
+    "preview_layout_text_matches_repository": false,
+    "preview_comparison": "The repository PDF and Hexagon preview have identical raw extracted text on every page after Unicode and whitespace normalization. The layout extraction differs in mathematical display spacing. The page counts match, and the rendered preview was visually checked."
+  },
+  "revision_of": "2612.00053v1",
+  "note": "Hexagon issued a submission receipt. Public release is a separate service decision."
+}

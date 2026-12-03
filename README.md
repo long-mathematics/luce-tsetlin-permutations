@@ -10,7 +10,7 @@ Manuscript author: **Christopher D. Long**.
 
 ### Cycle-tilted PD laws
 
-The [cycle-tilt proof audit](audits/cycle-tilted-pd.md) records the new fixed-parameter corollaries. For comparable exponential rates and each fixed $0<q\le1$, weighting by $q^{K_n}$ gives ranked $\mathrm{PD}(0,q)$ and physical size-biased $\mathrm{GEM}(0,q)$ limits. The cycle partition of $r$ uniformly sampled labels is within $C_{\kappa,q}r^2/n$ of the Ewens sampling law, allowing $r=o(\sqrt n)$. The [macroscopic manuscript](papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex) proves the finite reveal-transfer interface; the [Gamma companion](papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) applies it to common-shape Gamma races and full bands with overlap bounded below. The [mod-Poisson companion](papers/mod-poisson/luce_mod_poisson.tex) gives an additional explicit interval above $q=1$ using its independent real-growth estimate. These additions are repository revisions after the recorded Hexagon versions.
+The [cycle-tilt proof audit](audits/cycle-tilted-pd.md) records the new fixed-parameter corollaries. For comparable exponential rates and each fixed $0<q\le1$, weighting by $q^{K_n}$ gives ranked $\mathrm{PD}(0,q)$ and physical size-biased $\mathrm{GEM}(0,q)$ limits. The cycle partition of $r$ uniformly sampled labels is within $C_{\kappa,q}r^2/n$ of the Ewens sampling law, allowing $r=o(\sqrt n)$. The [macroscopic manuscript](papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex) proves the finite reveal-transfer interface; the [Gamma companion](papers/gamma-common-base-cycles/gamma-common-base-cycles.tex) applies it to common-shape Gamma races and full bands with overlap bounded below. The [mod-Poisson companion](papers/mod-poisson/luce_mod_poisson.tex) gives an additional explicit interval above $q=1$ using its independent real-growth estimate. The [Hexagon submission table](#hexagon-submissions-and-publications) records these results in Macroscopic PD v4, Gamma rankings v1, and Mod-Poisson v2.
 
 ## Questions raised in the Diaconis collaborations
 
@@ -42,9 +42,12 @@ The table tracks each submitted version. Published identifiers link to the verif
 | Spectral Poisson–Dirichlet Universality for Luce Permutations under Arbitrary Rate Arrangements | [2612.00052v1](https://hexagonmath.org/abs/2612.00052v1) | Published | [Receipt](submissions/macroscopic-pd-2612.00052v1.json) |
 | Poisson–Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero (revision) | [2612.00052v2](https://hexagonmath.org/abs/2612.00052v2) | Published | [Receipt](submissions/macroscopic-pd-2612.00052v2.json) |
 | Poisson–Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero (two-colour revision) | [2612.00052v3](https://hexagonmath.org/abs/2612.00052v3) | Published | [Receipt](submissions/macroscopic-pd-2612.00052v3.json) |
+| Poisson–Dirichlet Universality for Luce Permutations with No Limiting Rate Mass at Zero | `2612.00052v4` | Submitted; public release pending | [Receipt](submissions/macroscopic-pd-2612.00052v4.json) |
 | An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations | [2612.00053v1](https://hexagonmath.org/abs/2612.00053v1) | Published | [Receipt](submissions/mod-poisson-2612.00053v1.json) |
+| An Exact Uniform Component and Analytic Mod-Poisson Convergence for Luce Permutations | `2612.00053v2` | Submitted; public release pending | [Receipt](submissions/mod-poisson-2612.00053v2.json) |
 | Poisson Approximation and Lattice Edgeworth Expansions for Total Luce Cycles | [2612.00054v1](https://hexagonmath.org/abs/2612.00054v1) | Published | [Receipt](submissions/total-cycle-edgeworth-2612.00054v1.json) |
 | Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations | [2612.00055v1](https://hexagonmath.org/abs/2612.00055v1) | Published | [Receipt](submissions/independence-peeling-2612.00055v1.json) |
+| Microscopic–Macroscopic Independence and Poisson Peeling for Luce Permutations | `2612.00055v2` | Submitted; public release pending | [Receipt](submissions/independence-peeling-2612.00055v2.json) |
 | An Erdős–Turán Law for Comparable-Rate Luce Permutations | [2612.00066v1](https://hexagonmath.org/abs/2612.00066v1) | Published | [Receipt](submissions/erdos-turan-order-2612.00066v1.json) |
 | Functional Erdős–Turán and Total-Cycle Laws for Luce Permutations | [2612.00067v1](https://hexagonmath.org/abs/2612.00067v1) | Published | [Receipt](submissions/functional-erdos-turan-2612.00067v1.json) |
 | Boundary Laws for Luce Rankings | [2612.00078v1](https://hexagonmath.org/abs/2612.00078v1) | Published | [Receipt](submissions/boundary-laws-2612.00078v1.json) |
@@ -58,6 +61,7 @@ The table tracks each submitted version. Published identifiers link to the verif
 | The order of a Sukhatme permutation | [2612.00168v1](https://hexagonmath.org/abs/2612.00168v1) | Published | [Receipt](submissions/sukhatme-order-2612.00168v1.json) |
 | Edge fluctuations and maximizing curves for Luce increasing subsequences | [2612.00169v1](https://hexagonmath.org/abs/2612.00169v1) | Published | [Receipt](submissions/luce-lis-fluctuations-2612.00169v1.json) |
 | Stable and degenerate fluctuations of increasing subsequences in Luce permutations | [2612.00170v1](https://hexagonmath.org/abs/2612.00170v1) | Published | [Receipt](submissions/regular-lis-fluctuations-2612.00170v1.json) |
+| Cycle laws for Gamma rankings and common-base exponential tilts | `2612.00344v1` | Submitted; public release pending | [Receipt](submissions/gamma-common-base-cycles-2612.00344v1.json) |
 
 ## Current manuscripts
 
