@@ -1,0 +1,100 @@
+# Stability under rate perturbations
+
+This mathematical excerpt comes from the October discussion “Compare Luce LIS Results”.
+
+### Theorem: quantitative stability under rate perturbations
+
+Let $\theta,\eta\in[a,b]^n$, where $0<a\le b<\infty$, and let $L_\theta,L_\eta$ denote the corresponding LIS lengths. There exists a coupling such that
+
+$$
+\boxed{
+\mathbb E|L_\theta-L_\eta|
+\le 4\sqrt{e\left(\frac1a+\frac b{a^2}\right)
+\sum_{i=1}^n|\theta_i-\eta_i|}.
+}
+$$
+
+The same bound holds for longest decreasing subsequences. No monotonicity of the rates is required.
+
+**Proof.** Write $p_\lambda(t)=\lambda e^{-\lambda t}$\. For $\lambda,\mu\in[a,b]$, the mean-value theorem gives
+
+$$
+|p_\lambda(t)-p_\mu(t)|
+\le|\lambda-\mu|(1+bt)e^{-at}.
+$$
+
+Let $h_i=\min(p_{\theta_i},p_{\eta_i})$\. Couple the $i$\-th clocks to agree on their common density $h_i$, using independent couplings across $i$\.
+
+Their unmatched clock subdensities are bounded by
+
+$$
+\delta_i w(t),\qquad
+\delta_i=|\theta_i-\eta_i|,
+\qquad w(t)=(1+bt)e^{-at}.
+$$
+
+Set $D=\sum_i\delta_i$ and $W=\int_0^\infty w(t)\,dt=1/a+b/a^2$\. If $R$ is the LIS formed from unmatched clocks in either array, counting increasing index sets gives
+
+$$
+\mathbb P(R\ge k)
+\le \frac{(WD)^k}{(k!)^2}.
+$$
+
+Indeed, for fixed $k$ indices, the ordered-clock integration region contributes $W^k/k!$, and the sum of products of the $\delta_i$'s contributes at most $D^k/k!$\.
+
+Consequently,
+
+$$
+\mathbb E e^R
+\le \sum_{k\ge0}\frac{(eWD)^k}{(k!)^2}
+\le e^{2\sqrt{eWD}},
+$$
+
+and Jensen's inequality yields $\mathbb ER\le2\sqrt{eWD}$\.
+
+Deleting unmatched indices makes the two clock sequences identical. The difference between their full LIS lengths is at most the sum of their unmatched LIS lengths. This proves the bound.
+
+### Corollary: sharper discrete-to-permuton coupling
+
+Suppose $f:[0,1]\to[a,b]$ is Lipschitz. Couple the canonical Luce weights $f((i-1)/n)$ with random weights $f(U_{(i)})$, where the $U_{(i)}$ are ordered independent uniforms.
+
+Standard order-statistic estimates give
+
+$$
+\sum_{i=1}^n
+\mathbb E\left|U_{(i)}-\frac{i-1}{n}\right|
+=O(\sqrt n).
+$$
+
+Applying the theorem conditionally on the order statistics, then Jensen's inequality, yields
+
+$$
+\boxed{
+\mathbb E\left|
+\operatorname{LIS}(\tau_n)
+-\operatorname{LIS}(\sigma_{n,\mu_f})
+\right|
+=O(n^{1/4}).
+}
+$$
+
+This removes Borga–Dubach's $(\log n)^{3/4}$ factor. It also works for Lipschitz profiles that are not decreasing, provided they remain bounded away from zero.
+
+More generally, for uniformly positive continuous $f$, uniform continuity gives
+
+$$
+\mathbb E\left|
+\operatorname{LIS}(\tau_n)
+-\operatorname{LIS}(\sigma_{n,\mu_f})
+\right|=o(\sqrt n).
+$$
+
+**This is an actual proof-level improvement**, not just a suggested strategy. It also supplies a quantitative version of our robust-profile theorem for terminal LIS and LDS.
+
+The same argument extends to independent-score rankings whenever their densities $p_x(t)$ satisfy an integrable domination
+
+$$
+|p_x(t)-p_{x'}(t)|\le |x-x'|w(t).
+$$
+
+That includes suitably regular Gaussian random-utility models. It is a useful general transfer principle beyond Luce permutations.

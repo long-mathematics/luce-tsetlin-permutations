@@ -1,0 +1,1286 @@
+# Sequential sampling, Hecke deformation, and Luce manuscript revision
+
+## Research plan and audit record
+
+**Prepared:** 20 October 2026  
+**Purpose:** identify useful techniques, state the proposed improvements precisely, distinguish established inputs from new deductions and unfinished proofs, and define a controlled sequence of manuscript updates.
+
+**Primary paper:** Arvind Ayyer, Sarah Brauner, Jan de Gier, and Anne Schilling, *q-deformations of the Tsetlin library*, arXiv:2601.21195v2, revised 2 April 2026 [ABdGS]. This corrects the title used in the earlier discussion.
+
+**Repository baseline:** [long-mathematics/luce-tsetlin-permutations, revision 24be08fabda1ceb6c8d27ac70afe611644c7ec63](https://github.com/long-mathematics/luce-tsetlin-permutations/tree/24be08fabda1ceb6c8d27ac70afe611644c7ec63). The current README, theorem-status map, dependency map, and relevant source interfaces were inspected. This document is a research deliverable; it does not change the repository or promote a proposed replacement to the status of an integrated manuscript proof.
+
+**Reading guide:** the technique inventory is in §2; corrected Luce statements are in §§3–7; Hecke and secondary directions are in §§8–14; exact manuscript targets, acceptance criteria, and annotated sources are in §§15–18.
+
+## 1. Decisions that should govern the project
+
+The three objectives remain appropriate:
+
+1. **Develop the sequential calculus, using ordinary Luce as the benchmark.**
+2. **Simplify and strengthen existing Luce manuscripts through audited interfaces.**
+3. **Establish the weak Hecke extension and then investigate its further consequences.**
+
+The order matters. The global tensor envelope should be formalized first, followed by the finite-array local-entry theorem, then the repaired sparse-entry theorem. Hecke forcing stability is a separate proof obligation. Existing conditional clock and switching results retain their stated roles.
+
+The independent checks for this plan materially change several earlier recommendations:
+
+| Issue | Decision for the plan | Reason |
+|---|---|---|
+| Sparse sets with maximum row and column degrees o(n) | Sufficient in a fixed nonterminal strip; add terminal weighted-mass control for a global theorem | A sublinear set of candidate labels in the last column can contain the last draw with probability tending to one |
+| Claimed failure of the total-cycle coupling | **Retain the coupling under the natural draw-order filtration** | Claude’s arbitrary-partial-map example concerns a different conditioning; the current mod-Poisson proof already exposes the inverse permutation in the correct order |
+| Weak Hecke parameter | Use $q_n=e^{\beta/n}$ with $\beta\ge0$ | The paper’s stochastic model itself requires $q\ge1$, not merely its spectral monotonicity argument |
+| Cubic curve with a stationary point | Retain as an illustration, not a new theorem | The current general thin-graph corollary already covers every continuous strictly monotone curve with interior range |
+| Exact forced-insertion identity | Attribute it to established insertion/restriction methodology | Liu et al. give a direct Plackett–Luce repeated-insertion likelihood ratio [LZLLX] |
+| Local factorization implies Poisson cycles | Describe the proposed contribution as an extension allowing a terminal singularity | Mukherjee already proves the bounded continuous-kernel version, including weak Mallows limits [Muk] |
+| Generic mean-field hypothesis | Require regularity of the integrated drift, or enlarge the empirical state with rate/type marks | Lipschitz dependence of each individual weight on an unmarked empirical CDF is insufficient |
+| Hecke cycle-kernel spectral question | First use bulk minorization plus the integrable envelope | These imply exponential decay of cyclic integrals; this need not be a separate hard spectral project |
+| Semigroup discovery time | Distinguish auxiliary absorption, coupling, separation, and strong stationarity | A forward weighted coupon-collector completion time is not automatically a strong stationary time |
+| Bounds for a fixed number of cycles | Track the total number of prescribed entries separately | A fixed number of cycles can have growing total length; exponential-in-length bounds do not replace mesoscopic estimates |
+
+Two useful deductions emerged while checking the proposals:
+
+- The tensor-envelope constant can be chosen **exponential in the number of prescribed entries**, giving uniform exponential moments for every fixed vector of short-cycle counts.
+- The Hecke sampler has the exact normalization **$D(S)=1-\Lambda(S)$**, where $\Lambda$ is the subset spectral function, including the zero-multiplicity cases. Its weights are rescaled discrete increments of $\Lambda$. This supplies a finite-size connection behind the appearance of $g+\beta G$ in two continuum calculations.
+
+### Status vocabulary
+
+- **Source result:** stated in an identified external paper or current manuscript.
+- **Checked deduction:** the argument is given here and has received a focused independent check during this preparation; no claim of external refereeing or novelty certification.
+- **Replacement theorem:** a precise statement with a checked proof route, still requiring a full manuscript proof and integration audit.
+- **Research target:** an uncompleted argument or extension; dependent conclusions remain conditional.
+
+The current repository already records analytic mod-Poisson convergence for sampled positive continuous profiles as internally audited current research. It should not be described using the earlier, superseded “still open” status. Its broader-profile, singular-endpoint, and larger-complex-domain extensions remain separate questions. The canonical macroscopic manuscript is the spectral Poisson–Dirichlet paper, including its stated endpoint-singular applications. [Repo-status]; [Repo-deps]
+
+## 2. Technique inventory and expected impact
+
+The identifiers below are intended to remain stable during drafting and review.
+
+| ID | Technique | Main use in this project | Likely impact | Status / priority |
+|---|---|---|---|---|
+| T01 | Forced paths on the Boolean lattice | Express prescribed entries as an expectation under a protected-tag process | Unifies the exact probability calculation for set-dependent samplers | Classical mechanism; foundation |
+| T02 | Tensor survival envelope with explicit constants | Terminal domination, crowding bounds, short-cycle moment control | Replaces several fixed-order envelope arguments; retains the full exponent | Checked deduction; first audit |
+| T03 | Finite-array Luce concentration under tag insertion | Uniform local probabilities, including adjacent positions | Main simplification of the microscopic paper; no limiting profile needed for the local statement | Replacement theorem; highest priority |
+| T04 | Degree and terminal-mass sparse transfer | Sparse graphs, concentrated windows, overlaps | Removes spatial no-crowding in the bulk and gives a properly scoped global extension | Replacement theorem; follows T02–T03 |
+| T05 | Bounded marks and deterministic finite deletions | Marked residual cycles and downstream microscopic inputs | Shortens localization and uniform-integrability arguments | Audit the exact marked interface |
+| T06 | Chronological path-closure coupling | Crude two-sided total-cycle estimates | Useful optional refinement of an existing mod-Poisson lemma | Valid with specified filtration |
+| T07 | Sampler normalization as a spectral deficit | Exact Hecke sampler, holding chain, consistency checks | Relates stationary construction and shuffle spectrum before taking limits | Checked algebraic deduction |
+| T08 | Martingale and Grönwall stability under bounded forcing | Hecke joint local-entry theorem | Main probabilistic work in Objective 3 | Research target with precise interface |
+| T09 | Operational time and Volterra depletion equations | Explicit Hecke kernel and effective rate $\Phi$ | Gives analytic formulas, monotone hazard bounds, and benchmark reductions | Checked analytic derivation; stochastic identification pending |
+| T10 | Doeblin minorization followed by an endpoint envelope | Long cyclic integrals and an $L^2$ gap | Obtains exponential trace decay without a Hilbert–Schmidt assumption | Checked conditional theorem |
+| T11 | Fixed-codimension expansion of the shuffle spectrum | Weak-deformation relaxation scale | Produces additive effective-rate asymptotics | Checked deduction for $\beta\ge0$ |
+| T12 | Word intertwinings and conditional Mallows refinements | Compatible block models, deformed LIS work, exact simulations | Promising new block model at q different from one | Source structure; application exploratory |
+| T13 | Marked semigroup path generating functions | Holding-time moments, tails, auxiliary Gumbel laws | Adds distributional information beyond mean completion times | Source method plus checked deductions |
+| T14 | Algebraic specialization and exact-identity certificates | Sampler identities, deformed insertion identities, finite verification | Transfers identities from geometric specializations; supports exact audits | Source method; use selectively |
+
+The greatest immediate benefit is concentrated in T02–T05. T07–T10 give a coherent Hecke route. T11–T14 are worthwhile parallel projects once their exact scope is kept visible.
+
+## 3. Common notation and the correct general framework
+
+Write
+
+$$
+\pi_n(k)=\text{label selected at draw }k,\qquad
+\sigma_n=\pi_n^{-1}.
+$$
+
+Thus $\sigma_n$ maps a label to its rank. Inversion preserves every cycle count. Let $C_{n,r}$ be the number of $r$-cycles and $K_n$ the total number of cycles.
+
+A sampler whose next-label law depends only on the set S already selected is a **Markov up-walk on the Boolean lattice**: every transition adds one label. “Markov” is essential; a law depending on the full ordered history need not be set-Markov. The envelope and chronological closure coupling below work even for history-dependent samplers, provided the required conditional inequalities hold in their natural sampling filtration.
+
+The basic ellipticity assumption is
+
+$$
+\frac{\alpha}{m}\le p(j\mid\mathcal F)\le\frac{B}{m}
+\quad\text{for every remaining label }j,
+\qquad 0<\alpha\le1\le B,
+\tag{E}
+$$
+
+when m labels remain. For ordinary Luce rates normalized to
+
+$$
+1\le\theta_{n,j}\le\kappa,
+$$
+
+one may take $\alpha=1/\kappa$ and $B=\kappa$. These inequalities concern the natural chronological exposure, not arbitrary conditioning on a partial permutation.
+
+### T01. Exact protected-tag identity
+
+Fix distinct tags $i_1,\ldots,i_d$ and distinct prescribed positions $k_1,\ldots,k_d$. Sort the positions and match their tags accordingly. Under an auxiliary law $Q$:
+
+- at a prescribed position, select its prescribed tag;
+- at any other position before the last tag, use the original next-label law conditioned to avoid all pending tags;
+- after the last tag, use the original law.
+
+If $P_m$ is the total original selection probability of the pending tags just before an ordinary step $m$, then
+
+$$
+\mathbb P(E)=\mathbb E_Q L_E,\qquad
+L_E=
+\prod_{\text{ordinary }m}(1-P_m)
+\prod_{a=1}^d p(i_a\mid\mathcal F_{k_a-1}).
+\tag{F}
+$$
+
+This follows by taking the pathwise ratio of the original path probability to the auxiliary path probability and summing. It does not require clocks, independence of tags, or a limiting profile.
+
+For Luce, conditional avoidance leaves the ordinary Luce rule on the untagged labels. Thus the untagged order can be sampled once and the tags inserted. If $V_m$ is its remaining rate and $T_m$ the total pending tagged rate, (F) becomes
+
+$$
+L_E=
+\prod_{\text{ordinary }m}\frac{V_m}{V_m+T_m}
+\prod_{a=1}^d\frac{\theta_{n,i_a}}{V_{k_a}+T_{k_a}}.
+\tag{FL}
+$$
+
+For Hecke, the protected process remains exact, but its ordinary-label order is not exactly the Hecke law obtained by deleting the tags. That distinction is the reason for T08.
+
+**Attribution and novelty.** The restriction/insertion mechanism has direct precedent: equation (4) and Theorem 1 of Liu et al. give an exact Plackett–Luce repeated-insertion sampler by a full-ranking/restricted-ranking likelihood ratio [LZLLX]. The prospective result here is its uniform asymptotic use at the $n^{-d}$ scale.
+
+## 4. T02: the global tensor envelope
+
+### Statement
+
+Define
+
+$$
+W_n(k)=n^{-\alpha}(n-k+1)^{\alpha-1},
+\qquad Q=2^\alpha eB.
+$$
+
+Under (E), for every $d\le n$ and all distinct prescribed labels and positions,
+
+$$
+\boxed{\mathbb P(E_{\mathbf i,\mathbf k})
+\le Q^d\prod_{a=1}^d W_n(k_a).}
+\tag{TE}
+$$
+
+The constant is deliberately crude but explicit, and does not conceal an arbitrary dependence on d.
+
+### Proof, including prescribed steps and the last position
+
+At an ordinary step with h pending tags and m remaining labels,
+
+$$
+\mathbb P(\text{avoid pending tags}\mid\mathcal F)
+\le1-\frac{\alpha h}{m}
+\le(1-\alpha/m)^h.
+$$
+
+At a prescribed step, the required selection has probability at most $B/m$. These deterministic conditional upper bounds multiply by successive conditioning.
+
+To regroup survival factors by tag, insert the factors missing at earlier prescribed steps. At a step with r later tags, $m\ge r+1$. The total correction is bounded by
+
+$$
+\prod_{r=1}^{d-1}(1-\alpha/(r+1))^{-r}
+\le\prod_{r=1}^{d-1}\left(\frac{r+1}{r}\right)^r
+=\frac{d^d}{d!}\le e^d.
+$$
+
+For a tag selected with m labels remaining,
+
+$$
+\prod_{r=m+1}^n(1-\alpha/r)
+\le \left(\frac{m+1}{n+1}\right)^\alpha
+\le2^\alpha(m/n)^\alpha.
+$$
+
+Multiplying this by $B/m$ and then by the prescribed-step correction proves (TE). The case $m=1$ is included; a nonexistent later-tag factor is never inserted at the final step.
+
+### Consequences
+
+Elementary monotone summation gives
+
+$$
+\sum_{k=1}^n W_n(k)\le\frac1\alpha,\qquad
+\sum_{k>n-L}W_n(k)\le\frac1\alpha(L/n)^\alpha.
+\tag{WS}
+$$
+
+The same interval bound applies to every interval of at most L positions, since $W_n$ increases toward the terminal endpoint.
+
+It follows that for fixed d:
+
+- the sum over target tuples with at least one position in the last $\delta n$ positions is $O_d((\delta+n^{-1})^\alpha)$;
+- the sum over tuples with two target positions within $\eta n$ is $O_d((\eta+n^{-1})^\alpha)$;
+- each sum may take the supremum over the corresponding distinct source labels.
+
+The near-target estimate follows by fixing one member of a pair, summing the other over an interval of length at most $2\eta n+1$, and summing the remaining coordinates using (WS). This controls crowded **targets**; it is not a general assertion about sparse source sets without target information.
+
+### Stronger consequence: uniform exponential moments of fixed short-cycle vectors
+
+Put $A=Q/\alpha$. The disjoint-cycle expansion and (TE) give
+
+$$
+\mathbb E\prod_{r=1}^R(C_{n,r})_{m_r}
+\le
+\prod_{r=1}^R\left(\frac{A^r}{r}\right)^{m_r}.
+\tag{FM-bound}
+$$
+
+Here the total prescribed length $d=\sum_r r m_r$ is allowed to vary; when d exceeds n the factorial moment vanishes.
+
+Expanding the nonnegative factorial series yields, for every fixed R and all $s_r\ge0$,
+
+$$
+\boxed{
+\sup_n\mathbb E\prod_{r=1}^R(1+s_r)^{C_{n,r}}
+\le
+\exp\left(\sum_{r=1}^R\frac{A^r}{r}s_r\right).
+}
+\tag{EXP}
+$$
+
+This supplies uniform integrability for all fixed short-cycle moments and for bounded marks dominated by those counts. It does not give the analytic mod-Poisson estimate for the total cycle count. The $A^r$ factor becomes too large for the mesoscopic applications that require estimates comparable to $1/r$.
+
+**Manuscript use:** replace the fixed-order one-rank, gap, gap-summability, endpoint, and crowding chain with one reusable lemma and its summation consequences. Preserve any independently useful conditional or growing-length estimates.
+
+## 5. T03: finite-array ordinary Luce local entries
+
+### Replacement theorem
+
+For arbitrary deterministic arrays $1\le\theta_{n,j}\le\kappa$, define
+
+$$
+A_n(s)=\frac1n\sum_{j=1}^n(1-e^{-\theta_{n,j}s}),\qquad
+B_n(s)=A_n'(s),\qquad
+\tau_n=A_n^{-1},
+$$
+
+and, for $0\le t<1$,
+
+$$
+\rho_{n,j}(t)=
+\frac{\theta_{n,j}e^{-\theta_{n,j}\tau_n(t)}}
+{B_n(\tau_n(t))}.
+$$
+
+For each fixed $d$ and $\varepsilon>0$,
+
+$$
+\boxed{
+\sup_{\substack{\mathbf i,\mathbf k\text{ distinct}\\
+k_a\le(1-\varepsilon)n}}
+\left|
+n^d\mathbb P\{\sigma_n(i_a)=k_a,\ 1\le a\le d\}
+-\prod_{a=1}^d\rho_{n,i_a}(k_a/n)
+\right|
+\le C_{d,\varepsilon,\kappa}
+\sqrt{\frac{\log(n+1)}n}.
+}
+\tag{LE}
+$$
+
+“Distinct” applies separately to labels and positions. No metric separation is required. Positions may be adjacent and may begin at 1. No profile convergence is assumed.
+
+### Proof route to formalize
+
+1. Use (FL), sampling the untagged order by independent exponential clocks.
+2. Apply Hoeffding bounds on a deterministic clock-time grid to both the empirical clock CDF and the weighted surviving rate. Interpolate by monotonicity. These clocks are independent but need not be identically distributed; an i.i.d.-only empirical-CDF theorem should not be silently invoked.
+3. Removing a fixed d labels changes the deterministic expectations by $O(d/n)$. The count of inserted tags shifts the relevant order index by $O(d)$.
+4. On a nonterminal strip, quantile inversion is stable because
+   $$
+   B_n(\tau_n(t))\ge1-t\ge\varepsilon.
+   $$
+   Thus, uniformly through the last prescribed step,
+   $$
+   V_m/n=B_n(\tau_n(m/n))
+   +O\!\left(\sqrt{\log n/n}\right)
+   $$
+   outside an event of probability $O(n^{-M})$, for any chosen fixed M.
+5. Expand the survival logarithm:
+   $$
+   \sum_{\text{ordinary }m}\log\frac{V_m}{V_m+T_m}
+   =
+   -\sum_a\theta_{n,i_a}\int_0^{k_a/n}
+       \frac{dt}{B_n(\tau_n(t))}
+   +O_{d,\varepsilon,\kappa}\!\left(\sqrt{\log n/n}\right).
+   $$
+   The integral is $\tau_n(k_a/n)$.
+6. The forced selections supply the remaining factors $\theta/(nB_n)$. The likelihood is deterministically at most $(\kappa/(\varepsilon n))^d$ on the prescribed strip, so the exceptional event is negligible on the n^{-d} scale.
+
+This is a checked proof route, not a substitute for writing the full concentration and index bookkeeping in the replacement manuscript.
+
+### What improves and what does not
+
+The theorem should replace the separated multivariate lattice-saddle route for fixed entries. It should also state deterministic bounded-deletion uniformity explicitly. It does not establish uniformity after conditioning on arbitrary rare partial maps or arbitrary macroscopic deletion histories.
+
+For sampled positive continuous profiles, the finite-array kernel converges on nonterminal strips to the usual Luce kernel. If a profile approximation has only o(1) error, its error must be added to the finite-array local estimate; the square-root logarithmic rate cannot automatically be claimed for the limiting kernel.
+
+Pitman–Tran’s deterministic-array depletion theorem and its successive-sampling bibliography are relevant precedents for the environmental law, while (LE) targets a quantitative joint point probability [PT], Theorem 23 and Section 5.2.
+
+## 6. T04: corrected sparse-entry and cycle transfer
+
+### 6.1 A global sparse-entry theorem with a finite-array parameter
+
+Let $E_n\subseteq[n]^2$ be deterministic and
+
+$$
+N_n=\sum_{(i,k)\in E_n}\mathbf1_{\{\sigma_n(i)=k\}}.
+$$
+
+Assume
+
+$$
+|E_n|=O(n),\qquad
+\max_i\deg_{\rm row}(i)=o(n),\qquad
+\max_k\deg_{\rm col}(k)=o(n),
+\tag{D}
+$$
+
+and
+
+$$
+\boxed{
+\lim_{\delta\downarrow0}\limsup_{n\to\infty}
+\sum_{\substack{(i,k)\in E_n\\k>(1-\delta)n}}W_n(k)=0.
+}
+\tag{TM}
+$$
+
+For Luce, take $\alpha=1/\kappa$ in $W_n$. Define
+
+$$
+\lambda_n^*=\frac1n\sum_{(i,k)\in E_n}
+\rho_{n,i}((k-1)/n).
+\tag{SP}
+$$
+
+The shift by one avoids evaluating $\tau_n(1)$. On a fixed nonterminal strip it changes the local approximation by $O(n^{-1})$.
+
+Then (TE) and (LE) yield
+
+$$
+\mathbb E(N_n)_d-(\lambda_n^*)^d\longrightarrow0
+\quad\text{for every fixed }d.
+\tag{SP-FM}
+$$
+
+In particular, if $\lambda_n^*\to\lambda$, then $N_n\Rightarrow\operatorname{Poisson}(\lambda)$, with all fixed moments. Since $\lambda_n^*$ is bounded, a subsequence argument also gives
+
+$$
+d_{\rm TV}\bigl(\mathcal L(N_n),\operatorname{Poisson}(\lambda_n^*)\bigr)
+\longrightarrow0
+$$
+
+without requiring this parameter to converge. No quantitative total-variation rate is supplied by this truncation argument.
+
+For completeness, along every subsequence extract a further subsequence on which the bounded parameter $\lambda_n^*$ converges. The factorial moments identify its Poisson limit. Convergence of integer-valued laws to an integer-valued law gives convergence of every point mass and hence total-variation convergence by summation (or Scheffé’s lemma). Poisson laws also vary continuously in total variation with their parameter. The triangle inequality and subsequence principle prove the displayed moving-parameter conclusion.
+
+For a limiting regular profile and a limiting candidate measure, the mean can be identified by the corresponding kernel integral whenever its terminal uniform integrability is justified. Weak convergence of candidate measures alone does not justify integration of an unbounded terminal kernel.
+
+### 6.2 Why the terminal hypothesis suffices for all fixed moments
+
+Let
+
+$$
+S_n=\sum_{(i,k)\in E_n}W_n(k),\qquad
+S_n^{\rm tail}(\delta)=
+\sum_{\substack{(i,k)\in E_n\\k>(1-\delta)n}}W_n(k).
+$$
+
+The hypotheses imply $S_n=O(1)$: a fixed bulk strip contributes $O_\delta(|E_n|/n)$, and its tail is bounded by (TM).
+
+By (TE), the entire d-tuple sum touching the terminal strip is at most
+
+$$
+Q^d\,d\,S_n^{\rm tail}(\delta)S_n^{d-1}.
+$$
+
+On the bulk, incompatible tuples with a repeated row, column, or edge number o(n^d) under (D). Every compatible tuple is covered by (LE), including adjacent positions.
+
+For the deterministic comparison, the finite-array bound
+
+$$
+\rho_{n,i}(t)\le\kappa(1-t)^{1/\kappa-1}
+\tag{DE}
+$$
+
+gives the same terminal domination. To see (DE), set $s=\tau_n(t)$, note $B_n(s)\ge1-t$, and use $1-t\ge e^{-\kappa s}$ and $\theta_i e^{-\theta_i s}\le\kappa e^{-s}$.
+
+A uniform bound on all column degrees in one fixed terminal strip is a simple sufficient condition for (TM). A bound whose dependence on the strip width is left unspecified is not an adequate replacement.
+
+### 6.3 Explicit counterexample to the unrepaired claim
+
+Take
+
+$$
+f(x)=1+(x-\tfrac12)^2,\qquad
+I_n=\{i:|i/n-\tfrac12|\le(\log n)^{-1/4}\},
+\qquad E_n=I_n\times\{n\}.
+$$
+
+All row degrees are one, and the last column has o(n) candidate edges. Nevertheless $N_n\to1$ in probability.
+
+Indeed, let $t_n=\log n-\log\log n$. Outside $I_n$, rates are at least $1+1/\sqrt{\log n}$, so a union bound shows
+
+$$
+\mathbb P(\exists i\notin I_n:X_i>t_n)
+\le(\log n)e^{-\sqrt{\log n}+o(1)}\longrightarrow0.
+$$
+
+Within the smaller window of width $1/\sqrt{\log n}$, there are order $n/\sqrt{\log n}$ independent clocks of rate at most $1+1/\log n$. Their expected number above $t_n$ is order $\sqrt{\log n}$, and the probability that none exceeds $t_n$ tends to zero. The maximal clock is therefore in $I_n$ with probability tending to one.
+
+The limit is the deterministic value 1, not a Poisson law. This makes Claude’s terminal objection rigorous. A fixed multiple of $n/\sqrt{\log n}$ need not capture probability tending to one; the slightly larger sublinear window removes that qualification.
+
+### 6.4 A stronger bulk example
+
+For a limiting regular profile, let $\mathcal I_n$ and $\mathcal J_n$ be consecutive sets of $\lfloor\sqrt n\rfloor$ labels and target positions, centered at a fixed interior point $(u_0,t_0)$, and take
+
+$$
+E_n=\mathcal I_n\times\mathcal J_n.
+$$
+
+Then $|E_n|\sim n$, both maximum degrees are $O(\sqrt n)$, and the entire candidate measure converges to a point mass at $(u_0,t_0)$. The old spatial no-crowding condition fails, while the new theorem gives
+
+$$
+N(E_n)\ \Rightarrow\ \operatorname{Poisson}(\rho(u_0,t_0)).
+$$
+
+Another example uses one edge per source and distributes targets cyclically over $\lfloor\sqrt n\rfloor$ consecutive columns near $n/2$. The limit is $\operatorname{Poisson}(1)$, even for arbitrary comparable arrays: the finite-array column identity $n^{-1}\sum_i\rho_{n,i}(1/2)=1$ identifies the parameter.
+
+The cubic curve from the discussion is still a useful illustration of why a derivative lower bound is unnecessary. It is already covered by the existing general thin-graph result: its pushforward of Lebesgue measure is atomless, giving the old no-crowding condition.
+
+### 6.5 Short-cycle transfer
+
+For a fixed permutation $\tau$ on $d$ symbols with $m_r$ cycles of length $r$,
+
+$$
+\mathbb E\prod_r(C_{n,r})_{m_r}
+=
+\frac1{\prod_r r^{m_r}}
+\sum_{\mathbf i\ {\rm distinct}}
+\mathbb P\{\sigma_n(i_a)=i_{\tau(a)},\ 1\le a\le d\}.
+$$
+
+There are no factors $m_r!$: falling factorials count ordered collections of cycles. Distinct overlapping cycles are incompatible.
+
+Truncate only the terminal region, apply the uniform local theorem, sum its error, and use (TE) to remove the truncation. The cycle targets are a permutation of the source tuple, so the tensor envelope is directly summable over the cycle variables. The resulting limits are independent Poisson variables with means
+
+$$
+\lambda_r=\frac1r\int_{[0,1]^r}
+\rho(u_1,u_2)\cdots\rho(u_r,u_1)\,d\mathbf u.
+$$
+
+The appropriate provenance is Mukherjee’s factorization-to-cycle framework, with the present addition of explicit control of a possibly singular terminal boundary [Muk]. For the Hecke model, this conclusion remains conditional on the local-entry identification in T08.
+
+
+## 7. T05–T06: marks, deletions, and chronological closure
+
+### 7.1 Bounded marks and deterministic deletion stability
+
+The revised local theorem should expose a small set of reusable interfaces:
+
+- **Deterministic bounded deletions:** removal of a fixed number of labels changes the empirical transforms by $O(d/n)$, uniformly over the removed labels. State this before using it downstream.
+- **Clock marks:** uniformly bounded Lipschitz functions of prescribed clocks can be localized at their deterministic quantiles. The existing mod-Poisson marked-entry proof already uses this mechanism. A stronger unmarked local theorem can remove the unnecessary position separation while preserving the mark-localization argument.
+- **Moment domination:** (EXP) supplies all fixed-order uniform integrability for bounded marked short-cycle counts.
+
+These are microscopic statements. They do not establish the conditional regular-history root and deletion laws used in microscopic–macroscopic independence. A rare prescribed cycle cannot be treated as harmless conditioning merely because its vertex set is bounded.
+
+A useful secondary direction is **conditional rare-event simulation**: evaluate $L_E$ under the untagged/protected environment instead of estimating a probability of order $n^{-d}$ by rejection. For fixed d in the bulk, the same concentration proof should give useful relative variance control for that estimator. This is a research application of (F), not an independently established algorithmic complexity theorem.
+
+### 7.2 The total-cycle coupling is valid in the right filtration
+
+Expose $\pi_n(1),\ldots,\pi_n(n)$, in this order. Before assigning the edge $i\to\pi_n(i)$, the partial directed graph is a union of paths and completed cycles. Vertex i has no assigned outgoing edge, so it ends one path. The beginning $h_i$ of that path has indegree zero and is an unused target. It is the unique target that closes a cycle.
+
+With $m=n-i+1$ remaining targets, the closure probability $p_i$ therefore obeys
+
+$$
+\alpha/m\le p_i\le\min(1,B/m).
+$$
+
+Use fresh independent uniforms $U_i$ and $V_i$. The event $U_i\le p_i$ chooses the closing target; otherwise $V_i$ samples the nonclosing targets according to their renormalized probabilities. This preserves the original categorical draw law.
+
+On this construction,
+
+$$
+\mathbf1_{\{U_i\le\alpha/m\}}
+\le \mathbf1_{\{\text{cycle closes at }i\}}
+\le \mathbf1_{\{U_i\le\min(1,B/m)\}}.
+$$
+
+Each final cycle closes once. Consequently
+
+$$
+\boxed{
+\sum_{m=1}^n {\rm Bernoulli}(\alpha/m)
+\ \le K_n\le\
+\sum_{m=1}^n {\rm Bernoulli}(\min(1,B/m))
+}
+\tag{CC}
+$$
+
+almost surely in this coupling, with independent summands in each bounding sum. The lower $m=1$ summand may be replaced by the constant one.
+
+Claude’s polynomially unbalanced two-target example correctly warns against arbitrary partial-map conditioning. It does not invalidate (CC). The current mod-Poisson manuscript already gives the inverse-permutation exposure and unique path-head argument in its crude exponential-moment lemma [Repo-mod].
+
+**Recommended edit:** preserve that existing proof. A two-sided coupling is a modest optional addition, not a replacement for its real-fugacity switching or analytic arguments. It gives crude tails and generating-function inequalities, not the sharp universal logarithmic coefficient, the limiting residue, or a centered fluctuation theorem.
+
+## 8. T07: an exact Hecke sampler–spectrum connection
+
+Work throughout with $q\ge1$ and positive weights $x_i$ summing to one. Set $U=[n]\setminus S$ and
+
+$$
+\Lambda(S)=\sum_{s\in S}x_s q^{-\#(U\cap(s,n])}.
+$$
+
+This is the paper’s subset spectral function written in attenuation-count notation [ABdGS], Theorem 2.8. The value for a subset of size $n-1$ has multiplicity $d_1=0$ and contributes no actual shuffle eigenvalue. The sequential weights are
+
+$$
+w_S(j)=x_j+
+(q-1)\sum_{\substack{s\in S\\s<j}}
+x_s q^{-\#(U\cap(s,j])},
+\qquad j\in U.
+\tag{HW}
+$$
+
+Their stationary-sampler interpretation follows from the exact rewrite below. Its formal manuscript integration should still check the source notation and inversion convention.
+
+### Exact identities
+
+Let $D(S)=\sum_{j\in U}w_S(j)$. Geometric telescoping gives
+
+$$
+\boxed{D(S)=1-\Lambda(S).}
+\tag{HD}
+$$
+
+For a fixed selected s, list the remaining labels larger than s. The extra mass contributed by s is
+
+$$
+x_s(q-1)\sum_{\ell=1}^{\#(U\cap(s,n])}q^{-\ell}
+=x_s\bigl(1-q^{-\#(U\cap(s,n])}\bigr).
+$$
+
+Adding the unselected $x_j$ proves (HD).
+
+Adding a label j to S also gives
+
+$$
+\boxed{
+\Lambda(S\cup\{j\})-\Lambda(S)
+=q^{-\#(U\cap(j,n])}\,w_S(j).
+}
+\tag{HG}
+$$
+
+The new term is the attenuated $x_j$, and the terms belonging to selected labels below j gain one factor of q. Factoring out the common attenuation yields (HG).
+
+These identities have three uses:
+
+1. They prove normalization and positivity of the auxiliary growth process that holds at S with probability $\Lambda(S)$ and adds $j$ with probability $w_S(j)$.
+2. Its jump chain has selection probabilities $w_S(j)/D(S)$.
+3. They connect the sampler and shuffle spectrum exactly; the appearance of $\Phi$ in both limiting calculations is no longer merely an observed resemblance.
+
+This growth chain is not the original shuffle. In particular, its absorption time needs a separate coupling or intertwining argument before it can be used as a shuffle stopping time.
+
+### Exact identification with the stationary product law
+
+In the notation of [ABdGS], write $\kappa_{\rm src}(S)$ for the source’s $\kappa$ function, to distinguish it from the Luce rate-ratio bound. If $S=\{b_1>\cdots>b_\ell\}$, it is
+
+$$
+\kappa_{\rm src}(S)=\sum_{r=1}^{\ell}q^{r+b_r-\ell-1}x_{b_r}.
+$$
+
+At position $k\le n-1$, let $S$ be the earlier selected set and let $j=\pi_n(k)$. Expanding the source’s record/nonrecord numerator in Theorem 2.6 gives
+
+$$
+q^{\,j-1-\#(S\cap[1,j))}\,w_S(j).
+$$
+
+For a nonrecord, this follows from
+$\kappa_{\rm src}(S\cup\{j\})-q^{-1}\kappa_{\rm src}(S)$:
+the terms belonging to earlier labels larger than $j$ cancel. All positions omitted by the source’s $p_k$ convention have labels larger than $j$, so restoring them leaves the difference unchanged. For a left-to-right minimum, all earlier labels are larger than $j$ and the same formula reduces to its single $q^{j-1}x_j$ term.
+
+The source’s denominator at this step is
+
+$$
+1-q^{k-n-1}\kappa_{\rm src}(S)
+=1-\Lambda(S)=D(S).
+$$
+
+The exponent $j-1-\#(S\cap[1,j))$ counts smaller labels that appear later. Summing these exponents over the permutation gives $\operatorname{inv}(\pi_n)$, cancelling the source’s prefactor $q^{-\operatorname{inv}(\pi_n)}$. The last exponent is zero and the last selection factor is one. Therefore the stationary law is exactly
+
+$$
+\mathbb P(\pi_n)=
+\prod_{k=1}^n
+\frac{w_{S_{k-1}}(\pi_n(k))}{D(S_{k-1})},
+\qquad S_{k-1}=\{\pi_n(1),\ldots,\pi_n(k-1)\}.
+\tag{HS}
+$$
+
+This proves the sequential identification for every $n$; finite enumeration is only a supplementary check.
+
+For $q_n=e^{\beta/n}$ and a positive bounded sampled profile, (HW) gives uniform bounds $c/n\le w_S(j)\le C/n$. Hence its normalized probabilities satisfy (E), uniformly in S. Thus the entire tensor-envelope package is available before the Hecke bulk local theorem is proved.
+
+## 9. T08–T09: Hecke depletion and bounded forcing
+
+### 9.1 Model and continuum drift
+
+Assume $\beta\ge0$, $g>0$, and $g\in C^1([0,1])$, and normalize its integral to one. Let
+
+$$
+x_{n,j}=\frac{g(j/n)}{\sum_{\ell=1}^n g(\ell/n)},\qquad
+\nu=\frac1n\sum_{j\in U}\delta_{j/n}.
+$$
+
+The continuum unnormalized rate is
+
+$$
+F(u,\nu)
+=
+g(u)+\beta\int_{[0,u)}
+g(v)e^{-\beta\nu((v,u])}\,(dv-\nu(dv)),
+\qquad
+D(\nu)=\int F(u,\nu)\nu(du).
+\tag{HF}
+$$
+
+For the finite model, first use the exact grid measure
+$\lambda_n=n^{-1}\sum_j\delta_{j/n}$: the positive selected measure is $\lambda_n-\nu$. Replacing this grid integral by (HF) gives
+
+$$
+n\,w_{[n]\setminus U}(j)=F(j/n,\nu)+O(n^{-1})
+$$
+
+uniformly in U when the bounded-variation estimates are supplied. This grid-to-continuum step belongs in the proof; positivity should not be inferred directly from the signed expression $dv-\nu$ for an arbitrary atomic state.
+
+The rank-time depletion equation is
+
+$$
+\partial_t\nu_t(du)=
+-\frac{F(u,\nu_t)}{D(\nu_t)}\nu_t(du),
+\qquad \nu_0(du)=du.
+\tag{HODE}
+$$
+
+Its total mass is $1-t$. On $t\le1-\varepsilon$, the continuum denominator is at least $\varepsilon\min(g)$.
+
+### 9.2 The general theorem needs more than individual CDF-Lipschitz weights
+
+The suggested hypothesis
+
+$$
+w_S(j)=n^{-1}F_j(\mu_{S^c})+O(n^{-2})
+$$
+
+with each $F_j$ Lipschitz in an unmarked empirical CDF does not suffice by itself.
+
+For example, take $n$ divisible by four and let $F_j$ be the constant $2$ on even labels and $1$ on odd labels. Each function is $0$-Lipschitz in the measure argument. Let $U$ contain every even label, and let $V$ contain odd labels in the first half together with even labels in the second half. Their remaining empirical CDFs differ by at most $1/n$, but
+
+$$
+D(U)=\frac1n\sum_{j\in U}F_j=1,\qquad
+D(V)=\frac1n\sum_{j\in V}F_j=\frac34.
+$$
+
+The respective probabilities of selecting from the first half are $1/2$ and $1/3$. Thus the integrated selection drift differs by $1/6$, although the CDF distance tends to zero. The unmarked CDF has omitted type information needed for the drift.
+
+A useful general theorem should assume:
+
+1. a specified state metric and an initial deterministic limit;
+2. bounded jumps in that metric or in tracked CDF coordinates;
+3. a uniform positive normalization on every nonterminal strip;
+4. a uniform approximation to the integrated drift;
+5. a Lipschitz bound on that integrated drift;
+6. enough label regularity to evaluate prescribed-label hazards and obtain the desired continuous kernel.
+
+For smooth Hecke profiles, bounded variation in u and Stieltjes integration by parts are the natural way to prove items 4–6. For arbitrary rate/type arrays, enlarge the empirical state to include those marks. This is the meaningful generalization; “all CDF-Lipschitz weights” would be too broad.
+
+Warnke’s nonasymptotic differential-equation theorem is a useful reference for the martingale and discrete Grönwall architecture. Its constants must be checked for the chosen CDF norm and growing number of tracked coordinates [Warnke].
+
+### 9.3 The central bounded-forcing lemma to prove
+
+For a fixed d tags and an arbitrary schedule of distinct positions before $(1-\varepsilon)n$, use the exact protected-tag auxiliary chain from (F). Seek
+
+$$
+\mathbb P_Q\left(
+\sup_{m\le(1-\varepsilon)n}
+\sup_{u\in[0,1]}
+\left|\widehat\nu_m([0,u])-\nu_{m/n}([0,u])\right|
+>
+C_{d,\varepsilon,g,\beta,M}
+\sqrt{\frac{\log(n+1)}n}
+\right)
+\le n^{-M}.
+\tag{BF}
+$$
+
+Here $\widehat\nu_m$ is the random remaining empirical measure after $m$ draws; $\nu_t$ is the deterministic solution of (HODE). The probability bound is uniform in tag labels and schedules, for every fixed $M$.
+
+The required error accounting is favorable:
+
+- Before a nonterminal ordinary draw, the probability of selecting any pending tag is $O(d/n)$.
+- Conditioning the draw to avoid those tags changes the next-label distribution by $O(d/n)$ in total variation.
+- A CDF increment has size $1/n$. The conditional CDF drift therefore changes by $O(d/n^2)$ per ordinary step.
+- The cumulative ordinary-step perturbation is $O(d/n)$; the $d$ forced jumps also contribute $O(d/n)$.
+- Martingale fluctuations are of order $\sqrt{\log n/n}$, and discrete Grönwall propagates the preceding errors with constants depending on the fixed strip.
+
+One must prove concentration of the **empirical environment** under $Q$. A product of $n$ relative path errors $1+O(d/n)$ can accumulate an order-one discrepancy and is not a valid shortcut.
+
+Once (BF) is proved, substitute the concentrated rates into (F). Survival of each tag supplies its integrated hazard; forced selections supply its point density. The exceptional event is harmless because the likelihood is $O(n^{-d})$ on the strip. This is the exact Hecke analogue of the Luce proof, with a new environmental argument.
+
+### 9.4 Operational time and the explicit solution
+
+Introduce operational time $s$ by $dt/ds=D(\nu_s)$. Write
+
+$$
+\nu_s(du)=a_s(u)\,du,\qquad
+H_s(u)=\int_0^u a_s(v)\,dv,\qquad
+G(u)=\int_0^u g(v)\,dv,
+$$
+
+and
+
+$$
+\Phi(u)=g(u)+\beta G(u).
+$$
+
+Then the depletion equation becomes $\partial_s a_s=-a_sF_s$. Differentiating the Volterra expression in u gives
+
+$$
+\partial_uF_s=\Phi'(u)-\beta a_sF_s
+=\Phi'(u)+\beta\partial_s a_s.
+$$
+
+The boundary value at $u=0$ yields $F_s=\Phi+\beta\partial_sH_s$. Therefore
+
+$$
+\partial_s\log a_s=-\Phi-\beta\partial_sH_s,
+$$
+
+and integration from $a_0=1$ gives
+
+$$
+\boxed{
+a_s(u)=
+\frac{e^{\beta u-s\Phi(u)}}
+{1+\beta\int_0^u e^{\beta v-s\Phi(v)}\,dv}.
+}
+\tag{HA}
+$$
+
+The rank fraction is $t=1-H_s(1)$. Put
+
+$$
+B_\beta(s)=-\partial_sH_s(1)
+=\int_0^1a_s(u)F_s(u)\,du.
+$$
+
+The candidate entry kernel is
+
+$$
+\boxed{
+\rho_{\beta,g}(u,t)=
+\frac{a_s(u)F_s(u)}{B_\beta(s)},
+\qquad t=1-H_s(1).
+}
+\tag{HK}
+$$
+
+These equations explain why $\Phi$ occurs: it is the effective rate in the integrated hazard equation.
+
+### 9.5 A useful monotonicity and analytic bounds
+
+The explicit solution gives
+
+$$
+F_s(u)=\Phi(u)-
+\frac{\beta\int_0^u\Phi(v)e^{\beta v-s\Phi(v)}\,dv}
+{1+\beta\int_0^u e^{\beta v-s\Phi(v)}\,dv}.
+$$
+
+The subtracted fraction is a mean of $\Phi$ under exponential tilting, with an additional atom of rate zero. Its derivative in s is minus the corresponding variance. Since its value at $s=0$ is $\beta G(u)$, it follows that
+
+$$
+\boxed{g(u)\le F_s(u)\le\Phi(u),\qquad
+F_s(u)\uparrow\Phi(u).}
+\tag{HM}
+$$
+
+Let $m=\min g$, $M=\max\Phi$, and $a=m/M$. Then $e^{-Ms}\le H_s(1)\le e^{-ms}$, $a_s(u)\le e^{-ms}$, and $B_\beta(s)\ge mH_s(1)$. Consequently
+
+$$
+\rho_{\beta,g}(u,t)\le\frac{M}{m}(1-t)^{a-1}.
+$$
+
+The explicit formula also gives strict positivity and continuity on nonterminal strips. Integrating in u gives the column marginal one, while integrating $-\partial_s a_s$ in operational time gives the row marginal one. Thus the analytic candidate is bistochastic and has an integrable terminal envelope.
+
+These are checked analytic consequences of the proposed ODE. The theorem identifying this kernel with finite-$n$ joint local probabilities still depends on the full (BF) proof, using the exact stationary-sampler identification (HS).
+
+### 9.6 Mandatory benchmarks
+
+| Benchmark | Required agreement |
+|---|---|
+| $\beta=0$ | $a_s(u)=e^{-s g(u)}$; (HK) becomes the ordinary Luce kernel |
+| All ordinary Luce rates equal | $\rho=1$, exact uniform-permutation entries, cycle means $1/r$ |
+| Matched Mallows weights $x_i=q^{n-i}/[n]_q$ | Stationary law is proportional to $q^{-\operatorname{inv}}$; use the inverse parameter consistently |
+| Weak matched Mallows profile $g_\beta(u)=\beta e^{-\beta u}/(1-e^{-\beta})$ | $\Phi$ is the constant $\beta/(1-e^{-\beta})$; compare the kernel with the known Mallows permuton |
+| Constant $g$ in the weak Hecke model | $\Phi(u)=1+\beta u$; this is not the matched Mallows profile when $\beta>0$ |
+
+The Mallows cycle limit itself is established prior work [Muk], Corollary 1.5. The new Hecke target is the general inhomogeneous positive profile.
+
+## 10. T10: ellipticity already supplies a cycle-kernel gap
+
+This is stronger than the earlier proposal to make the spectral gap the next difficult research problem.
+
+### 10.1 Two-sided continuum envelopes
+
+Suppose an elliptic sequential model has a uniform one-entry limit on every nonterminal strip, with a continuous limiting kernel $\rho(u,t)$. A single tag selected when $m=n-k+1$ labels remain satisfies, for $m>B$,
+
+$$
+\frac{\alpha}{m}\prod_{r=m+1}^n(1-B/r)
+\le\mathbb P(\sigma_n(i)=k)
+\le\frac{B}{m}\prod_{r=m+1}^n(1-\alpha/r).
+$$
+
+For fixed $k/n\to t<1$, the products converge after scaling to powers of $1-t$. Thus
+
+$$
+\boxed{
+\alpha(1-t)^{B-1}\le\rho(u,t)
+\le B(1-t)^{\alpha-1}.
+}
+\tag{KB}
+$$
+
+The one-entry convergence, permutation column sums, and summable terminal bound give bistochasticity. For the row marginal, remove the terminal strip using (TE); for the column marginal, sum the uniform local approximation over labels.
+
+Define the Markov operator $Kf(u)=\int_0^1\rho(u,t)f(t)\,dt$, and let $\Pi$ project onto constants. With
+
+$$
+\eta=\alpha/B,\qquad
+\nu(dt)=B(1-t)^{B-1}\,dt,
+$$
+
+(KB) gives the global minorization $K(u,dt)\ge\eta\nu(dt)$. The measure $\nu$ is a probability measure.
+
+### 10.2 Exponential cyclic-integral decay without trace-class assumptions
+
+For $\eta<1$, Doeblin contraction and the stationary Lebesgue measure give
+
+$$
+\|\delta_uK^m-\operatorname{Leb}\|_{\rm TV}
+\le(1-\eta)^m.
+$$
+
+Using the upper envelope on the last step,
+
+$$
+|K^{m+1}(u,t)-1|
+\le2B(1-t)^{\alpha-1}(1-\eta)^m.
+$$
+
+Here $K^{m+1}$ is the kernel defined by convolution. Diagonal integration and Tonelli give, for $r\ge2$,
+
+$$
+\boxed{
+\left|\operatorname{tr}_{\rm cyc}(K^r)-1\right|
+\le\frac{2B}{\alpha}(1-\alpha/B)^{r-1},
+}
+\tag{CT}
+$$
+
+where $\operatorname{tr}_{\rm cyc}$ denotes the cyclic kernel integral, not an asserted Hilbert-space trace.
+
+Consequently
+
+$$
+\lambda_r=\frac1r+
+O\left(\frac{(1-\alpha/B)^{r-1}}r\right).
+$$
+
+The case $\alpha=B=1$ gives $\rho\equiv1$. For $r=1$, a general measurable-kernel diagonal depends on its representative; the interior-continuous local-entry representative fixes the diagonal in our setting.
+
+### 10.3 An $L^2$ gap follows as well
+
+Write $K=\eta\nu+(1-\eta)R$. If $\int f=0$ and $a=\nu(f)$, bistochasticity gives
+
+$$
+\int Rf=-\frac{\eta a}{1-\eta}.
+$$
+
+Jensen’s inequality and the column marginal of R imply
+
+$$
+\|Kf\|_2^2
+=(1-\eta)^2\|Rf\|_2^2-\eta^2|a|^2
+\le(1-\eta)\|f\|_2^2.
+$$
+
+Therefore
+
+$$
+\boxed{\|K-\Pi\|_{2\to2}\le\sqrt{1-\alpha/B}.}
+\tag{KG}
+$$
+
+For ordinary comparable Luce arrays, $\alpha=1/\kappa$ and $B=\kappa$ give the explicit bound $\sqrt{1-1/\kappa^2}$. It is coarse but uniform.
+
+**Effect on the project:** once the Hecke local-entry theorem is established, the cyclic-integral decay follows from the elliptic framework. The existing Luce Hilbert–Schmidt and trace-class arguments remain useful for operator-trace identities and Fredholm determinants; (CT) does not replace those stronger analytic claims. Neither (CT) nor (KG) supplies the conditional matching and deletion estimates required for Hecke mesoscopic cycles or $\mathrm{PD}(1)$.
+
+
+## 11. T11: the near-unit shuffle spectrum
+
+For a fixed deleted set A of size m, the exact spectral function gives
+
+$$
+1-\Lambda([n]\setminus A)
+=
+\sum_{a\in A}x_{n,a}
++
+\sum_{i\notin A}x_{n,i}
+\left(1-e^{-\beta\#\{a\in A:a>i\}/n}\right).
+$$
+
+Expanding at fixed m and using $C^1$ Riemann-sum estimates gives, uniformly in A,
+
+$$
+\boxed{
+n\bigl(1-\Lambda([n]\setminus A)\bigr)
+=
+\sum_{a\in A}\Phi(a/n)+O_{m,g,\beta}(n^{-1}).
+}
+\tag{NS}
+$$
+
+For $q\ge1$, (HG) proves monotonicity in S. The one-deletion multiplicity is the derangement number $d_1=0$, so it contributes no actual eigenvalue. The largest nontrivial eigenvalue is therefore obtained among two-deletion subsets, as in the paper’s Corollary 2.25. Consequently the shuffle gap $\gamma_n$ satisfies
+
+$$
+\boxed{n\gamma_n\longrightarrow2\min_{u\in[0,1]}\Phi(u).}
+\tag{SG}
+$$
+
+The minimum can be approached by two distinct grid labels even if it occurs at an endpoint.
+
+**Immediate checks.** Constant $g=1$ gives limit $2$, agreeing with the paper’s exact equal-weight gap $2/n$. Matched Mallows weights give limit $2\beta/(1-e^{-\beta})$, agreeing with $1-[n-2]_q/[n]_q$.
+
+**Research uses.** The finite-deletion expansion suggests studying tagged relaxation, low-lying spectral statistics, and comparison of relaxation and discovery scales. These are dynamical questions.
+
+This finite shuffle matrix is different from the stationary cycle-kernel operator K. Its eigenvalue gap alone does not prove cycle-trace asymptotics, macroscopic cycle limits, or a sharp mixing cutoff. Likewise, generic diagonalizability is not a uniform estimate on eigenvectors or a license to apply reversible-chain bounds to a nonreversible chain.
+
+## 12. T12: compatible words and conditional Mallows blocks
+
+Partition the labels into consecutive blocks $B_1,\ldots,B_\ell$, of sizes $m_1,\ldots,m_\ell$. Compatibility means
+
+$$
+x_iq^{-(n-i)}\quad\text{is constant within each block}.
+$$
+
+The word projection replaces each label by its block index. The paper’s intertwining and fiber identity imply that, conditional on this word, the block refinements are independent with laws
+
+$$
+\mathbb P(\pi\mid W)=
+\prod_{b=1}^l
+\frac{q^{-\operatorname{inv}(\pi|_{B_b})}}
+{[m_b]_{q^{-1}}!}.
+\tag{WB}
+$$
+
+Here $\pi|_{B_b}$ means the relative ordering of its labels. [ABdGS], Definitions 3.10–3.11, Theorem 3.15, Lemma 5.7
+
+At $q=1$ this is exchangeability within equal-rate classes. That structure is already available to ordinary Luce analysis. At weak positive deformation, compatibility corresponds to **$e^{\beta u}g(u)$ piecewise constant**, so the new exact block models have piecewise exponential profiles.
+
+### Concrete research directions
+
+1. **Deformed stratified Hammersley laws.** First prove a coarse-word law, then combine it with the conditional Mallows refinements. In a block with $m_b\to\infty$ and $m_b/n\to a_b$ (normally $a_b>0$), the local weak-Mallows parameter is $\beta a_b$: the conditional parameter is $q_{\rm MS}=q_n^{-1}=e^{-\beta/n}$, so $m_b(1-q_{\rm MS})\to\beta a_b$. Mueller–Starr’s theorem supplies the benchmark $\operatorname{LIS}(\pi|_{B_b})/\sqrt{m_b}\xrightarrow{\mathbb P}L(\beta a_b)$, where $L$ is their limiting LIS function [MS]. The missing work is how the coarse word locates block points and how local chain contributions combine.
+2. **Finite-block approximations.** Approximate a smooth $e^{\beta u}g(u)$ by step functions. Control the empirical or local statistics through a stability theorem before passing to increasingly fine blocks. Small rate errors do not by themselves imply small total variation between full permutation laws.
+3. **Conditional averaging.** For statistics retaining labeled information, integrate over the independent block refinements instead of discarding labels entirely. This may give lower-variance numerical estimates or exact formulas in small block models.
+4. **Multiset extensions.** Use the word state spaces and their multiplicities to formulate observables appropriate to words. Ordinary labeled cycle structure is not preserved by word projection; its loss must be accounted for explicitly.
+
+For the present Luce LIS manuscript, this is a prospective companion extension. Its independent-score/common-core proof should not be rewritten merely because the word formulation exists.
+
+## 13. T13: semigroup paths, holding times, and a secondary Gumbel theorem
+
+The relevant transferable idea is to retain the loops/holding times in a path formula rather than use only its stationary endpoint weight. The reduced-path formulas in [ASST] and the marked rational-series method in [RS22] give a useful reference framework.
+
+### 13.1 Mark the number of trials
+
+For an auxiliary jump path
+
+$$
+\varnothing=S_0\subset S_1\subset\cdots\subset S_n=[n],
+\qquad S_{k+1}=S_k\cup\{j_{k+1}\},
+$$
+
+the joint generating function of its discovery time and this jump path is
+
+$$
+G_{\rm path}(z)=
+\prod_{k=0}^{n-1}
+\frac{z\,w_{S_k}(j_{k+1})}{1-z\Lambda(S_k)}.
+\tag{PGF}
+$$
+
+Its value at $z=1$ is the jump-path probability. Dividing by that value gives the conditional probability generating function of independent geometric holding times, with success probabilities $D(S_k)=1-\Lambda(S_k)$.
+
+Thus
+
+$$
+\mathbb E(T\mid{\rm path})=\sum_k\frac1{D(S_k)},\qquad
+\operatorname{Var}(T\mid{\rm path})
+=\sum_k\frac{\Lambda(S_k)}{D(S_k)^2}.
+$$
+
+The same generating function supplies higher cumulants and exponential tail bounds. This can sharpen a mean-based mixing estimate once the appropriate coupling to the shuffle has been proved.
+
+A technical point from [RS22], Remark 2.6 matters: keep the path-marking structure before simplifying with the probability normalization. Differentiating a normalized constant stationary mass would erase the time information.
+
+### 13.2 Matched Mallows: exact independent holding times
+
+For $x_i=q^{n-i}/[n]_q$,
+
+$$
+D(S)=1-\frac{[|S|]_q}{[n]_q}.
+$$
+
+Hence the holding parameters depend only on the number of remaining labels. The holding times are independent even without conditioning on the jump path, and
+
+$$
+\mathbb ET_n=[n]_{q^{-1}}\sum_{r=1}^n\frac1{[r]_{q^{-1}}}.
+$$
+
+This is the exact identity from the earlier discussion. For fixed $\beta\ge0$ and $q=e^{\beta/n}$,
+
+$$
+T_n=\sum_{r=1}^n G_{n,r},\qquad
+G_{n,r}\sim{\rm Geom}(D_{n,r}),\qquad
+D_{n,r}=\frac{1-e^{-\beta r/n}}{1-e^{-\beta}},
+$$
+
+independently, with geometric variables supported on the positive integers. At $\beta=0$ use $D_{n,r}=r/n$.
+
+### 13.3 Checked auxiliary discovery-time limit
+
+Set
+
+$$
+c_\beta=\frac{1-e^{-\beta}}{\beta},\qquad
+L_\beta=\log\frac{e^\beta-1}{\beta},
+\qquad c_0=1,\ L_0=0.
+$$
+
+Then
+
+$$
+\mathbb ET_n
+=c_\beta n(\log n+\gamma+L_\beta)+O_\beta(1),
+$$
+
+$$
+\frac{\operatorname{Var}T_n}{c_\beta^2n^2}\longrightarrow\zeta(2),
+$$
+
+and
+
+$$
+\boxed{
+\frac{T_n}{c_\beta n}-\log n-L_\beta
+\ \Rightarrow\ G,\qquad
+\mathbb P(G\le x)=e^{-e^{-x}}.
+}
+\tag{GUM}
+$$
+
+A short proof is available. Define
+
+$$
+h_\beta(x)=\frac{\beta}{1-e^{-\beta x}}-\frac1x,
+\qquad h_\beta(0)=\beta/2.
+$$
+
+For $\beta>0$,
+
+$$
+\frac{\mathbb ET_n}{c_\beta n}
+=
+H_n+\frac1n\sum_{r=1}^n h_\beta(r/n),
+\qquad
+\int_0^1h_\beta(x)\,dx=L_\beta.
+$$
+
+Smooth Riemann summation proves the mean formula. For fixed $r$, $G_{n,r}/(c_\beta n)$ converges to an exponential variable of rate $r$. Concavity gives $D_{n,r}\ge r/n$, so the centered tail after $M$ terms has scaled variance at most $c_\beta^{-2}\sum_{r>M}r^{-2}$. The limiting centered exponential series has law $G-\gamma$; this follows from the exponential-spacing representation of the maximum of independent exponential variables. These facts prove the variance and distributional limits.
+
+This is a concrete secondary theorem about the auxiliary process, independently checked here. Its originality within q-coupon-collector literature has not been established. It is not a theorem about shuffle cutoff.
+
+### 13.4 The stopping-time distinction is substantive
+
+For ordinary unequal-weight Tsetlin, the literal forward time at which every label has been requested is not automatically a strong stationary time. Conditional on completion at time $n$, every label was requested exactly once; all request orders have probability $\prod_i x_i$ and are therefore conditionally uniform. The resulting shelf order is uniform, whereas the stationary Luce law is generally not.
+
+The same time can still be a valid coupling/coalescence bound. Backward constructions, exact separation tails, and strong stationary times are related but distinct objects.
+
+Nestoridi’s account of Fill’s separation identity uses the first time $n-1$ cards have been touched [Nes], Lemma 10. That is a promising precise interface for the existing endpoint-clock work. For non-prime-power real q, neither finite-field geometry nor algebraic continuation alone supplies a stochastic stopping-time construction. A separate proof is required.
+
+## 14. T14: algebraic specialization and exact verification
+
+Lemma 4.3 of [ABdGS] is useful as an exact-identity transport device. Clear denominators in a rational matrix identity, prove it at infinitely many valid specializations, and then use the polynomial identity principle. Multiplicity transport additionally requires the appropriate distinctness and base-specialization hypotheses.
+
+### Best applications here
+
+- Verify an exact stationary product/sampler identity before beginning asymptotic analysis.
+- Prove or check deformed insertion and deletion identities.
+- Compare finite permutation, word, and flag formulas through commuting maps.
+- Use symbolic small-n computations as falsification tests for signs, normalization, inverse conventions, and multiplicities.
+- Retain genericity assumptions when discussing diagonalizability; remove them only for identities that extend algebraically.
+
+Finite enumeration alone is not a proof for every n. Polynomial interpolation becomes a proof only when a valid degree bound and enough exact evaluation points have been supplied.
+
+This method transfers identities. It does not transfer positivity to q<1, concentration inequalities, error constants uniform in n, or an asymptotic limit. Nor does an algebraic identity identify a random time as a strong stationary time.
+
+The Markov-chain tree theorem can provide an independent finite-state stationarity check, but it is an audit tool here; expanding all trees is unlikely to be the most useful asymptotic representation.
+
+## 15. Exact manuscript map
+
+The following paths and labels refer to the pinned repository baseline. Source links are collected below. The actions are proposed edits, not changes already made.
+
+| Manuscript | Precise targets | Recommended change | Essential material to retain |
+|---|---|---|---|
+| **Microscopic Cycles and Sparse Entries** [Repo-micro] | `prop:bulk-local-final`; saddle/LLT lemmas `lem:regular-saddle-geometry`, `lem:luce-cumulative-llt`, `lem:regular-off-saddle`, `lem:regular-gaussian-tail`, `lem:integrated-lattice-saddle` | Add the finite-array theorem and its full forced-tag proof; replace the separated route only after an independent audit | Preserve the old proof through the pinned provenance and record every migrated statement |
+| Same paper: endpoint package | `lem:one-rank-envelope`, `lem:gap-envelope`, `lem:gap-sum`, `lem:endpoint-dom`, `lem:collision-dom`, `cor:endpoint-tightness` | Replace fixed-order summability machinery by (TE), (WS), and explicit corollaries; retain exponent $\alpha$ | Any conditional or growing-length use must be checked separately |
+| Same paper: cycle and sparse results | `prop:regular-fixed-factorial`, `prop:regular-cycle-factorial`, `thm:sparse-entry`, `cor:thin-graph-general`, `thm:diagonal-band`, `cor:overlap-permutation` | Remove target separation; add (TM) to global sparse statements; add shrinking-rectangle and narrow-column examples | Exact cycle normalization, profile assumptions for identified continuum means, and order of limits |
+| Same paper: spectral section | `lem:bistochastic-hs`, `lem:cyclic-trace-formula`, `thm:long-trace` | Add the elementary minorization proof as an alternative or stronger uniform bound | Hilbert–Schmidt/trace-class facts used for actual operator traces and determinants |
+| **Analytic Mod-Poisson Convergence** [Repo-mod] | `input:micro`, `lem:marked-local`, `prop:marked-cycles`; optional `lem:crude-mgf` refinement | Update exact microscopic imports and remove separation in marked localization where justified | Common-rate thinning, real-fugacity switching, residual-tail removal, determinant identity, and the existing chronological closure proof |
+| **Independence and Poisson Peeling** [Repo-ind] | `input:micro` and its provenance | Simplify fixed microscopic inputs and averaging cutoffs | Conditional PD/root/deletion interfaces and the full propagated error budget |
+| **Spectral Poisson–Dirichlet Universality** [Repo-pd] | Microscopic cross-references; possible separate Hecke model | Preserve the current theorem at full scope; develop a deformed analogue separately | Channel factorization, clock-slab matching, hereditary flatness, stopped root avoidance, regular-history deletion and regeneration |
+| **Mesoscopic Cycles** [Repo-meso] | Fixed-length preliminary estimates only | Reuse elementary envelopes when they truly have the same quantifiers | Growing-length switching, selected-factor moments, and finite-endpoint mixing |
+| **Boundary Laws** [Repo-boundary] | Sequential notation and links to discovery times | Consolidate the shared sampler notation; investigate mixing applications of endpoint clocks | Exact top-window comparison, leakage and singular-endpoint scales |
+| **Bottom-Window Universality** and endpoint-singular papers [Repo-bottom]; [Repo-status] | Future discovery-time applications and contrasts with ellipticity | Use them to analyze regimes where a fixed positive $\alpha$ is unavailable | Their existing scale-sensitive clock, localization, and Poisson-spacings arguments |
+| **Stratified Hammersley Laws** [Repo-lis] | Prospective compatible-block Hecke extension | Use (WB) as an exact deformed block model and [MS] as a benchmark | Independent-score geometry and common-core estimates in the ordinary Luce manuscript |
+
+**Important downstream trap:** independence-peeling’s factorial-domination input fixes the number of cycles but permits their total length to grow, up to the stated fraction of n. The bound $A^d$ in (FM-bound) is not an adequate replacement. This is exactly the kind of quantifier mismatch the migration audit must detect.
+
+## 16. Staged work packages and acceptance criteria
+
+### Stage A — Establish the replacement core
+
+**A0. Freeze provenance and notation.** Record the baseline, exact source versions, the $\pi/\sigma$ convention, and this correction ledger. Add direct insertion and Poisson-cycle precedents to the proposed bibliography. Do not replace a proof by an attribution-free “standard” assertion.
+
+**A1. Tensor calculus.** Write the full proof uniform over all $d\le n$ of (TE), interval summations, terminal/crowding corollaries, and (EXP). Explicitly treat the last draw and $\alpha=1$. The natural first review target is small and self-contained.
+
+**A2. Luce bulk theorem.** Write the complete grid concentration, quantile inversion, deleted-label correction, survival expansion, Riemann-sum error, and exceptional-event argument for (LE). State the dependence on $d$, $\varepsilon$, and $\kappa$.
+
+**A3. Corrected applications.** Prove (SP-FM), the moving-parameter Poisson conclusion, all fixed cycle moments, and the two concentrated bulk examples. Include the terminal counterexample and the cubic attribution correction.
+
+**A4. Kernel consequence.** Formalize (KB), (CT), and (KG), with the canonical-kernel convention. Keep cyclic-integral claims distinct from trace-class claims.
+
+**Acceptance:** a reviewer can derive every application from explicit hypotheses without supplying a missing terminal, marking, or conditioning lemma. Equal-rate and finite-size identities are checked independently of asymptotic reasoning.
+
+### Stage B — Integrate ordinary Luce carefully
+
+**B1. Microscopic manuscript.** Make one focused mathematical replacement with a theorem/label migration table. Retain the old proof in its established provenance. Compare hypotheses and conclusions statement by statement; identify actual strengthenings separately from shorter proofs.
+
+**B2. Downstream imports.** In a separate pass, update mod-Poisson and independence-peeling citations and input statements. Check every use of deleted labels, marks, exceptional events, and total prescribed length. Do not silently broaden regular-profile or conditional-history hypotheses.
+
+**B3. Documentation and builds.** Update the README, theorem-status register, dependency map, relevant audits, and catalog only to reflect proved and reviewed changes. Preserve the established spellings “Erdős–Turán,” “Berry–Esseen,” and “Poisson–Dirichlet.”
+
+Repository instructions require branches/PRs, the applicable tests and builds, and visual PDF review for manuscript changes. Compilation checks layout and references; it does not certify the proof. Frozen archive material remains unchanged. The exact command set should be taken from the current CONTRIBUTING instructions when implementation begins. [Repo-rules]; [Repo-audit]; [Repo-deps]
+
+### Stage C — Prove the Hecke local theorem
+
+**C1. Exact identification.** Integrate and independently audit the all-$n$ stationary-law rewrite (HS), including the inverse and Mallows parameter conventions. Establish uniform ellipticity.
+
+**C2. Deterministic dynamics.** Prove the uniform grid error and CDF/BV drift estimates, existence and uniqueness on strips, and the explicit solution (HA). Check (HM) and both marginal identities.
+
+**C3. Protected-tag stability.** Prove (BF) with a specified norm and polynomially small failure probability. The tagged ordinary-law perturbation must be assessed at the empirical-drift scale.
+
+**C4. Local-to-global conclusion.** Derive the full local theorem for each fixed $d$ from (F), then import the already audited tensor and transfer results. This supplies the short-cycle Poisson law and, through T10, exponential cyclic-integral decay.
+
+**Acceptance:** recover Luce at $\beta=0$ and the known Mallows kernel/cycles under matched weights. No global or terminal conclusion is inferred merely from hydrodynamic weak convergence.
+
+### Stage D — Secondary projects
+
+Pursue these in parallel after the relevant exact inputs are secure:
+
+- **D1. Near-unit shuffle spectrum:** write (NS)–(SG), clarify genericity, and compare relaxation with absorption scales.
+- **D2. Auxiliary completion laws:** formalize (PGF) and (GUM); investigate whether a useful shuffle coupling or separation identity exists.
+- **D3. Compatible block models:** establish coarse-word concentration and explore deformed LIS variational formulas.
+- **D4. Larger cycle scales:** formulate the missing conditional matching/deletion theory for Hecke. A kernel gap is one input, not a complete PD proof.
+- **D5. Beyond comparable rates:** identify a scale-dependent replacement for uniform ellipticity before attempting endpoint-singular extensions.
+
+### Suggested checks during those stages
+
+| Check | What it detects | What it does not establish |
+|---|---|---|
+| Exact small-n Luce enumeration against (FL) | Missing survival/selection factors and inverse conventions | Uniform asymptotics |
+| Equal-rate comparison with 1/(n)_d | Local normalization and adjacent-position bookkeeping | General-rate concentration |
+| Exact Hecke weight sums and stationary-vector comparison | Formula and normalization errors | Bounded-forcing stability |
+| Matched Mallows reduction | Deformation sign, profile normalization, and kernel orientation | General-profile theorem |
+| Symbolic check of (HD), (HG), (NS) | Algebraic signs and indexing | Uniform error constants without a proof |
+| Independent proof review of terminal and conditioning steps | The principal known failure modes | External refereeing or formal verification |
+| Existing regression/build/PDF checks | Broken interfaces, references, provenance, and layout | Mathematical validity by themselves |
+
+These are proposed implementation gates. This preparation performed source review and focused independent mathematical checks; it did not run a new repository build or a full finite-n simulation suite.
+
+## 17. Publication and scope recommendations
+
+A reasonable eventual package is:
+
+1. **A substantial revision of the microscopic Luce paper**, containing the finite-array local theorem, the general elliptic envelope, the repaired sparse theorem, and the simpler transfer proof.
+2. **A separate weak Hecke paper**, centered on the exact sampler, bounded-forcing hydrodynamics, the explicit kernel, and resulting cycle laws.
+3. **Short companion notes or sections** for the near-unit spectrum and auxiliary Gumbel law if they warrant independent treatment after a novelty check.
+
+Whether the general sequential calculus deserves a standalone paper should be decided after the core proofs and literature comparison. The exact insertion identity and bounded-kernel Poisson transfer already have clear precedents; the strongest prospective contributions are the quantitative finite-array local theorem, terminal-singular transfer, concentrated sparse windows, and the inhomogeneous Hecke application.
+
+The project should not claim that clocks have been superseded. The new method still uses ordinary concentration of exponential clocks in Luce, and the existing conditional clock framework remains central to the macroscopic and singular-endpoint results.
+
+## 18. Annotated sources and retrieval scope
+
+### External papers
+
+| Key | Source | What was checked / how to use it |
+|---|---|---|
+| [ABdGS] | Ayyer–Brauner–de Gier–Schilling, *q-deformations of the Tsetlin library*, arXiv:2601.21195v2 (2026) | Stationary law, subset spectrum, word compatibility, specialization, path formulas, and mixing sections. Principal locations: Theorems 2.6/2.8, Corollaries 2.7/2.25, Definitions 3.10–3.11, Theorem 3.15, Lemmas 4.3/5.7, Sections 5.1/6 |
+| [LZLLX] | Liu–Zhao–Liao–Lu–Xia, *Learning Plackett–Luce Mixtures from Partial Preferences*, AAAI 33(01), 4328–4335 (2019), DOI 10.1609/aaai.v33i01.33014328 | Equation (4), p. 4330, and Theorem 1 give direct insertion-likelihood prior art; no claim that this source proves (LE) |
+| [Muk] | Mukherjee, *Fixed points and cycle structure of random permutations*, EJP 21, paper 40 (2016); arXiv:1509.04552v3 | Theorems 1.1, 1.3, 1.4 and Corollary 1.5; distinguish its positive continuous closed-square kernel setting from terminal-singular transfer |
+| [PT] | Pitman–Tran, *Size-biased permutation of a finite sequence with independent and identically distributed terms*, Bernoulli 21(4), 2484–2512 (2015); arXiv:1210.7856 | Propositions 5/7, Theorem 23 and Section 5.2 connect exponential races, conditional tilting, deterministic-array depletion, and successive-sampling literature |
+| [Warnke] | Warnke, *On Wormald’s differential equation method*, arXiv:1905.08928v2 | Theorem 2 and its proof supply an explicit concentration/Grönwall template; verify the state metric and uniform constants rather than cite it generically |
+| [ASST] | Ayyer–Schilling–Steinberg–Thiéry, *Markov chains, R-trivial monoids and representation theory*, IJAC 25(1–2), 169–231 (2015); arXiv:1401.4250 | Theorem 4.12 and Corollary 4.13 for path/product formulas; absorption and multiset sections for secondary directions |
+| [RS19] | Rhodes–Schilling, *Unified theory for finite Markov chains*, Adv. Math. 347, 739–779 (2019); arXiv:1711.10689 | Reference framework for semigroup expansions and normal forms; not needed as a black box for the elementary Boolean up-walk proof |
+| [RS22] | Rhodes–Schilling, *Upper bounds on mixing time of finite Markov chains*, arXiv:2010.08879 | Theorems 2.4–2.5 and Remark 2.6 motivate retaining the time-marked path series |
+| [Nes] | Nestoridi, *Optimal strong stationary times for random walks on the chambers of a hyperplane arrangement*, arXiv:1706.00310 | Lemma 10 states the weighted Tsetlin separation identity attributed to Fill; check the exact stopping-time hypotheses before importing it |
+| [MS] | Mueller–Starr, *The Length of the Longest Increasing Subsequence of a Random Mallows Permutation*, J. Theoret. Probab. 26, 514–540 (2013); arXiv:1102.3402 | Weak-Mallows LIS theorem provides a local block benchmark for the proposed deformed Hammersley extension |
+
+The first round also identified Gordon’s *Successive Sampling in Large Finite Populations*, Ann. Statist. 11(2), 702–706 (1983), DOI 10.1214/aos/1176346175, through Pitman–Tran. Its full argument was not independently inspected here. The targeted literature search found direct insertion and Poisson-cycle precedents; it was not an exhaustive novelty search for every theorem proposed in this plan.
+
+### Repository evidence
+
+All links below are pinned to the inspected revision rather than to a moving branch.
+
+| Key | File |
+|---|---|
+| [Repo-readme] | README.md |
+| [Repo-status] | THEOREM_STATUS.md |
+| [Repo-deps] | DEPENDENCIES.md |
+| [Repo-rules] | AGENTS.md |
+| [Repo-audit] | audits/regular-profile-proof-audit.md, a historical audit to be read with the current status and repair record |
+| [Repo-micro] | papers/regular-profile-cycles/regular-profile-cycles.tex |
+| [Repo-mod] | papers/mod-poisson/luce_mod_poisson.tex |
+| [Repo-ind] | papers/independence-peeling/luce_independence_peeling.tex |
+| [Repo-pd] | papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex |
+| [Repo-meso] | papers/mesoscopic-switching/mesoscopic-luce-cycles.tex |
+| [Repo-boundary] | papers/boundary-laws/boundary-laws.tex |
+| [Repo-bottom] | papers/bottom-window-universality/bottom_window_luce.tex |
+| [Repo-lis] | papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex |
+
+[ABdGS]: https://arxiv.org/html/2601.21195v2
+[LZLLX]: https://ojs.aaai.org/index.php/AAAI/article/download/4342/4220
+[Muk]: https://arxiv.org/pdf/1509.04552
+[PT]: https://arxiv.org/pdf/1210.7856
+[Warnke]: https://arxiv.org/pdf/1905.08928
+[ASST]: https://arxiv.org/pdf/1401.4250
+[RS19]: https://arxiv.org/abs/1711.10689
+[RS22]: https://arxiv.org/pdf/2010.08879
+[Nes]: https://arxiv.org/pdf/1706.00310
+[MS]: https://arxiv.org/pdf/1102.3402
+[Repo-readme]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/README.md
+[Repo-status]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/THEOREM_STATUS.md
+[Repo-deps]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/DEPENDENCIES.md
+[Repo-rules]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/AGENTS.md
+[Repo-audit]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/audits/regular-profile-proof-audit.md
+[Repo-micro]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/papers/regular-profile-cycles/regular-profile-cycles.tex
+[Repo-mod]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/papers/mod-poisson/luce_mod_poisson.tex
+[Repo-ind]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/papers/independence-peeling/luce_independence_peeling.tex
+[Repo-pd]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/papers/macroscopic-pd/spectral-poisson-dirichlet-luce.tex
+[Repo-meso]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/papers/mesoscopic-switching/mesoscopic-luce-cycles.tex
+[Repo-boundary]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/papers/boundary-laws/boundary-laws.tex
+[Repo-bottom]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/papers/bottom-window-universality/bottom_window_luce.tex
+[Repo-lis]: https://github.com/long-mathematics/luce-tsetlin-permutations/blob/24be08fabda1ceb6c8d27ac70afe611644c7ec63/papers/stratified-hammersley-lis/stratified-hammersley-laws-luce.tex
