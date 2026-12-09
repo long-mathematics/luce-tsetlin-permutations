@@ -1,0 +1,1345 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Profile-Dependent Mean Shifts and Universal Factorial Cumulants for Luce Permutations},pdfauthor={Christopher D. Long}}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\GEM}{\operatorname{GEM}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Cyc}{\operatorname{Cyc}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\kF}[2][]{\kappa^{\mathrm F}_{#2}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{inputtheorem}[theorem]{Input theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Profile-Dependent Mean Shifts and Universal\\
+Factorial Cumulants for Luce Permutations}
+\author{Christopher D. Long\\\texttt{galizur@gmail.com}}
+\date{13 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\sigma_n$ be the Luce permutation obtained by ranking independent
+exponential clocks with rates sampled from a positive continuous profile,
+and let $K_n$ be its total number of cycles.  Earlier work identifies
+profile-dependent limiting means $\lambda_r$ for every fixed cycle length,
+a universal mesoscopic intensity $1/r$, and a universal macroscopic
+$\PD(1)$ cycle partition.  We combine these three scales.
+
+We prove
+\[
+ \E K_n=\log n+\gamma+A_f+o(1),
+ \qquad
+ A_f=\sum_{r\ge1}\left(\lambda_r-\frac1r\right).
+\]
+The microscopic Luce operator is shown to be trace class with exponentially
+decaying singular values, and the profile correction has the ordinary
+Fredholm representation
+\[
+ A_f=-\log\det\bigl(I-(K-\Pi)\bigr).
+\]
+For every fixed $q\ge2$, the higher factorial cumulants are universal:
+\[
+ \kappa_q^{\mathrm F}(K_n)
+ \longrightarrow
+ (-1)^{q+1}(q-1)!\,\zeta(q).
+\]
+In particular,
+\[
+ \Var K_n
+ =\log n+\gamma+A_f-\frac{\pi^2}{6}+o(1).
+\]
+The proof uses summable mesoscopic switching estimates, an iterated-logarithm
+passive-Poisson peeling argument, finite-deletion stability of the
+macroscopic $\PD(1)$ limit, and the Dickman description of small parts of
+$\PD(1)$.  These results identify every fixed Taylor coefficient of the
+conjectured mod-Poisson residue.  Locally uniform analytic mod-Poisson
+convergence remains open and is stated separately.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+The Luce distribution is a nonuniform distribution on permutations obtained
+from a random-utility or exponential-race construction.  Given positive rates
+$\theta_{n,1},\ldots,\theta_{n,n}$, let
+\[
+ X_{n,i}\sim\operatorname{Exp}(\theta_{n,i}),
+ \qquad 1\le i\le n,
+\]
+be independent, and define the label-to-rank permutation
+\[
+ \sigma_n(i)=1+\#\{j:X_{n,j}<X_{n,i}\}.
+\]
+This is the stationary distribution of the Tsetlin library and is the
+probabilistic ranking model introduced by Luce; see
+\cite{Luce1959,ChatterjeeDiaconisKim2023,BorgaChatterjeeDiaconis2025}.
+
+For a permutation $\sigma$, let $C_r(\sigma)$ denote its number of
+$r$-cycles, and put
+\[
+ K_n=\sum_{r=1}^n C_{n,r},
+ \qquad C_{n,r}=C_r(\sigma_n).
+\]
+For a uniform permutation, the probability generating function is
+\[
+ \E z^{K_n}=\frac{(z)_n}{n!},
+\]
+and consequently
+\[
+ \E K_n=H_n,
+ \qquad
+ \kappa_q^{\mathrm F}(K_n)
+ =(-1)^{q+1}(q-1)!\sum_{j=1}^n\frac1{j^q}
+ \quad(q\ge2).
+\]
+Thus the limiting higher factorial-cumulant constants are
+$(-1)^{q+1}(q-1)!\zeta(q)$.
+
+For nonuniform Luce permutations, three distinct asymptotic regimes are now
+available.  Fixed cycle lengths retain profile-dependent means; mesoscopic
+cycle lengths have the universal intensity $1/r$; and the ranked macroscopic
+cycle lengths converge to $\PD(1)$.  The purpose of this paper is to combine
+those regimes without assuming the still-open analytic mod-Poisson theorem.
+
+\subsection{Regular profiles}
+
+Throughout the main results, assume
+\begin{equation}\label{eq:profile}
+ \theta_{n,i}=a_n\bigl(f(i/n)+\eps_{n,i}\bigr),
+ \qquad
+ \max_i|\eps_{n,i}|\longrightarrow0,
+\end{equation}
+where
+\[
+ f\in C[0,1],
+ \qquad
+ 0<m:=\min f\le \max f=:M<\infty.
+\]
+A common factor $a_n>0$ merely rescales clock time and does not affect their
+ordering, so it may be suppressed.
+
+Define
+\[
+ A(t)=\int_0^1(1-e^{-f(u)t})\dd u,
+ \qquad
+ B(t)=A'(t)=\int_0^1 f(u)e^{-f(u)t}\dd u,
+\]
+let $\tau=A^{-1}$, and set
+\begin{equation}\label{eq:rho}
+ \rho(x,y)=
+ \frac{f(x)e^{-f(x)\tau(y)}}{B(\tau(y))}.
+\end{equation}
+Let $K$ be the integral operator with kernel $\rho$, and let $\Pi$ be the
+projection onto the constants:
+\[
+ (\Pi h)(x)=\int_0^1h(y)\dd y.
+\]
+For $r\ge1$, let $\lambda_r$ be the limiting mean of the number of
+$r$-cycles.  For $r\ge2$,
+\[
+ r\lambda_r=\Tr(K^r).
+\]
+The first trace is interpreted through the diagonal integral
+$\lambda_1=\int_0^1\rho(x,x)\dd x$.
+
+\subsection{Main results}
+
+\begin{theorem}[Profile-dependent mean shift]\label{thm:mean-shift}
+Under \eqref{eq:profile},
+\begin{equation}\label{eq:mean-main}
+ \E K_n
+ =H_n+A_f+o(1)
+ =\log n+\gamma+A_f+o(1),
+\end{equation}
+where
+\begin{equation}\label{eq:Af-series}
+ A_f=\sum_{r=1}^{\infty}\left(\lambda_r-\frac1r\right).
+\end{equation}
+The series converges absolutely.
+\end{theorem}
+
+\begin{theorem}[Trace class and Fredholm formula]\label{thm:nuclear}
+The microscopic operator $K$ is trace class.  There are constants
+$C<\infty$ and $0<\varrho<1$ such that
+\[
+ s_{N+1}(K)\le C\varrho^N,
+ \qquad N\ge0,
+\]
+where $s_j(K)$ are the singular values.  Moreover,
+\begin{equation}\label{eq:Af-det}
+ A_f=-\log\det\bigl(I-(K-\Pi)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Universal fixed factorial cumulants]\label{thm:cumulants}
+For every fixed integer $q\ge2$,
+\begin{equation}\label{eq:cumulant-main}
+ \kappa_q^{\mathrm F}(K_n)
+ \longrightarrow
+ (-1)^{q+1}(q-1)!\zeta(q).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:variance-main}
+ \Var K_n-\E K_n\longrightarrow-\zeta(2)=-\frac{\pi^2}{6},
+\end{equation}
+and therefore
+\begin{equation}\label{eq:variance-expansion}
+ \Var K_n
+ =\log n+\gamma+A_f-\frac{\pi^2}{6}+o(1).
+\end{equation}
+\end{theorem}
+
+The theorem is coefficientwise rather than analytic.  It implies that for
+every fixed $m$, the first $m$ Taylor coefficients at $z=1$ of
+\[
+ \log\left(n^{1-z}\E z^{K_n}\right)
+\]
+converge to those of
+\[
+ A_f(z-1)-\log\Gamma(z).
+\]
+It does not by itself imply locally uniform convergence in a fixed complex
+neighborhood of $1$.
+
+\begin{corollary}[Deterministically centered Poisson approximation]
+\label{cor:det-poisson}
+Under \eqref{eq:profile},
+\[
+ \TV\left(
+ \cL(K_n),\Pois(H_n+A_f)
+ \right)\longrightarrow0.
+\]
+Equivalently, one may replace $H_n+A_f$ by
+$\log n+\gamma+A_f$.
+\end{corollary}
+
+\subsection{Proof architecture}
+
+The mean theorem is a three-scale argument.  Fixed cycles contribute the
+profile-dependent series \eqref{eq:Af-series}; a summable strengthening of
+the mesoscopic switching theorem shows that no profile correction survives
+between fixed and linear scales; and the macroscopic $\PD(1)$ law matches the
+harmonic tail.
+
+The higher cumulants require a different synthesis.  A passive-Poisson core
+may be removed without changing any factorial cumulant of order at least two.
+We iterate this removal over logarithmic annuli until only a bounded
+microscopic range and a fixed macroscopic range remain.  The microscopic
+cycles converge to an independent Poisson vector and hence contribute no
+higher factorial cumulants.  The macroscopic contribution is the count of
+parts of a $\PD(1)$ partition above a threshold.  Its small-threshold
+factorial cumulants are the zeta constants in \eqref{eq:cumulant-main}.
+
+\section{Input theorems and notation}\label{sec:inputs}
+
+This section records the exact interfaces used from the companion papers.
+The new arguments begin in \cref{sec:mesoscopic-sum}.
+
+\subsection{Microscopic cycles}
+
+\begin{inputtheorem}[Fixed cycles and long traces]\label{input:micro}
+Under \eqref{eq:profile}, for every fixed $R$,
+\[
+ (C_{n,1},\ldots,C_{n,R})
+ \Longrightarrow
+ (Z_1,\ldots,Z_R),
+\]
+where the $Z_r$ are independent and
+$Z_r\sim\Pois(\lambda_r)$.  All fixed mixed factorial moments converge.
+Furthermore, there are constants $C<\infty$ and $0<q_0<1$ such that
+\begin{equation}\label{eq:trace-decay}
+ \left|\lambda_r-\frac1r\right|
+ \le \frac{Cq_0^r}{r},
+ \qquad r\ge2.
+\end{equation}
+\end{inputtheorem}
+
+This is proved in \cite{LongMicroscopic2026}.  In particular,
+\eqref{eq:trace-decay} implies absolute convergence of
+\eqref{eq:Af-series}.
+
+\subsection{Switching and mesoscopic intensity}
+
+After a common rate normalization, assume $1\le\theta_{n,i}\le\kappa$.
+For $i\ne j$, put
+\[
+ R_{ij}=\exp\{-(\theta_{n,i}-\theta_{n,j})(X_{n,j}-X_{n,i})\},
+ \qquad R_{ii}=1,
+\]
+and define
+\[
+ S_{n,r}=
+ \sum_{i:L_n(i)>r}R_{i,\sigma_n^r(i)}.
+\]
+
+\begin{inputtheorem}[Marked switch and selected-factor control]
+\label{input:switch}
+For every bounded permutation-measurable $F$,
+\begin{equation}\label{eq:master-switch}
+ r(n-r)\E[C_{n,r}F(\sigma_n)]
+ =\E\sum_{i:L_n(i)>r}
+ R_{i,\sigma_n^r(i)}
+ F\bigl(\sigma_n\circ(i\ \sigma_n^r(i))\bigr).
+\end{equation}
+For some $p>1$ depending only on $\kappa$,
+\begin{equation}\label{eq:selected-p}
+ \sup_{n,r}\frac1n\E\sum_{i:L_n(i)>r}
+ R_{i,\sigma_n^r(i)}^p<\infty.
+\end{equation}
+Consequently, with $\beta=1-1/p>0$,
+\begin{equation}\label{eq:exception-holder}
+ \frac1n\E\sum_{\substack{i:L_n(i)>r\\L_n(i)\in E}}
+ R_{i,\sigma_n^r(i)}
+ \le C_\kappa\left(\Pp\{L_n(I_n)\in E\}\right)^\beta
+\end{equation}
+for every set $E$ of cycle lengths and an independent uniform label $I_n$.
+Also,
+\begin{equation}\label{eq:crude-root}
+ \Pp\{L_n(I_n)\le a\}\le C_\kappa a/n,
+ \qquad a\le n/2.
+\end{equation}
+\end{inputtheorem}
+
+The exact switch, selected-factor tails and the free-depth endpoint theorem
+are proved in \cite{LongMesoscopic2026}.
+
+We need the finite-$n$ inequality underlying that endpoint theorem.  For
+$r\le\eps n$, choose
+\[
+ \delta=r/n,
+ \qquad
+ h=\delta^{1/4},
+ \qquad
+ \rho=\delta^{1/(4\kappa)},
+ \qquad
+ M=\sqrt{nr},
+\]
+and an integer depth $1\le m\le r/3$.  The proof in
+\cite{LongMesoscopic2026} gives
+\begin{equation}\label{eq:endpoint-bracket}
+\begin{aligned}
+ \E\left|\frac{S_{n,r}}n-1\right|
+ \le C_\kappa\bigg[&
+ (1-\alpha)^{m-1}
+ +mh+\frac{m^2}{M}+m\rho+\frac{m\log n}{M}\\
+ &+\rho+\delta+\delta^{1/2}\log(1/\delta)\\
+ &+h^{-1}\log(1/\delta)e^{-cM}
+ +n^2h^{-1}e^{-chM}+n^{-2}
+ \bigg]^{\eta_\kappa}.
+\end{aligned}
+\end{equation}
+where $\alpha,c,\eta_\kappa>0$ depend only on $\kappa$.  The published
+``admissible depth'' conditions are used only to make the right side tend to
+zero; the displayed inequality itself is finite-$n$.
+
+\subsection{Fixed-order cycle domination}
+
+\begin{inputtheorem}[Fixed-order factorial domination]
+\label{input:factorial-dom}
+For every fixed $j\ge1$, there is $C_{\kappa,j}<\infty$ such that
+\begin{equation}\label{eq:factorial-dom}
+ \E\cC_n(r_1,\ldots,r_j)
+ \le\frac{C_{\kappa,j}}{r_1\cdots r_j}
+\end{equation}
+whenever $r_1+\cdots+r_j\le n/2$, where
+$\cC_n(r_1,\ldots,r_j)$ counts ordered tuples of distinct cycles of the
+specified lengths.
+\end{inputtheorem}
+
+This follows from the rate-oriented multi-clock identity in
+\cite{LongOrderEdgeworth2026}.  Only fixed orders are required here.
+
+\subsection{Macroscopic cycles}
+
+\begin{inputtheorem}[Macroscopic $\PD(1)$ universality]
+\label{input:PD}
+For every comparable-rate Luce triangular array, the ranked normalized cycle
+lengths converge in $\ell^1$ to $\PD(1)$, and the size-biased deletion
+sequence converges to $\GEM(1)$.  The proof is uniform over regular residual
+histories obtained by deleting any fixed number of completely exposed
+cycles.
+\end{inputtheorem}
+
+This is proved in \cite{LongPD2026}.  The residual-history uniformity is the
+input used in \cref{sec:micro-macro}.
+
+\subsection{A passive Poisson core}
+
+\begin{inputtheorem}[Polynomial passive-mark approximation]
+\label{input:passive-core}
+Let $L=\log n$.  Given $Q>0$, choose $A=A(\kappa,Q)$ and set
+\[
+ b=\lceil L^3\rceil,
+ \qquad
+ U=\left\lfloor\frac n{L^A}\right\rfloor,
+\]
+\[
+ J=\sum_{b<r\le U}C_{n,r},
+ \qquad
+ D=\sum_{r\le b}C_{n,r}+\sum_{r>U}C_{n,r}.
+\]
+There exist independent random variables
+$Z\sim\Pois(\lambda)$ and $\widetilde D\overset d=D$ such that
+\[
+ \TV\bigl(\cL(J,D),\cL(Z,\widetilde D)\bigr)
+ \le C_{\kappa,Q}L^{-Q}.
+\]
+For every fixed $j$, the variables involved have $2j$-th moments of the
+natural harmonic order.  In particular, for $j\ge2$ fixed,
+\begin{equation}\label{eq:first-peel}
+ \kappa_j^{\mathrm F}(K_n)-\kappa_j^{\mathrm F}(D)\longrightarrow0.
+\end{equation}
+\end{inputtheorem}
+
+This is the passive-mark Campbell--Stein theorem of
+\cite{LongTotalCycles2026} together with its moment-transfer argument.
+
+\section{A summable mesoscopic mean estimate}\label{sec:mesoscopic-sum}
+
+The qualitative statement $r\E C_{n,r}\to1$ is not enough for the mean
+shift, because its errors could accumulate over logarithmically many scales.
+The explicit endpoint inequality yields a summable strengthening.
+
+\begin{proposition}[Pointwise mesoscopic rate]\label{prop:pointwise-mean}
+There are constants $c,C,\rho>0$, depending only on $\kappa$, such that for
+all sufficiently small fixed $\eps>0$, all sufficiently large $L_0$, and all
+large $n$, uniformly for
+\[
+ L_0\le r\le\eps n,
+\]
+one has
+\begin{equation}\label{eq:pointwise-mean}
+\begin{aligned}
+ \left|r\E C_{n,r}-1\right|
+ \le C\bigg[&e^{-cr}
+ +\left\{\left(\frac rn\right)^\rho
+            \log\frac nr\right\}^{\rho}\\
+ &+n^{-\rho}(\log n)^C+\frac rn\bigg].
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take
+\[
+ m=\left\lfloor\min\left\{\frac r3,\log\frac nr\right\}\right\rfloor
+\]
+in \eqref{eq:endpoint-bracket}.  The reset term is bounded by
+$Ce^{-cr}+C(r/n)^c$.  Every clock-tail or block-flatness term is bounded by
+a positive power of $r/n$ times a power of $\log(n/r)$, while
+\[
+ \frac{m^2+m\log n}{\sqrt{nr}}
+ \le Cn^{-1/2}(\log n)^2.
+\]
+The two environment-failure terms are superpolynomially smaller.  After
+absorbing the fixed power $\eta_\kappa$ into a new exponent $\rho>0$, this
+gives
+\[
+ \E\left|S_{n,r}/n-1\right|
+ \le C\left[e^{-cr}
+ +\left(\frac rn\right)^\rho\log^C\frac nr
+ +n^{-\rho}(\log n)^C\right].
+\]
+Taking $F=1$ in \eqref{eq:master-switch},
+\[
+ r\E C_{n,r}=\frac{n}{n-r}\E\frac{S_{n,r}}n.
+\]
+Since $r\le\eps n$, the factor $n/(n-r)$ contributes $O(r/n)$, proving
+\eqref{eq:pointwise-mean} after changing constants and exponents.
+\end{proof}
+
+\begin{corollary}[Summable mesoscopic defect]\label{cor:summable-mean}
+\[
+ \lim_{\eps\downarrow0}\lim_{L\to\infty}\limsup_{n\to\infty}
+ \sum_{L<r\le\eps n}
+ \left|\E C_{n,r}-\frac1r\right|=0.
+\]
+\end{corollary}
+
+\begin{proof}
+Divide \eqref{eq:pointwise-mean} by $r$ and sum.  The exponential term is
+$O(e^{-cL})$.  The profile-free power term is bounded by
+\[
+ C\int_0^\eps x^{\rho-1}\log^C(1/x)\dd x,
+\]
+which tends to zero with $\eps$.  The $n$-dependent term is
+$o(1)$ after multiplication by the harmonic sum, and the term $r/n$ gives
+$O(\eps)$.
+\end{proof}
+
+\section{Mean shift and Fredholm determinant}\label{sec:mean-fredholm}
+
+\begin{proof}[Proof of \cref{thm:mean-shift}]
+Fix $L$ and $\eps$, and split
+\begin{align*}
+ \E K_n-H_n
+ ={}&\sum_{r\le L}\left(\E C_{n,r}-\frac1r\right)\\
+ &+\sum_{L<r\le\eps n}\left(\E C_{n,r}-\frac1r\right)\\
+ &+\sum_{r>\eps n}\left(\E C_{n,r}-\frac1r\right).
+\end{align*}
+For fixed $L$, \cref{input:micro} gives convergence of the first sum to
+\[
+ \sum_{r\le L}\left(\lambda_r-\frac1r\right).
+\]
+The middle sum vanishes in the successive limits by
+\cref{cor:summable-mean}.
+
+Let
+\[
+ N_{n,\eps}=\sum_{r>\eps n}C_{n,r}.
+\]
+This random variable is bounded by $1/\eps$.  By \cref{input:PD}, it
+converges in distribution and expectation to the number
+$N_\eps$ of $\PD(1)$ parts exceeding $\eps$.  The expected counting measure
+of $\PD(1)$ is $\dd x/x$, hence
+\[
+ \E N_\eps=\int_\eps^1\frac{\dd x}{x}=\log(1/\eps).
+\]
+Also,
+\[
+ \sum_{r>\eps n}\frac1r\longrightarrow\log(1/\eps).
+\]
+Thus the third sum tends to zero for every fixed $\eps$.
+
+Let first $n\to\infty$, then $L\to\infty$, and finally $\eps\downarrow0$.
+Absolute convergence follows from \eqref{eq:trace-decay}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:det-poisson}]
+The total-cycle theorem of \cite{LongTotalCycles2026} gives
+\[
+ \TV\bigl(\cL(K_n),\Pois(\E K_n)\bigr)\longrightarrow0.
+\]
+The elementary coupling bound
+\[
+ \TV(\Pois(a),\Pois(b))\le|a-b|
+\]
+and \cref{thm:mean-shift} complete the proof.
+\end{proof}
+
+\subsection{Nuclear expansion of the microscopic kernel}
+
+\begin{proof}[Proof of \cref{thm:nuclear}]
+Put
+\[
+ c=\frac{m+M}{2},
+ \qquad
+ d=\frac{M-m}{2}.
+\]
+Writing $t=\tau(y)$ in \eqref{eq:rho},
+\[
+ \rho(x,y)
+ =\frac{f(x)e^{-ct}}{B(t)}e^{(c-f(x))t}
+ =\sum_{k=0}^{\infty}a_k(x)b_k(y),
+\]
+where
+\[
+ a_k(x)=\frac{f(x)(c-f(x))^k}{k!},
+ \qquad
+ b_k(y)=\frac{\tau(y)^ke^{-c\tau(y)}}{B(\tau(y))}.
+\]
+Hence formally
+\[
+ K=\sum_{k\ge0}a_k\otimes b_k.
+\]
+We show absolute convergence in trace norm.
+
+Clearly,
+\[
+ \|a_k\|_2\le M\frac{d^k}{k!}.
+\]
+Fix $0<\eta<m$.  Since $f$ is continuous and attains its minimum, the set
+$E_\eta=\{x:f(x)\le m+\eta\}$ has positive measure.  Therefore
+\[
+ B(t)\ge m|E_\eta|e^{-(m+\eta)t}.
+\]
+Using $\dd y=B(t)\dd t$,
+\begin{align*}
+ \|b_k\|_2^2
+ &=\int_0^\infty\frac{t^{2k}e^{-2ct}}{B(t)}\dd t\\
+ &\le
+ \frac{(2k)!}{m|E_\eta|(M-\eta)^{2k+1}}.
+\end{align*}
+Since
+\[
+ \frac{\sqrt{(2k)!}}{k!}
+ =\sqrt{\binom{2k}{k}}\le2^k,
+\]
+we obtain
+\[
+ \|a_k\|_2\|b_k\|_2
+ \le C_\eta
+ \left(\frac{M-m}{M-\eta}\right)^k.
+\]
+The ratio is strictly less than one.  Thus the rank-one series converges
+absolutely in trace norm, and its tails give exponential approximation
+numbers and hence the asserted singular-value bound.
+
+The same summability justifies termwise integration of the diagonal:
+\[
+ \Tr K=\int_0^1\rho(x,x)\dd x=\lambda_1.
+\]
+Put $T=K-\Pi$.  Then $T$ is trace class,
+\[
+ \Tr T=\lambda_1-1,
+\]
+and for $r\ge2$ the cyclic trace identity from
+\cite{LongMicroscopic2026} gives
+\[
+ \Tr(T^r)=r\lambda_r-1.
+\]
+The common-minorization argument in the same paper gives $\|T\|<1$ on
+$L^2$.  Therefore the Fredholm logarithm is absolutely convergent:
+\begin{align*}
+ -\log\det(I-T)
+ &=\sum_{r\ge1}\frac{\Tr(T^r)}r\\
+ &=(\lambda_1-1)+
+   \sum_{r\ge2}\left(\lambda_r-\frac1r\right)=A_f.
+\end{align*}
+\end{proof}
+
+\section{Annular passive-Poisson peeling}\label{sec:peeling}
+
+We now isolate the reusable mechanism behind all higher fixed factorial
+cumulants.
+
+For integers $b<U$, define
+\[
+ D_n(b,U)=\sum_{r\le b}C_{n,r}+\sum_{r>U}C_{n,r}.
+\]
+
+\begin{lemma}[Passive-mark Stein transfer]\label{lem:passive-stein}
+Let $I$ be a finite set of active cycle lengths, let
+$X_I=\sum_{r\in I}C_{n,r}$, and let $D$ be an integer-valued passive mark.
+Suppose that for every bounded $g$ with $\|g\|_\infty\le1$,
+\[
+ \left|
+ \E[X_Ig(X_I-1,D)]-\lambda\E g(X_I,D)
+ \right|\le\eta.
+\]
+Then there exist independent variables
+$Z\sim\Pois(\lambda)$ and $\widetilde D\overset d=D$ such that
+\[
+ \TV\bigl(\cL(X_I,D),\cL(Z,\widetilde D)\bigr)\le\eta.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the immigration--death generator on the active count while keeping the
+mark fixed.  The standard semigroup solution of the Stein equation has first
+difference at most
+$\int_0^\infty e^{-t}\dd t=1$.  Testing the displayed Campbell discrepancy
+against that first difference proves the assertion.  This is the marked
+version of the classical Poisson process Stein argument; see
+\cite{BarbourHolstJanson1992} and \cite{LongTotalCycles2026}.
+\end{proof}
+
+\begin{lemma}[Annular peeling]\label{lem:annular}
+Let
+\[
+ b'<b<U<U'<n/4,
+ \qquad U+b<n/2.
+\]
+Put
+\[
+ J^- =\sum_{b'<r\le b}C_{n,r},
+ \qquad
+ J^+ =\sum_{U<r\le U'}C_{n,r}.
+\]
+Let
+\[
+ \Delta(I)=\sum_{r\in I}\frac{n}{r(n-r)}
+ \E\left|\frac{S_{n,r}}n-1\right|.
+\]
+Then $D_n(b,U)$ may be coupled to
+\[
+ Z^-+Z^++\widetilde D_n(b',U'),
+\]
+where $Z^-,Z^+$ are independent Poisson variables, independent of
+$\widetilde D_n(b',U')\overset d=D_n(b',U')$, with total-variation error at
+most
+\begin{equation}\label{eq:annular-error}
+ C_\kappa\bigg[
+ \Delta((b',b])+
+ \Delta((U,U'])+
+ H(b',b)\left(\frac bn\right)^\beta+
+ H(U,U')\left(\frac{U'}n\right)^\beta
+ \bigg],
+\end{equation}
+where
+\[
+ H(a,b)=\sum_{a<r\le b}\frac1r.
+\]
+\end{lemma}
+
+\begin{proof}
+First peel the lower annulus.  Take as passive mark
+\[
+ M^-=D_n(b',U).
+\]
+For $r\in(b',b]$, a split at distance $r$ increases $J^-$ by one and leaves
+$M^-$ unchanged unless the source-cycle length lies in
+\[
+ (r,r+b]\cup(U,U+r].
+\]
+The union has total width at most $2b$.  By \eqref{eq:crude-root} and
+\eqref{eq:exception-holder}, its normalized selected-factor mass is at most
+$C_\kappa(b/n)^\beta$.  The difference between $S_{n,r}/n$ and one gives the
+other error.  Summing the Campbell discrepancy over $r$ and using
+$n/(n-r)\le2$ proves, by \cref{lem:passive-stein}, a joint Poisson
+approximation for $(J^-,M^-)$ with the first and third terms of
+\eqref{eq:annular-error}.
+
+Now write
+\[
+ M^-=J^++D_n(b',U').
+\]
+For $r\in(U,U']$, a split is passive whenever its source cycle has length
+larger than $r+U'$.  The exceptional interval $(r,r+U']$ has width $U'$,
+and lies below $n/2$ under the hypotheses.  The same argument gives the
+second and fourth terms.  Composing the two couplings completes the proof.
+\end{proof}
+
+\begin{lemma}[Factorial-cumulant transfer]\label{lem:cumulant-transfer}
+Fix $q\ge2$.  Suppose $X,Y$ are nonnegative integer-valued variables with
+\[
+ \TV(\cL(X),\cL(Y))\le\eta
+\]
+and
+\[
+ \E X^{2q}+\E Y^{2q}\le C_q H^{2q}.
+\]
+Then
+\[
+ \left|\kappa_q^{\mathrm F}(X)-\kappa_q^{\mathrm F}(Y)\right|
+ \le C_q'H^q\eta^{1/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Under a maximal coupling, $\Pp(X\ne Y)\le\eta$.  For $j\le q$,
+Cauchy--Schwarz gives
+\[
+ |\E(X)_j-\E(Y)_j|
+ \le C_{q,j}H^j\eta^{1/2}.
+\]
+The factorial cumulant is the fixed polynomial
+\[
+ \kappa_q^{\mathrm F}(X)
+ =\sum_{\pi\in\cP_q}
+ (-1)^{|\pi|-1}(|\pi|-1)!
+ \prod_{B\in\pi}\E(X)_{|B|}.
+\]
+Telescoping each product and using
+$\sum_{B\in\pi}|B|=q$ proves the claim.
+\end{proof}
+
+\subsection{Iterated logarithms}
+
+Set
+\[
+ \ell_1=\log n,
+ \qquad
+ \ell_{j+1}=\log\ell_j,
+\]
+and, for a fixed large $A$,
+\[
+ b_j=\lceil\ell_j^3\rceil,
+ \qquad
+ U_j=\left\lfloor\frac n{\ell_j^A}\right\rfloor,
+ \qquad
+ D_j=D_n(b_j,U_j).
+\]
+
+\begin{lemma}[Iterated-log peeling estimate]\label{lem:iterated-peel}
+Fix $q\ge2$ and choose $Q>2q+4$.  If $A=A(\kappa,Q)$ is sufficiently
+large, then, uniformly over every stage for which $\ell_{j+1}$ is large,
+\[
+ \TV\left(
+ \cL(D_j),
+ \cL(Z_j^-+Z_j^++\widetilde D_{j+1})
+ \right)
+ \le C_{\kappa,Q}\ell_{j+1}^{-Q},
+\]
+where the Poisson variables are independent of
+$\widetilde D_{j+1}\overset d=D_{j+1}$.  Moreover,
+\[
+ \E D_j^{2q}
+ +\E(Z_j^-+Z_j^++\widetilde D_{j+1})^{2q}
+ \le C_{\kappa,q}(1+\ell_{j+1})^{2q}.
+\]
+Consequently,
+\begin{equation}\label{eq:cumulant-step}
+ \left|
+ \kappa_q^{\mathrm F}(D_j)-
+ \kappa_q^{\mathrm F}(D_{j+1})
+ \right|
+ \le C_{\kappa,q,Q}\ell_{j+1}^{q-Q/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply \cref{lem:annular}.  For the lower annulus
+$(b_{j+1},b_j]$, choose depth $m\asymp\log\ell_{j+1}$ in the finite-$n$
+endpoint inequality \eqref{eq:endpoint-bracket}.  The reset term is then an
+arbitrarily high inverse power of $\ell_{j+1}$.  Every other endpoint term
+contains either a positive power of $b_j/n$, a negative power of
+$\sqrt{nb_{j+1}}$, or an exponentially small environment probability.
+Dyadic summation therefore gives
+\[
+ \Delta((b_{j+1},b_j])
+ \le C_{\kappa,Q}\ell_{j+1}^{-Q}.
+\]
+The exceptional term in \eqref{eq:annular-error} is even smaller.
+
+For the upper annulus $(U_j,U_{j+1}]$, one has
+$U_{j+1}/n=\ell_{j+1}^{-A}$.  The same depth and sufficiently large $A$
+make every endpoint and exceptional term at most
+$C\ell_{j+1}^{-Q}$.
+
+For the moment bound, apply \eqref{eq:factorial-dom} to lengths at most
+$n/(4q)$ and use harmonic summation:
+\[
+ \sum_{r\le b_j}\frac1r+
+ \sum_{U_j<r\le n/(4q)}\frac1r
+ =O_{\kappa,q}(1+\ell_{j+1}).
+\]
+The number of cycles longer than $n/(4q)$ is deterministically bounded by
+$4q$.  This gives the asserted moments.  Finally use
+\cref{lem:cumulant-transfer} and the additivity of factorial cumulants under
+independence; the Poisson terms contribute zero for $q\ge2$.
+\end{proof}
+
+\section{Microscopic--macroscopic independence}\label{sec:micro-macro}
+
+The terminal step of the peeling argument requires a joint version of the
+microscopic and macroscopic limit theorems.
+
+\begin{proposition}[Finite short cycles are independent of the PD partition]
+\label{prop:micro-macro}
+For every fixed $B$,
+\[
+ \left(
+ C_{n,1},\ldots,C_{n,B},
+ (L_{n,1}/n,L_{n,2}/n,\ldots)
+ \right)
+ \Longrightarrow
+ \left(
+ Z_1,\ldots,Z_B,\mathbf P
+ \right),
+\]
+where $(Z_1,\ldots,Z_B)$ is the independent Poisson vector from
+\cref{input:micro}, $\mathbf P\sim\PD(1)$, and the two objects are independent.
+The convergence also holds for mixed factorial moments of every fixed total
+degree and bounded continuous functions of the ranked partition.
+\end{proposition}
+
+\begin{proof}
+Fix nonnegative integers $k_1,\ldots,k_B$.  Expand
+\[
+ \prod_{r\le B}(C_{n,r})_{k_r}
+\]
+as a sum over ordered collections $\Gamma$ of prescribed disjoint short
+cycles.  The total number of exposed vertices
+\[
+ q=\sum_{r\le B}rk_r
+\]
+is fixed.
+
+Condition on one compatible prescribed collection.  In the clock-slab
+representation of \cite{LongPD2026}, conditioning on compatible exposed
+matching edges leaves the unexposed rows as independent permanental
+matchings on the residual minors.  Deleting $q$ complete cycles changes every
+fixed slab population and every slab-cell population by at most $q$.
+Consequently, on the deterministic good events of that paper, the residual
+history is regular with error $O(q/n)$.  The rooted closure, deletion and
+regeneration estimates are uniform over such regular histories.  Hence, for
+every bounded Lipschitz $F$ on the ranked simplex,
+\[
+ \E\left[F(\mathbf L_n/n)\mid\Gamma\right]
+ \longrightarrow\E F(\mathbf P)
+\]
+uniformly over the prescribed collection.
+
+The bad slab event is negligible after summing over $\Gamma$: fixed-order
+factorial domination supplies uniform second moments for the short-cycle
+factor.  Therefore
+\[
+ \E\left[
+ F(\mathbf L_n/n)
+ \prod_{r\le B}(C_{n,r})_{k_r}
+ \right]
+ \longrightarrow
+ \E F(\mathbf P)\prod_{r\le B}\lambda_r^{k_r}.
+\]
+This is the desired mixed factorial-moment factorization.
+\end{proof}
+
+\begin{corollary}[Uniform threshold counts]\label{cor:threshold-joint}
+Fix $B$ and a compact interval $[a,b]\subset(0,1)$.  Uniformly for
+$\eps\in[a,b]$, the pair
+\[
+ \left(
+ \sum_{r\le B}C_{n,r},
+ \sum_{r>\eps n}C_{n,r}
+ \right)
+\]
+converges in every fixed factorial moment to an independent sum of a Poisson
+variable and
+\[
+ N_\eps=\#\{j:P_j>\eps\},
+ \qquad\mathbf P\sim\PD(1).
+\]
+\end{corollary}
+
+\begin{proof}
+Use \cref{prop:micro-macro} on a finite grid of thresholds.  Between adjacent
+grid points, the expected number of $\PD(1)$ parts is the logarithmic mass
+$\int_a^b\dd x/x$.  Let the mesh tend to zero.  Since the prelimit threshold
+counts are uniformly bounded on $[a,b]$, the same argument controls all fixed
+factorial moments.
+\end{proof}
+
+\section{Factorial cumulants of small PD parts}\label{sec:PD-cumulants}
+
+Let
+\[
+ \mathbf P=(P_1,P_2,\ldots)\sim\PD(1),
+ \qquad
+ N_\eps=\#\{j:P_j>\eps\}.
+\]
+
+\begin{lemma}[Factorial moment measures of $\PD(1)$]
+\label{lem:PD-factorial-measure}
+For every $k\ge1$, the ordered $k$-point factorial moment measure of the
+parts of $\PD(1)$ is
+\begin{equation}\label{eq:PD-factorial-measure}
+ \one_{\{x_1+\cdots+x_k<1\}}
+ \frac{\dd x_1\cdots\dd x_k}{x_1\cdots x_k}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the size-biased $\GEM(1)$ representation
+\[
+ V_1=U_1,
+ \qquad
+ V_j=U_j\prod_{i<j}(1-U_i),
+\]
+with independent uniform $U_i$.  Sequential size-biased sampling gives the
+ordered factorial Campbell formula.  The triangular change of variables from
+$(U_1,\ldots,U_k)$ to $(V_1,\ldots,V_k)$ has Jacobian that reduces the density
+to \eqref{eq:PD-factorial-measure}; see
+\cite[Chapter~3]{Pitman2006}.
+\end{proof}
+
+\begin{proposition}[Small-threshold PD cumulants]\label{prop:PD-cumulants}
+For every fixed $q\ge2$,
+\begin{equation}\label{eq:PD-cumulant-limit}
+ \kappa_q^{\mathrm F}(N_\eps)
+ \longrightarrow
+ (-1)^{q+1}(q-1)!\zeta(q)
+ \qquad(\eps\downarrow0).
+\end{equation}
+For $q=2$,
+\begin{equation}\label{eq:PD-var-exact}
+ \kappa_2^{\mathrm F}(N_\eps)
+ =-
+ \int_{\substack{x,y>\eps\\x+y>1}}
+ \frac{\dd x\dd y}{xy},
+\end{equation}
+and
+\[
+ 0\le\zeta(2)+\kappa_2^{\mathrm F}(N_\eps)
+ \le2\log\frac1{1-\eps}.
+\]
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:PD-factorial-measure},
+\begin{equation}\label{eq:PD-pgf-series}
+ \E(1+w)^{N_\eps}
+ =\sum_{k\ge0}\frac{w^k}{k!}
+ \int_{\substack{x_i>\eps\\x_1+\cdots+x_k<1}}
+ \prod_{i=1}^k\frac{\dd x_i}{x_i}.
+\end{equation}
+For real $w>0$, let $\mathcal N_{\eps,w}$ be a Poisson process on
+$[\eps,1]$ with intensity $w\dd x/x$, and let $S_{\eps,w}$ be the sum of its
+points.  The Poisson expansion gives
+\[
+ \eps^w\E(1+w)^{N_\eps}
+ =\Pp\{S_{\eps,w}<1\}.
+\]
+As $\eps\downarrow0$, $S_{\eps,w}$ converges to the generalized Dickman
+subordinator with parameter $w$.  Its density on $(0,1]$ is
+\[
+ \frac{e^{-\gamma w}}{\Gamma(w)}x^{w-1};
+\]
+see \cite{CaravennaSunZygouras2019}.  Hence
+\begin{equation}\label{eq:PD-dickman}
+ \eps^w\E(1+w)^{N_\eps}
+ \longrightarrow
+ \frac{e^{-\gamma w}}{\Gamma(1+w)}.
+\end{equation}
+The generalized Dickman laws depend analytically on the parameter near
+$w=0$; this also follows directly from the Poisson-series representation
+\eqref{eq:PD-pgf-series} by dominated coefficient extraction.  See
+\cite{Covo2009,Pinsky2018} for complementary treatments of generalized
+Dickman limits.  Hence the convergence in \eqref{eq:PD-dickman} may be
+differentiated to every fixed order at $w=0$.  Therefore
+\[
+ \log\E(1+w)^{N_\eps}
+ =w\log(1/\eps)-\gamma w-\log\Gamma(1+w)+o(1)
+\]
+coefficientwise.  Since
+\[
+ \log\Gamma(1+w)
+ =-\gamma w+
+ \sum_{q=2}^\infty\frac{(-1)^q\zeta(q)}q w^q,
+\]
+we obtain \eqref{eq:PD-cumulant-limit}.
+
+For $q=2$, the one- and two-point measures give directly
+\eqref{eq:PD-var-exact}.  The omitted region where $x\le\eps$ or
+$y\le\eps$ is bounded by
+$2\int_0^\eps[-\log(1-x)]\dd x/x$, proving the explicit estimate.
+\end{proof}
+
+\section{Universal factorial cumulants}\label{sec:universal-cumulants}
+
+\begin{proof}[Proof of \cref{thm:cumulants}]
+Fix $q\ge2$, and choose $Q>2q+4$ and then $A=A(\kappa,Q)$ as in
+\cref{lem:iterated-peel}.  The initial passive core
+\cref{input:passive-core} gives
+\[
+ \kappa_q^{\mathrm F}(K_n)-\kappa_q^{\mathrm F}(D_1)\longrightarrow0.
+\]
+
+Fix a large number $H$, and let $m=m(n,H)$ be the largest integer such that
+\[
+ \ell_{m+1}\ge H.
+\]
+Iterating \eqref{eq:cumulant-step} for $j=1,\ldots,m-1$ gives
+\begin{equation}\label{eq:terminal-reduction}
+ \kappa_q^{\mathrm F}(K_n)
+ =\kappa_q^{\mathrm F}(D_m)
+ +O_{\kappa,q}(e^{-c_qH})+o_n(1).
+\end{equation}
+Indeed, if $s=Q/2-q>2$, then
+$\ell_m\ge e^H$ and
+\[
+ \sum_{j=1}^{m-1}\ell_{j+1}^{-s}
+ \le C_se^{-sH}.
+\]
+
+For fixed $H$,
+\[
+ e^H\le\ell_m<e^{e^H}.
+\]
+Thus $b_m$ ranges over a finite set depending only on $H$, while
+\[
+ \eps_m:=U_m/n
+\]
+stays in the compact interval
+$[e^{-Ae^H}/2,2e^{-AH}]$ for large $n$.  By
+\cref{cor:threshold-joint}, uniformly over these terminal parameters,
+$D_m$ converges in fixed factorial moments to
+\[
+ P_m+N_{\eps_m},
+\]
+where $P_m$ is Poisson and independent of the PD threshold count.
+Consequently,
+\[
+ \kappa_q^{\mathrm F}(D_m)
+ -\kappa_q^{\mathrm F}(N_{\eps_m})\longrightarrow0
+\]
+for fixed $H$.
+
+Since $\eps_m\le2e^{-AH}$, \cref{prop:PD-cumulants} gives
+\[
+ \lim_{H\to\infty}\limsup_{n\to\infty}
+ \left|
+ \kappa_q^{\mathrm F}(N_{\eps_m})
+ -(-1)^{q+1}(q-1)!\zeta(q)
+ \right|=0.
+\]
+Combining this with \eqref{eq:terminal-reduction} proves
+\eqref{eq:cumulant-main}.  The variance formula follows from
+$\kappa_2^{\mathrm F}(K_n)=\Var K_n-\E K_n$ and
+\cref{thm:mean-shift}.
+\end{proof}
+
+\begin{corollary}[Coefficientwise mod-Poisson residue]
+\label{cor:coefficientwise}
+For every fixed $m$, the Taylor expansion at $w=0$ satisfies
+\[
+ \log\E(1+w)^{K_n}-w\log n
+ =A_fw-\log\Gamma(1+w)+o(w^m)
+\]
+in the coefficientwise sense through degree $m$.
+\end{corollary}
+
+\begin{proof}
+The coefficient of $w$ is
+$\E K_n-\log n=\gamma+A_f+o(1)$, while
+\[
+ -\log\Gamma(1+w)
+ =\gamma w+\sum_{q\ge2}
+ \frac{(-1)^{q+1}\zeta(q)}q w^q.
+\]
+Apply \cref{thm:cumulants} to every fixed degree.
+\end{proof}
+
+\section{Open problems and further directions}\label{sec:open}
+
+The results above determine every fixed Taylor coefficient of the expected
+analytic residue.  They do not prove convergence on a fixed complex
+neighborhood.
+
+\begin{conjecture}[Profile mod-Poisson convergence]
+\label{conj:mod-poisson}
+There exists $\delta_f>0$ such that, locally uniformly for
+$|z-1|<\delta_f$,
+\[
+ n^{1-z}\E z^{K_n}
+ \longrightarrow
+ \frac{e^{A_f(z-1)}}{\Gamma(z)}.
+\]
+\end{conjecture}
+
+A sufficient remaining estimate is the normal-family bound
+\[
+ \sup_n\sup_{|z-1|\le\delta}
+ \left|n^{1-z}\E z^{K_n}\right|<\infty
+\]
+for some $\delta>0$.  Equivalently, it would suffice to prove the uniform
+factorial-cumulant estimate
+\[
+ |\kappa_q^{\mathrm F}(K_n)|
+ \le C_f^q(q-1)!,
+ \qquad q\ge2,
+\]
+with constants independent of $n$ and $q$.
+
+\begin{problem}[Quantitative mean and variance rates]
+Obtain explicit rates in
+\[
+ \E K_n-H_n-A_f\to0
+\]
+and
+\[
+ \Var K_n-\E K_n+\zeta(2)\to0.
+\]
+A rate would propagate into the deterministic-center Poisson approximation
+and the second signed Poisson--Charlier expansion.
+\end{problem}
+
+\begin{problem}[Joint total and short-cycle transform]
+For fixed $R$, prove the joint limit
+\[
+ n^{1-z}\E\left[
+ z^{K_n}\prod_{r=1}^Ru_r^{C_{n,r}}
+ \right]
+ \longrightarrow
+ \frac1{\Gamma(z)}
+ \exp\left
+ \{A_f(z-1)+z\sum_{r=1}^R\lambda_r(u_r-1)\right\}.
+\]
+This would identify how the global cycle tilt changes the microscopic Poisson
+means.
+\end{problem}
+
+\begin{problem}[Marked and discontinuous profiles]
+Extend the Fredholm and cumulant theorems to marked limiting profiles
+\[
+ \dd x\,\eta_x(\dd\vartheta),
+ \qquad 0<m\le\vartheta\le M,
+\]
+including discontinuous profiles and rapidly oscillating triangular arrays.
+The nuclear proof extends whenever the aggregate rate law has positive mass
+arbitrarily close to its positive essential infimum; the remaining issue is a
+suitable fixed-cycle trace theorem.
+\end{problem}
+
+\begin{problem}[Higher-order asymptotic residue]
+Under additional smoothness on $f$, determine whether
+\[
+ n^{1-z}\E z^{K_n}
+ =\frac{e^{A_f(z-1)}}{\Gamma(z)}
+ \left(1+\frac{B_f(z)}n+o(n^{-1})\right)
+\]
+holds locally uniformly.  Such an expansion would give second-order constants
+for the mean and every fixed factorial cumulant.
+\end{problem}
+
+\begin{remark}[Singular profiles]
+The positive-profile hypothesis excludes endpoint-singular families such as
+the Sukhatme rates.  In those models the microscopic and macroscopic scales
+can interact through an additional boundary process, and the present
+three-scale decomposition should not be transferred without a separate
+endpoint analysis.
+\end{remark}
+
+\section*{Acknowledgment of dependencies}
+
+This paper is a synthesis of theorem packages developed in the companion
+Luce/Tsetlin manuscripts \cite{LongMesoscopic2026,LongMicroscopic2026,
+LongPD2026,LongTotalCycles2026,LongOrderEdgeworth2026}.  The new contributions
+are the summable mesoscopic mean estimate, the trace-class refinement and
+Fredholm formula, the annular passive-Poisson peeling argument, the explicit
+microscopic--macroscopic independence corollary, and the resulting mean,
+variance and fixed-order factorial-cumulant limits.
+
+\begin{thebibliography}{99}
+
+\bibitem{ArratiaBarbourTavare2003}
+R.~Arratia, A.~D. Barbour, and S.~Tavar\'e,
+\emph{Logarithmic Combinatorial Structures: A Probabilistic Approach},
+EMS Monographs in Mathematics, European Mathematical Society, Z\"urich, 2003.
+
+\bibitem{ArratiaBarbourTavare2006}
+R.~Arratia, A.~D. Barbour, and S.~Tavar\'e,
+A tale of three couplings: Poisson--Dirichlet and GEM approximations for
+random permutations,
+\emph{Combin. Probab. Comput.} \textbf{15} (2006), 31--62.
+
+\bibitem{BarbourHolstJanson1992}
+A.~D. Barbour, L.~Holst, and S.~Janson,
+\emph{Poisson Approximation},
+Oxford Studies in Probability, Clarendon Press, Oxford, 1992.
+
+\bibitem{BorgaChatterjeeDiaconis2025}
+J.~Borga, S.~Chatterjee, and P.~Diaconis,
+Permuton and local limits for the Luce model,
+preprint, 2025, \href{https://arxiv.org/abs/2509.07729}{arXiv:2509.07729}.
+
+\bibitem{CaravennaSunZygouras2019}
+F.~Caravenna, R.~Sun, and N.~Zygouras,
+The Dickman subordinator, renewal theorems, and disordered systems,
+\emph{Electron. J. Probab.} \textbf{24} (2019), paper no.~101, 1--40.
+
+\bibitem{ChatterjeeDiaconisKim2023}
+S.~Chatterjee, P.~Diaconis, and G.~B. Kim,
+Enumerative theory for the Tsetlin library,
+preprint, 2023, \href{https://arxiv.org/abs/2306.16521}{arXiv:2306.16521}.
+
+\bibitem{ChhaibiDelbaenMeliotNikeghbali2017}
+R.~Chhaibi, F.~Delbaen, P.-L. M\'eliot, and A.~Nikeghbali,
+Mod-$\phi$ convergence: approximation of discrete measures and harmonic
+analysis on the torus,
+\emph{Ann. Inst. Fourier} \textbf{70} (2020), 1115--1197.
+
+
+\bibitem{Covo2009}
+S.~Covo,
+On approximations of small jumps of subordinators with particular emphasis
+on a Dickman-type limit,
+\emph{J. Appl. Probab.} \textbf{46} (2009), 732--755.
+
+\bibitem{FerayMeliotNikeghbali2016}
+V.~F\'eray, P.-L. M\'eliot, and A.~Nikeghbali,
+\emph{Mod-$\phi$ Convergence: Normality Zones and Precise Deviations},
+SpringerBriefs in Probability and Mathematical Statistics, Springer, 2016.
+
+\bibitem{LongMesoscopic2026}
+C.~D. Long,
+Mesoscopic cycles of comparable-rate Luce permutations: a switching proof
+of Conjecture 13.1,
+preprint, 2026, in the repository
+\url{https://github.com/long-mathematics/luce-tsetlin-permutations}.
+
+\bibitem{LongMicroscopic2026}
+C.~D. Long,
+Microscopic cycles and sparse entries for regular Luce profiles,
+preprint, 2026, in the repository
+\url{https://github.com/long-mathematics/luce-tsetlin-permutations}.
+
+\bibitem{LongOrderEdgeworth2026}
+C.~D. Long,
+A sharp Berry--Esseen theorem and first Edgeworth expansion for the
+Erd\H{o}s--Tur\'an law of comparable-rate Luce permutations,
+preprint, 2026, in the repository
+\url{https://github.com/long-mathematics/luce-tsetlin-permutations}.
+
+\bibitem{LongPD2026}
+C.~D. Long,
+Poisson--Dirichlet universality for Luce permutations,
+preprint, 2026, in the repository
+\url{https://github.com/long-mathematics/luce-tsetlin-permutations}.
+
+\bibitem{LongTotalCycles2026}
+C.~D. Long,
+Poisson approximation and lattice Edgeworth expansions for total Luce
+cycles,
+preprint, 2026, in the repository
+\url{https://github.com/long-mathematics/luce-tsetlin-permutations}.
+
+\bibitem{Luce1959}
+R.~D. Luce,
+\emph{Individual Choice Behavior: A Theoretical Analysis},
+Wiley, New York, 1959.
+
+\bibitem{Pitman2006}
+J.~Pitman,
+\emph{Combinatorial Stochastic Processes},
+Lecture Notes in Mathematics, vol.~1875, Springer, Berlin, 2006.
+
+
+\bibitem{Pinsky2018}
+R.~G. Pinsky,
+Probabilistic proofs of some generalized Mertens formulas via generalized
+Dickman distributions,
+preprint, 2018, \href{https://arxiv.org/abs/1809.04888}{arXiv:1809.04888}.
+
+\bibitem{Simon2005}
+B.~Simon,
+\emph{Trace Ideals and Their Applications}, 2nd ed.,
+Mathematical Surveys and Monographs, vol.~120,
+American Mathematical Society, Providence, RI, 2005.
+
+\end{thebibliography}
+
+\end{document}
