@@ -1,0 +1,561 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Quantitative inverse Luce
+calibration}\label{quantitative-inverse-luce-calibration}
+
+\subsection{Curvature control, matrix-free derivatives, and an
+occupation-time
+preconditioner}\label{curvature-control-matrix-free-derivatives-and-an-occupation-time-preconditioner}
+
+Research note --- 24 October 2026.
+
+\textbf{Status.} The statements below are derived in this investigation.
+The central curvature and bulk spectral estimates have proofs below;
+their publication novelty has not been established. The numerical
+prototype validates formulas but is not an interval-certified library.
+Inverse existence/uniqueness, exponential-clock inclusion formulas, and
+general perturbed-optimizer convexity are prior work, not claimed here
+as discoveries.
+
+\subsection{1. Model and established
+background}\label{model-and-established-background}
+
+There are N items and a sample size 1 \textless= k \textless{} N. Set
+w\_i = exp(theta\_i). The Luce sample is the first k arrivals of
+independent Exp(w\_i) clocks, equivalently the k largest theta\_i + G\_i
+for independent standard Gumbels. Let pi\_i(theta) be the probability of
+including item i. For a target p with 0 \textless{} p\_i \textless{} 1
+and sum p\_i = k, inverse weights exist uniquely modulo common scaling.
+Fix sum theta\_i = 0.
+
+Define
+
+\[F_k(\theta)=\mathbb E\max_{|S|=k}\sum_{i\in S}(\theta_i+G_i),
+\qquad f_p(\theta)=F_k(\theta)-p^T\theta.\]
+
+Then grad F\_k = pi and H = Hess F\_k is positive definite on the
+zero-sum subspace. For i != j, write H\_ij = -c\_ij. With B\_l(t)
+independent Bernoulli(1-exp(-w\_l t)),
+
+\[c_{ij}=w_iw_j\int_0^\infty t e^{-(w_i+w_j)t}
+\Pr\{\sum_{\ell\ne i,j}B_\ell(t)=k-1\}\,dt>0.\]
+
+The diagonal is H\_ii = sum\_\{j != i\} c\_ij, so
+
+\[v^THv=\sum_{i<j}c_{ij}(v_i-v_j)^2.\]
+
+This Hessian is not the covariance matrix of the Luce inclusion
+indicators. Negative off-diagonal derivatives do not imply negative
+dependence of those indicators.
+
+\subsection{2. Global relative-curvature
+bound}\label{global-relative-curvature-bound}
+
+Write osc(h) = max h\_i - min h\_i and b = k+1.
+
+\textbf{Theorem 1.} For all theta,h,
+
+\[e^{-b\operatorname{osc}(h)}H(\theta)
+\preceq H(\theta+h)
+\preceq e^{b\operatorname{osc}(h)}H(\theta).
+\tag{1}\]
+
+The same two-sided comparison holds for each individual c\_ij.
+
+\textbf{Proof.} Expanding the Poisson-binomial atom gives
+
+\[c_{ij}=w_iw_j\sum_{\substack{S\subset[N]\setminus\{i,j\}\\|S|=k-1}}
+\int_0^\infty t\exp(-t\sum_{\ell\notin S}w_\ell)
+\prod_{\ell\in S}(1-e^{-w_\ell t})\,dt.\]
+
+First subtract min(h) from every coordinate of h, which leaves c\_ij
+unchanged because a common rate scaling is absorbed by a change of time.
+Thus 0 \textless= h\_l \textless= d = osc(h). The prefactor increases by
+at most exp(2d). Each of the k-1 product factors increases by at most
+exp(d), by 1-exp(-a x) \textless= a(1-exp(-x)) for a \textgreater= 1.
+The exponential factor cannot increase. This proves the upper bound
+exp((k+1)d). Apply it in the reverse direction to obtain the lower
+bound. Sum the edge energy identities to obtain (1). QED.
+
+Equivalently,
+
+\[|D^3F_k(\theta)[h,v,v]|
+\le (k+1)\operatorname{osc}(h)\,v^TH(\theta)v.\]
+
+This is a model-specific generalized self-concordance estimate.
+Generalized self-concordant Newton analysis is established prior work;
+the explicit bound for this objective is the candidate contribution.
+
+\subsubsection{2.1 Explicit damped Newton
+step}\label{explicit-damped-newton-step}
+
+Let r = pi(theta)-p, d = -H(theta)\^{}dagger r, lambda\^{}2 =
+r\textsuperscript{TH}dagger r, and beta = (k+1)osc(d). Set
+
+\[\alpha=\frac{\log(1+\beta)}\beta,
+\quad \alpha=1\text{ at }\beta=0.
+\tag{2}\]
+
+Then, for a nonzero residual,
+
+\[f_p(\theta+\alpha d)-f_p(\theta)
+\le -\lambda^2\frac{(1+\beta)\log(1+\beta)-\beta}{\beta^2}<0.
+\tag{3}\]
+
+The limiting decrement at beta = 0 is -lambda\^{}2/2.
+
+\textbf{Proof.} Along theta+t d, (1) bounds the directional curvature
+above by exp(beta t)lambda\^{}2. Twice integrating gives
+
+\[f_p(\theta+t d)-f_p(\theta)
+\le -t\lambda^2+\lambda^2\frac{e^{\beta t}-1-\beta t}{\beta^2}.\]
+
+Its right-hand side is minimized at (2), yielding (3).
+
+The iteration is globally convergent in exact arithmetic, with exact
+oracles. Indeed, f\_p is coercive on sum theta = 0: F\_k differs by a
+bounded amount from the support function of the hypersimplex, and p is
+in its relative interior. On a compact sublevel set H has positive
+minimum eigenvalue on the zero-sum subspace. The steps and damping
+factors are uniformly controlled there, and the descent inequality
+implies r tends to zero. Uniqueness identifies the limit. Smoothness and
+alpha = 1-O(\textbar\textbar d\textbar\textbar) give local quadratic
+convergence. No dimension-uniform bound on the number of outer
+iterations is asserted. The factor k+1 can be conservative.
+
+\subsubsection{2.2 Inexact direction and certified directional
+damping}\label{inexact-direction-and-certified-directional-damping}
+
+The Newton system need not be solved exactly. For any descent direction
+d, put A = -r\^{}Td \textgreater{} 0, B = d\^{}THd \textgreater{} 0 and
+beta = (k+1)osc(d). The same argument gives a safe step
+
+\[\alpha=\frac{\log(1+\beta A/B)}{\beta}.
+\tag{4}\]
+
+If validated numerical calculations establish 0 \textless{} A\_low
+\textless= A and B \textless= B\_up, replacing A/B in (4) by
+A\_low/B\_up retains a rigorous descent guarantee. At beta = 0 use
+A\_low/B\_up. This requires bounds on just a gradient-direction product
+and a Hessian quadratic form, not a dense interval Hessian. A full
+convergence theorem for a particular finite-precision implementation
+additionally needs an accuracy-refinement policy.
+
+\subsubsection{2.3 Universal smoothness}\label{universal-smoothness}
+
+Condition on the k-th clock Y among all items except i. Then
+
+\[\pi_i=\mathbb E(1-e^{-w_iY}),\qquad
+H_{ii}=\mathbb E(w_iY e^{-w_iY})\le1/e.\]
+
+Consequently lambda\_max(H) \textless= 2/e by the Laplacian/Gershgorin
+bound. Moreover Jensen gives
+
+\[H_{ii}\le -(1-\pi_i)\log(1-\pi_i).\]
+
+Thus theta \textless- theta - (e/2)(pi(theta)-p) is a globally
+convergent exact-oracle gradient fallback. A useful global lower
+curvature bound independent of the target cannot hold: even for k=1,
+approaching the probability-simplex boundary makes the inverse problem
+ill-conditioned.
+
+\subsection{3. Bulk spectral approximation from occupation
+times}\label{bulk-spectral-approximation-from-occupation-times}
+
+Assume, after common scaling, a \textless= w\_i \textless= b for fixed
+0\textless a\textless=b\textless infinity, and epsilon \textless= k/N
+\textless= 1-epsilon. Constants in this section depend only on
+a,b,epsilon.
+
+Define tau by
+
+\[\sum_i(1-e^{-w_i\tau})=k,\]
+
+and put
+
+\[a_i=\tau w_i e^{-w_i\tau},\qquad A_0=\sum_i a_i,
+\qquad L_0=\operatorname{diag}(a)-aa^T/A_0.\]
+
+Here the vector a is distinct from the lower rate-bound a used in the
+assumptions.
+
+\textbf{Theorem 2.} Uniformly over all such rate arrays and pairs i !=
+j,
+
+\[c_{ij}=\frac{a_i a_j}{A_0}\{1+O(N^{-1/2})\}.
+\tag{5}\]
+
+Hence, for eta\_N \textless= C/sqrt(N),
+
+\[(1-\eta_N)L_0\preceq H\preceq(1+\eta_N)L_0.
+\tag{6}\]
+
+For sufficiently large N, the preconditioned condition number on the
+zero-sum subspace is at most (1+eta\_N)/(1-eta\_N). In particular it
+tends to one. This is an asymptotic theorem with uniform constants, not
+an assertion that eta\_N is a computed finite-instance certificate.
+
+\textbf{Proof.} Remove i,j. Among the remaining n=N-2 clocks, put j0=k-1
+and let U\_j0,U\_(j0+1) be successive arrival times. For sufficiently
+large N in the bulk regime, 1 \textless= j0 \textless{} n.~Let
+
+\[g(t)=w_iw_j t e^{-(w_i+w_j)t}.\]
+
+Fubini and the fact that the arrival count equals j0 precisely on one
+interarrival interval give the exact identity
+
+\[c_{ij}=\mathbb E\int_{U_{j0}}^{U_{j0+1}}g(t)\,dt.
+\tag{7}\]
+
+Let Lambda be the total rate still alive just after U\_j0. Conditional
+on the history, Delta=U\_(j0+1)-U\_j0 is exponential with rate Lambda.
+Deterministically Lambda \textgreater= a(N-k-1) \textgreater= cN for all
+sufficiently large N. Since \textbar g'\textbar{} \textless= b\^{}2,
+
+\[c_{ij}=\mathbb E\{g(U_{j0})/\Lambda\}+O(N^{-2}).
+\tag{8}\]
+
+Set A = sum\_l w\_l exp(-w\_l tau). This is between constant multiples
+of N. At deterministic time tau the count C among the n remaining clocks
+has mean k-q\_i(tau)-q\_j(tau), hence differs in mean from j0 by at most
+one and has variance at most N/4. For L(tau)=sum\_(l != i,j) w\_l
+1(T\_l\textgreater tau), variance is at most b\^{}2N/4, and its mean
+differs from A by at most 2b. Since survivors at any two times are
+nested,
+
+\[|\Lambda-L(\tau)|\le b|C(\tau)-j0|,
+\qquad \mathbb E|\Lambda-A|=O(\sqrt N).
+\tag{9}\]
+
+Also
+
+\[\mathbb E|U_{j0}-\tau|=O(N^{-1/2}).
+\tag{10}\]
+
+For completeness, tau is uniformly bounded above and away from zero. On
+a fixed interval {[}0,T0{]} containing all possible tau, the derivative
+of the mean arrival count is \textgreater= cN. Applying Hoeffding to
+C(t) and integrating the resulting exp(-cNs\^{}2) bounds establishes
+(10) on this interval. Choose T0 sufficiently large depending only on
+a,b,epsilon. For t\textgreater T0, the event U\_j0\textgreater t
+requires at least epsilon N/2 surviving clocks, and a union bound gives
+at most 2\^{}N exp(-a t epsilon N/2). This controls the remaining tail
+integral.
+
+Equations (8)-(10), the deterministic lower bound on Lambda, and the
+Lipschitz bound on g yield
+
+\[c_{ij}=g(\tau)/A+O(N^{-3/2}).\]
+
+The leading term g(tau)/A is at least c/N, uniformly. It is exactly a\_i
+a\_j/A\_0. This proves (5). Applying the pairwise estimate to the
+Laplacian energy representation proves (6). QED.
+
+\subsubsection{3.1 Linear-time
+preconditioner}\label{linear-time-preconditioner}
+
+For sum r\_i = 0, a solution to L\_0 d = r is
+
+\[d_i=r_i/a_i+c.\]
+
+Choose c to make sum d\_i=0. Thus applying the inverse preconditioner
+costs O(N), without a matrix factorization. For sufficiently large N
+under the stated assumptions, preconditioned conjugate-gradient
+iteration counts for a fixed relative linear-solve tolerance are bounded
+independently of N. This does not count the work inside an HVP and does
+not prove a dimension-independent outer calibration iteration count.
+
+\subsubsection{3.2 What is and is not new
+here}\label{what-is-and-is-not-new-here}
+
+The deterministic-threshold approximation pi\_i approximately
+1-exp(-w\_i tau), and the initial inverse w\_i approximately
+-log(1-p\_i), are classical. The matrix L\_0 is their natural
+derivative. The strongest candidate contribution in this section is the
+uniform relative edgewise error, spectral equivalence, and elementary
+occupation-time proof, not the heuristic or its differentiation by
+itself.
+
+\subsection{4. Simultaneous marginals and Hessian-vector
+products}\label{simultaneous-marginals-and-hessian-vector-products}
+
+Let q\_i(t)=1-exp(-w\_i t), b\_i(t)=exp(-w\_i t). At each quadrature
+node,
+
+\[P_t(z)=\prod_i(b_i(t)+q_i(t)z).\]
+
+If P\_(i,r) is the probability of r arrivals among items before i, and
+C\_(i,s) is the probability of at most s arrivals among items after i,
+then
+
+\[\Pr(C_{-i}(t)\le k-1)=\sum_{r=0}^{k-1}P_{i,r}C_{i,k-1-r}.
+\tag{11}\]
+
+All prefix PMFs and suffix CDFs can be computed with O(Nk) work at the
+node. This avoids repeating a full Poisson-binomial computation for each
+omitted item. Every term in (11) is nonnegative, and no division of
+nearly singular polynomials is required.
+
+For k\textgreater N/2, instead compute exclusions using the number of
+unarrived clocks and the cutoff N-k-1. This reduces the state count to
+m=min(k,N-k). It does not identify the complementary subset law with a
+Luce law having reciprocal weights.
+
+For a direction v,
+
+\[\dot q_i(t)=t w_i e^{-w_i t}v_i.\]
+
+Differentiate the forward and backward recurrences in this one
+direction. For example,
+
+\[\dot P^{new}_r=b_i\dot P_r+q_i\dot P_{r-1}
++\dot q_i(P_{r-1}-P_r).\]
+
+This computes H(theta)v with the same O(Nm) arithmetic order as all
+marginals. With Q quadrature nodes, the cost is O(QNm). A Hessian-vector
+oracle does not require constructing an N by N Hessian. Memory can be
+reduced by processing quadrature nodes in batches and checkpointing; the
+included vectorized prototype stores all nodes simultaneously.
+
+\subsubsection{4.1 Faster arithmetic using a product
+tree}\label{faster-arithmetic-using-a-product-tree}
+
+For k\textless=N/2, a scalar node potential is E min(k,C(t)), which is
+
+\[k-\sum_{r=0}^{k-1}(k-r)[z^r]P_t(z).\]
+
+Its log-weight gradient is t times the marginal clock integrand.
+Subtract a fixed reference before integrating in d(log t) if a potential
+value is required. For the complementary computation, use the analogous
+capped unarrived count and add sum theta\_i to the integrated potential
+difference.
+
+A balanced polynomial product tree, truncating to m-1, has O(N
+log\^{}2(m+1)) arithmetic work with FFT multiplication. Reverse
+differentiation gives all gradients, and forward-over-reverse
+differentiation gives an HVP at the same asymptotic arithmetic cost.
+With Q nodes the bound is O(QN log\^{}2(m+1)). This is not an end-to-end
+precision complexity theorem: Q, precision, Newton iterations, and FFT
+numerical errors still need analysis. The FFT variant is not implemented
+in the prototype. Product-tree ideas and their use for related
+conditional-Poisson sampling are prior art.
+
+\subsection{5. Certification and
+robustness}\label{certification-and-robustness}
+
+\subsubsection{5.1 Log-time tails}\label{log-time-tails}
+
+In x=log t coordinates the direct marginal integrand is z\_i
+exp(-z\_i)Pr(C\_-i\textless=k-1), where z\_i=exp(theta\_i+x). For
+t\textless L, the omitted marginal mass is \textless=1-exp(-w\_i
+L)\textless=w\_i L. For t\textgreater U it is \textless=exp(-w\_i U).
+Thus a deterministic tail budget is easy to obtain. A quadrature
+routine's reported error estimate, however, is not by itself a rigorous
+enclosure. Full certification needs validated quadrature, rounding
+bounds, and corresponding derivative-tail bounds.
+
+\subsubsection{5.2 Residual-to-parameter
+certificate}\label{residual-to-parameter-certificate}
+
+Suppose lambda\_min(H(theta)\textbar\_(1 perp)) \textgreater= mu
+\textgreater{} 0, and a validated bound gives
+\textbar\textbar pi(theta)-p\textbar\textbar\_2 \textless= rho. Put
+B=sqrt(2)(k+1). If B rho \textless{} mu, then the exact normalized
+solution theta* satisfies
+
+\[\|\theta-\theta_*\|_2
+\le -\frac1B\log(1-B\rho/\mu).
+\tag{12}\]
+
+\textbf{Proof.} Set u=theta*-theta,
+s=\textbar\textbar u\textbar\textbar\_2. Since osc(u)\textless=sqrt(2)s,
+(1) gives
+
+\[u^T\{\pi(\theta_*)-\pi(\theta)\}
+\ge \mu s^2\int_0^1e^{-Bst}dt
+=\frac{\mu s}{B}(1-e^{-Bs}).\]
+
+The left side is at most rho s. Solve the resulting inequality. QED.
+
+An electrical-network version can be sharper. Put
+lambda\textsuperscript{2=r}TH\^{}dagger r and
+
+\[R_{max}=\max_{i,j}(e_i-e_j)^TH^\dagger(e_i-e_j).\]
+
+If (k+1)sqrt(R\_max)lambda\textless1, then
+
+\[\operatorname{osc}(\theta_*-\theta)
+\le-\frac1{k+1}\log\{1-(k+1)\sqrt{R_{max}}\lambda\}.
+\tag{13}\]
+
+This follows by the same argument in the H-norm and the
+effective-resistance inequality
+osc(u)\textless=sqrt(R\_max)\textbar\textbar u\textbar\textbar\_H.
+Certified use needs bounds for the quantities in (12) or (13), not just
+approximate eigenvalues.
+
+\subsubsection{5.3 Control of the entire sampling
+law}\label{control-of-the-entire-sampling-law}
+
+Let P\_theta\^{}(k) be the ordered k-sample law. If
+osc(theta'-theta)\textless=d, then
+
+\[D_{KL}(P_\theta^{(k)}\Vert P_{\theta'}^{(k)})\le kd^2/8,
+\qquad d_{TV}(P_\theta^{(k)},P_{\theta'}^{(k)})\le\sqrt{k}\,d/4.
+\tag{14}\]
+
+At each successive draw the log-weight shift is in an interval of width
+d; the conditional KL divergence equals log E exp(h)-E h and is
+\textless=d\^{}2/8 by Hoeffding's lemma. Sum by the KL chain rule and
+apply Pinsker. Unordered subset laws satisfy the same bound by data
+processing. Thus a certified parameter error can certify the full
+design, not just its marginals.
+
+\subsubsection{5.4 Boundary inputs}\label{boundary-inputs}
+
+Exact targets p\_i=0 should be excluded deterministically; targets
+p\_i=1 should be included deterministically. Reduce N and k and solve
+only for the strictly fractional coordinates. This is a
+boundary-extension design, not a finite-positive-weight representation
+of the original full Luce model. Near-zero or near-one targets must not
+be silently rounded. Relative marginal errors and, where needed,
+arbitrary precision matter.
+
+For Horvitz-Thompson use, if achieved probabilities are q and nominal
+targets are p, the bias is sum\_i(q\_i-p\_i)y\_i/p\_i. A relative
+probability error bound \textbar q\_i/p\_i-1\textbar\textless=epsilon
+therefore implies absolute bias \textless=epsilon
+sum\_i\textbar y\_i\textbar. This explains why a small absolute residual
+alone can be inadequate for rare items.
+
+\subsection{6. Prototype checks}\label{prototype-checks}
+
+See validation\_results.json and run validate.py to reproduce the
+current checks. These are floating-point numerical checks, not proof
+certificates or comparisons against all existing software.
+
+Independent exhaustive ordered-sample enumeration for 14 cases with
+N=3,\ldots,7 gave maximum marginal error about 5.1e-14, maximum
+Hessian-entry error about 1.6e-12, and maximum HVP error about 3.2e-12.
+
+Damped calibration examples converged in 4, 5, and 12 updates. The last
+target was (0.0001,0.03,0.2,0.77,0.9999), k=2. Finer quadrature gave
+maximum marginal residuals below 3.5e-12 in all three examples.
+
+For weights equally spaced from 1 to 3 and k=N/2, the measured
+preconditioned condition numbers were approximately 1.0328 (N=12),
+1.0162 (N=24), and 1.0080 (N=48).
+
+The matrix-free Newton-CG implementation calibrated targets equally
+spaced from 0.1 to 0.9 at N=32,64,128 in four outer updates each, using
+20,16,16 total CG iterations respectively. Finer quadrature gave maximum
+residuals below 6e-14. Local timings are recorded in the JSON but do not
+establish superiority over other methods.
+
+\subsection{7. Scope for a substantive
+contribution}\label{scope-for-a-substantive-contribution}
+
+The strongest package is quantitative inverse calibration:
+model-specific global curvature control, matrix-free derivatives, a
+uniformly accurate bulk preconditioner, and validated error guarantees.
+The next technical work is an independent audit of these proofs, a
+complete prior-art check, rigorous quadrature/error control,
+finite-precision fast product trees, and benchmarks against existing
+successive-sampling calibration methods. Conditional-Poisson methods
+should also be benchmarked for application suitability, but they sample
+a different law.
+
+No claim is made that the current prototype is production-ready,
+uniformly fast near the boundary, or the first published implementation
+of any of its general numerical ingredients.
+
+\subsection{References and prior-art
+boundaries}\label{references-and-prior-art-boundaries}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  N. Aires, J. Jonasson and O. Nerman, \emph{Order Sampling Design with
+  Prescribed Inclusion Probabilities}, Scandinavian Journal of
+  Statistics 29 (2002), 183-187. DOI 10.1111/1467-9469.00120. Publisher
+  abstract confirms existence and uniqueness for fixed-shape order
+  sampling; the full proof was not accessible in this investigation.
+\item
+  T. Rudys, \emph{Inclusion probabilities for successive sampling}, 2012
+  workshop paper, six pages. Includes exponential ordering, first- and
+  second-order integrals, Poisson-binomial recursion, and numerical
+  integration.
+\item
+  Q. Berthet, M. Blondel, O. Teboul, M. Cuturi, J.-P. Vert and F. Bach,
+  \emph{Learning with Differentiable Perturbed Optimizers}, NeurIPS
+  2020; arXiv:2002.08676. General convex perturbed-optimizer framework.
+\item
+  T. Sun and Q. Tran-Dinh, \emph{Generalized Self-Concordant Functions:
+  A Recipe for Newton-Type Methods}, Mathematical Programming 178
+  (2019), 145-213; arXiv:1703.04599. General damped-Newton theory and
+  explicit step lengths.
+\item
+  T. Vieira, \emph{Conditional Poisson Sampling}, author's technical
+  article dated 25 March 2026. Related polynomial-product-tree
+  algorithms, gradients, inverse fitting, and numerical-stability
+  discussion. This is a different sampling law, but an important
+  algorithmic benchmark.
+\end{enumerate}
+
+\end{document}
