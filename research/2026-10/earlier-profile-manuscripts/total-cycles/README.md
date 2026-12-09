@@ -1,0 +1,5 @@
+# October 20 total-cycle manuscript
+
+Christopher D. Long's original [source](profile-total-cycles.tex), [22-page PDF](profile-total-cycles.pdf) and [package notes](README.txt) come from the October 20 file `profile-total-cycles-draft.zip`. The manuscript treats the profile-dependent mean shift, passive-Poisson peeling, microscopic/macroscopic independence and candidate factorial-cumulant asymptotics. Its coefficientwise conclusion uses companion-paper inputs and has fixed-order scope. This is an earlier draft with a different proof route. For the current hypotheses and audited dependencies see the [mod-Poisson audit](../../../../audits/mod-poisson-proof-audit.md), [peeling audit](../../../../audits/independence-peeling-proof-audit.md) and [theorem register](../../../../THEOREM_STATUS.md).
+
+Run `python3 verify_uniform.py` to check the equal-rate specialization by counting cycles in every permutation through order eight. The check compares the exact generating polynomial with the rising factorial and checks the first four factorial cumulants. The general nonuniform assertions require their separate proof inputs.
