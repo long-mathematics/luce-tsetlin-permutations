@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Proof and Scope Audit: Luce Independence and Poisson Peeling},pdfauthor={Christopher D. Long}}
+\setlength{\emergencystretch}{2em}
+\title{Proof and Scope Audit\\\large Luce Independence and Poisson Peeling}
+\author{}
+\date{20 October 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\section*{Assessment and verification boundary}
+The refocused draft contains a coherent proof of its stated joint and cutoff
+results, relative to its explicitly stated companion interfaces.  This pass
+found no remaining internal gap in that dependency chain.  It does not
+constitute formal verification, independent human refereeing, or a new
+end-to-end audit of every upstream manuscript.
+
+The strongest imported condition is the macroscopic paper's uniform
+regular-history exploration interface, not merely its unconditional
+Poisson--Dirichlet limit.  The new draft states that condition and verifies
+its application after finitely many prescribed complete cycles.  The
+quantitative peeling branch additionally imports the finite two-root
+truncation-uniform endpoint estimates and fixed-order factorial domination.
+The scalar mod-Poisson manuscript is cited for context only; none of its
+results is used as a premise.
+
+\section*{Nonoverlapping scope}
+The principal results retained are: short-cycle/macroscopic-partition
+independence with mixed factorial moments; uniform mixed threshold moments;
+a quantitative two-annulus joint Poisson comparison with a retained marginal;
+uniform iteration and fixed-moment transfer; and an analytic cutoff recurrence
+for the limiting $\mathrm{PD}(1)$ process.  The total Luce cycle mean,
+Fredholm correction, universal total-cycle factorial cumulants, and the
+scalar analytic mod-Poisson limit are not reproved.  The obsolete open
+scalar mod-Poisson conjecture and the initial total-cumulant reduction are
+absent.  The quantitative cutoff theorem for the limiting partition remains
+because it is a different result, with an explicit threshold error.
+
+\section*{Finite deletion and joint independence}
+Conditioning uses the complete slab data and only compatible specified
+assignments, not the fully labeled clocks or a future avoidance event.
+Deleting complete cycles preserves square residual rows since
+\[
+ |C\cap H_a|=|C\cap Q_a|.
+\]
+For a fixed master partition, deletion of at most $v$ vertices changes the
+relative row and cell proportions by $O_{\mathcal J}(v/n)$.  The cutoff
+hierarchy is chosen before the mesh, and both are fixed before $n$ tends to
+infinity.  Restoring deleted pieces and changing normalization cost at most
+$2v/n$ in the ranked $\ell^1$ metric.
+
+For the weighted passage, the factorial factor
+$W_n=\prod_{r\le B}(C_{n,r})_{k_r}$ has a bounded second moment by the
+imported fixed microscopic factorial moments alone.  The bad slab event is
+charged by Cauchy--Schwarz as
+$2\|F\|_\infty(\mathbb E W_n^2)^{1/2}\mathbb P(\mathcal G_n^c)^{1/2}$.
+No uniform estimate on $\mathbb P(\mathcal G_n^c\mid\Gamma)$ for a rare
+prescribed-cycle event is used.  Tightness and moment determinacy identify
+the product limit.  Compact-threshold uniformity then follows from
+monotonicity and continuity of the limiting factorial moment functions.
+
+\section*{Quantitative peeling}
+The annular comparison is stated for the joint vector
+$(J^-,J^+,D_n(b',U'))$, not just its sum.  For a lower-annulus split at
+length $r$, the sufficient exceptional set is
+\[
+ (r,r+b]\ \cup\ (U,U+r]\ \cup\ (U',U'+r].
+\]
+The last interval is essential when $J^+$ and the final remainder are
+retained separately.  For example, with $(b',b,U,U')=(2,5,12,20)$, splitting
+a cycle of length $22$ at $r=3$ crosses the upper cutoff $U'=20$ even
+though it crosses neither of the first two exceptional ranges.  The original
+scalar-sum argument did not need this last interval; the vector statement
+now includes it.  The set has at most $3b$ possible lengths and remains below
+$n/2$ under the theorem's cutoffs, so the same order of error follows.
+
+The passive-mark Stein argument keeps the mark's original marginal.  It
+requires the absolute intensity error
+$\mathbb E|S_{n,r}/n-1|$, not merely the absolute value of its mean defect.
+The retained finite two-root interface and truncation optimization supply
+that error without assuming an untruncated selected second moment.
+
+Every moment order is fixed.  Total variation is converted to factorial
+moments using an explicit $2q$th-moment bound and maximal coupling; it is
+not used against unbounded tests without that bound.  At logarithmic stage
+$x$, all constants are independent of the stage index.  The finite-$n$
+remainder is retained until $x\le\log\log n$ makes it negligible uniformly.
+Backward exponential growth of successive logarithms bounds the accumulated
+error independently of the number of stages.  The final iterated assertion
+is a scalar convolution comparison, not simultaneous independence of all
+actual annular counts at every depth.
+
+\section*{Poisson--Dirichlet cutoff argument}
+The ordered factorial measure is derived from the size-biased
+$\mathrm{GEM}(1)$ representation.  The cutoff generating function is a
+polynomial at each fixed threshold and locally absolutely continuous in
+$t=\log(1/\varepsilon)$.  The recurrence
+\[
+ \partial_t\Phi(t,w)=w\Phi(\log(e^t-1),w)
+\]
+holds almost everywhere for $t\ge\log2$.  For $|w|\le\varrho<1/2$, its
+normalized derivative is bounded by
+$2\varrho^2e^{-(1-2\varrho)t}$, which is integrable.  This proves the
+locally uniform analytic convergence and the explicit error.  The constant
+is identified using the density in Theorem~1.1 of Caravenna--Sun--Zygouras,
+\emph{Electronic Journal of Probability} 24 (2019), article 101,
+\url{https://doi.org/10.1214/19-EJP353}.
+Cauchy's formula is applied only after a zero-free smaller disk is justified.
+The cutoff rate is not advertised as a finite-$n$ Luce partition rate.
+
+\section*{Source checks and finite tests}
+Companion citations are pinned to repository commit
+\path{49b5adcfbc203cfee2790e45890a179e6bf6afc0}.
+The macroscopic regular-history and deletion modules, and the fixed-order
+multi-clock statement used for domination, were inspected against that
+revision.  The original revised source used as the editing baseline is
+identified by SHA-256 in \texttt{source\_manifest.json}.  The source files
+and the upstream repository were not modified.
+
+The included script \texttt{verify\_consistency.py} passed the following:
+\begin{itemize}
+\item 5,912 exact finite complete-cycle deletion cases for $n\le6$, checking
+row balance, cell depletion, and the partition-restoration bound;
+\item 637,137 length-splitting cases over 1,641 cutoff configurations,
+checking the passive-coordinate conditions and the additional upper boundary;
+\item a method-of-steps calculation of the cutoff recurrence at six real or
+complex parameters, with independent quadrature checks of the second
+factorial-cumulant formula at five cutoffs;
+\item all internal labels, bibliography keys, the vector-annulus statement,
+and exclusion of the duplicated scalar theorem labels.
+\end{itemize}
+The largest discrepancy between the two numerical second-cumulant formulas
+was approximately $1.4\times10^{-14}$.  These are finite and floating-point
+consistency tests, not proofs of the limiting results or certified numerical
+enclosures.
+
+The manuscript was compiled with shell escape disabled and rendered for
+visual inspection.  Undefined references, unresolved citations, duplicated
+labels, and overfull boxes are absent.  A shared-counter cross-reference
+naming issue was removed by using explicit environment names.  The disabled
+shell-escape notice from the graphics-support package is harmless; no
+external graphics conversion is required.
+\end{document}

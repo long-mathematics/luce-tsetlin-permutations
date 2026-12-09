@@ -361,3 +361,5 @@ make verify     # exact finite and numerical consistency programs
 With the same TeX toolchain, snapshot builds are independent of the checkout directory. The builder fixes the default PDF identifier metadata while respecting explicit identifier settings in a manuscript.
 
 Every active source and PDF is recorded in [the PDF manifest](output/pdf/manifest.json). Review logs are uploaded as CI artifacts. The catalog is [papers.json](papers.json). See [contribution rules](CONTRIBUTING.md) and [license scope](LICENSE.md).
+
+[October 2026 research sources and verification code](research/2026-10/README.md).

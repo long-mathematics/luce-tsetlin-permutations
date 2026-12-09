@@ -1,0 +1,258 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Review Response and Verification Notes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Review Response and Verification Notes}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Analytic mod-Poisson convergence for Luce permutations}
+\author{}
+\date{20 October 2026}
+
+\begin{document}
+\maketitle
+
+\subsection{Assessment and scope}\label{assessment-and-scope}
+
+Claude's report supports the existing assessment of substantial
+correctness. This pass checks its source-dependent comments, implements
+the justified revisions, checks the mathematical consequences of those
+edits, and reruns the reproducible finite tests. It is not independent
+human refereeing, formal verification, or a fresh proof of every
+companion-paper estimate.
+
+The principal theorem statements and the proof strategy are unchanged.
+The two imported asymptotic inputs remain the microscopic
+local-entry/envelope theorem and the unweighted macroscopic uniform-root
+law. The exact master-switch identity is cited for provenance and proved
+in the manuscript. The unpublished mean/cumulant manuscript and the
+total-cycle Edgeworth manuscript are cited for context, not used as
+additional asymptotic premises.
+
+\subsection{Source and statement
+corrections}\label{source-and-statement-corrections}
+
+\textbf{Microscopic input.} The pinned source's proposition
+\emph{Separated bulk local estimate} places the bulk and separation
+conditions on the target ranks only. Its source labels are arbitrary
+distinct labels. Input 1.3 now states this explicitly, and writes the
+envelope in the form
+
+\[\lim_{\epsilon\downarrow0}\lim_{\eta\downarrow0}\limsup_{n\to\infty}
+\sum_{\mathbf j\ \mathrm{bad}}\sup_{\mathbf i\ \mathrm{distinct}}
+\mathbb P\{\sigma_n(i_a)=j_a,\ 1\le a\le k\}=0.\]
+
+The definition of the bad target set and the order of the limits are
+given in the draft. The citations now name the lemmas \emph{Endpoint
+domination} and \emph{Bulk collision domination} and the corollary
+\emph{Endpoint tightness and improper integrability}. For a fixed cycle
+encoding, the target tuple determines the source tuple. Marked
+probabilities are bounded by their unmarked counterparts, so this
+supremum-over-sources envelope removes the marked exceptional tuples
+with only a fixed combinatorial factor. The marked local-entry statement
+has been aligned with the same target-only separation condition.
+
+\textbf{Single-row conditioning.} The row-flatness lemma now defines its
+sigma-field as the coarse clock information joined with the revealed
+assignments. The residual source and target sets are introduced before
+they are used. The prohibition on extra constraints on unexposed edges
+remains explicit; no tilted independence of the residual rows is
+assumed.
+
+\textbf{Unpublished reference.} \emph{Profile-dependent mean shifts and
+universal factorial cumulants for Luce permutations} is marked as
+unpublished, dated 13 October 2026 and revised 20 October 2026. No
+nonexistent repository pin has been added. The bibliography states that
+this reference supplies context, not an imported theorem.
+
+\textbf{Total-cycle context.} The pinned \emph{Poisson approximation and
+lattice Edgeworth expansions for total Luce cycles} is now cited. Its
+abstract explicitly separates profile-dependent limiting mean constants
+and analytic mod-Poisson convergence from its quantitative Poisson and
+lattice results. The new introduction makes clear that analytic
+convergence does not replace those quantitative error estimates.
+
+\subsection{Notation and finite-parameter
+checks}\label{notation-and-finite-parameter-checks}
+
+The comparability bound is now \(\varkappa\), while the conventional
+factorial-cumulant notation is \(\kappa_k^{\mathrm F}\). The Holder
+conjugate is \(p'\) instead of \(q\). The residual kernel is
+\(\rho_{\mathrm{res}}\), distinct from \(\rho\). In the endpoint
+argument the scale is \(\Delta=r/n\), the population scale is
+\(\mathfrak m=\sqrt{nr}\), the time cutoff is \(t_{\mathrm{cut}}\), and
+the tail fraction is \(\omega\). Point masses are written
+\(\mathbf e_a\). The analytic radius remains \(\delta_{\varkappa}\). The
+rank-one factors are \(u,v\), the restricted operator is
+\(\mathsf T_0\), and the residual generating-series cutoff is \(J\).
+
+The redundant instruction to shrink the analytic radius was removed: its
+original choice already ensures \(1+\delta_{\varkappa}<s\).
+
+The truncated-observable lemma and finite mean-intensity proposition now
+explicitly inherit the restriction to sufficiently large \(n\). Their
+uniformity in the other displayed parameters is retained. The
+concentration absorption is stated as
+
+\[Tn^{-1/2+1/(4p')}\le Tn^{-1/4}
+\le T\mathcal E_{n,r,\ell},\]
+
+using \(p'\ge2\) and the \(n^{-1/4}\) term in the error bracket.
+
+The depth condition was simplified to \(\ell\le c_0\mathfrak m\). This
+is sufficient because terminal deletions need only leave each row of
+size at least a fixed multiple of \(\mathfrak m\). The Doeblin
+minorization applies to the frozen reference kernel, whose early-cell
+lower bounds have already been established. The adaptive comparison pays
+\(O(\ell/\mathfrak m)\) for target deletion and never invokes a lower
+bound for every evolving cell. The proof of the logarithmic-depth
+specialization was updated accordingly. This enlarges an intermediate
+finite-parameter range but does not strengthen either principal theorem.
+
+\subsection{Written attribution and editorial
+scope}\label{written-attribution-and-editorial-scope}
+
+The introductory attribution now rests primarily on
+Chatterjee--Diaconis--Kim, Section 1, and Borga--Chatterjee--Diaconis,
+version 3, Section 5.2. The latter explicitly leaves joint cycle counts
+and the total number of cycles open. Diaconis's 4 December 2025 Stanford
+seminar is included as supplementary historical context. The paper
+answers the total-cycle question for regular positive profiles and
+proves uniform analytic control for comparable-rate arrays; it does not
+claim to settle every positive-weight regime. The analytic mod-Poisson
+formulation is not attributed to Diaconis or his coauthors.
+
+No consolidation of the companion papers has been performed. The present
+manuscript retains a focused total-cycle scope. A future consolidation
+should be chosen to make the essential proofs accessible and
+independently checkable, not merely because a named open problem
+motivates the work. A model-assisted review or correspondence with a
+problem poser does not replace checking the imported proofs.
+
+\subsection{Reproduced checks}\label{reproduced-checks}
+
+The finite verification script was rerun successfully:
+
+\begin{itemize}
+\tightlist
+\item
+  15,125 exact conditional uniform-component classes through size 6;
+\item
+  34,406 exact singleton-insertion bijections;
+\item
+  12,164 exact marked splitting identities;
+\item
+  3,360 numerical tilted-row inequalities;
+\item
+  56 rational rank-one determinant identities;
+\item
+  84 finite-array evaluations of the sequential exponential bound.
+\end{itemize}
+
+These checks test finite identities and inequalities, not the asymptotic
+estimates or the imported theorems.
+
+An additional deterministic Nystrom calculation was reproduced for
+\(f(x)=1+x\) and extraction rate 2, so \(c_*=3/4\):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+Quadrature nodes & \(A_f\) & \(\Lambda_f\) &
+\(|\Lambda_f-A_f+\log(3/4)|\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+80 & -0.135922238692 & 0.151760333522 & \(4.998\times10^{-7}\) \\
+160 & -0.135921845919 & 0.151760333842 & \(1.073\times10^{-7}\) \\
+320 & -0.135921760308 & 0.151760333852 & \(2.171\times10^{-8}\) \\
+640 & -0.135921742956 & 0.151760333853 & \(4.357\times10^{-9}\) \\
+\end{longtable}
+}
+
+The separate determinants converge consistently with the exact rank-one
+identity. The finite-mesh discrepancy is expected because the Nystrom
+matrix is only approximately row-stochastic. This is numerical
+convergence evidence, not a certified quadrature error bound. Claude's
+Monte Carlo simulations were not rerun and have not been added to the
+mathematical proof.
+
+\subsection{Verification boundary}\label{verification-boundary}
+
+No new mathematical gap was identified in this targeted revision pass.
+The source interfaces were checked against repository revision
+\texttt{01f99e121c4ea497e3c9e9bcfa83d027c5833742}; the local changes
+were checked against the proof that uses them. The upstream microscopic
+and macroscopic proofs remain the explicitly declared verification
+boundary. The manuscript has not acquired the status of externally
+refereed or formally verified mathematics.
+
+\end{document}

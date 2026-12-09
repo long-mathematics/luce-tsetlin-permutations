@@ -1,0 +1,366 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Final Proof Audit},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Final Proof Audit}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Analytic mod-Poisson convergence for Luce permutations}
+\author{}
+\date{20 October 2026}
+
+\begin{document}
+\maketitle
+
+\subsection{Verdict and verification
+boundary}\label{verdict-and-verification-boundary}
+
+The final pass found no remaining internal gap in the new argument as
+written in \texttt{luce\_mod\_poisson.tex}. The proof is substantially
+correct \textbf{relative to the two explicitly stated companion-paper
+inputs}. This is an internal mathematical audit, not formal verification
+or independent external refereeing.
+
+Theorem 1.1 (uniform analytic control for arbitrary comparable-rate
+arrays) has its model-specific proof in the draft. Theorem 1.2
+(identification of the regular-profile residue) additionally uses Input
+1.3, microscopic local entry with summable collision and endpoint
+envelopes, and Input 1.4, the unweighted uniform-root macroscopic law.
+The complete proofs of those two imported results have not been
+independently reaudited in this pass. Their statements and relevant
+source interfaces were inspected.
+
+The proof does not import the higher-factorial-cumulant theorem,
+iterated-logarithm peeling, finite-deletion independence, or a tilted
+Poisson--Dirichlet theorem. In particular, the factorial-cumulant limits
+in Corollary 9.1 are consequences, not premises.
+
+\subsection{Dependency audit}\label{dependency-audit}
+
+The uniform analytic argument proceeds in the following order:
+
+\[\text{sequential moment bound}
+\ \Longrightarrow\ \text{tilted selected moments and short-root escape}\]
+\[\Longrightarrow\ \text{one-root terminal comparison}
+\ \Longrightarrow\ G_n(s)=O(n^{s-1})\]
+\[\Longrightarrow\ \text{exact uniform component}
+\ \Longrightarrow\ \text{complex normal-family bound}.\]
+
+For regular profiles, the second part uses microscopic marked cycles,
+the unweighted mean shift, and a rank-one determinant identity to
+identify the residual Poisson parameter. These arguments do not return
+to the desired analytic convergence at any intermediate step.
+
+The weakest imported macroscopic statement used is
+\(L_n(I_n)/n\Rightarrow\operatorname{Unif}(0,1)\) under the original
+measure. This is sufficient because the macroscopic cycle mean is the
+expectation of the bounded function \(x^{-1}\mathbf1_{x>\varepsilon}\)
+of the normalized root-cycle length. No conditional, finite-deletion, or
+real-tilted version of that limit is assumed.
+
+The microscopic import includes the underlying summable envelopes, not
+merely convergence in distribution of fixed cycle counts. This
+distinction is essential for the marked extension. It is recorded in
+Input 1.3 and used explicitly in Proposition 8.2.
+
+\subsection{Uniform argument: checks and
+safeguards}\label{uniform-argument-checks-and-safeguards}
+
+\subsubsection{Sequential exposure and moment
+exponents}\label{sequential-exposure-and-moment-exponents}
+
+Lemma 2.1 exposes the inverse ranking, which is the sequential
+size-biased draw order. Exposing the label-to-rank permutation in label
+order would not give the stated sampling probabilities. Since inversion
+preserves cycle counts, the corrected convention proves the required
+bound without changing the statistic.
+
+At each step exactly one unused target closes the directed path ending
+at the current source. The resulting conditional closure bound proves
+
+\[G_n(u)\le \exp\{\kappa(u-1)H_n\},\qquad u\ge1.\]
+
+The exponents are fixed once for the entire proof:
+
+\[p=1+\frac1{4\kappa},\qquad q=4\kappa+1,\qquad s=p^{1/q}.\]
+
+They satisfy \(1<p\le2\) and, for \(\kappa>1\),
+\(p^2<\kappa/(\kappa-1)\). The selected-factor domination is
+deterministic. The independent-sum estimate is applied only under the
+original independent-clock measure, then transferred by Hölder. The
+polynomial density bound is never called uniform integrability or
+contiguity.
+
+The tilted root estimate is derived from the exact switch and the
+selected-factor moment bound before endpoint mixing is used. This
+removes the possible circularity between root escape and the endpoint
+theorem.
+
+\subsubsection{Conditional row law}\label{conditional-row-law}
+
+Lemma 3.1 does not assume independent residual rows under the global
+factor \(t^{K_n}\). Instead, all other rows are fixed temporarily, the
+exposed paths are contracted, and a singleton-insertion bijection is
+applied to the remaining permutation. It preserves the relevant
+conditioning and changes the cycle count by exactly one. The
+clock-weight distortion is bounded by the width of that one row.
+
+The bound is uniform over all fixed outside-row completions, so
+convexity allows them to be integrated out. Revealed histories specify
+only compatible assignments. Future nonclosure is not imposed as an
+extra conditioning event; actual closures are charged as failures. These
+are the conditioning safeguards needed for adaptively followed terminal
+tips.
+
+\subsubsection{Finite endpoint
+comparison}\label{finite-endpoint-comparison}
+
+Section 4 states numerical depth conditions, not only asymptotic
+admissibility. Residual row and cell sizes survive under
+\(\ell\le c_0hM\). Thus the estimate can be used when \(r/n\) approaches
+a small fixed constant, as well as when it tends to zero.
+
+The coarse-environment failure probability is \(O(n^{-2})\) under the
+original law. The polynomial tilted-density norm is applied only to that
+genuinely polynomially small failure. The prefix-depletion estimates are
+instead proved conditionally on the completed permutation and the
+independently sampled uniform root. Their scale-dependent errors are
+distribution-free and receive no spurious factor \(n^c\).
+
+The reference reset kernel has a deterministic Doeblin minorization and
+an approximately invariant residual-row-frequency law. The actual
+adaptive process is compared to this fixed kernel step by step.
+Stationarity of a source-averaged kernel alone is not used as a
+substitute for tip equilibration.
+
+Only one root is needed. The proof controls the signed mean defect
+
+\[\left|\mathbb E_t(S_{n,r}/n)-1\right|,\]
+
+not the stronger quantity \(\mathbb E_t|S_{n,r}/n-1|\). Therefore no
+selected second moment, two-root comparison, or tilted concentration
+theorem for \(S_{n,r}\) is assumed. This materially reduces the
+quantitative audit burden.
+
+\subsubsection{Truncation and
+summability}\label{truncation-and-summability}
+
+Lemma 4.3 keeps the truncation level \(T\) explicit in both observable
+comparison and fresh-pair concentration. The latter is derived from
+original-measure bounded differences and Hölder, uniformly even for
+growing \(T\).
+
+The identity \(\mathbb E R_{ij}=1\) is used only under the original
+measure. It is not asserted under a cycle tilt. For example, with two
+rates \((2,1)\), direct change of variables gives
+
+\[\mathbb E_tR_{12}=\frac{t+2}{2t+1},\]
+
+which is not generally one. The draft centers the fresh-pair statistic
+at its original expectation and transfers its concentration instead.
+
+The optimized first-moment truncation is \(T=\mathcal E^{-1/p}\), giving
+exponent \((p-1)/p\). Every scale-dependent term in the finite endpoint
+bracket becomes an exponentially decaying term in \(r\) or a positive
+power of \(r/n\) times logarithms. Division by \(r\) is integrable at
+zero. The remaining negative power of \(n\) remains negligible after
+harmonic summation. Thus Corollary 5.4 obtains
+\(\mathbb E_tK_n=tH_n+O(1)\) and then the optimal real growth bound,
+rather than leaving an \(O(\log\log n)\) error.
+
+\subsection{Exact component and analytic
+transfer}\label{exact-component-and-analytic-transfer}
+
+Lemma 6.1 uses common-rate thinning with a mark probability in
+\([0,1]\). Conditional selected clocks are identically distributed;
+after revealing outside clocks and the ordered unlabeled selected
+clocks, the remaining assignment is a uniform bijection. Contracting the
+fixed complementary paths produces a uniform permutation of \(N\)
+objects.
+
+The exact identity is
+
+\[G_n(z)=\mathbb E[z^D u_N(z)].\]
+
+No independence between \(D\) and \(N\) is assumed. Length-zero
+contracted paths and \(N=0\) are included. The event \(N<an\) has
+exponentially small probability, and its weighted contribution is
+controlled using the crude bound at \(s^2\). It is not discarded without
+controlling its exponential weight.
+
+The real growth bound gives \(\sup_n\mathbb E s^D<\infty\). The complex
+argument retains \(u_N(z)\) and bounds it by \(C(N+1)^{\Re z-1}\).
+Replacing it with \(u_N(|z|)\) would lose the cancellation and is not
+done. Uniform Cauchy estimates then give a smaller zero-free disk and
+the all-order factorial-cumulant bound.
+
+\subsection{Identification of the profile
+residue}\label{identification-of-the-profile-residue}
+
+Proposition 7.1 gives the trace-class calculation, including absolute
+summability of the rank-one expansion and the diagonal trace. The strict
+contraction on the mean-zero subspace makes the trace-log expansion
+absolutely convergent. All determinant logarithms are taken along
+nonvanishing real contraction paths.
+
+Lemma 8.1 proves the marked local entry from the unmarked input. It uses
+finite-array saddle locations, not a convergence-rate assumption on the
+profile approximation. The clock-mark multipliers are bounded and
+Lipschitz. Hoeffding localization makes their replacement by saddle
+values an absolute \(o(n^{-k})\) error, even when the limiting marked
+density vanishes. No division by a zero mark is used.
+
+Marked collision and endpoint contributions are dominated by unmarked
+ones. The residual kernel \(Q\) is nonnegative and strictly subcritical.
+The rank-one identity
+
+\[\det(I-Q)=c_*\det(I-(\mathsf K-\Pi))\]
+
+is proved by an explicit block elimination. Its Fredholm version is
+legitimate because the off-diagonal modification is finite rank and the
+operators are trace class. This identifies the finite residual mean as
+\(\Lambda_f=A_f-\log c_*\ge0\).
+
+The exact equality \(\mathbb ED=\mathbb EK_n-\mathbb EH_N\), together
+with the independently proved unweighted mean shift, matches the sum of
+all fixed residual cycle means. Nonnegativity then removes every
+growing-cycle tail. This step uses neither fixed-order moment
+convergence alone nor an uncontrolled interchange of an infinite sum.
+
+Finally, the bounded exponential moment of \(D\) justifies convergence
+of its generating functions on smaller disks. Since \(N/n\to c_*\),
+Hölder justifies replacing \((N/n)^{z-1}\) by \(c_*^{z-1}\) even though
+\(D\) and \(N\) are dependent. This proves the locally uniform analytic
+limit.
+
+\newpage
+
+\subsection{Finite verification and production
+checks}\label{finite-verification-and-production-checks}
+
+The included script \texttt{verification/check\_finite\_identities.py}
+was executed in the working environment. It reports:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Check & Result \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Exact uniform-component conditional classes, \(n\le6\) & 15,125
+passed \\
+Exact singleton-insertion bijections, \(n\le7\) & 34,406 passed \\
+Exact marked splitting identities, \(n\le6\) & 12,164 passed \\
+Numerical tilted row-odds inequalities, fixed seed & 3,360 passed \\
+Exact rational rank-one determinant identities & 56 passed \\
+Numerical sequential moment bounds, \(n\le7\) & 84 passed \\
+\end{longtable}
+}
+
+These checks support the finite identities and implementation; they do
+not prove the asymptotic endpoint estimates or the imported companion
+theorems. The numerical checks use floating-point tolerances; the
+permutation and rational determinant checks are exact.
+
+The manuscript was compiled repeatedly with pdfLaTeX until
+cross-references stabilized. The final manuscript log contains no
+undefined citations, undefined references, overfull boxes, or LaTeX
+warnings. Its PDF was rendered and visually inspected. The source is
+self-contained for compilation and contains its bibliography; no
+external bibliography database or mathematical source file is required
+to build it.
+
+\subsection{Source scope and final
+assessment}\label{source-scope-and-final-assessment}
+
+The two imported asymptotic inputs are from Christopher D. Long's
+\emph{Microscopic Cycles and Sparse Entries for Regular Luce Profiles},
+Section 3, and \emph{Poisson--Dirichlet Universality for Luce
+Permutations}, Theorem 2.1. The repository sources are pinned to commit
+\texttt{01f99e121c4ea497e3c9e9bcfa83d027c5833742} of
+\texttt{long-mathematics/luce-tsetlin-permutations}. The mesoscopic
+switching source at the same commit was consulted for the
+coarse-environment architecture, which is reproved here in the required
+one-root tilted form. The 20 October 2026 mean/cumulant manuscript was
+consulted for context; its higher-cumulant and peeling results are not
+inputs.
+
+The declared scope is local analytic mod-Poisson convergence near
+fugacity one for regular positive profiles, plus a uniform analytic
+bound for arbitrary comparable arrays. The draft does not claim
+convergence on the whole imaginary axis, profile-uniform error rates
+without a common modulus, or an identified limiting residue for every
+nonconvergent comparable-rate array.
+
+\textbf{Final assessment:} the new proof is ready for detailed
+mathematical review as a research draft. No unresolved internal
+implication was found in this pass. The essential remaining verification
+boundary is the two cited companion-paper inputs, whose full proofs are
+not certified by this audit.
+
+\end{document}
