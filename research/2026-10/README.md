@@ -12,3 +12,4 @@ Recovered research sources and associated verification programs. Each entry link
 - [Sequential sampling and Hecke deformations](sequential-hecke/).
 
 The active manuscripts, centering conventions and dependencies are listed in [the theorem ledger](../../THEOREM_STATUS.md). Earlier total-cycle arguments are preserved here as dated source material.
+- [Independent colors on permutation cycles](independent-cycle-colors/) gives the finite marking identity and transfers the existing analytic total-cycle limit.
