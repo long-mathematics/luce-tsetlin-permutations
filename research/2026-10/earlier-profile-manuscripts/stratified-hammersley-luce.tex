@@ -1,0 +1,1339 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{mathrsfs}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  hypertexnames=false,
+  pdftitle={Stratified Hammersley Laws for Regular Luce Permutations},
+  pdfauthor={Christopher D. Long}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Rr}{\mathbb R}
+\newcommand{\Nn}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\LIS}{\operatorname{LIS}}
+\newcommand{\LDS}{\operatorname{LDS}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\partialmark}{\dagger}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\title{Stratified Hammersley Laws for Regular Luce Permutations}
+\author{Christopher D. Long}
+\date{Draft --- October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove an inhomogeneous Hammersley law for Luce permutations whose weights
+sample a positive continuous profile.  The main input is a row-stratified
+shape theorem: if row $i$ contains one independent point with a density
+converging uniformly to $q(i/n,\cdot)$, then the longest-chain field, divided
+by $\sqrt n$, converges uniformly to the variational value function
+\[
+  \calU_q(x,y)
+  =2\sup_{\gamma:(0,0)\nearrow(x,y)}
+  \int_0^1\sqrt{q(\gamma_1(t),\gamma_2(t))
+  \gamma_1'(t)\gamma_2'(t)}\,\dd t.
+\]
+The proof uses a common-core decomposition inside thin vertical strips and the
+classical uniform-permutation law locally; it does not condition an i.i.d.
+planar sample to place one point in each row.  We obtain uniform convergence
+of the full shape field, fixed-deviation exponential concentration, almost
+sure convergence under arbitrary couplings, and convergence in every finite
+moment.
+
+For a regular Luce profile $f$, we identify the limiting density with the
+Luce permuton density $\rho_f$ and prove
+\[
+  \frac{\LIS(\sigma_n)}{\sqrt n}
+  \longrightarrow
+  2\sup_{\gamma:(0,0)\nearrow(1,1)}
+  \int_0^1\sqrt{\rho_f(\gamma_1(t),\gamma_2(t))
+  \gamma_1'(t)\gamma_2'(t)}\,\dd t.
+\]
+The conclusion remains valid when the rate profile converges only in density,
+provided all rates remain uniformly comparable.  We also prove the analogous
+longest-decreasing-subsequence law, stability of the variational constant,
+and universal bounds in terms of the rate ratio.  The paper resolves the
+positive continuous-profile case of the longest-increasing-subsequence
+question posed for the Luce model by Borga, Chatterjee, and Diaconis.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+The Hammersley process and the longest increasing subsequence of a uniform
+random permutation are among the basic models of planar random growth.  The
+first-order law
+\[
+        \frac{\LIS(\pi_n)}{\sqrt n}\longrightarrow 2
+\]
+was obtained independently by Logan--Shepp \cite{LoganShepp1977} and
+Vershik--Kerov \cite{VershikKerov1977}; see also the Hammersley-process
+formulation of Aldous--Diaconis \cite{AldousDiaconis1995}.  For independent
+planar samples with a nonconstant density, Deuschel and Zeitouni established
+the corresponding variational law and the localization of nearly optimal
+chains \cite{DeuschelZeitouni1995}; they later determined the fixed-deviation
+large-deviation scales \cite{DeuschelZeitouni1999}.  Related permuton and RSK
+limits were developed by Sj\"ostrand \cite{Sjostrand2023} and Dubach
+\cite{Dubach2023,Dubach2024}.
+
+The Luce model gives a natural nonuniform distribution on permutations.  It
+may be sampled by assigning independent exponential clocks to the labels and
+ranking their ringing times.  Borga, Chatterjee, and Diaconis proved a
+permuton theorem, identified the limiting density, and explicitly asked for
+the limiting law of the longest increasing subsequence
+\cite{BorgaChatterjeeDiaconis2026}.  A permuton limit alone cannot answer this
+question: a vanishing fraction of planted points can leave the permuton
+unchanged while creating an increasing subsequence much longer than
+$\sqrt n$.  The exponential-clock representation supplies the missing
+microscopic regularity in the positive continuous-profile regime.
+
+There is, however, a structural difference from the classical
+Deuschel--Zeitouni setting.  The clock representation produces exactly one
+independent point in each deterministic row---equivalently, one point on each
+vertical fiber in the coordinate convention used below.  It is neither an
+i.i.d. planar cloud nor a Poisson cloud.  Conditioning an i.i.d. sample to have
+one point in every row would condition on an exponentially unlikely event and
+would obscure the problem.  We instead prove a row-stratified Hammersley
+theorem directly.
+
+The proof has four components.
+\begin{enumerate}[label=(\roman*)]
+\item In a thin vertical strip, all row laws contain a common subdensity.
+      Conditional on selecting this common core, the vertical ranks form an
+      exact uniform random permutation.
+\item The residual subdensities are uniformly small and are dominated by a
+      row-stratified uniform proposal cloud.  Their longest chain is therefore
+      controlled by the same homogeneous law.
+\item Concatenating stripwise chains gives a discrete variational problem.
+      A finite vertical mesh handles the random strip exit heights in the
+      upper bound.
+\item The discrete variational values converge to the continuum Hammersley
+      functional.  The argument also gives the full two-parameter shape
+      field, exponential fixed-deviation bounds, and moment convergence.
+\end{enumerate}
+
+For Luce clocks we first use a bounded monotone compactification of clock
+time.  This avoids the possible endpoint singularity of the Luce permuton
+density.  We then prove exact invariance of the variational functional under
+the clock-to-rank coordinate change.  The forward coordinate map need not be
+Lipschitz near the terminal endpoint, so the proof uses truncation at compact terminal levels rather than an
+unjustified absolute-continuity composition rule.
+
+\subsection{Main Luce theorem}
+
+Let $f\in C[0,1]$ satisfy
+\[
+        0<m_f\le f(x)\le M_f<\infty.
+\]
+For $t\ge0$, define
+\begin{equation}\label{eq:A-B-def}
+        A_f(t)=\int_0^1(1-e^{-f(u)t})\,\dd u,
+        \qquad
+        B_f(t)=A_f'(t)=\int_0^1 f(u)e^{-f(u)t}\,\dd u.
+\end{equation}
+Then $A_f$ is a strictly increasing bijection from $[0,\infty)$ to $[0,1)$.
+Write $\tau_f=A_f^{-1}$ and define the Luce permuton density
+\begin{equation}\label{eq:rho-def-intro}
+        \rho_f(x,y)
+        =\frac{f(x)e^{-f(x)\tau_f(y)}}{B_f(\tau_f(y))},
+        \qquad 0\le x\le1,\quad 0<y<1.
+\end{equation}
+This is the density identified in \cite[Proposition~2.2]{BorgaChatterjeeDiaconis2026}.
+It is continuous and positive in the open square but can be unbounded near
+$y=1$.
+
+Let $\calA_+(x,y)$ be the set of absolutely continuous paths
+$\gamma=(\gamma_1,\gamma_2):[0,1]\to[0,x]\times[0,y]$ with
+\[
+        \gamma(0)=(0,0),\qquad \gamma(1)=(x,y),
+        \qquad \gamma_1',\gamma_2'\ge0\quad\text{a.e.}
+\]
+Set
+\begin{equation}\label{eq:Lrho-intro}
+ \calU_{\rho_f}(x,y)
+ =2\sup_{\gamma\in\calA_+(x,y)}
+   \int_0^1
+   \sqrt{\rho_f(\gamma_1(t),\gamma_2(t))
+          \gamma_1'(t)\gamma_2'(t)}\,\dd t,
+\end{equation}
+where the integral is understood as an increasing limit from compact
+subrectangles when a path reaches $y=1$.
+
+A Luce permutation with positive rates $\theta_{n,1},\dots,\theta_{n,n}$ is
+generated by independent clocks
+\[
+        T_{n,i}\sim\Exp(\theta_{n,i}),
+        \qquad
+        \sigma_n(i)=\sum_{j=1}^n\one_{\{T_{n,j}\le T_{n,i}\}}.
+\]
+Multiplying every rate by the same positive constant does not change
+$\sigma_n$.
+
+For $x,y\in[0,1]$, let $\Lambda_n(x,y)$ be the largest $k$ for which there
+exist
+\[
+        1\le i_1<\cdots<i_k\le\lfloor nx\rfloor
+\]
+with
+\[
+        \sigma_n(i_1)<\cdots<\sigma_n(i_k)
+        \le \lfloor ny\rfloor.
+\]
+Thus $\Lambda_n(1,1)=\LIS(\sigma_n)$.
+
+\begin{theorem}[Regular-profile Luce shape theorem]\label{thm:main-luce}
+Suppose
+\begin{equation}\label{eq:uniform-profile-hyp}
+        \theta_{n,i}=a_n\bigl(f(i/n)+\eps_{n,i}\bigr),
+        \qquad
+        \max_{1\le i\le n}|\eps_{n,i}|\longrightarrow0,
+\end{equation}
+where $a_n>0$ and $f$ is continuous and bounded above and below by positive
+constants.  Then, for every $p<\infty$,
+\begin{equation}\label{eq:main-shape-conv}
+ \norm{
+    \sup_{(x,y)\in[0,1]^2}
+    \abs{\frac{\Lambda_n(x,y)}{\sqrt n}
+          -\calU_{\rho_f}(x,y)}
+ }_{L^p}
+ \longrightarrow0.
+\end{equation}
+For every $\delta>0$ there are $c_\delta,C_\delta>0$ such that, for all
+sufficiently large $n$,
+\begin{equation}\label{eq:main-exp-conc}
+ \Pp\left(
+    \sup_{(x,y)\in[0,1]^2}
+    \abs{\frac{\Lambda_n(x,y)}{\sqrt n}
+          -\calU_{\rho_f}(x,y)}>\delta
+ \right)
+ \le C_\delta e^{-c_\delta\sqrt n}.
+\end{equation}
+Consequently, under any coupling of the triangular arrays across $n$, the
+convergence is almost sure.
+
+In particular,
+\begin{equation}\label{eq:main-lis-conv}
+        \frac{\LIS(\sigma_n)}{\sqrt n}
+        \longrightarrow
+        \calL_+(f):=\calU_{\rho_f}(1,1)
+\end{equation}
+in every finite $L^p$ and almost surely, and
+\[
+        \frac{\Ee\LIS(\sigma_n)}{\sqrt n}
+        \longrightarrow \calL_+(f).
+\]
+\end{theorem}
+
+The same result holds under a substantially weaker profile condition.
+
+\begin{theorem}[Robust profile theorem]\label{thm:robust-luce}
+Let $f\in C[0,1]$ be bounded above and below by positive constants.  After
+removing a common rate factor, suppose
+\begin{equation}\label{eq:comparable-rates}
+        0<\underline\theta\le \theta_{n,i}
+        \le\overline\theta<\infty
+\end{equation}
+uniformly in $n,i$, and suppose that for every $\eta>0$,
+\begin{equation}\label{eq:profile-density-conv}
+ \frac1n\#\left\{1\le i\le n:
+       |\theta_{n,i}-f(i/n)|>\eta\right\}
+ \longrightarrow0.
+\end{equation}
+Then all conclusions of Theorem~\ref{thm:main-luce} remain valid with the same
+limit $\calU_{\rho_f}$.
+\end{theorem}
+
+Thus a sublinear exceptional set of bounded-rate rows cannot create a
+super-$\sqrt n$ chain.  This is stronger than permuton convergence but weaker
+than uniform microscopic profile convergence.
+
+\subsection{Further consequences}
+
+Vertical reflection gives an analogous law for the longest decreasing
+subsequence.  Let $\calA_-(1,1)$ be the class of absolutely continuous paths
+from $(0,1)$ to $(1,0)$ with $x'\ge0$ and $y'\le0$, and put
+\begin{equation}\label{eq:Lminus-def}
+ \calL_-(f)=
+ 2\sup_{\gamma\in\calA_-(1,1)}
+ \int_0^1\sqrt{\rho_f(\gamma_1(t),\gamma_2(t))
+                  \gamma_1'(t)(-\gamma_2'(t))}\,\dd t.
+\end{equation}
+Then $\LDS(\sigma_n)/\sqrt n\to\calL_-(f)$ with the same modes of convergence.
+If
+\[
+        \kappa_f=\frac{M_f}{m_f},
+\]
+then
+\begin{equation}\label{eq:universal-bounds-intro}
+        \frac1{2\sqrt{\kappa_f}}
+        \le \calL_+(f),\calL_-(f)
+        \le 2\sqrt{\kappa_f},
+        \qquad
+        \calL_+(f)\calL_-(f)\ge1.
+\end{equation}
+For a constant profile, both constants equal $2$.
+
+The variational constant is stable.  On every common profile class
+$0<m\le f,g\le M$,
+\begin{equation}\label{eq:profile-lipschitz-intro}
+        |\calL_+(f)-\calL_+(g)|
+        \le C_{m,M}\norm{f-g}_\infty,
+\end{equation}
+and likewise for $\calL_-$.  At the level of bounded row densities $q$,
+\begin{equation}\label{eq:sqrt-stability-intro}
+        |\calU_q(1,1)-\calU_{\widetilde q}(1,1)|
+        \le2\norm{\sqrt q-\sqrt{\widetilde q}}_\infty.
+\end{equation}
+
+\section{Row-stratified point clouds}
+
+\subsection{The model and its variational functional}
+
+Let $\partialmark$ be a cemetery state.  For each $n$, let
+\[
+        Y_{n,1},\dots,Y_{n,n}
+\]
+be independent random variables taking values in $[0,1]\cup\{\partialmark\}$.
+Assume that the restriction of the law of $Y_{n,i}$ to $[0,1]$ has a
+subdensity $g_{n,i}$; thus
+\[
+        g_{n,i}\ge0,
+        \qquad
+        \int_0^1g_{n,i}(y)\,\dd y\le1,
+\]
+and the remaining mass is placed at $\partialmark$.  The associated point
+cloud contains $(i/n,Y_{n,i})$ when $Y_{n,i}\ne\partialmark$.
+
+For $x,y\in[0,1]$, define $L_n(x,y)$ to be the largest $k$ for which
+\[
+        1\le i_1<\cdots<i_k\le\lfloor nx\rfloor,
+        \qquad
+        0\le Y_{n,i_1}<\cdots<Y_{n,i_k}\le y.
+\]
+Ties have probability zero under the density assumption.
+
+Let $q\in C([0,1]^2)$ be nonnegative with
+\begin{equation}\label{eq:q-row-mass}
+        \int_0^1q(x,y)\,\dd y\le1
+        \qquad (0\le x\le1).
+\end{equation}
+For $(x,y)\in[0,1]^2$, define
+\begin{equation}\label{eq:Uq-def}
+ \calU_q(x,y)=
+ 2\sup_{\gamma\in\calA_+(x,y)}
+ \int_0^1
+ \sqrt{q(\gamma_1(t),\gamma_2(t))
+       \gamma_1'(t)\gamma_2'(t)}\,\dd t.
+\end{equation}
+The value is unchanged by absolutely continuous increasing
+reparameterizations of the path.
+
+\begin{lemma}[Basic properties of the value function]\label{lem:U-basic}
+Let $q,\widetilde q$ be bounded nonnegative functions on the square.
+Then
+\begin{equation}\label{eq:U-bound}
+        0\le\calU_q(x,y)\le2\sqrt{\norm q_\infty xy}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:U-sqrt-stability}
+ \sup_{(x,y)\in[0,1]^2}
+ |\calU_q(x,y)-\calU_{\widetilde q}(x,y)|
+ \le2\norm{\sqrt q-\sqrt{\widetilde q}}_\infty.
+\end{equation}
+If $q\le M$, then for $x\le x'$ and $y\le y'$,
+\begin{equation}\label{eq:U-modulus}
+ 0\le\calU_q(x',y')-\calU_q(x,y)
+ \le2\sqrt M\left(
+       \sqrt{(x'-x)y'}+\sqrt{x'(y'-y)}\right).
+\end{equation}
+In particular, $\calU_q$ is uniformly continuous.
+\end{lemma}
+
+\begin{proof}
+For every admissible path,
+\[
+ \int_0^1\sqrt{\gamma_1'(t)\gamma_2'(t)}\,\dd t
+ \le\sqrt{\int_0^1\gamma_1'(t)\,\dd t}
+      \sqrt{\int_0^1\gamma_2'(t)\,\dd t}
+ =\sqrt{xy}.
+\]
+This proves \eqref{eq:U-bound}.  Comparing the two actions along the same path
+and using the same inequality proves \eqref{eq:U-sqrt-stability}.
+
+To prove \eqref{eq:U-modulus}, take a path to $(x',y')$.  Before its first
+exit from $[0,x]\times[0,y]$, its action is at most $\calU_q(x,y)$, since the
+initial segment can be completed to $(x,y)$ by zero-action horizontal and
+vertical pieces.  If the path exits through the right side, the remaining
+horizontal increment is at most $x'-x$ and its vertical increment is at most
+$y'$.  If it exits through the top, the corresponding increments are at most
+$x'$ and $y'-y$.  Applying \eqref{eq:U-bound} to the remaining segment and
+using the sum of the two possible bounds gives \eqref{eq:U-modulus}.
+\end{proof}
+
+\subsection{The stratified shape theorem}
+
+\begin{theorem}[Row-stratified Hammersley shape theorem]
+\label{thm:stratified-shape}
+Assume
+\begin{equation}\label{eq:uniform-density-conv}
+        \eta_n:=
+        \max_{1\le i\le n}
+        \norm{g_{n,i}-q(i/n,\cdot)}_\infty
+        \longrightarrow0,
+\end{equation}
+where $q\in C([0,1]^2)$ is nonnegative and satisfies
+\eqref{eq:q-row-mass}.  Then, for every $p<\infty$,
+\begin{equation}\label{eq:stratified-Lp}
+ \norm{
+ \sup_{(x,y)\in[0,1]^2}
+ \abs{\frac{L_n(x,y)}{\sqrt n}-\calU_q(x,y)}
+ }_{L^p}
+ \longrightarrow0.
+\end{equation}
+For every $\delta>0$ there are $c_\delta,C_\delta>0$ such that
+\begin{equation}\label{eq:stratified-exp}
+ \Pp\left(
+ \sup_{(x,y)\in[0,1]^2}
+ \abs{\frac{L_n(x,y)}{\sqrt n}-\calU_q(x,y)}>\delta
+ \right)
+ \le C_\delta e^{-c_\delta\sqrt n}
+\end{equation}
+for all sufficiently large $n$.  Consequently the convergence is almost sure
+under every coupling of the arrays across $n$.
+\end{theorem}
+
+The proof occupies Sections~\ref{sec:homogeneous-input}--\ref{sec:shape-proof}.
+The only probabilistic input beyond elementary concentration is the classical
+uniform-permutation LIS law with its fixed-deviation tails.
+
+\section{Homogeneous input and a local decomposition}
+\label{sec:homogeneous-input}
+
+\subsection{Uniform permutations}
+
+Let $H_N$ denote the LIS length of a uniformly random permutation of
+$\{1,\dots,N\}$, with $H_0=0$.
+
+\begin{lemma}[Uniform-permutation input]\label{lem:uniform-lis}
+For every $\delta>0$ there are constants $c_\delta,C_\delta>0$ such that
+\begin{equation}\label{eq:uniform-lis-tail}
+ \Pp\left(|H_N-2\sqrt N|>\delta\sqrt N\right)
+ \le C_\delta e^{-c_\delta\sqrt N}
+ \qquad(N\ge1).
+\end{equation}
+In particular, $H_N/\sqrt N\to2$ in probability.
+\end{lemma}
+
+\begin{proof}
+The first-order limit is the Logan--Shepp and Vershik--Kerov theorem
+\cite{LoganShepp1977,VershikKerov1977}.  The lower fixed-deviation tail has
+speed $N$ and the upper fixed-deviation tail has speed $\sqrt N$ by
+Deuschel--Zeitouni \cite{DeuschelZeitouni1999}; the weaker common bound
+\eqref{eq:uniform-lis-tail} follows.
+\end{proof}
+
+\begin{lemma}[A first-moment chain bound]\label{lem:first-moment-chain}
+Suppose a point cloud has at most one point in each of $r$ ordered rows, and
+each row subdensity on an interval $J$ is bounded by $D$.  If $R$ is the
+longest chain using these rows and heights in $J$, then
+\begin{equation}\label{eq:first-moment-chain}
+        \Pp(R\ge k)
+        \le \binom rk\frac{(D|J|)^k}{k!}
+        \le\frac{(rD|J|)^k}{(k!)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed increasing row indices, the joint density is at most $D^k$.
+The region of strictly increasing heights in $J^k$ has volume $|J|^k/k!$.
+Summing over the $\binom rk$ possible row sets proves the claim.
+\end{proof}
+
+\subsection{Common core and residual proposal cloud}
+
+Fix an integer $m\ge1$ and put
+\[
+        I_j=\left(\frac{j-1}{m},\frac jm\right],
+        \qquad 1\le j\le m,
+        \qquad \alpha=\frac1m.
+\]
+Define
+\begin{equation}\label{eq:h-omega-def}
+ h_j(y)=\min_{x\in\overline I_j}q(x,y),
+ \qquad
+ \omega_m=
+ \sup_{\substack{x,x'\in[0,1],\ |x-x'|\le1/m\\y\in[0,1]}}
+ |q(x,y)-q(x',y)|.
+\end{equation}
+Then $\omega_m\to0$ by uniform continuity.  Put
+\begin{equation}\label{eq:hjn-def}
+        h_{j,n}(y)=(h_j(y)-\eta_n)_+.
+\end{equation}
+If $i/n\in I_j$, then
+\begin{equation}\label{eq:core-residual-density-bounds}
+        0\le h_{j,n}(y)\le g_{n,i}(y),
+        \qquad
+        0\le g_{n,i}(y)-h_{j,n}(y)
+        \le \omega_m+2\eta_n.
+\end{equation}
+
+For a vertical interval $J\subset[0,1]$, let $L_{n,j}(J)$ be the longest chain
+formed by points in $I_j\times J$.
+
+\begin{proposition}[Local core--residual estimate]
+\label{prop:local-core-residual}
+Fix $m$ so large that $\omega_m<1/2$.  For fixed $j,J$, put
+\[
+        H_j(J)=\int_Jh_j(y)\,\dd y.
+\]
+Then, for every $\delta>0$, with probability at least
+$1-Ce^{-c\sqrt n}$ for all sufficiently large $n$,
+\begin{align}
+ L_{n,j}(J)
+ &\ge 2\sqrt{\alpha nH_j(J)}-\delta\sqrt n,
+ \label{eq:local-lower}\\
+ L_{n,j}(J)
+ &\le 2\sqrt{\alpha nH_j(J)}
+       +2\sqrt{\alpha n\omega_m|J|}
+       +\delta\sqrt n.
+ \label{eq:local-upper}
+\end{align}
+The constants may depend on $m,j,J,\delta,q$ but not on $n$.
+\end{proposition}
+
+\begin{proof}
+For every row $i/n\in I_j$, mark a point as belonging to the common core in
+$J$ by prescribing the joint subdensity
+\[
+        \Pp(C_i=1,\ Y_{n,i}\in\dd y)
+        =h_{j,n}(y)\one_J(y)\,\dd y.
+\]
+This is legitimate by \eqref{eq:core-residual-density-bounds}, and the marking
+can be performed independently row by row.  The core indicators are i.i.d.
+Bernoulli with parameter
+\[
+        p_{j,n}(J)=\int_Jh_{j,n}(y)\,\dd y.
+\]
+Conditional on being in the core, all heights have the same continuous
+density $h_{j,n}\one_J/p_{j,n}(J)$.  Conditional on the number $K$ of core
+points, their relative vertical order is therefore an exact uniform random
+permutation of size $K$.  Since the number of rows in $I_j$ is
+$\alpha n+O(1)$ and $p_{j,n}(J)\to H_j(J)$, Lemma~\ref{lem:uniform-lis},
+combined with a binomial Chernoff bound, gives both upper and lower estimates
+\[
+        L_{n,j}^{\mathrm{core}}(J)
+        =2\sqrt{\alpha nH_j(J)}+o(\sqrt n)
+\]
+with failure probability $O(e^{-c\sqrt n})$.  If $H_j(J)=0$, continuity gives
+$h_j=0$ on $J$, so the core is empty and the same statement holds.
+
+It remains to control residual points in $J$.  By
+\eqref{eq:core-residual-density-bounds}, their row subdensities are bounded by
+\[
+        d_{m,n}=\omega_m+2\eta_n.
+\]
+Since $\omega_m<1/2$ and $\eta_n\to0$, one has
+$d_{m,n}|J|\le1$ for all sufficiently large $n$.  The residual points may
+therefore be generated by thinning an independent proposal cloud that, in
+each row, places a point uniformly in $J$ with probability $d_{m,n}|J|$.
+Conditional on the proposal count, the proposal heights have a uniform random
+relative order.  Lemma~\ref{lem:uniform-lis} and a
+binomial Chernoff bound therefore give
+\[
+        L_{n,j}^{\mathrm{res}}(J)
+        \le2\sqrt{\alpha n\omega_m|J|}+o(\sqrt n)
+\]
+with failure probability $O(e^{-c\sqrt n})$.  When $\omega_m=0$, use
+Lemma~\ref{lem:first-moment-chain} and $d_{m,n}\to0$ instead.
+
+Every chain splits into its core and residual subchains, so
+\[
+        L_{n,j}(J)
+        \le L_{n,j}^{\mathrm{core}}(J)
+           +L_{n,j}^{\mathrm{res}}(J),
+\]
+whereas the core itself supplies a lower bound.  This proves
+\eqref{eq:local-lower}--\eqref{eq:local-upper}.
+\end{proof}
+
+
+
+\section{Proof of the stratified shape theorem}
+\label{sec:shape-proof}
+
+\subsection{The lower bound}
+
+For a nondecreasing partition
+\[
+        0=z_0\le z_1\le\cdots\le z_m=1,
+\]
+define
+\begin{equation}\label{eq:Fm-def}
+ F_m=2\sup_{0=z_0\le\cdots\le z_m=1}
+ \sum_{j=1}^m
+ \sqrt{\frac1m\int_{z_{j-1}}^{z_j}h_j(y)\,\dd y}.
+\end{equation}
+Inside column $I_j$, choose a longest common-core chain in
+$I_j\times(z_{j-1},z_j)$.  These $m$ chains concatenate because both their
+horizontal and vertical ranges are ordered.  Proposition
+\ref{prop:local-core-residual}, applied to the finitely many rectangles, gives
+\begin{equation}\label{eq:global-liminf}
+        \liminf_{n\to\infty}\frac{L_n(1,1)}{\sqrt n}
+        \ge F_m
+\end{equation}
+in probability, with fixed-deviation failure probability $O(e^{-c\sqrt n})$.
+
+\subsection{The upper bound and random exit heights}
+
+Take a longest chain and let $s_j$ be the largest height attained by this
+chain in the first $j$ columns, using $s_j=s_{j-1}$ when column $j$ contributes
+no point, and setting $s_0=0$, $s_m=1$.  Every chain point in column $j$ lies
+in
+\[
+        I_j\times[s_{j-1},s_j].
+\]
+The intervals are random, so we discretize them.  Fix $r\ge1$ and set
+\[
+ J_j^{(r)}=
+ \left[\frac{\lfloor rs_{j-1}\rfloor}{r},
+       \frac{\lceil rs_j\rceil}{r}\right].
+\]
+For fixed $m,r$, only finitely many such intervals occur.  Proposition
+\ref{prop:local-core-residual} therefore holds simultaneously for all of them.
+Writing $M=\norm q_\infty$ and
+$\widehat s_j=\lceil rs_j\rceil/r$, the intervals
+$[\widehat s_{j-1},\widehat s_j]$ form a genuine partition.  The lower
+overhang of $J_j^{(r)}$ has length at most $1/r$, and hence
+\begin{equation}\label{eq:core-mesh-bound}
+ \sum_{j=1}^m
+ 2\sqrt{\frac1m\int_{J_j^{(r)}}h_j}
+ \le F_m+2\sqrt{\frac{mM}{r}}.
+\end{equation}
+Also
+\[
+        \sum_{j=1}^m|J_j^{(r)}|
+        \le1+\frac{2m}{r}.
+\]
+Thus Cauchy--Schwarz yields
+\begin{equation}\label{eq:residual-mesh-bound}
+ \sum_{j=1}^m
+ 2\sqrt{\frac{\omega_m}{m}|J_j^{(r)}|}
+ \le2\sqrt{\omega_m\left(1+\frac{2m}{r}\right)}.
+\end{equation}
+Summing the local upper bounds, then letting $r\to\infty$, gives
+\begin{equation}\label{eq:global-limsup}
+        \limsup_{n\to\infty}\frac{L_n(1,1)}{\sqrt n}
+        \le F_m+2\sqrt{\omega_m}
+\end{equation}
+in probability, again with fixed-deviation failure probability
+$O(e^{-c\sqrt n})$ for each fixed $m$.
+
+\subsection{Identification of the discrete variational problem}
+
+Define a piecewise constant density
+\begin{equation}\label{eq:qm-def}
+        q_m(x,y)=h_j(y),
+        \qquad x\in I_j.
+\end{equation}
+Then
+\begin{equation}\label{eq:q-qm-bound}
+        \norm{q-q_m}_\infty\le\omega_m.
+\end{equation}
+
+\begin{lemma}[Exact block variational formula]\label{lem:block-variational}
+For every $m$,
+\begin{equation}\label{eq:Fm-equals-Uqm}
+        F_m=\calU_{q_m}(1,1).
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:Fm-to-Uq}
+        F_m\longrightarrow\calU_q(1,1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider an admissible path and its passage through column $I_j$.  Suppose its
+vertical coordinate rises there from $a$ to $b$.  Cauchy--Schwarz gives
+\begin{equation}\label{eq:column-CS}
+ \int_{\gamma\cap(I_j\times[0,1])}
+ \sqrt{h_j(y)x'y'}\,\dd t
+ \le
+ \sqrt{\frac1m\int_a^bh_j(y)\,\dd y}.
+\end{equation}
+Summing over columns proves $\calU_{q_m}(1,1)\le F_m$.
+
+Conversely, fix a partition $z_0,\dots,z_m$ and put
+\[
+        p_j=\int_{z_{j-1}}^{z_j}h_j(y)\,\dd y.
+\]
+When $p_j>0$, traverse column $j$ along the absolutely continuous curve
+specified by
+\[
+ x(y)=\frac{j-1}{m}
+      +\frac1m\frac{\int_{z_{j-1}}^yh_j(s)\,\dd s}{p_j},
+ \qquad z_{j-1}\le y\le z_j.
+\]
+Equality holds in \eqref{eq:column-CS}, and the contribution to the action is
+$2\sqrt{p_j/m}$.  If $p_j=0$, traverse the required horizontal and vertical
+increments separately; their action is zero.  Concatenating the column paths
+proves the reverse inequality in \eqref{eq:Fm-equals-Uqm}.
+
+Finally, Lemma~\ref{lem:U-basic} and \eqref{eq:q-qm-bound} imply
+\[
+ |\calU_q(1,1)-\calU_{q_m}(1,1)|
+ \le2\norm{\sqrt q-\sqrt{q_m}}_\infty
+ \le2\sqrt{\omega_m},
+\]
+which proves \eqref{eq:Fm-to-Uq}.
+\end{proof}
+
+Combining \eqref{eq:global-liminf}, \eqref{eq:global-limsup},
+\eqref{eq:Fm-to-Uq}, and $\omega_m\to0$ proves
+\begin{equation}\label{eq:endpoint-prob-conv}
+        \frac{L_n(1,1)}{\sqrt n}
+        \longrightarrow\calU_q(1,1)
+\end{equation}
+in probability.  Choosing $m$ and then $r$ as functions only of a prescribed
+fixed deviation $\delta$, and using the exponential estimates in
+Proposition~\ref{prop:local-core-residual}, proves the endpoint form of
+\eqref{eq:stratified-exp}.
+
+\subsection{The full shape field}
+
+The same block proof on a fixed rectangle $[0,x]\times[0,y]$ gives
+\begin{equation}\label{eq:pointwise-field}
+        \frac{L_n(x,y)}{\sqrt n}
+        \longrightarrow\calU_q(x,y)
+\end{equation}
+with fixed-deviation probability $O(e^{-c\sqrt n})$ for every fixed $(x,y)$.
+To pass to uniform convergence, choose a finite square grid of mesh $\zeta$.
+Monotonicity of $L_n$ sandwiches every off-grid value between the values at
+the lower-left and upper-right grid corners.  Lemma~\ref{lem:U-basic} makes
+the corresponding oscillation of $\calU_q$ uniformly small when $\zeta$ is
+small.  A union bound over the fixed grid proves \eqref{eq:stratified-exp} and
+uniform convergence in probability.
+
+\subsection{Moments and almost sure convergence}
+
+Let $M$ bound all row densities for sufficiently large $n$.  Applying
+Lemma~\ref{lem:first-moment-chain} with $r=n$, $J=[0,1]$, and $D=M$ gives
+\begin{equation}\label{eq:global-chain-tail}
+        \Pp(L_n(1,1)\ge k)
+        \le\frac{(nM)^k}{(k!)^2}.
+\end{equation}
+Stirling's formula shows that
+$\{(L_n(1,1)/\sqrt n)^p:n\ge1\}$ is uniformly integrable for every finite
+$p$.  Since the supremum norm error in Theorem~\ref{thm:stratified-shape} is
+bounded by $L_n(1,1)/\sqrt n+2\sqrt M$, uniform convergence in probability
+upgrades to \eqref{eq:stratified-Lp}.  The exponential estimate
+\eqref{eq:stratified-exp} is summable in $n$, so Borel--Cantelli proves almost
+sure convergence under every coupling.  This completes the proof of
+Theorem~\ref{thm:stratified-shape}.
+
+\section{Hamilton--Jacobi interpretation}
+
+The value function \eqref{eq:Uq-def} is the two-dimensional Hammersley value
+function.  With the present normalization it satisfies
+\begin{equation}\label{eq:HJ}
+        (\calU_q)_x(\calU_q)_y=q
+        \qquad\text{in }(0,1)^2,
+\end{equation}
+with boundary values
+\[
+        \calU_q(x,0)=\calU_q(0,y)=0.
+\]
+More precisely, the dynamic-programming interpretation of
+\eqref{eq:Uq-def} makes $\calU_q$ the distinguished Pareto-monotone viscosity
+solution of \eqref{eq:HJ}; this is the $d=2$ normalization of the
+Hamilton--Jacobi theory of Calder, Esedo\u{g}lu, and Hero
+\cite{CalderEsedogluHero2014}.  Their value function is normalized without the
+leading factor $2$ and therefore solves $U_xU_y=q/4$.  Under their comparison
+hypotheses, the variational solution is unique in the relevant monotone class.
+
+Theorem~\ref{thm:stratified-shape} therefore supplies a row-stratified
+probabilistic approximation to the same Hamilton--Jacobi field.  Unlike the
+i.i.d. sample considered in \cite{CalderEsedogluHero2014}, the present point
+cloud has exactly one opportunity for a point in each deterministic row.
+
+\section{Application to regular Luce profiles}
+\label{sec:luce-application}
+
+\subsection{Exact reduction to independent points}
+
+Remove the common factor $a_n$ in \eqref{eq:uniform-profile-hyp} and write
+\[
+        \lambda_{n,i}=f(i/n)+\eps_{n,i},
+        \qquad
+        T_{n,i}\sim\Exp(\lambda_{n,i})
+\]
+independently.  Since clock ties have probability zero,
+\begin{equation}\label{eq:exact-lis-clock}
+ \LIS(\sigma_n)
+ =\max\left\{k:
+    i_1<\cdots<i_k,\quad
+    T_{n,i_1}<\cdots<T_{n,i_k}\right\}.
+\end{equation}
+Thus the dependence created by ranking disappears completely for the terminal
+LIS.
+
+Choose once and for all
+\begin{equation}\label{eq:c-choice}
+        0<c<\frac{m_f}{2}.
+\end{equation}
+For example, one may take $c=m_f/4$.  Define the bounded compactification
+\begin{equation}\label{eq:compactification}
+        Z_{n,i}=1-e^{-cT_{n,i}}\in(0,1).
+\end{equation}
+This transformation is strictly increasing and therefore preserves all chain
+orders.  The density of $Z_{n,i}$ is
+\begin{equation}\label{eq:gin-luce}
+        g_{n,i}(z)
+        =\frac{\lambda_{n,i}}c
+         (1-z)^{\lambda_{n,i}/c-1},
+        \qquad 0<z<1.
+\end{equation}
+Define
+\begin{equation}\label{eq:qf-def}
+        q_f(x,z)=\frac{f(x)}c
+        (1-z)^{f(x)/c-1}.
+\end{equation}
+By \eqref{eq:c-choice}, for all sufficiently large $n$ the exponents in
+\eqref{eq:gin-luce} are bounded below by a positive constant.  The map
+\[
+        (a,z)\longmapsto \frac ac(1-z)^{a/c-1}
+\]
+extends continuously to the relevant compact set by assigning value $0$ at
+$z=1$.  Hence
+\begin{equation}\label{eq:luce-density-uniform}
+        \max_i\norm{g_{n,i}-q_f(i/n,\cdot)}_\infty
+        \longrightarrow0.
+\end{equation}
+Theorem~\ref{thm:stratified-shape} applies to the independent points
+$(i/n,Z_{n,i})$.
+
+\subsection{Clock coordinates and the Luce permuton density}
+
+Define $A_f,B_f,\tau_f$ as in \eqref{eq:A-B-def}, and put
+\begin{equation}\label{eq:phi-def}
+        \phi_f(y)=1-e^{-c\tau_f(y)},
+        \qquad 0\le y<1,
+        \qquad \phi_f(1)=1.
+\end{equation}
+The map is an increasing homeomorphism of $[0,1]$.  For $0<y<1$,
+\begin{equation}\label{eq:phi-derivative}
+        \phi_f'(y)
+        =\frac{ce^{-c\tau_f(y)}}{B_f(\tau_f(y))}.
+\end{equation}
+A direct calculation gives the density transformation
+\begin{equation}\label{eq:density-transform}
+        q_f(x,\phi_f(y))\phi_f'(y)=\rho_f(x,y).
+\end{equation}
+The inverse map has the explicit form
+\begin{equation}\label{eq:phi-inverse}
+        \phi_f^{-1}(z)
+        =A_f\left(-\frac1c\log(1-z)\right).
+\end{equation}
+Moreover,
+\[
+ (\phi_f^{-1})'(z)
+ =\frac{B_f(t)e^{ct}}c,
+ \qquad t=-\frac1c\log(1-z),
+\]
+and
+\[
+        B_f(t)e^{ct}
+        \le M_fe^{-(m_f-c)t}\le M_f.
+\]
+Thus $\phi_f^{-1}$ is globally Lipschitz.
+
+\begin{proposition}[Variational coordinate invariance]
+\label{prop:coordinate-invariance}
+For every $(x,y)\in[0,1]^2$,
+\begin{equation}\label{eq:coordinate-invariance}
+        \calU_{\rho_f}(x,y)
+        =\calU_{q_f}(x,\phi_f(y)).
+\end{equation}
+In particular, the possibly singular functional on the left is finite.
+\end{proposition}
+
+\begin{proof}
+Let $(u,z)$ be an admissible path to $(x,\phi_f(y))$.  Since
+$\phi_f^{-1}$ is Lipschitz, $(u,\phi_f^{-1}\circ z)$ is absolutely continuous.
+The chain rule and \eqref{eq:density-transform} show that the two path actions
+are equal.  Taking suprema gives
+\[
+        \calU_{q_f}(x,\phi_f(y))\le\calU_{\rho_f}(x,y).
+\]
+
+For the reverse inequality, let $(u,v)$ be an admissible path to $(x,y)$.
+If $y<1$, then $\phi_f$ is Lipschitz on $[0,y]$, so $(u,\phi_f\circ v)$ is
+absolutely continuous and the same chain-rule calculation gives equality of
+the two actions.
+
+It remains to consider $y=1$.  For $0<\delta<1$, stop the path when its second
+coordinate first reaches $1-\delta$; if that level is not reached, use the
+whole path.  On the stopped segment, $\phi_f$ is Lipschitz, and hence its
+$\rho_f$-action equals the $q_f$-action of the transformed segment.  Complete
+the latter to $(x,1)$ by a horizontal segment followed by a vertical segment;
+these additions have zero action.  Therefore every truncated $\rho_f$-action
+is at most $\calU_{q_f}(x,1)$.  By the definition of the endpoint action as
+the increasing limit of these truncations, letting $\delta\downarrow0$ gives
+the same bound for the full path.  Taking the supremum over paths proves
+\eqref{eq:coordinate-invariance}.
+\end{proof}
+
+\subsection{From clock levels to permutation ranks}
+
+Let
+\begin{equation}\label{eq:empirical-cdf-def}
+ F_n(t)=\frac1n\sum_{i=1}^n\one_{\{T_{n,i}\le t\}},
+ \qquad
+ \overline F_n(t)=\Ee F_n(t)
+ =\frac1n\sum_{i=1}^n(1-e^{-\lambda_{n,i}t}).
+\end{equation}
+Then
+\begin{equation}\label{eq:rank-as-cdf}
+        \frac{\sigma_n(i)}n=F_n(T_{n,i}).
+\end{equation}
+
+\begin{lemma}[Uniform clock-rank approximation]
+\label{lem:clock-rank-approx}
+Under \eqref{eq:uniform-profile-hyp},
+\begin{equation}\label{eq:mean-cdf-uniform}
+        \sup_{t\ge0}|\overline F_n(t)-A_f(t)|\longrightarrow0.
+\end{equation}
+For every $\delta>0$, there are $c_\delta,C_\delta>0$ such that
+\begin{equation}\label{eq:empirical-cdf-conc}
+ \Pp\left(
+   \sup_{t\ge0}|F_n(t)-\overline F_n(t)|>\delta
+ \right)
+ \le C_\delta e^{-c_\delta n}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:rank-point-uniform}
+ \max_{1\le i\le n}
+ \abs{\frac{\sigma_n(i)}n-A_f(T_{n,i})}
+ \longrightarrow0
+\end{equation}
+in probability and almost surely under arbitrary couplings, with an
+exponential fixed-deviation bound.
+\end{lemma}
+
+\begin{proof}
+On a fixed compact time interval, \eqref{eq:mean-cdf-uniform} follows from the
+uniform convergence of the rates and a uniform Riemann-sum approximation.
+For large $t$, both $\overline F_n(t)$ and $A_f(t)$ are within
+$O(e^{-m_ft/2})$ of $1$, uniformly for large $n$.
+
+For \eqref{eq:empirical-cdf-conc}, choose a deterministic grid of time points
+whose successive $\overline F_n$-increments are at most $\delta/4$.  The grid
+has $O_\delta(1)$ points because $\overline F_n$ is continuous and increases
+from $0$ to $1$.  Hoeffding's inequality at the grid points, followed by
+monotonicity between consecutive grid points, gives the stated bound.
+Equation \eqref{eq:rank-point-uniform} follows from
+\eqref{eq:rank-as-cdf}.
+\end{proof}
+
+Let $L_n^A(x,y)$ be the longest chain among the independent points
+$(i/n,A_f(T_{n,i}))$ in $[0,x]\times[0,y]$.  Since both $A_f$ and the ranking
+map are increasing in clock time, the order relation within every subsequence
+is exactly the same for $A_f(T_{n,i})$ and for $\sigma_n(i)$.  On the event
+\[
+        \sup_t|F_n(t)-A_f(t)|\le\delta,
+\]
+we therefore have the deterministic sandwich
+\begin{equation}\label{eq:rank-field-sandwich}
+ L_n^A\left(x,(y-\delta-n^{-1})_+\right)
+ \le\Lambda_n(x,y)
+ \le L_n^A(x,(y+\delta)\wedge1).
+\end{equation}
+Also, by definition of $\phi_f$,
+\begin{equation}\label{eq:A-Z-field-identity}
+        L_n^A(x,y)=L_n^Z(x,\phi_f(y)),
+\end{equation}
+where $L_n^Z$ is the row-stratified chain field for the compactified clocks.
+Theorem~\ref{thm:stratified-shape}, Proposition
+\ref{prop:coordinate-invariance}, Lemma~\ref{lem:clock-rank-approx}, and the
+uniform continuity of the value function now prove Theorem~\ref{thm:main-luce}.
+
+\section{Robustness under sparse profile errors}
+
+We prove Theorem~\ref{thm:robust-luce}.  Condition
+\eqref{eq:profile-density-conv}, together with uniform boundedness, allows one
+to choose a deterministic sequence $\delta_n\downarrow0$ such that
+\begin{equation}\label{eq:exceptional-set-def}
+ E_n=\{i:|\theta_{n,i}-f(i/n)|>\delta_n\}
+ \qquad\text{satisfies}\qquad
+ r_n:=|E_n|=o(n).
+\end{equation}
+Replace the rates on $E_n$ by $f(i/n)$ and leave all other rates unchanged.
+The modified array converges uniformly to $f$ and hence satisfies
+Theorem~\ref{thm:main-luce}.
+
+Couple the original and modified clock arrays so that clocks outside $E_n$ are
+identical.  If two real sequences agree outside a set $E$, then their LIS
+lengths $L,L'$ satisfy
+\begin{equation}\label{eq:sparse-replacement-lis}
+        |L-L'|\le\max\{L(E),L'(E)\},
+\end{equation}
+where $L(E)$ and $L'(E)$ are the LIS lengths restricted to the exceptional
+indices.  Indeed, delete the exceptional entries from a longest subsequence;
+the remaining subsequence is present in both arrays, and the deleted entries
+form an increasing subsequence on $E$.
+
+For this section, decrease the compactification parameter $c$, if necessary,
+so that
+\[
+        0<c<\frac12\min\{m_f,\underline\theta\}.
+\]
+All preceding coordinate identities remain valid for this choice.  After the
+compactification \eqref{eq:compactification}, both the original and modified
+exceptional-row densities are then bounded by a constant depending only on
+$\underline\theta,\overline\theta,m_f,M_f$, and $c$.  Lemma
+\ref{lem:first-moment-chain} therefore yields
+\begin{equation}\label{eq:exceptional-chain-small}
+        L(E_n),L'(E_n)=O_{\Pp}(\sqrt{r_n})
+        =o_{\Pp}(\sqrt n),
+\end{equation}
+and, for every fixed $\delta>0$, with a bound
+$O_\delta(e^{-c_\delta\sqrt n})$ for the event that either exceptional
+chain exceeds $\delta\sqrt n$.
+
+For the two-parameter permutation fields, changing the $r_n$ exceptional
+clocks can shift the rank of a nonexceptional label by at most $r_n$.  After
+deleting exceptional members of a chain, one obtains the deterministic
+comparison
+\begin{align}
+ \Lambda_n(x,y)
+ &\le \widetilde\Lambda_n
+       \left(x,(y+r_n/n)\wedge1\right)+L(E_n),
+ \label{eq:robust-field-upper}\\
+ \widetilde\Lambda_n(x,y)
+ &\le \Lambda_n
+       \left(x,(y+r_n/n)\wedge1\right)+L'(E_n),
+ \label{eq:robust-field-lower}
+\end{align}
+where tildes denote the modified array.  Uniform continuity of
+$\calU_{\rho_f}$, together with $r_n/n\to0$ and
+\eqref{eq:exceptional-chain-small}, transfers the full shape theorem,
+moment convergence, concentration, and almost sure convergence from the
+modified array to the original one.  This proves
+Theorem~\ref{thm:robust-luce}.
+
+\begin{remark}[Why permuton convergence alone is insufficient]
+Theorem~\ref{thm:robust-luce} still uses two genuinely microscopic inputs:
+uniform comparability of the rates and a sublinear exceptional set.  In an
+arbitrary permutation model, one may plant an increasing block of size
+$m_n$ with $\sqrt n\ll m_n\ll n$ without changing the permuton limit.  The
+bounded-density estimate \eqref{eq:first-moment-chain} is what rules out this
+mechanism for bounded-rate Luce rows.
+\end{remark}
+
+\section{Decreasing subsequences, bounds, and stability}
+
+\subsection{Longest decreasing subsequences}
+
+Replace every compactified height $Z_{n,i}$ by $1-Z_{n,i}$.  The transformed
+row densities still satisfy the hypotheses of
+Theorem~\ref{thm:stratified-shape}, and an increasing chain in the reflected
+coordinates is a decreasing subsequence in the original coordinates.
+Coordinate invariance gives the following.
+
+\begin{theorem}[Longest decreasing subsequences]\label{thm:lds}
+Under either the hypotheses of Theorem~\ref{thm:main-luce} or those of
+Theorem~\ref{thm:robust-luce},
+\begin{equation}\label{eq:lds-conv}
+        \frac{\LDS(\sigma_n)}{\sqrt n}
+        \longrightarrow\calL_-(f)
+\end{equation}
+with fixed-deviation exponential concentration, almost sure convergence under
+arbitrary couplings, and convergence in every finite $L^p$.
+\end{theorem}
+
+\subsection{Comparable-rate bounds}
+
+\begin{proposition}[Universal bounds]\label{prop:universal-bounds}
+Let $\kappa_f=M_f/m_f$.  Then
+\begin{equation}\label{eq:universal-bounds}
+        \frac1{2\sqrt{\kappa_f}}
+        \le \calL_+(f),\calL_-(f)
+        \le2\sqrt{\kappa_f},
+        \qquad
+        \calL_+(f)\calL_-(f)\ge1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For every $c<m_f$, the compactified density satisfies
+\[
+        q_f(x,z)\le\frac{M_f}{c}.
+\]
+Lemma~\ref{lem:U-basic} gives
+\[
+        \calL_+(f),\calL_-(f)
+        \le2\sqrt{M_f/c}.
+\]
+Letting $c\uparrow m_f$ proves the upper bounds.  Every deterministic
+permutation satisfies the Erd\H{o}s--Szekeres inequality
+\[
+        \LIS(\sigma)\LDS(\sigma)\ge n
+\]
+\cite{ErdosSzekeres1935}.  Passing to the limits in Theorems
+\ref{thm:main-luce} and \ref{thm:lds} yields
+$\calL_+(f)\calL_-(f)\ge1$.  Combining this product bound with the upper bound
+for the opposite orientation gives the two lower bounds.
+\end{proof}
+
+\begin{corollary}[Constant profile]\label{cor:constant-profile}
+If $f$ is constant, then
+\[
+        \rho_f\equiv1,
+        \qquad
+        \calL_+(f)=\calL_-(f)=2.
+\]
+\end{corollary}
+
+\subsection{Stability in the profile}
+
+\begin{proposition}[Local Lipschitz stability]\label{prop:profile-stability}
+Fix $0<m<M<\infty$.  There is $C_{m,M}<\infty$ such that whenever
+$m\le f,g\le M$ are continuous,
+\begin{equation}\label{eq:profile-stability}
+        |\calL_+(f)-\calL_+(g)|
+        +|\calL_-(f)-\calL_-(g)|
+        \le C_{m,M}\norm{f-g}_\infty.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose $c=m/2$.  For $a\in[m,M]$ and $z\in[0,1]$, put
+\[
+ s(a,z)=\sqrt{\frac ac}
+        (1-z)^{(a/c-1)/2}.
+\]
+Because $(a/c-1)/2$ is bounded below by a positive constant, both
+$s(a,z)$ and $s(a,z)|\log(1-z)|$ are uniformly bounded.  Differentiating with
+respect to $a$ shows
+\[
+        \sup_{z\in[0,1]}
+        |s(f(x),z)-s(g(x),z)|
+        \le C_{m,M}\,|f(x)-g(x)|.
+\]
+Since $s(f(x),z)=\sqrt{q_f(x,z)}$, Lemma~\ref{lem:U-basic} gives the asserted
+bound for $\calL_+$.  Vertical reflection gives the same estimate for
+$\calL_-$.
+\end{proof}
+
+\section{Further questions}
+
+The first-order law leaves several natural problems.
+
+\begin{conjecture}[Localization around maximizing curves]
+\label{conj:localization}
+Assume $q$ is positive and sufficiently regular and that the variational
+problem defining $\calU_q(1,1)$ has a unique maximizing path $\gamma_*$.  Then
+every longest row-stratified chain, linearly interpolated and rescaled to the
+unit square, converges in probability to $\gamma_*$ in Hausdorff distance.
+The analogous statement holds for regular Luce permutations with
+$q=q_f$, equivalently with the maximizing path for $\rho_f$.
+\end{conjecture}
+
+This is the row-stratified counterpart of the limiting-curve theorem of
+Deuschel--Zeitouni \cite{DeuschelZeitouni1995}.  The block upper bound strongly
+suggests a proof by restricting the discrete variational problem to paths
+outside a fixed neighborhood of the maximizing set.  Multiple maximizers
+should lead instead to concentration near the compact maximizing set.
+
+\begin{conjecture}[KPZ fluctuations in the nondegenerate one-geodesic regime]
+\label{conj:TW}
+Suppose $f$ is $C^2$, positive, and the $\rho_f$-variational problem has a
+unique smooth nondegenerate maximizing path separated from the boundary.
+Then there is a profile-dependent constant $s_f>0$ such that
+\[
+        \frac{\LIS(\sigma_n)-\calL_+(f)\sqrt n}
+             {s_fn^{1/6}}
+        \Rightarrow F_2,
+\]
+where $F_2$ is the GUE Tracy--Widom law.
+\end{conjecture}
+
+The uniform case is the Baik--Deift--Johansson theorem
+\cite{BaikDeiftJohansson1999}.  The conjecture may require modification at
+caustics, at boundary-touching geodesics, or when several maximizing paths
+coexist.
+
+\begin{conjecture}[Row-stratified Greene--RSK surface]
+\label{conj:RSK-surface}
+For a continuous row density $q$, the entire rescaled Young diagram obtained
+from the row-stratified word has a deterministic variational limit, with
+Greene invariants described by the corresponding multi-path optimization
+problem.  Under the Luce coordinate change, this yields a full RSK limit
+surface for regular Luce permutations.
+\end{conjecture}
+
+This would extend the locally uniform permutation theory of Sj\"ostrand
+\cite{Sjostrand2023} and the permuton-based work of Dubach
+\cite{Dubach2023,Dubach2024} to deterministic one-point-per-row arrays.
+
+\begin{conjecture}[Endpoint-singular Luce profiles]
+\label{conj:endpoint-singular-lis}
+Suppose $f$ is positive on $[0,1)$ and vanishes regularly at $1$.  There is a
+deterministic normalization $b_n\to\infty$ and an endpoint-renormalized
+variational functional $\calV_f$ such that
+\[
+        \frac{\LIS(\sigma_n)}{b_n}\longrightarrow\calV_f.
+\]
+The normalization and the geometry of maximizing paths are determined by the
+regular-variation index of $f$.
+\end{conjecture}
+
+The compactification used here relies on a uniform positive lower rate bound
+and does not cover this regime.  The Sukhatme profile is the first test case.
+
+\begin{conjecture}[Rough row profiles]
+\label{conj:rough-q}
+Theorem~\ref{thm:stratified-shape} remains valid for bounded measurable row
+densities $q$ under a suitable Riemann-approximability hypothesis, with the
+upper semicontinuous envelope of the Hammersley action when $q$ has genuine
+discontinuities.
+\end{conjecture}
+
+Continuity is used in the present proof only to make the within-column
+oscillation $\omega_m$ vanish uniformly and to identify the block
+functionals.  This suggests extensions to regulated profiles, piecewise
+continuous profiles, and $L^1$ approximations with quantitative control of
+exceptional rows.
+
+\begin{remark}[What is not proved]
+The fixed-deviation estimate \eqref{eq:main-exp-conc} is a first-order
+concentration statement.  It does not imply the $n^{1/6}$ fluctuation scale,
+Tracy--Widom limits, or transversal fluctuation exponents.  Those require
+substantially finer control than the fixed-block argument developed here.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{AldousDiaconis1995}
+D. Aldous and P. Diaconis.
+\newblock Hammersley's interacting particle process and longest increasing
+subsequences.
+\newblock \emph{Probab. Theory Related Fields} 103 (1995), no.~2, 199--213.
+\newblock \href{https://doi.org/10.1007/BF01204214}{doi:10.1007/BF01204214}.
+
+\bibitem{BaikDeiftJohansson1999}
+J. Baik, P. Deift, and K. Johansson.
+\newblock On the distribution of the length of the longest increasing
+subsequence of random permutations.
+\newblock \emph{J. Amer. Math. Soc.} 12 (1999), no.~4, 1119--1178.
+\newblock \href{https://doi.org/10.1090/S0894-0347-99-00307-0}
+{doi:10.1090/S0894-0347-99-00307-0}.
+
+\bibitem{BorgaChatterjeeDiaconis2026}
+J. Borga, S. Chatterjee, and P. Diaconis.
+\newblock Permuton and local limits for the Luce model.
+\newblock arXiv:2509.07729v3 (2026), accepted for publication in
+\emph{Ann. Appl. Probab.}
+\newblock \href{https://doi.org/10.48550/arXiv.2509.07729}
+{doi:10.48550/arXiv.2509.07729}.
+
+\bibitem{CalderEsedogluHero2014}
+J. Calder, S. Esedo\u{g}lu, and A. O. Hero.
+\newblock A Hamilton--Jacobi equation for the continuum limit of
+nondominated sorting.
+\newblock \emph{SIAM J. Math. Anal.} 46 (2014), no.~1, 603--638.
+\newblock \href{https://doi.org/10.1137/13092842X}
+{doi:10.1137/13092842X}.
+
+\bibitem{DeuschelZeitouni1995}
+J.-D. Deuschel and O. Zeitouni.
+\newblock Limiting curves for i.i.d. records.
+\newblock \emph{Ann. Probab.} 23 (1995), no.~2, 852--878.
+\newblock \href{https://doi.org/10.1214/aop/1176988293}
+{doi:10.1214/aop/1176988293}.
+
+\bibitem{DeuschelZeitouni1999}
+J.-D. Deuschel and O. Zeitouni.
+\newblock On increasing subsequences of i.i.d. samples.
+\newblock \emph{Combin. Probab. Comput.} 8 (1999), no.~3, 247--263.
+\newblock \href{https://doi.org/10.1017/S0963548399003776}
+{doi:10.1017/S0963548399003776}.
+
+\bibitem{Dubach2023}
+V. Dubach.
+\newblock Locally uniform random permutations with large increasing
+subsequences.
+\newblock \emph{Combinatorial Theory} 3 (2023), no.~3, Paper No.~8.
+\newblock \href{https://doi.org/10.5070/C63362784}
+{doi:10.5070/C63362784}.
+
+\bibitem{Dubach2024}
+V. Dubach.
+\newblock Increasing subsequences of linear size in random permutations and
+the Robinson--Schensted tableaux of permutons.
+\newblock \emph{Random Structures Algorithms} 65 (2024), no.~3, 488--534.
+\newblock \href{https://doi.org/10.1002/rsa.21223}
+{doi:10.1002/rsa.21223}.
+
+\bibitem{ErdosSzekeres1935}
+P. Erd\H{o}s and G. Szekeres.
+\newblock A combinatorial problem in geometry.
+\newblock \emph{Compositio Math.} 2 (1935), 463--470.
+
+\bibitem{LoganShepp1977}
+B. F. Logan and L. A. Shepp.
+\newblock A variational problem for random Young tableaux.
+\newblock \emph{Adv. Math.} 26 (1977), no.~2, 206--222.
+\newblock \href{https://doi.org/10.1016/0001-8708(77)90030-5}
+{doi:10.1016/0001-8708(77)90030-5}.
+
+\bibitem{Sjostrand2023}
+J. Sj\"ostrand.
+\newblock Monotone subsequences in locally uniform random permutations.
+\newblock \emph{Ann. Probab.} 51 (2023), no.~4, 1502--1547.
+\newblock \href{https://doi.org/10.1214/23-AOP1624}
+{doi:10.1214/23-AOP1624}.
+
+\bibitem{VershikKerov1977}
+A. M. Vershik and S. V. Kerov.
+\newblock Asymptotics of the Plancherel measure of the symmetric group and the
+limiting form of Young tableaux.
+\newblock \emph{Dokl. Akad. Nauk SSSR} 233 (1977), no.~6, 1024--1027;
+English translation in \emph{Soviet Math. Dokl.} 18 (1977), 527--531.
+
+\end{thebibliography}
+
+\end{document}
